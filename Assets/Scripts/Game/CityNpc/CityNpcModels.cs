@@ -378,7 +378,7 @@ namespace MmorpgClient.Game.CityNpc
         {
             new CityNpcDefinition(
                 "guiyuan_smith", UiText.Get(UiTextIds.GAME_CITYNPC_0033), UiText.Get(UiTextIds.GAME_CITYNPC_0034), UiText.Get(UiTextIds.GAME_CITYNPC_0035), 187.5f, 96.0f,
-                "11_jade_fist_flat_top_boy",
+                "02_fire_talisman_boy",
                 UiText.Get(UiTextIds.GAME_CITYNPC_0036),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0037),
                 CityNpcFeatureKind.None,
@@ -401,7 +401,7 @@ namespace MmorpgClient.Game.CityNpc
                 }),
             new CityNpcDefinition(
                 "guiyuan_merchant", UiText.Get(UiTextIds.GAME_CITYNPC_0049), UiText.Get(UiTextIds.GAME_CITYNPC_0050), UiText.Get(UiTextIds.GAME_CITYNPC_0051), 155.0f, 96.0f,
-                "21_lidazui_hair_cook_boy",
+                "00_reference_topright_boy",
                 UiText.Get(UiTextIds.GAME_CITYNPC_0052),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0053),
                 CityNpcFeatureKind.None,
@@ -519,7 +519,7 @@ namespace MmorpgClient.Game.CityNpc
                 }),
             new CityNpcDefinition(
                 "guiyuan_ferryman", UiText.Get(UiTextIds.GAME_CITYNPC_0128), UiText.Get(UiTextIds.GAME_CITYNPC_0129), UiText.Get(UiTextIds.GAME_CITYNPC_0130), 266.0f, 22.0f,
-                "19_spirit_beast_tamer_boy",
+                "15_water_dragon_scholar_boy",
                 UiText.Get(UiTextIds.GAME_CITYNPC_0131),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0132),
                 CityNpcFeatureKind.LightErrands,

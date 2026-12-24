@@ -217,7 +217,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 do
                 {
                     _renderAgain = false;
-                    string focus = EventSystem.current?.currentSelectedGameObject?.name;
+                    var es = EventSystem.current;
+                    var currentSelected = es != null ? es.currentSelectedGameObject : null;
+                    string focus = currentSelected != null ? currentSelected.name : null;
                     foreach (var scroll in _frame.GetComponentsInChildren<ScrollRect>()) _scroll[scroll.name] = scroll.verticalNormalizedPosition;
                     Clear(_body); Clear(_modalLayer);
                     string[] names = { UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), UiText.Get(UiTextIds.UI_GAMEPLAY_0602), UiText.Get(UiTextIds.UI_GAMEPLAY_0323), UiText.Get(UiTextIds.GAME_JUBAOZHAI_0134), UiText.Get(UiTextIds.UI_GAMEPLAY_0603) };
@@ -232,7 +234,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     string heading = _page == EquipmentPage.Craft ? UiText.Get(UiTextIds.UI_GAMEPLAY_0604) :
                         _page == EquipmentPage.Enhance ? UiText.Get(UiTextIds.UI_GAMEPLAY_0320) :
                         _page == EquipmentPage.Polish ? UiText.Get(UiTextIds.UI_GAMEPLAY_0605) : names[(int)_page];
-                    Label(_body, "EquipmentHeading", heading, 1680, 65, 960, 130, 68, color: Jade);
+                    var plaqueSprite = TeamStyle.QdaoTeamWindowShell.LoadCommon("win_title_plaque");
+                    if (plaqueSprite != null)
+                    {
+                        var plq = QdaoUguiFactory.CreateImage("EquipmentTitlePlaque", _body, 1523f, -52f, 920f, 170f, plaqueSprite, false);
+                        plq.preserveAspect = true;
+                        var hLbl = Label(_body, "EquipmentHeading", heading, 1633f, 2f, 700f, 88f, 60f, color: Cream);
+                        hLbl.alignment = TextAlignmentOptions.Center;
+                        QdaoUguiTheme.ApplyTypography(hLbl, QdaoUiTypographyRole.Title);
+                    }
+                    else
+                    {
+                        Label(_body, "EquipmentHeading", heading, 1680, 65, 960, 130, 68, color: Jade);
+                    }
                     Button(_body, "EquipmentRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 3040, 135, 355, Refresh, enabled: !_craft.LoadingRules && !_craft.Busy);
                     Button(_body, "EquipmentClose", UiText.Get(UiTextIds.COMMON_CLOSE), 3420, 135, 355, Hide);
                     switch (_page)
@@ -270,9 +284,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _surfaceInput.interactable = _modal == Modal.None; _surfaceInput.blocksRaycasts = _modal == Modal.None;
                     _modalLayer.gameObject.SetActive(_modal != Modal.None);
                     var active = _modal == Modal.None ? _body : _modalLayer;
-                    _input.Controls = active.GetComponentsInChildren<Selectable>().Where(s => s.IsActive() && s.IsInteractable()).ToList();
                     foreach (var scroll in _frame.GetComponentsInChildren<ScrollRect>())
                         if (_scroll.TryGetValue(scroll.name, out var value)) scroll.verticalNormalizedPosition = value;
+                    _input.Controls = active.GetComponentsInChildren<Selectable>().Where(s => s.IsActive() && s.IsInteractable()).ToList();
                     var selected = _input.Controls.FirstOrDefault(s => s.name == focus) ?? _input.Controls.FirstOrDefault();
                     EventSystem.current?.SetSelectedGameObject(selected?.gameObject);
                 } while (_renderAgain);

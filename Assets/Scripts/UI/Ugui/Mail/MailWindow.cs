@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.Mail;
 using MmorpgClient.World.Tianyong;
@@ -24,7 +25,24 @@ namespace MmorpgClient.UI.Ugui.Mail
         public ScrollRect RewardScroll { get; }
         public event Action<string> ActivityRequested;
         public event Action Closed;
+        private sealed class MailRowSlot
+        {
+            public int PoolIndex;
+            public string MailId;
+            public Button RowButton;
+            public RectTransform Rect;
+            public Image Envelope;
+            public Image UnreadDot;
+            public TMP_Text Title;
+            public TMP_Text Meta;
+            public TMP_Text StateText;
+            public Image GiftIcon;
+        }
+
         private readonly RectTransform _root,_listContent,_bodyContent,_rewards;
+        private readonly VirtualFixedList<MailRowSlot> _listVirtual;
+        private readonly TMP_Text _listEmpty;
+        private IReadOnlyList<MailMessage> _visibleMessages=Array.Empty<MailMessage>();
         private readonly TMP_Text _summary,_title,_meta,_status,_expiry,_footer,_attachmentHeading;
         private readonly Button _close,_claim,_all,_delete,_clean,_event,_refresh;
         private readonly Button[] _tabs=new Button[4];
@@ -48,11 +66,33 @@ namespace MmorpgClient.UI.Ugui.Mail
             QdaoMaster1to1.AttachSafeFit(Frame,1932f,814f,1660f,814f);
             _frameGroup=Frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(Frame);
-            Art(Frame,"mail_empty_frame",0,0,1932,814);
-            // 透明去底后的 mail_empty_frame 标题牌为空底，由原生文字渲染标题与副标题。
-            Label(Frame,"MailTitle",UiText.Get(UiTextIds.UI_MAIL_0006),837,37,250,50,32,Cream,title:true,align:TextAlignmentOptions.Center);
-            Label(Frame,"MailSubtitle",UiText.Get(UiTextIds.UI_MAIL_0007),875,84,174,27,19,Cream,title:true,align:TextAlignmentOptions.Center);
-            _close=Button(Frame,"CloseMail","",1691,48,78,69,Hide,key:"mail_close");
+            var mailShell = Art(Frame,"mail_empty_frame",166,46,1600,746);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(mailShell.rectTransform, 1600f, 746f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", Frame, (1932f - 520f) * 0.5f, -10f, 520f, 96f, plaqueSp, false).preserveAspect = true;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", Frame, 1746f, 80f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            Label(Frame,"MailTitle",UiText.Get(UiTextIds.UI_MAIL_0006),837,12,258,48,36,Cream,title:true,align:TextAlignmentOptions.Center);
+            Label(Frame,"MailSubtitle",UiText.Get(UiTextIds.UI_MAIL_0007),875,58,182,22,14,Cream,title:true,align:TextAlignmentOptions.Center);
+
+            // 左右双栏金线宣纸内框与分隔线（1:1 还原 mail_empty_frame 收件列表框、信笺阅读框与附件云线）
+            var mailCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (mailCardSp != null)
+            {
+                var leftInboxCard = QdaoUguiFactory.CreateImage("MailLeftInboxCard", Frame, 198f, 146f, 562f, 546f, mailCardSp, false);
+                leftInboxCard.type = Image.Type.Sliced;
+                var rightLetterCard = QdaoUguiFactory.CreateImage("MailRightLetterCard", Frame, 770f, 102f, 964f, 676f, mailCardSp, false);
+                rightLetterCard.type = Image.Type.Sliced;
+            }
+            QdaoUguiFactory.CreateImage("MailInboxHeaderRule", Frame, 212f, 195f, 534f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            QdaoUguiFactory.CreateImage("MailDetailTopRule", Frame, 790f, 201f, 924f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            QdaoUguiFactory.CreateImage("MailAttachRuleLeft", Frame, 794f, 570f, 372f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            QdaoUguiFactory.CreateImage("MailAttachRuleRight", Frame, 1304f, 570f, 408f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            QdaoUguiFactory.CreateImage("MailDetailFooterRule", Frame, 790f, 704f, 924f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            _close=Button(Frame,"CloseMail","",1694,-10,108,112,Hide,key:"mail_close");
+            _close.GetComponent<Image>().preserveAspect = true;
             string[] names={UiText.Get(UiTextIds.UI_BATTLE_0091),UiText.Get(UiTextIds.GAME_SOCIAL_0054),UiText.Get(UiTextIds.UI_GAMEPLAY_0869),UiText.Get(UiTextIds.UI_MAIL_0008)};
             float[] tabX={226,374,499,625};
             float[] tabW={147,124,125,128};
@@ -73,6 +113,16 @@ namespace MmorpgClient.UI.Ugui.Mail
             _unreadCount=Label(Frame,"MailUnreadCount","",337,151,52,40,26,QdaoUguiTheme.Html("#B33324"));
             _inboxCount=Label(Frame,"MailInboxCount","",553,153,176,36,23,Ink,align:TextAlignmentOptions.MidlineRight);
             ListScroll=Scroll(Frame,"MailListScroll",211,200,542,486,out _listContent);
+            _listEmpty=Label(_listContent,"MailListEmpty",UiText.Get(UiTextIds.UI_MAIL_0016),30,202,470,55,24,Muted,align:TextAlignmentOptions.Center);
+            _listEmpty.gameObject.SetActive(false);
+            _listVirtual=new VirtualFixedList<MailRowSlot>(
+                ListScroll,_listContent,
+                itemHeight:80f,spacing:0f,topPadding:0f,bottomPadding:0f,
+                rowX:0f,contentWidth:_listContent.sizeDelta.x,minViewportHeight:486f,
+                createSlot:CreateMailRowSlot,
+                bindSlot:BindMailRowSlot,
+                recycleSlot:RecycleMailRowSlot,
+                getSlotRect:slot=>slot.Rect);
             _all=Button(Frame,"MailClaimAll",UiText.Get(UiTextIds.UI_MAIL_0010),232,696,297,70,
                 ()=>{if(DialogIsOpen)return;_notice="";State.ClaimAll();},true,27,key:"mail_button_all");
             SetCaptionArea(_all,110,175);
@@ -135,7 +185,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             float rewardPosition=RewardScroll.horizontalNormalizedPosition;
             var focused=EventSystem.current?.currentSelectedGameObject;
             string restore=focused!=null&&focused.transform.IsChildOf(_listContent)?focused.name:null;
-            Clear(_listContent);Clear(_bodyContent);Clear(_rewards);
+            Clear(_bodyContent);Clear(_rewards);
             foreach(var tab in _tabs)
             {
                 bool active=tab.name=="MailCategory_"+State.Category;
@@ -147,10 +197,9 @@ namespace MmorpgClient.UI.Ugui.Mail
             _summary.text=UiText.Get(UiTextIds.UI_MAIL_0009);_unreadCount.text=State.UnreadCount.ToString();
             _inboxCount.text=UiText.Get(UiTextIds.UI_MAIL_0015)+State.Messages.Count;
             var messages=State.VisibleMessages;
-            _listContent.sizeDelta=new Vector2(_listContent.sizeDelta.x,Mathf.Max(486,messages.Count*80));
-            for(int i=0;i<messages.Count;i++)RenderRow(messages[i],i);
-            if(messages.Count==0)
-                Label(_listContent,"MailListEmpty",UiText.Get(UiTextIds.UI_MAIL_0016),30,202,470,55,24,Muted,align:TextAlignmentOptions.Center);
+            _visibleMessages=messages;
+            _listEmpty.gameObject.SetActive(messages.Count==0);
+            _listVirtual.Refresh(messages.Count,rebindVisible:true);
             var mail=State.Selected;
             bool changed=mail?.Id!=_renderedId;_renderedId=mail?.Id;
             _title.text=mail?.Title??UiText.Get(UiTextIds.UI_MAIL_0017);
@@ -183,7 +232,7 @@ namespace MmorpgClient.UI.Ugui.Mail
                 _bodyContent.sizeDelta=new Vector2(_bodyContent.sizeDelta.x,354);
             }
             _footer.text=!string.IsNullOrEmpty(_notice)?_notice:!string.IsNullOrEmpty(State.Status)?State.Status:UiText.Get(UiTextIds.UI_MAIL_0028);
-            ListScroll.verticalNormalizedPosition=listPosition;
+            _listVirtual.SetVerticalNormalizedPosition(listPosition);
             BodyScroll.verticalNormalizedPosition=changed?1:bodyPosition;
             RewardScroll.horizontalNormalizedPosition=changed?0:rewardPosition;
             if(restore!=null&&!DialogIsOpen&&EventSystem.current!=null)
@@ -195,25 +244,49 @@ namespace MmorpgClient.UI.Ugui.Mail
                 (!focused.activeInHierarchy||focused.GetComponent<Button>()?.interactable==false)&&EventSystem.current!=null)
                 EventSystem.current.SetSelectedGameObject(_close.gameObject);
         }
-        private void RenderRow(MailMessage mail,int index)
+        private MailRowSlot CreateMailRowSlot(RectTransform parent,int poolIndex)
         {
+            var slot=new MailRowSlot{PoolIndex=poolIndex};
+            var row=Button(parent,"MailRow_Pool_"+poolIndex,"",0,0,538,80,
+                ()=>{if(DialogIsOpen||string.IsNullOrEmpty(slot.MailId))return;_notice="";State.Select(slot.MailId);},
+                key:"mail_row_normal");
+            slot.RowButton=row;
+            slot.Rect=(RectTransform)row.transform;
+            slot.Envelope=Art(row.transform,"mail_envelope_read",28,9,88,66,true);
+            slot.UnreadDot=QdaoUguiFactory.CreateImage("UnreadDot",row.transform,100,10,14,14,
+                QdaoUguiTheme.LoadSprite(QdaoUguiTheme.StatusDotSpritePath));
+            slot.UnreadDot.color=QdaoUguiTheme.Html("#C63229");
+            slot.Title=Label(row.transform,"MailRowTitle","",128,7,354,39,22,Ink,title:true);
+            slot.Meta=Label(row.transform,"MailRowMeta","",129,46,113,29,17,Muted);
+            slot.StateText=Label(row.transform,"MailRowState","",250,46,260,29,17,Muted,align:TextAlignmentOptions.MidlineRight);
+            slot.GiftIcon=Art(row.transform,"mail_gift",488,10,28,30,true);
+            return slot;
+        }
+        private void BindMailRowSlot(MailRowSlot slot,int index)
+        {
+            if(slot==null||index<0||index>=_visibleMessages.Count)return;
+            var mail=_visibleMessages[index];
+            slot.MailId=mail.Id;
+            slot.RowButton.name="MailRow_"+mail.Id;
             bool selected=mail.Id==State.SelectedId;
-            var row=Button(_listContent,"MailRow_"+mail.Id,"",0,index*80,538,80,
-                ()=>{if(DialogIsOpen)return;_notice="";State.Select(mail.Id);},
-                key:selected?"mail_row_selected":"mail_row_normal");
-            Art(row.transform,mail.IsRead?"mail_envelope_read":"mail_envelope_unread",28,9,88,66,true);
-            if(!mail.IsRead)
+            slot.RowButton.image.sprite=Load(selected?"mail_row_selected":"mail_row_normal");
+            slot.Envelope.sprite=Load(mail.IsRead?"mail_envelope_read":"mail_envelope_unread");
+            slot.UnreadDot.gameObject.SetActive(!mail.IsRead);
+            slot.Title.text=mail.Title;
+            slot.Meta.text=Date(mail.SentAt,true);
+            slot.StateText.text=Status(mail);
+            slot.StateText.color=State.HasValidAttachments(mail)?QdaoUguiTheme.Html("#A04428"):Muted;
+            slot.GiftIcon.gameObject.SetActive(mail.Rewards.Count>0);
+        }
+        private static void RecycleMailRowSlot(MailRowSlot slot)
+        {
+            if(slot==null)return;
+            slot.MailId=null;
+            if(slot.RowButton!=null)
             {
-                var dot=QdaoUguiFactory.CreateImage("UnreadDot",row.transform,100,10,14,14,
-                    QdaoUguiTheme.LoadSprite(QdaoUguiTheme.StatusDotSpritePath));
-                dot.color=QdaoUguiTheme.Html("#C63229");
+                slot.RowButton.name="MailRow_Pool_"+slot.PoolIndex;
+                slot.RowButton.gameObject.SetActive(false);
             }
-            Label(row.transform,"MailRowTitle",mail.Title,128,7,354,39,22,Ink,title:true);
-            Label(row.transform,"MailRowMeta",Date(mail.SentAt,true),129,46,113,29,17,Muted);
-            Label(row.transform,"MailRowState",Status(mail),250,46,260,29,17,
-                State.HasValidAttachments(mail)?QdaoUguiTheme.Html("#A04428"):Muted,
-                align:TextAlignmentOptions.MidlineRight);
-            if(mail.Rewards.Count>0)Art(row.transform,"mail_gift",488,10,28,30,true);
         }
         private static bool HasActivityArtwork(MailMessage mail)=>mail!=null&&mail.Category==MailCategory.Event&&
             !string.IsNullOrEmpty(mail.BannerKey)&&Load(mail.BannerKey)!=null;
@@ -368,7 +441,7 @@ namespace MmorpgClient.UI.Ugui.Mail
             if(restore&&EventSystem.current!=null)EventSystem.current.SetSelectedGameObject(_dialogReturnFocus!=null&&_dialogReturnFocus.activeInHierarchy?_dialogReturnFocus:_close.gameObject);
             _dialogReturnFocus=null;
         }
-        public void Dispose(){if(_disposed)return;_disposed=true;State.Changed-=Changed;Hide();
+        public void Dispose(){if(_disposed)return;_disposed=true;State.Changed-=Changed;_listVirtual?.Dispose();Hide();
             if(_root!=null){if(Application.isPlaying)UnityEngine.Object.Destroy(_root.gameObject);else UnityEngine.Object.DestroyImmediate(_root.gameObject);}}
     }
 }

@@ -48,14 +48,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             UnityEngine.Transform parent, TMP_Text semantic, uint textId,
             float x, float y, float w, float h, float font, Color color, TextAlignmentOptions alignment)
         {
-            if (!TryResolveOriginalLettering(textId, UiText.CurrentLanguage, out string key, out float sourceWidth, out float sourceHeight))
-                return;
-            float scale = Mathf.Min(font / 34f, Mathf.Min((w - 6) / sourceWidth, (h - 4) / sourceHeight));
-            float left = alignment == TextAlignmentOptions.Center ? x + (w - sourceWidth * scale) / 2 : x;
-            var art = QdaoUguiFactory.CreateImage("OriginalLettering_" + key, parent, left, y + (h - sourceHeight * scale) / 2, sourceWidth * scale, sourceHeight * scale, NativeSprite(key));
-            art.color = color;
-            art.raycastTarget = false;
-            semantic.enabled = false;
+            // TeamStyle V2.1 统一使用原生 LXGWWenKaiLite 书法主字体渲染，彻底停用旧图抠字贴片覆盖。
+            if (semantic != null) semantic.enabled = true;
         }
     }
 }

@@ -1,0 +1,444 @@
+{
+  "modelFile": "zhao_yun_img2threejs.dae",
+  "sourceGlb": "zhao_yun_3d.glb",
+  "triangles": 46322,
+  "nodes": 276,
+  "meshes": 232,
+  "textures": [
+    "zhao_yun_tex_00.png",
+    "zhao_yun_tex_01.png",
+    "zhao_yun_tex_02.png",
+    "zhao_yun_tex_03.png",
+    "zhao_yun_tex_04.png",
+    "zhao_yun_tex_05.png",
+    "zhao_yun_tex_06.png",
+    "zhao_yun_tex_07.png"
+  ],
+  "materials": [
+    {
+      "id": "ZY_Mat_00",
+      "index": 0,
+      "name": "Mat_Face",
+      "doubleSided": false,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_00.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_01",
+      "index": 1,
+      "name": "Mat_Skin",
+      "doubleSided": false,
+      "baseColor": [
+        0.9823,
+        0.7991,
+        0.7084,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_02",
+      "index": 2,
+      "name": "Mat_Hair",
+      "doubleSided": false,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.62,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_01.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_03",
+      "index": 3,
+      "name": "Mat_RoyalBlue",
+      "doubleSided": true,
+      "baseColor": [
+        0.0331,
+        0.0976,
+        0.6038,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.72,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_04",
+      "index": 4,
+      "name": "Mat_Ribbon",
+      "doubleSided": true,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.66,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_02.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_05",
+      "index": 5,
+      "name": "Mat_IvoryCloth",
+      "doubleSided": true,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_03.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_06",
+      "index": 6,
+      "name": "Mat_SilverArmor",
+      "doubleSided": false,
+      "baseColor": [
+        0.8714,
+        0.855,
+        0.9216,
+        1.0
+      ],
+      "metallic": 0.42,
+      "roughness": 0.36,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_07",
+      "index": 7,
+      "name": "Mat_ChampagneGold",
+      "doubleSided": false,
+      "baseColor": [
+        0.7605,
+        0.5711,
+        0.2462,
+        1.0
+      ],
+      "metallic": 0.48,
+      "roughness": 0.34,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_08",
+      "index": 8,
+      "name": "Mat_SapphireGem",
+      "doubleSided": false,
+      "baseColor": [
+        0.0242,
+        0.159,
+        0.8714,
+        1.0
+      ],
+      "metallic": 0.12,
+      "roughness": 0.16,
+      "emissive": [
+        0.008,
+        0.0452,
+        0.3419
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_09",
+      "index": 9,
+      "name": "Mat_ScaleArmor",
+      "doubleSided": true,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.28,
+      "roughness": 0.44,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_04.png",
+      "normalTex": null,
+      "uvScale": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_10",
+      "index": 10,
+      "name": "Mat_CapeOuter",
+      "doubleSided": false,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.72,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_05.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_11",
+      "index": 11,
+      "name": "Mat_CapeInner",
+      "doubleSided": false,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.72,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_06.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_12",
+      "index": 12,
+      "name": "Mat_SpearShaft",
+      "doubleSided": false,
+      "baseColor": [
+        0.107,
+        0.1329,
+        0.2086,
+        1.0
+      ],
+      "metallic": 0.55,
+      "roughness": 0.36,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_13",
+      "index": 13,
+      "name": "Mat_SpearBlade",
+      "doubleSided": false,
+      "baseColor": [
+        0.9047,
+        0.9216,
+        0.9734,
+        1.0
+      ],
+      "metallic": 0.65,
+      "roughness": 0.22,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_14",
+      "index": 14,
+      "name": "Mat_CrimsonTassel",
+      "doubleSided": false,
+      "baseColor": [
+        0.6867,
+        0.0319,
+        0.0252,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.56,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_15",
+      "index": 15,
+      "name": "Mat_Tabard",
+      "doubleSided": true,
+      "baseColor": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "metallic": 0.04,
+      "roughness": 0.68,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": "zhao_yun_tex_07.png",
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "ZY_Mat_16",
+      "index": 16,
+      "name": "Mat_BootSole",
+      "doubleSided": false,
+      "baseColor": [
+        0.0844,
+        0.0723,
+        0.0976,
+        1.0
+      ],
+      "metallic": 0.02,
+      "roughness": 0.8,
+      "emissive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseColorTex": null,
+      "normalTex": null,
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

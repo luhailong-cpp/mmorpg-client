@@ -1,0 +1,151 @@
+{
+  "sourceImage": "../../../Assets/Art/Characters/2DRig/xl_02_zhao_yun/directions/dir_S.png",
+  "overlayImage": "intake\\landmarks.png",
+  "overlayLegend": {
+    "C": "center symmetry axis",
+    "1..N": "head-unit horizontal ticks (blue, dashed)",
+    "H": "hairline guide (default fraction of the first head-unit band)",
+    "E": "eye line guide",
+    "N": "nose base guide",
+    "M": "mouth line guide",
+    "S": "shoulder line guide (default fraction, adjust to observed pose)",
+    "P": "hip line guide (default fraction, adjust to observed pose)",
+    "grayDashed": "rule-of-thirds compositional grid"
+  },
+  "anatomy": {
+    "applies": true,
+    "styleHeads": 2.65,
+    "proportions": {
+      "headUnit": 0.255,
+      "torso": 0.92,
+      "legs": 0.78,
+      "shoulderWidth": 1.18,
+      "hipWidth": 0.86
+    },
+    "pose": {
+      "type": "heroic-stance-diagonal-spear",
+      "jointAngles": {
+        "neck": [
+          0,
+          0,
+          0
+        ],
+        "leftShoulder": [
+          -24,
+          18,
+          28
+        ],
+        "rightShoulder": [
+          16,
+          -15,
+          -22
+        ],
+        "leftElbow": [
+          -62,
+          0,
+          0
+        ],
+        "rightElbow": [
+          -45,
+          0,
+          0
+        ],
+        "leftWrist": [
+          0,
+          0,
+          12
+        ],
+        "rightWrist": [
+          0,
+          0,
+          -10
+        ],
+        "leftHip": [
+          0,
+          8,
+          6
+        ],
+        "rightHip": [
+          0,
+          -8,
+          -6
+        ],
+        "leftKnee": [
+          4,
+          0,
+          0
+        ],
+        "rightKnee": [
+          4,
+          0,
+          0
+        ],
+        "leftAnkle": [
+          0,
+          8,
+          0
+        ],
+        "rightAnkle": [
+          0,
+          -8,
+          0
+        ]
+      }
+    },
+    "faceLandmarks": {
+      "hairline": 0.14,
+      "eyeLine": 0.66,
+      "eyeSpacing": 0.22,
+      "noseBase": 0.77,
+      "mouthLine": 0.86,
+      "earTop": 0.56,
+      "earBottom": 0.78
+    },
+    "features": [
+      {
+        "id": "eyes-amber",
+        "region": "head-face",
+        "evidenceRef": "dir_S.png:x465-635,y295-360",
+        "note": "Large luminous amber-gold chibi eyes with dark upper lash line, dual catchlights, angled determined eyebrows"
+      },
+      {
+        "id": "dragon-crown",
+        "region": "head-crown",
+        "evidenceRef": "dir_S.png:x420-660,y78-225",
+        "note": "Ornate silver dragon crest diadem with central cobalt-blue sapphire gem and twin swept ear guards"
+      },
+      {
+        "id": "high-ponytail-ribbon",
+        "region": "hair-rear",
+        "evidenceRef": "dir_S.png:x195-560,y70-480;dir_N.png:x380-810,y70-480",
+        "note": "Voluminous dark espresso-brown high ponytail sweeping left/back with royal-blue and ivory cloud-gold ribbon bow"
+      },
+      {
+        "id": "dragon-pauldrons",
+        "region": "shoulders",
+        "evidenceRef": "dir_S.png:x370-680,y375-495",
+        "note": "Paired sculpted silver dragon-head pauldrons layered over scale-mail shoulder flaps"
+      },
+      {
+        "id": "scale-cuirass-tabard",
+        "region": "torso-pelvis",
+        "evidenceRef": "dir_S.png:x415-690,y420-765",
+        "note": "Overlapping silver fish-scale cuirass, dragon belt buckle, twin blue tassels, central royal-blue gold-dragon tabard and layered scale tassets"
+      },
+      {
+        "id": "flowing-dragon-cape",
+        "region": "back-cape",
+        "evidenceRef": "dir_S.png:x123-490,y445-835;dir_N.png:x360-885,y430-860",
+        "note": "Billowing double-sided cape: ivory outer silk with silver dragon & gold cloud embroidery, deep royal-blue lining with gold cloud border"
+      },
+      {
+        "id": "silver-dragon-spear",
+        "region": "weapon-hand",
+        "evidenceRef": "dir_S.png:x345-895,y135-770",
+        "note": "Diagonal silver spear with sculpted dragon collar, faceted spearhead, ornate pommel finial, and flowing crimson-red tassel"
+      }
+    ],
+    "confidence": 0.92
+  },
+  "authoringInstruction": "Open overlayImage and read the reference against its head-unit ticks, thirds grid, face-line guides, shoulder/hip lines, and center axis. Replace every null/placeholder value in anatomy with normalized coordinates or joint angles actually observed; the drawn guide lines are generic starting positions, not measurements."
+}

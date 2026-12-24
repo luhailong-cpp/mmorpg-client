@@ -589,7 +589,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var title = _fixture.GetComponentsInChildren<Image>().Single(i => i.name == "OriginalPageTitle");
             Assert.That(title.sprite, Is.SameAs(MmorpgClient.UI.Ugui.QdaoUguiTheme.RequireSprite("UI/Ugui/GameplayFidelity20261016/" + key)));
             Assert.That(title.raycastTarget, Is.False);
-            Assert.That(_fixture.GetComponentsInChildren<TMP_Text>().Single(t => t.text == label).enabled, Is.False);
+            Assert.That(_fixture.GetComponentsInChildren<TMP_Text>().Single(t => t.text == label).enabled, Is.True);
         }
 
         [Test]

@@ -20,8 +20,8 @@ namespace MmorpgClient.Audio
     {
         public const int SfxPoolSize = 12;
         public const int UiPoolSize = 3;
-        public const float DefaultBgmVolume = 0.65f;
-        public const float DefaultSfxVolume = 0.85f;
+        public const float DefaultBgmVolume = 0.80f;
+        public const float DefaultSfxVolume = 0.88f;
         public const float DefaultUiVolume = 0.85f;
 
         private struct VoiceSlot
@@ -50,6 +50,7 @@ namespace MmorpgClient.Audio
         private readonly HashSet<Slider> _boundVolumeSliders = new();
 
         private int _activeBgmIndex;
+        private int _pendingBgmPlayIndex = -1;
         private string _currentBgmCue;
         private string _lastSceneBgmCue = AudioMixMath.BgmCityMain;
         private uint _lastSceneConfigId;
@@ -57,8 +58,9 @@ namespace MmorpgClient.Audio
         private float _bgmFadeProgress = 1f;
         private float _bgmFadeDuration = 0.8f;
         private float _bgmFromGain;
-        private float _bgmToGain = 0.42f;
+        private float _bgmToGain = 0.85f;
         private bool _inBattleMusic;
+        private AudioListener _fallbackListener;
 
         private float _masterVol01 = 1f;
         private float _bgmVol01 = DefaultBgmVolume;
@@ -359,6 +361,15 @@ namespace MmorpgClient.Audio
             if (Application.isPlaying) SceneManager.sceneLoaded += OnSceneLoaded;
         }
 
+        private void Start()
+        {
+            if (!Application.isPlaying) return;
+            // AudioMixer.SetFloat() calls inside Awake() can be ignored before DSP init; re-apply in Start().
+            ApplyAllMixerVolumes();
+            EnsureActiveAudioListener();
+            TryStartPendingBgm();
+        }
+
         private void OnApplicationQuit() => _quitting = true;
 
         private void OnDestroy()
@@ -429,6 +440,7 @@ namespace MmorpgClient.Audio
             _boundButtons.RemoveWhere(b => b == null);
             _boundVolumeSliders.RemoveWhere(s => s == null);
             _nextButtonScanRealtime = 0f;
+            EnsureActiveAudioListener();
             ScanAndBindUiButtons();
             if (!_inBattleMusic && !string.IsNullOrEmpty(scene.name))
             {
@@ -443,12 +455,14 @@ namespace MmorpgClient.Audio
             if (!Application.isPlaying && !_allowEditModePlaybackForTests) return;
             float dt = Time.unscaledDeltaTime;
             SyncExternalMasterVolume();
+            TryStartPendingBgm();
             StepBgmCrossfade(dt);
             StepDuckEnvelope(dt);
 
             if (Application.isPlaying && Time.unscaledTime >= _nextButtonScanRealtime)
             {
                 _nextButtonScanRealtime = Time.unscaledTime + 0.75f;
+                EnsureActiveAudioListener();
                 ScanAndBindUiButtons();
             }
         }
@@ -566,16 +580,24 @@ namespace MmorpgClient.Audio
             PlayBgm(cue, targetGain: AudioMixMath.ResolveBgmTargetGain(cue), fadeSeconds: 0.9f);
         }
 
-        public void PlayBgm(string resourceRelativePath, float targetGain = 0.40f, float fadeSeconds = 0.8f)
+        public void PlayBgm(string resourceRelativePath, float targetGain = 0.85f, float fadeSeconds = 0.8f)
         {
             InitializeIfNeeded();
             if (string.IsNullOrEmpty(resourceRelativePath)) return;
             if (string.Equals(_currentBgmCue, resourceRelativePath, StringComparison.Ordinal) &&
-                _bgmSources[_activeBgmIndex] != null && _bgmSources[_activeBgmIndex].isPlaying)
+                _bgmSources[_activeBgmIndex] != null &&
+                (_bgmSources[_activeBgmIndex].isPlaying || _pendingBgmPlayIndex == _activeBgmIndex))
                 return;
 
             var clip = LoadClip(resourceRelativePath);
-            if (clip == null) return;
+            if (clip == null)
+            {
+                Debug.LogWarning($"[GameAudio] BGM clip not found: Audio/{resourceRelativePath}");
+                return;
+            }
+
+            if (clip.loadState == AudioDataLoadState.Unloaded)
+                clip.LoadAudioData();
 
             int nextIdx = (_activeBgmIndex + 1) % _bgmSources.Length;
             var oldSrc = _bgmSources[_activeBgmIndex];
@@ -591,8 +613,85 @@ namespace MmorpgClient.Audio
 
             nextSrc.clip = clip;
             nextSrc.loop = true;
-            nextSrc.volume = 0f;
-            if (Application.isPlaying || _allowEditModePlaybackForTests) nextSrc.Play();
+            // Start slightly above silence so AudioMixer Auto-Suspend never suspends on frame 0.
+            nextSrc.volume = Mathf.Min(_bgmToGain, 0.02f);
+
+            if (Application.isPlaying || _allowEditModePlaybackForTests)
+            {
+                EnsureActiveAudioListener();
+                if (clip.loadState == AudioDataLoadState.Loaded)
+                {
+                    _pendingBgmPlayIndex = -1;
+                    nextSrc.Play();
+                }
+                else
+                {
+                    // Defer Play() until background/async clip decode finishes so Unity never drops the play call.
+                    _pendingBgmPlayIndex = nextIdx;
+                }
+                if (Application.isPlaying)
+                {
+                    Debug.Log($"[GameAudio] BGM cue={resourceRelativePath} loadState={clip.loadState} playing={nextSrc.isPlaying} targetGain={_bgmToGain:F2} bgmVol={_bgmVol01:F2} masterVol={_masterVol01:F2}");
+                }
+            }
+        }
+
+        private void TryStartPendingBgm()
+        {
+            if (_pendingBgmPlayIndex < 0 || _pendingBgmPlayIndex >= _bgmSources.Length) return;
+            var src = _bgmSources[_pendingBgmPlayIndex];
+            if (src == null || src.clip == null)
+            {
+                _pendingBgmPlayIndex = -1;
+                return;
+            }
+            if (src.clip.loadState == AudioDataLoadState.Unloaded)
+            {
+                src.clip.LoadAudioData();
+                return;
+            }
+            if (src.clip.loadState == AudioDataLoadState.Failed)
+            {
+                Debug.LogWarning($"[GameAudio] BGM clip failed to load: {_currentBgmCue}");
+                _pendingBgmPlayIndex = -1;
+                return;
+            }
+            if (src.clip.loadState == AudioDataLoadState.Loaded)
+            {
+                _pendingBgmPlayIndex = -1;
+                if (!src.isPlaying)
+                {
+                    src.volume = Mathf.Max(src.volume, Mathf.Min(_bgmToGain, 0.02f));
+                    src.Play();
+                    if (Application.isPlaying)
+                        Debug.Log($"[GameAudio] BGM deferred play started cue={_currentBgmCue} playing={src.isPlaying}");
+                }
+            }
+        }
+
+        private void EnsureActiveAudioListener()
+        {
+            if (!Application.isPlaying) return;
+            var listeners = FindObjectsByType<AudioListener>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            int externalEnabled = 0;
+            for (int i = 0; i < listeners.Length; i++)
+            {
+                var l = listeners[i];
+                if (l == null || !l.enabled || !l.gameObject.activeInHierarchy) continue;
+                if (l != _fallbackListener) externalEnabled++;
+            }
+            if (externalEnabled > 0)
+            {
+                if (_fallbackListener != null && _fallbackListener.enabled)
+                    _fallbackListener.enabled = false;
+                return;
+            }
+            if (_fallbackListener == null)
+            {
+                _fallbackListener = gameObject.GetComponent<AudioListener>() ?? gameObject.AddComponent<AudioListener>();
+            }
+            if (!_fallbackListener.enabled)
+                _fallbackListener.enabled = true;
         }
 
         public void TriggerDuck(float strength01 = 1f, float holdSeconds = 0.24f)
@@ -699,6 +798,8 @@ namespace MmorpgClient.Audio
 
             var clip = LoadClip(cueRelativePath);
             if (clip == null) return false;
+            if (clip.loadState == AudioDataLoadState.Unloaded)
+                clip.LoadAudioData();
 
             int chosenIdx = freeSlot >= 0 ? freeSlot : oldestSlot;
             var chosen = pool[chosenIdx].Source;

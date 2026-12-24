@@ -1918,9 +1918,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(crest.raycastTarget, Is.False);
             var images = _root.GetComponentsInChildren<Image>();
             var shell = images.Single(i => i.name == "GuildShell");
-            Assert.That(shell.sprite, Is.SameAs(Resources.Load<Sprite>("UI/Ugui/GuildFidelity20261016/guild_empty_shell")));
+            Assert.That(shell.sprite, Is.SameAs(Resources.Load<Sprite>("UI/Ugui/TeamStyleCommon/win_frame_9slice")));
             Assert.That(shell.raycastTarget, Is.False);
-            Assert.That(shell.sprite.rect.size, Is.EqualTo(new Vector2(1932, 814)));
+            Assert.That(shell.type, Is.EqualTo(Image.Type.Sliced));
             foreach (string key in new[] { "guild_tab_selected", "guild_tab_normal", "guild_announcement", "guild_button_primary",
                 "guild_button_secondary", "guild_row_normal", "guild_row_self", "guild_progress_track", "guild_progress_fill" })
                 Assert.That(Resources.Load<Sprite>("UI/Ugui/GuildFidelity20261016/" + key), Is.Not.Null, key);

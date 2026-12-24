@@ -13,14 +13,46 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         private const string FidelityRoot = "UI/Ugui/JubaozhaiFidelity20261016/";
         private readonly ScrollRect _rowScroll;
         private string _rowsQuery = "";
-        private static Sprite NativeSprite(string key) => QdaoUguiTheme.RequireSprite(FidelityRoot + key);
+        private static Sprite NativeSprite(string key)
+        {
+            string teamKey = key switch
+            {
+                "native-frame" => "win_frame_9slice",
+                "table-header" or "row-normal" or "category-normal" => "win_card_9slice",
+                "row-selected" or "category-selected" => "win_card_selected_9slice",
+                "section-selected" or "section-selected-short" => "win_btn_primary",
+                "section-normal" or "section-normal-short" or "search-button" or "page-previous" or "page-next" => "win_btn_secondary",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.RequireSprite(FidelityRoot + key);
+        }
         private static Image NativeArt(UnityEngine.Transform parent, string key, float x, float y, float w, float h)
-            => QdaoUguiFactory.CreateImage("Art_" + key, parent, x, y, w, h, NativeSprite(key));
+        {
+            var sp = NativeSprite(key);
+            var img = QdaoUguiFactory.CreateImage("Art_" + key, parent, x, y, w, h, sp);
+            if (sp != null && sp.border.sqrMagnitude > 0f)
+            {
+                img.type = Image.Type.Sliced;
+                img.pixelsPerUnitMultiplier = 1f;
+            }
+            return img;
+        }
 
         private static Button NativeButton(UnityEngine.Transform parent, string name, string label, string skin,
             float x, float y, float w, float h, Action clicked, float font = 28)
         {
-            var button = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, NativeSprite(skin), out _);
+            var sp = NativeSprite(skin);
+            var button = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, sp, out var img);
+            if (sp != null && sp.border.sqrMagnitude > 0f)
+            {
+                img.type = Image.Type.Sliced;
+                img.pixelsPerUnitMultiplier = 1f;
+            }
             if (clicked != null) button.onClick.AddListener(() => clicked());
             button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
             var colors = button.colors; colors.selectedColor = Color.white; colors.highlightedColor = new Color(1, .97f, .90f); button.colors = colors;

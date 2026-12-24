@@ -170,13 +170,15 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly TMP_Text _skillEmptyText;
         private readonly TMP_Text _petSkillLimitText;
         private readonly List<GameObject> _skillPanelRows = new(); // 分组头、技能键、只读被动行,每次重建前销毁
+        private readonly BattleSkillDetailCard _skillDetailCard;
+        private bool _skillDetailSuspendedByChannel;
         private const float SkillPanelTitleBottom = 72f;  // 标题下沿;宝宝「三类合计 1 招」提示从这里起
         private const float SkillPanelListBottom = 376f;  // 技能列表视口下沿(面板高 400)
         private const float SkillPanelRowPitch = 100f;    // 技能键 / 只读行的行距
 
-        // 道具子面板(道具列表未随 BattleStateS2C 下发,先用输入 id 的极简方式,见 open_issues)
-        private readonly RectTransform _itemPanel;
-        private readonly TMP_InputField _itemInput;
+        // 战斗道具背包 1:1 弹窗（接入 BattleStateS2C.SelfItems，支持对友方角色与友方灵宠直接使用或战场点选）
+        private readonly BattleItemBagPanel _itemBagPanel;
+        private uint _pvpItemsUsedThisBattle;
 
         // 底部提示
         private readonly TMP_Text _hintText;
@@ -328,6 +330,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private uint _lastRound;
         private ulong _deadlineMs;
         private long _deadlineStartMs;
+        private ulong _resyncedExpiredDeadlineMs;
         private BattlePhase _phase = BattlePhase.None;
         private PendingKind _pending = PendingKind.None;
         private uint _pendingSkillId;
@@ -481,7 +484,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _cancelButton = BattleUiWidgets.CreateTextButton("CancelAction", _hudRoot, CancelRect.x, CancelRect.y, CancelRect.width, CancelRect.height,
                 UiText.Get(UiTextIds.COMMON_CANCEL), 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             BattleRoundCounter.ApplyNineSlice(_cancelButton.Plate, "button_9slice");
-            _cancelButton.Button.onClick.AddListener(ExitTargetMode);
+            _cancelButton.Button.onClick.AddListener(OnCancelActionClicked);
 
             // ── 技能子面板 ──
             var skillBg = BattleUiWidgets.CreatePanel("SkillPanel", _hudRoot,
@@ -492,7 +495,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 UiText.Get(UiTextIds.UI_BATTLE_0174), 28f, QdaoUguiTheme.Cream);
             var skillClose = BattleUiWidgets.CreateTextButton("SkillClose", _skillPanel, 826f, 8f, 58f, 58f,
                 "×", 26f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
-            skillClose.Button.onClick.AddListener(() => _skillPanel.gameObject.SetActive(false));
+            skillClose.Button.onClick.AddListener(CloseSkillPanel);
             _skillEmptyText = QdaoUguiFactory.CreateText("SkillEmpty", _skillPanel, 24f, 70f, 852f, 40f,
                 UiText.Get(UiTextIds.UI_BATTLE_0175), 24f, QdaoUguiTheme.Cream);
             _petSkillLimitText = QdaoUguiFactory.CreateText("PetSkillLimit", _skillPanel,
@@ -512,27 +515,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             _skillScroll.vertical = true;
             _skillScroll.movementType = UnityEngine.UI.ScrollRect.MovementType.Clamped;
             _skillScroll.scrollSensitivity = 60f;
-
-            // ── 道具子面板 ──
-            var itemBg = BattleUiWidgets.CreatePanel("ItemPanel", _hudRoot,
-                830f, 500f, 900f, 220f, BattleUiStyle.PanelBgLight);
-            BattleRoundCounter.ApplyNineSlice(itemBg, "panel_9slice");
-            _itemPanel = (RectTransform)itemBg.transform;
-            QdaoUguiFactory.CreateText("ItemTitle", _itemPanel, 24f, 12f, 400f, 40f,
-                UiText.Get(UiTextIds.UI_BATTLE_0178), 24f, QdaoUguiTheme.Cream);
-            var itemClose = BattleUiWidgets.CreateTextButton("ItemClose", _itemPanel, 846f, 10f, 44f, 44f,
-                "×", 26f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
-            itemClose.Button.onClick.AddListener(() => _itemPanel.gameObject.SetActive(false));
-            QdaoUguiFactory.CreateText("ItemHint", _itemPanel, 24f, 62f, 852f, 34f,
-                UiText.Get(UiTextIds.UI_BATTLE_0179), 20f, QdaoUguiTheme.StatusCream);
-            var itemInputPlate = BattleUiWidgets.CreatePanel("ItemInputPlate", _itemPanel,
-                24f, 106f, 300f, 56f, BattleUiStyle.PanelBg);
-            _itemInput = QdaoUguiFactory.CreateInputField("ItemInput", itemInputPlate.transform,
-                0f, 0f, 300f, 56f, UiText.Get(UiTextIds.UI_BATTLE_0180), 10);
-            _itemInput.contentType = TMP_InputField.ContentType.IntegerNumber;
-            var itemUse = BattleUiWidgets.CreateTextButton("ItemUse", _itemPanel, 340f, 106f, 160f, 56f,
-                UiText.Get(UiTextIds.UI_BATTLE_0181), 22f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
-            itemUse.Button.onClick.AddListener(OnItemPicked);
 
             _hintText = QdaoUguiFactory.CreateText("Hint", _hudRoot, HintRect.x, HintRect.y, HintRect.width, HintRect.height,
                 string.Empty, 22f, QdaoUguiTheme.StatusCream, TextAlignmentOptions.Center);
@@ -1271,6 +1253,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             _showcaseBannerRoot.gameObject.SetActive(false);
 
             BattleFidelityArt.ApplyHud(_hudRoot);
+            _skillDetailCard = new BattleSkillDetailCard(_hudRoot, OnCancelActionClicked, OnSkillPicked);
+            _itemBagPanel = new BattleItemBagPanel(_hudRoot, OnItemUseConfirmedFromBag, OnItemPickOnFieldRequested);
             _statusPopup = QdaoUguiFactory.CreateStretch("UnitStatusPopup", _hudRoot, Vector4.zero);
             var statusDismiss = QdaoUguiFactory.CreateHitButton("DismissStatus", _statusPopup,
                 0f, 0f, QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
@@ -1279,28 +1263,59 @@ namespace MmorpgClient.UI.Ugui.Battle
             const float cardHeight = 540f;
             var statusCard = BattleUiWidgets.CreatePanel("StatusCard", _statusPopup,
                 (QdaoUguiTheme.DesignWidth - cardWidth) / 2f, (QdaoUguiTheme.DesignHeight - cardHeight) / 2f,
-                cardWidth, cardHeight, SeasonEconomyUiArt.BattleArenaPaper, true);
-            SeasonEconomyUiArt.ApplyFixedControlSprite(statusCard,
-                Resources.Load<Sprite>("UI/Ugui/NewPlayReview/Controls/card"), SeasonEconomyUiArt.BattleArenaPaper);
-            if (statusCard.sprite != null && statusCard.sprite.border != Vector4.zero)
-                statusCard.type = Image.Type.Sliced;
+                cardWidth, cardHeight, Color.white, true);
+            var teamFrameSp = BattleFidelityArt.LoadTeam("win_frame_9slice");
+            if (teamFrameSp != null)
+            {
+                statusCard.sprite = teamFrameSp;
+                statusCard.type = teamFrameSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                statusCard.color = Color.white;
+                var grainSp = BattleFidelityArt.LoadTeam("win_paper_grain_tile");
+                if (grainSp != null)
+                {
+                    var grainImg = QdaoUguiFactory.CreateImage("StatusGrain", statusCard.transform,
+                        16f, 16f, cardWidth - 32f, cardHeight - 32f, grainSp, false);
+                    grainImg.type = Image.Type.Tiled;
+                }
+            }
+            else
+            {
+                SeasonEconomyUiArt.ApplyFixedControlSprite(statusCard,
+                    Resources.Load<Sprite>("UI/Ugui/NewPlayReview/Controls/card"), SeasonEconomyUiArt.BattleArenaPaper);
+                if (statusCard.sprite != null && statusCard.sprite.border != Vector4.zero)
+                    statusCard.type = Image.Type.Sliced;
+            }
+            var statusPlaqueSp = BattleFidelityArt.LoadTeam("win_title_plaque");
             var statusHeading = BattleUiWidgets.CreatePanel("StatusHeading", statusCard.transform,
-                180f, -7f, 400f, 76f, SeasonEconomyUiArt.BattleArenaJade, false);
-            SeasonEconomyUiArt.ApplyFixedControlSprite(statusHeading,
-                SeasonEconomyUiArt.LoadGuildFidelityAsset("guild_button_primary"), SeasonEconomyUiArt.BattleArenaJade);
+                160f, -44f, 440f, 82f, Color.white, false);
+            if (statusPlaqueSp != null)
+            {
+                statusHeading.sprite = statusPlaqueSp;
+                statusHeading.type = Image.Type.Simple;
+                statusHeading.preserveAspect = true;
+            }
+            else
+            {
+                SeasonEconomyUiArt.ApplyFixedControlSprite(statusHeading,
+                    SeasonEconomyUiArt.LoadGuildFidelityAsset("guild_button_primary"), SeasonEconomyUiArt.BattleArenaJade);
+            }
             _statusPopupTitle = QdaoUguiFactory.CreateText("UnitStatusTitle", statusHeading.transform,
-                42f, 2f, 316f, 70f, string.Empty, 34f, SeasonEconomyUiArt.GoldText, TextAlignmentOptions.Center);
+                56f, 18f, 328f, 48f, string.Empty, 32f, BattleFidelityArt.Ivory, TextAlignmentOptions.Center);
             _statusPopupTitle.richText = false;
-            _statusPopupTitle.fontStyle = FontStyles.Bold;
+            _statusPopupTitle.fontStyle = FontStyles.Normal;
             _statusPopupTitle.enableAutoSizing = true;
-            _statusPopupTitle.fontSizeMin = 23f;
-            _statusPopupTitle.fontSizeMax = 34f;
+            _statusPopupTitle.fontSizeMin = 22f;
+            _statusPopupTitle.fontSizeMax = 32f;
+            QdaoUguiTheme.ApplyTypography(_statusPopupTitle, QdaoUiTypographyRole.Title);
             var statusClose = BattleUiWidgets.CreateTextButton("UnitStatusClose", statusCard.transform,
-                684f, 9f, 64f, 64f, "×", 32f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
-            var closeArt = SeasonEconomyUiArt.LoadGuildFidelityAsset("guild_close");
+                cardWidth - 64f, -38f, 88f, 92f, "×", 32f, Color.white, BattleFidelityArt.Ivory);
+            var closeArt = BattleFidelityArt.LoadTeam("win_close_btn") ?? SeasonEconomyUiArt.LoadGuildFidelityAsset("guild_close");
             if (closeArt != null)
             {
-                SeasonEconomyUiArt.ApplyFixedControlSprite(statusClose.Plate, closeArt, BattleUiStyle.ButtonPlate);
+                statusClose.Plate.sprite = closeArt;
+                statusClose.Plate.type = Image.Type.Simple;
+                statusClose.Plate.preserveAspect = true;
+                statusClose.Plate.color = Color.white;
                 statusClose.Label.gameObject.SetActive(false);
             }
             statusClose.Button.onClick.AddListener(HideUnitStatusPopup);
@@ -1310,16 +1325,21 @@ namespace MmorpgClient.UI.Ugui.Battle
             _statusShield = CreateStatusField(statusCard.transform, UiText.Get(UiTextIds.UI_BATTLE_0220), 156f);
             _statusCharge = CreateStatusField(statusCard.transform, UiText.Get(UiTextIds.UI_BATTLE_0221), 194f);
             var statusTableHead = BattleUiWidgets.CreatePanel("StatusTableHead", statusCard.transform,
-                24f, 244f, 712f, 44f, QdaoUguiTheme.Html("#E5D7BD"), false);
-            SeasonEconomyUiArt.ApplyFixedControlSprite(statusTableHead,
-                SeasonEconomyUiArt.LoadGuildFidelityAsset("guild_table_header"), QdaoUguiTheme.Html("#E5D7BD"));
+                24f, 244f, 712f, 44f, Color.white, false);
+            var statusHeadSp = BattleFidelityArt.LoadTeam("win_section_header") ?? SeasonEconomyUiArt.LoadGuildFidelityAsset("guild_table_header");
+            if (statusHeadSp != null)
+            {
+                statusTableHead.sprite = statusHeadSp;
+                statusTableHead.type = statusHeadSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                statusTableHead.color = Color.white;
+            }
+            var headInk = BattleFidelityArt.LoadTeam("win_section_header") != null ? BattleFidelityArt.Ivory : QdaoUguiTheme.Html("#5A3C26");
             QdaoUguiFactory.CreateText("SourceHeading", statusTableHead.transform,
-                19f, 0f, 231f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0222), 28f, QdaoUguiTheme.Html("#5A3C26")).fontStyle = FontStyles.Bold;
+                19f, 0f, 231f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0222), 24f, headInk);
             QdaoUguiFactory.CreateText("RoundsHeading", statusTableHead.transform,
-                260f, 0f, 224f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0223), 28f, QdaoUguiTheme.Html("#5A3C26"), TextAlignmentOptions.Center)
-                .fontStyle = FontStyles.Bold;
+                260f, 0f, 224f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0223), 24f, headInk, TextAlignmentOptions.Center);
             QdaoUguiFactory.CreateText("EffectHeading", statusTableHead.transform,
-                500f, 0f, 202f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0224), 28f, QdaoUguiTheme.Html("#5A3C26")).fontStyle = FontStyles.Bold;
+                500f, 0f, 202f, 44f, UiText.Get(UiTextIds.UI_BATTLE_0224), 24f, headInk);
             var viewport = BattleUiWidgets.CreatePanel("StatusViewport", statusCard.transform,
                 24f, 288f, 712f, 227f, Color.clear, true).rectTransform;
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -1333,7 +1353,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _statusPopup.gameObject.SetActive(false);
 
             _skillPanel.gameObject.SetActive(false);
-            _itemPanel.gameObject.SetActive(false);
+            _itemBagPanel?.Hide();
             _root.gameObject.SetActive(false);
         }
 
@@ -1418,11 +1438,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             _myId = myPlayerId;
             _actingId = myPlayerId;
             _submittedActors.Clear();
+            _pvpItemsUsedThisBattle = 0u;
             _playing = false;
             _playDone = true;
             _lastRound = 0;
             _deadlineMs = 0;
             _deadlineStartMs = 0;
+            _resyncedExpiredDeadlineMs = 0;
             _pending = PendingKind.None;
             _selectedTargetId = 0;
             _coreTelegraphTargetLabels.Clear();
@@ -1668,11 +1690,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (state == null) return;
             _state = state;
-            if (state.ActionDeadlineMs != _deadlineMs)
-            {
-                _deadlineMs = state.ActionDeadlineMs;
-                _deadlineStartMs = BattleUiWidgets.NowUnixMs();
-            }
+            SyncDeadlineFromState(state);
 
             // 我方 team:按本人 actor 定位;找不到时保持上次值
             foreach (var actor in state.Actors)
@@ -1720,6 +1738,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 _lastRound = state.RoundIndex;
                 _submittedActors.Clear();
+            _pvpItemsUsedThisBattle = 0u;
                 ExitTargetMode();
             }
             SelectNextActorIfNeeded();
@@ -1750,6 +1769,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             RefreshWinStreakBanner(state);
             RefreshUnitTacticalPings(_owner?.Client?.CurrentTeamPings ?? state.TeamPings);
             RefreshUnitStatusPopup();
+            _itemBagPanel?.RefreshIfVisible(_state, _myId, _myTeam, IsPveBattle(), _pvpItemsUsedThisBattle, ResolveTile, ResolveName);
             _spectateChatPanel?.Sync(state, _spectate, _replay);
         }
 
@@ -1822,11 +1842,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectateChatPanel?.Tick();
             if (_playing)
             {
-                // 播放中行动窗口已在倒数(服务端广播前就起算):计时环照常显示,玩家能看到留给自己的时间
+                // 问道式两段独立计时:攻击演出单独计时,期间隐藏顶部倒计时、不倒扣下一回合的 25s/3s 指令时间
                 _phaseText.text = UiText.Get(UiTextIds.UI_BATTLE_0235);
-                bool ongoing = _state == null || _state.Outcome == eBattleOutcome.BattleOutcomeOngoing;
-                long remainMs = _deadlineMs != 0 && ongoing ? (long)_deadlineMs - BattleUiWidgets.NowUnixMs() : -1;
-                SetTimer(_deadlineMs != 0 && ongoing ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
+                SetTimer(-1, 0f);
                 return;
             }
             if (_spectate)
@@ -1844,11 +1862,20 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
                 else if (_state != null && _state.Outcome == eBattleOutcome.BattleOutcomeOngoing)
                 {
-                    long remainMs = (long)_deadlineMs - BattleUiWidgets.NowUnixMs();
-                    _phaseText.text = remainMs > 0
-                        ? UiText.Get(UiTextIds.UI_BATTLE_0237)
-                        : UiText.Get(UiTextIds.UI_BATTLE_0238);
-                    SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
+                    long nowMs = BattleUiWidgets.NowUnixMs();
+                    if (_state.ActionWindowStartMs != 0 && nowMs < (long)_state.ActionWindowStartMs)
+                    {
+                        _phaseText.text = UiText.Get(UiTextIds.UI_BATTLE_0235);
+                        SetTimer(-1, 0f);
+                    }
+                    else
+                    {
+                        long remainMs = ClampedRemainMs((long)_deadlineMs - nowMs);
+                        _phaseText.text = remainMs > 0
+                            ? UiText.Get(UiTextIds.UI_BATTLE_0237)
+                            : UiText.Get(UiTextIds.UI_BATTLE_0238);
+                        SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
+                    }
                 }
                 else
                 {
@@ -1880,12 +1907,19 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 case BattlePhase.WaitingAction:
                 {
-                    long remainMs = (long)_deadlineMs - BattleUiWidgets.NowUnixMs();
+                    long rawRemainMs = (long)_deadlineMs - BattleUiWidgets.NowUnixMs();
+                    // 队友在 3s 自动缓冲期内取消自动把房间重装为 25s 时:本端旧 3s 到点后单次补拉即可同步新截止
+                    if (_deadlineMs != 0 && rawRemainMs < -1200 && _resyncedExpiredDeadlineMs != _deadlineMs && IsChannelReady())
+                    {
+                        _resyncedExpiredDeadlineMs = _deadlineMs;
+                        _owner?.Client?.RequestState();
+                    }
+                    long remainMs = ClampedRemainMs(rawRemainMs);
                     // 已判定连不上:链路不会自己恢复,回合结果也到不了,「等待…」类文案都与横幅矛盾,排最前;
                     // 窗口已过(服务端正按默认行动结算,回合结果在路上):不再提示「请选择行动」;
                     // 直连未就绪时出手按钮是灰的,已提交的回合结果也要等直连就绪补拉才到,排在「已提交」之前
                     _phaseText.text = IsChannelFailed() ? ChannelFailedPhaseText
-                        : remainMs < 0 && _deadlineMs != 0 ? UiText.Get(UiTextIds.UI_BATTLE_0238)
+                        : rawRemainMs < 0 && _deadlineMs != 0 ? UiText.Get(UiTextIds.UI_BATTLE_0238)
                         : !IsChannelReady() ? UiText.Get(UiTextIds.UI_BATTLE_0239)
                         : _submitted ? UiText.Get(UiTextIds.UI_BATTLE_0240) : UiText.Get(UiTextIds.UI_BATTLE_0241);
                     SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
@@ -1899,7 +1933,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     _phaseText.text = IsChannelFailed() ? ChannelFailedPhaseText
                         : battle != null && battle.IsBattleDecided ? BattleSettlingPhaseText
                         : UiText.Get(UiTextIds.UI_BATTLE_0242);
-                    long remainMs = (long)_deadlineMs - BattleUiWidgets.NowUnixMs();
+                    long remainMs = ClampedRemainMs((long)_deadlineMs - BattleUiWidgets.NowUnixMs());
                     SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
                     break;
                 }
@@ -1956,6 +1990,24 @@ namespace MmorpgClient.UI.Ugui.Battle
             _partyCards.SetTopOffset(partyOffset);
         }
 
+        private void SyncDeadlineFromState(BattleStateS2C state)
+        {
+            if (state == null) return;
+            long startMs = state.ActionWindowStartMs != 0UL
+                ? (long)state.ActionWindowStartMs
+                : (state.ActionDeadlineMs != _deadlineMs ? BattleUiWidgets.NowUnixMs() : _deadlineStartMs);
+            _deadlineMs = state.ActionDeadlineMs;
+            _deadlineStartMs = startMs;
+        }
+
+        private long ClampedRemainMs(long rawRemainMs)
+        {
+            long windowMs = _deadlineStartMs > 0 && (long)_deadlineMs > _deadlineStartMs
+                ? (long)_deadlineMs - _deadlineStartMs
+                : long.MaxValue;
+            return rawRemainMs > windowMs ? windowMs : rawRemainMs;
+        }
+
         private float TimerRatio(long remainMs)
         {
             long total = (long)_deadlineMs - _deadlineStartMs;
@@ -1994,7 +2046,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     break;
                 case BattleCommand.Spell:
                     if (!CanAct()) return;
-                    if (_skillPanel.gameObject.activeSelf) { _skillPanel.gameObject.SetActive(false); return; }
+                    if (_skillPanel.gameObject.activeSelf) { CloseSkillPanel(); return; }
                     ExitTargetMode();
                     PopulateSkillPanel();
                     _skillPanel.gameObject.SetActive(true);
@@ -2008,10 +2060,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 case BattleCommand.Item:
                     if (!CanAct()) return;
                     if (FindMyActor()?.ActorType == eBattleActorType.BattleActorTypePet) { SetHint(UiText.Get(UiTextIds.UI_BATTLE_0244)); return; }
-                    if (_itemPanel.gameObject.activeSelf) { _itemPanel.gameObject.SetActive(false); return; }
+                    if (_itemBagPanel != null && _itemBagPanel.IsVisible) { _itemBagPanel.Hide(); return; }
                     ExitTargetMode();
-                    _itemPanel.gameObject.SetActive(true);
-                    _itemPanel.SetAsLastSibling();
+                    OpenItemBagPanel();
                     break;
                 case BattleCommand.Capture:
                     if (!CanAct()) return;
@@ -2074,15 +2125,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (!CanAct()) return;
             // 只认服务端回填的禁用原因(与提交校验同一条判定链),不在客户端另判
             var me = FindMyActor();
-            if (me != null && me.SkillBlockReasons.TryGetValue(skillTableId, out var blockReason))
+            if (me != null && me.SkillBlockReasons.TryGetValue(skillTableId, out var blockReason)
+                && blockReason != eBattleSkillBlockReason.BattleSkillBlockNone)
             {
                 me.SkillCooldownRounds.TryGetValue(skillTableId, out uint cooldown);
-                SetHint(blockReason switch
-                {
-                    eBattleSkillBlockReason.BattleSkillBlockBanned => UiText.Get(UiTextIds.GAME_BATTLE_0054),
-                    eBattleSkillBlockReason.BattleSkillBlockTrialVowNoControl => UiText.Get(UiTextIds.UI_BATTLE_0249),
-                    _ => BattleSkillPanelLogic.BlockReasonText(blockReason, cooldown),
-                });
+                SetHint(BattleSkillPanelLogic.BlockHintText(blockReason, cooldown));
+                ShowSkillDetail(skillTableId, isPassiveEntry: false, inTargetMode: false);
                 return;
             }
             var definition = Skills.SkillUiRoot.FindPresentation(skillTableId);
@@ -2095,6 +2143,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (isMirrorCopy)
             {
                 EnterTargetMode(UiText.Get(UiTextIds.UI_BATTLE_0251));
+                ShowSkillDetail(skillTableId, isPassiveEntry: false, inTargetMode: true);
                 return;
             }
             bool self = string.Equals(definition?.targetTeam, "self", System.StringComparison.OrdinalIgnoreCase);
@@ -2107,21 +2156,68 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _selectedTargetId = _actingId;
                 RefreshTargetSelection();
             }
+            ShowSkillDetail(skillTableId, isPassiveEntry: false, inTargetMode: true);
         }
 
-        private void OnItemPicked()
+        private void OnPassiveSkillClicked(uint skillTableId)
         {
-            if (!CanAct()) return;
-            string raw = (_itemInput != null ? _itemInput.text : string.Empty)?.Trim();
-            if (string.IsNullOrEmpty(raw) || !uint.TryParse(raw, out uint itemId) || itemId == 0)
+            ShowSkillDetail(skillTableId, isPassiveEntry: true, inTargetMode: false);
+        }
+
+        private void ShowSkillDetail(uint skillId, bool isPassiveEntry, bool inTargetMode)
+        {
+            if (_skillDetailCard == null || skillId == 0u) return;
+            var me = FindMyActor();
+            var definition = Skills.SkillUiRoot.FindPresentation(skillId);
+            var tableRow = SkillTableManager.Instance.FindById(skillId);
+            eBattleSkillBlockReason blockReason = eBattleSkillBlockReason.BattleSkillBlockNone;
+            if (!isPassiveEntry && me != null)
+                me.SkillBlockReasons.TryGetValue(skillId, out blockReason);
+            uint lastUsedSkillId = _owner?.Client?.GetLastUsedSkillId(_actingId) ?? 0u;
+            bool isLastUsed = lastUsedSkillId != 0u && skillId == lastUsedSkillId;
+            bool isSeasonal = MmorpgClient.Game.Season.SeasonModels.IsSeasonalSkill(skillId);
+            var targetSide = inTargetMode
+                ? BattleSkillPanelLogic.ResolveTargetSide(skillId, definition, tableRow)
+                : BattleSkillDetailTargetSide.None;
+            // 敌我双侧均可选的兜底技能不弹大卡压阵，保证全部 20 单位 100% 可点选。
+            if (inTargetMode && targetSide == BattleSkillDetailTargetSide.Both)
             {
-                SetHint(UiText.Get(UiTextIds.UI_BATTLE_0254));
+                _skillDetailSuspendedByChannel = false;
+                _skillDetailCard.Hide();
                 return;
             }
-            _itemPanel.gameObject.SetActive(false);
+            var snapshot = BattleSkillPanelLogic.BuildSkillDetail(
+                me, skillId, definition, tableRow, isPassiveEntry, blockReason, isLastUsed, isSeasonal, inTargetMode);
+            var iconSprite = LoadSkillIconSprite(skillId, definition);
+            _skillDetailSuspendedByChannel = false;
+            _skillDetailCard.Show(snapshot, iconSprite, inTargetMode, targetSide);
+        }
+
+        private void OpenItemBagPanel()
+        {
+            _itemBagPanel?.Show(_state, _myId, _myTeam, IsPveBattle(), _pvpItemsUsedThisBattle, ResolveTile, ResolveName);
+        }
+
+        private void OnItemUseConfirmedFromBag(uint itemTableId, ulong targetActorId)
+        {
+            if (!CanAct() || itemTableId == 0u || targetActorId == 0UL) return;
+            Submit(new BattleAction
+            {
+                ActionType = eBattleActionType.BattleActionItem,
+                ItemTableId = itemTableId,
+                TargetId = targetActorId,
+            });
+        }
+
+        private void OnItemPickOnFieldRequested(uint itemTableId, string itemDisplayName)
+        {
+            if (!CanAct() || itemTableId == 0u) return;
             _pending = PendingKind.Item;
-            _pendingItemId = itemId;
-            EnterTargetMode(UiText.Format(UiTextIds.UI_BATTLE_0255,itemId));
+            _pendingItemId = itemTableId;
+            string name = string.IsNullOrEmpty(itemDisplayName)
+                ? BattleItemBagModel.ResolveItemDisplayName(itemTableId)
+                : itemDisplayName;
+            EnterTargetMode(UiText.Format(UiTextIds.UI_BATTLE_0568, name));
         }
 
         private void OnAutoClicked()
@@ -2146,9 +2242,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             return enable ? UiText.Get(UiTextIds.UI_BATTLE_0258) : UiText.Get(UiTextIds.UI_BATTLE_0259);
         }
 
-        /// <summary>BattleClient.OnAutoStateChanged(is_auto 权威变化)驱动:命令环换模式与置灰。</summary>
+        /// <summary>BattleClient.OnAutoStateChanged(is_auto 权威变化)驱动:同步最新指令截止并刷新命令环模式与置灰。</summary>
         public void OnAutoStateChanged(bool isAuto)
         {
+            SyncDeadlineFromState(_owner?.Client?.State);
             RefreshActionBar();
         }
 
@@ -2382,6 +2479,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     _actingId, view.LastState))
                 return false;
             var targetTeam = _pending == PendingKind.Attack || IsSelectingMirrorCopy ? "enemy" :
+                _pending == PendingKind.Item ? BattleItemBagModel.TargetTeamAlly :
                 _pending == PendingKind.Skill ? Skills.SkillUiRoot.FindPresentation(_pendingSkillId)?.targetTeam : null;
             bool allowDead = _pending == PendingKind.Skill &&
                 Skills.SkillUiRoot.FindPresentation(_pendingSkillId)?.allowDeadTarget == true;
@@ -2429,6 +2527,18 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
             }
             _confirmButton.SetVisible(ready && _selectedTargetId != 0);
+            if (_pending == PendingKind.Skill && _skillDetailCard != null)
+            {
+                if (!ready && _skillDetailCard.IsVisible)
+                {
+                    _skillDetailCard.Hide();
+                    _skillDetailSuspendedByChannel = true;
+                }
+                else if (ready && _skillDetailSuspendedByChannel && _pendingSkillId != 0u)
+                {
+                    ShowSkillDetail(_pendingSkillId, isPassiveEntry: false, inTargetMode: true);
+                }
+            }
         }
 
         private void EnterTargetMode(string hint)
@@ -2437,7 +2547,41 @@ namespace MmorpgClient.UI.Ugui.Battle
             _selectedTargetId = 0;
             _targetHintText.text = hint ?? string.Empty;
             RefreshTargetSelection();
+            bool returnsToList = BattleSkillPanelLogic.ResolveCancelReturnLayer(ToCancelOrigin(_pending)) != BattleCancelReturnLayer.CommandRing;
+            _cancelButton.SetText(UiText.Get(returnsToList ? UiTextIds.UI_BATTLE_0111 : UiTextIds.COMMON_CANCEL));
             _cancelButton.SetVisible(true);
+        }
+
+        private static BattleCancelActionOrigin ToCancelOrigin(PendingKind pending) => pending switch
+        {
+            PendingKind.Attack => BattleCancelActionOrigin.Attack,
+            PendingKind.Skill => BattleCancelActionOrigin.Skill,
+            PendingKind.Item => BattleCancelActionOrigin.Item,
+            PendingKind.Capture => BattleCancelActionOrigin.Capture,
+            PendingKind.RecallPet => BattleCancelActionOrigin.RecallPet,
+            _ => BattleCancelActionOrigin.None,
+        };
+
+        /// <summary>玩家主动点「取消 / 返回列表」：清除选目标状态并返回上一层（施法回技能列表、用道具回道具面板）。</summary>
+        private void OnCancelActionClicked()
+        {
+            var origin = ToCancelOrigin(_pending);
+            uint cancelledSkillId = _pendingSkillId;
+            ExitTargetMode();
+            if (!CanAct()) return;
+            switch (BattleSkillPanelLogic.ResolveCancelReturnLayer(origin))
+            {
+                case BattleCancelReturnLayer.SkillPanel:
+                    PopulateSkillPanel();
+                    _skillPanel.gameObject.SetActive(true);
+                    _skillPanel.SetAsLastSibling();
+                    if (cancelledSkillId != 0u)
+                        ShowSkillDetail(cancelledSkillId, isPassiveEntry: false, inTargetMode: false);
+                    break;
+                case BattleCancelReturnLayer.ItemPanel:
+                    OpenItemBagPanel();
+                    break;
+            }
         }
 
         private void ExitTargetMode()
@@ -2446,6 +2590,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _pendingSkillId = 0;
             _pendingItemId = 0;
             _selectedTargetId = 0;
+            _skillDetailSuspendedByChannel = false;
             _targetHintText.text = string.Empty;
             foreach (var view in _views)
             {
@@ -2645,13 +2790,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             RefreshActionBar();
             _roundCounter.SetRound(result.RoundIndex, true, fixedReplaySpeed.HasValue ? UiText.Get(UiTextIds.UI_BATTLE_0292) : UiText.Get(UiTextIds.UI_BATTLE_0293), CurrentRoundLimit());
 
-            // 下一回合的截止时间随本回合结果一起到达:计时环从现在起算,而不是等播完 ApplyState 才起算
-            if (!fixedReplaySpeed.HasValue && result.State != null && result.State.ActionDeadlineMs != _deadlineMs)
-            {
-                _deadlineMs = result.State.ActionDeadlineMs;
-                _deadlineStartMs = BattleUiWidgets.NowUnixMs();
-            }
-
             var plan = TurnPlan.Build(result, _myTeam);
             _presenter.PreparePlan(plan);
             var order = BattleHudLogic.ResolveActionOrder(_state?.Actors, plan.ActionOrder);
@@ -2660,6 +2798,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             for (int i = 0; i < result.Events.Count; i++)
             {
                 var ev = result.Events[i];
+                if (ev.EventType == eBattleEventType.BattleEventItem && ev.SourceId == _myId && _myId != 0UL)
+                    ++_pvpItemsUsedThisBattle;
                 if (ev.EventType != eBattleEventType.BattleEventSummonPet) continue;
                 string summonPetName = null;
                 if (result.State != null)
@@ -2687,16 +2827,15 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             else
             {
-                bool myAuto = !_spectate && _owner?.Client != null && _owner.Client.IsMyActorAuto;
+                // 问道式两段独立计时(2026-12-24 负责人定):攻击演出拥有单独时间,前台全程 1.0x 原速完整播放
+                // (手动与自动同速,组队画面同步,不快进不跳帧);仅当客户端曾挂起后台、收到时连下一回合整个指令窗口都已过期,
+                // 才跳过陈旧积压帧追回实时回合。
                 bool ended = result.State != null && result.State.Outcome != eBattleOutcome.BattleOutcomeOngoing;
-                var budget = PlaybackBudget.Decide(plan.TotalSeconds, result.State?.ActionDeadlineMs ?? 0UL,
-                    BattleUiWidgets.NowUnixMs(), passive: _spectate || myAuto,
-                    baseSpeed: myAuto ? BattlePresenter.AutoBattleSpeed : 1f, unbounded: ended);
-                _presenter.SpeedScale = budget.Speed;
-                if (!budget.Unbounded && budget.Speed > (myAuto ? BattlePresenter.AutoBattleSpeed : 1f) + 0.01f)
-                    _logPanel.Append(UiText.Format(UiTextIds.UI_BATTLE_0297,budget.BudgetSeconds,plan.TotalSeconds,budget.Speed));
+                ulong nextDeadlineMs = result.State?.ActionDeadlineMs ?? 0UL;
+                bool staleAfterSuspend = !ended && nextDeadlineMs != 0UL && BattleUiWidgets.NowUnixMs() >= (long)nextDeadlineMs;
+                _presenter.SpeedScale = 1f;
                 _presenter.Play(plan);
-                if (budget.Skip && _presenter.IsPlaying)
+                if (staleAfterSuspend && _presenter.IsPlaying)
                 {
                     _logPanel.Append(UiText.Get(UiTextIds.UI_BATTLE_0298));
                     _presenter.Skip();
@@ -2878,21 +3017,30 @@ namespace MmorpgClient.UI.Ugui.Battle
             var caption = QdaoUguiFactory.CreateText("Detail", button.Rect, 80f, 45f, 182f, 30f,
                 detail, 18f, !canUse ? BattleUiStyle.WarnText : QdaoUguiTheme.Cream);
             caption.raycastTarget = false;
-            button.SetInteractable(canUse);
+            // 不可施放技能仍保持可点击，点开即可查看完整技能介绍与服务端禁用原因（提交仍以服务端为准）。
+            button.SetInteractable(true);
             button.Button.onClick.AddListener(() => OnSkillPicked(skillId));
             BattleFidelityArt.Button(button.Button);
-            // 冷却中的说明用琥珀色：按封锁原因判，不按说明文字判（英文说明不以「冷却」开头）。
-            if (!canUse && entry.BlockReason == eBattleSkillBlockReason.BattleSkillBlockCooldown)
-                caption.color = QdaoUguiTheme.Html("#92611D");
+            if (!canUse)
+            {
+                if (!isRuleBan) icon.color = new Color(0.58f, 0.58f, 0.58f, 0.90f);
+                button.Plate.color = new Color(0.86f, 0.84f, 0.80f, 1f);
+                caption.color = entry.BlockReason == eBattleSkillBlockReason.BattleSkillBlockCooldown
+                    ? QdaoUguiTheme.Html("#92611D")
+                    : SeasonEconomyUiArt.BattleArenaVermilion;
+            }
             _skillPanelRows.Add(button.Rect.gameObject);
         }
 
-        /// <summary>被动 / 条件追击 / 开场技能整行只读:展示名字与说明,不可点施放。</summary>
+        /// <summary>被动 / 条件追击 / 开场技能整行可点看详情，不可施放。</summary>
         private void CreatePassiveSkillRow(uint skillId, float y)
         {
             var definition = Skills.SkillUiRoot.FindPresentation(skillId);
             var row = BattleUiWidgets.CreatePanel($"Passive_{skillId}", _skillContent, 0f, y, 838f, 88f,
-                BattleUiStyle.PanelBg, false);
+                BattleUiStyle.PanelBg, true);
+            var rowButton = row.gameObject.AddComponent<Button>();
+            rowButton.targetGraphic = row;
+            rowButton.onClick.AddListener(() => OnPassiveSkillClicked(skillId));
             CreateSkillIcon(row.rectTransform, skillId, definition);
             CreateSkillName(row.rectTransform, skillId, definition, 748f);
             var description = QdaoUguiFactory.CreateText("Description", row.rectTransform, 80f, 40f, 748f, 44f,
@@ -2903,11 +3051,14 @@ namespace MmorpgClient.UI.Ugui.Battle
             _skillPanelRows.Add(row.gameObject);
         }
 
+        private static Sprite LoadSkillIconSprite(uint skillId, Skills.SkillDefinition definition) =>
+            CharacterPetArt.Skill(skillId, 64) ??
+            (definition == null ? null : QdaoUguiTheme.LoadSprite(definition.IconResource)) ??
+            SeasonV1UiArt.LoadSkillIcon(skillId);
+
         private static Image CreateSkillIcon(RectTransform parent, uint skillId, Skills.SkillDefinition definition)
         {
-            var iconSprite = CharacterPetArt.Skill(skillId, 64) ??
-                (definition == null ? null : QdaoUguiTheme.LoadSprite(definition.IconResource)) ??
-                SeasonV1UiArt.LoadSkillIcon(skillId);
+            var iconSprite = LoadSkillIconSprite(skillId, definition);
             var icon = QdaoUguiFactory.CreateImage("Icon", parent, 10f, 14f, 60f, 60f,
                 iconSprite != null ? iconSprite : QdaoRefreshArt.Load("round_badge_taiji"));
             icon.preserveAspect = true;
@@ -2924,10 +3075,17 @@ namespace MmorpgClient.UI.Ugui.Battle
             skillName.overflowMode = TextOverflowModes.Ellipsis;
         }
 
+        private void CloseSkillPanel()
+        {
+            _skillPanel.gameObject.SetActive(false);
+            _skillDetailCard?.Hide();
+        }
+
         private void CloseSubPanels()
         {
             _skillPanel.gameObject.SetActive(false);
-            _itemPanel.gameObject.SetActive(false);
+            _itemBagPanel?.Hide();
+            _skillDetailCard?.Hide();
         }
 
         private void RefreshPendingText()
@@ -2974,7 +3132,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
 
             var me = FindMyActor();
-            bool myAuto = me?.IsAuto == true;
+            // 参战取 BattleClient 的权威值:SetAutoBattle 成功回执即切换,播回合期间屏上的旧帧不拖后腿
+            var autoClient = _spectate ? null : _owner?.Client;
+            bool myAuto = autoClient != null ? autoClient.IsMyActorAuto : me?.IsAuto == true;
             bool alive = me != null && !me.IsDead && !me.Fled;
             // 直连未就绪时出手按钮置灰(turn-based §22 D74);记下这次看到的值,Tick 据此判断要不要重刷
             bool channelReady = IsChannelReady();
@@ -4644,8 +4804,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             bool show = !_summonDrawer.gameObject.activeSelf;
             if (show)
             {
-                _skillPanel.gameObject.SetActive(false);
-                _itemPanel.gameObject.SetActive(false);
+                CloseSubPanels();
                 if (_surrenderConfirmStrip != null) _surrenderConfirmStrip.gameObject.SetActive(false);
                 if (_summonSelectedPetId == 0UL && _state.SelfStandbyPets.Count > 0)
                     _summonSelectedPetId = _state.SelfStandbyPets[0].PetId;
@@ -4924,6 +5083,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 if (!success || _actingId != actorId) return;
                 if (_skillPanel.gameObject.activeSelf) PopulateSkillPanel();
+                if (_skillDetailCard != null && _skillDetailCard.IsVisible && _skillDetailCard.CurrentSkillId != 0u)
+                {
+                    uint id = _skillDetailCard.CurrentSkillId;
+                    var me = FindMyActor();
+                    bool isPassive = me != null && !me.SkillTableIds.Contains(id) && me.RuntimeSkills.Contains(id);
+                    ShowSkillDetail(id, isPassive, _pending == PendingKind.Skill && _pendingSkillId == id);
+                }
             });
         }
 
@@ -4970,7 +5136,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             PlaceRect(_stopWatchButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.StopWatchRect : StopWatchRect, -bottomLift));
             PlaceRect(_surrenderButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.SurrenderRect : SurrenderButtonRect, -bottomLift));
             PlaceRect(_skillPanel, portrait ? BattlePortraitProfile.SkillPanelRect : new Rect(830f, 380f, 900f, 400f));
-            PlaceRect(_itemPanel, portrait ? BattlePortraitProfile.ItemPanelRect : new Rect(1020f, 430f, 520f, 220f));
+            _itemBagPanel?.ApplyOrientation();
+            _skillDetailCard?.ApplyOrientation(portrait, topOffset, bottomLift);
 
             // 战斗已打开且非播片态时，立即按新方向重排全员 10v10 阵位与深度缩放
             if (_state != null && !_playing)

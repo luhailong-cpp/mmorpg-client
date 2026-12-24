@@ -253,18 +253,17 @@ namespace MmorpgClient.UI.Ugui.Skills
             var scrolls = state?.Scrolls.ToList() ?? new List<SkillScrollCatalogInfo>();
             if (_selectedScrollId == 0 || !scrolls.Any(s => s.ScrollId == _selectedScrollId))
                 _selectedScrollId = scrolls.FirstOrDefault()?.ScrollId ?? 0;
-            var scrollList = Scroll(_body, "ScrollListViewport", 185, 530, 610, 820, Math.Max(820, scrolls.Count * 180));
             var tabNormalSprite = SeasonEconomyUiArt.LoadCraftControl("scroll_tab_normal");
             var tabSelectedSprite = SeasonEconomyUiArt.LoadCraftControl("scroll_tab_selected");
-            for (int i = 0; i < scrolls.Count; ++i)
+            VirtualScroll(_body, "ScrollListViewport", 185, 530, 610, 820, scrolls.Count, 175f, (rowRoot, i) =>
             {
                 var scroll = scrolls[i];
                 bool selected = scroll.ScrollId == _selectedScrollId;
                 string tag = scroll.RarityTier == 1 ? UiText.Get(UiTextIds.UI_SKILLS_0140) : UiText.Get(UiTextIds.UI_SKILLS_0141);
                 // scroll_tab_normal/selected 为 420x140 固定比例切片，1:1 放置不拉伸
                 bool hasTabArt = (selected ? tabSelectedSprite : tabNormalSprite) != null;
-                var tabBtn = Button(scrollList, "ScrollTab_" + scroll.ScrollId, UiText.Format(UiTextIds.UI_SKILLS_0142,scroll.Name,tag,scroll.SkillTableIds.Count),
-                    hasTabArt ? 80 : 10, i * 175, hasTabArt ? 420 : 560, () =>
+                var tabBtn = Button(rowRoot, "ScrollTab_" + scroll.ScrollId, UiText.Format(UiTextIds.UI_SKILLS_0142, scroll.Name, tag, scroll.SkillTableIds.Count),
+                    hasTabArt ? 80 : 10, 0, hasTabArt ? 420 : 560, () =>
                     {
                         _selectedScrollId = scroll.ScrollId;
                         _selectedSkillId = 0;
@@ -295,7 +294,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                         btnLabel.sizeDelta = new Vector2(tabWidth - 116f, 140f);
                     }
                 }
-            }
+            });
 
             // 中栏：拓印案台
             Panel(_body, "ScrollDeskPaper", 890, 390, 1620, 1020);
@@ -468,49 +467,49 @@ namespace MmorpgClient.UI.Ugui.Skills
                     it.ConfigId == SkillCraftModels.SealedSkillBookConfigId && it.SealedSkillBook != null)
                 .ToList();
             int totalShelfRows = books.Count + sealedBagBooks.Count;
-            var bookList = Scroll(_body, "BookshelfViewport", 2610, 680, 1160, 690, Math.Max(690, totalShelfRows * 225));
             bool bookLocked = _client == null || _client.IsBusy || _client.HasPendingWrite;
-            for (int i = 0; i < books.Count; ++i)
+            VirtualScroll(_body, "BookshelfViewport", 2610, 680, 1160, 690, totalShelfRows, 225f, (rowRoot, rowIdx) =>
             {
-                var book = books[i];
-                float y = i * 225;
-                Label(bookList, "BookDesc_" + book.BookId, SkillCraftModels.DescribeBook(book, state, ResolveSkillName),
-                    10, y, 1120, 70, 34, true, Ink);
-                bool canDismantle = SkillCraftModels.CanDismantleBook(book);
-                bool canSeal = SkillCraftModels.CanSealBook(book);
-                if (canSeal && canDismantle)
+                if (rowIdx < books.Count)
                 {
-                    uint refund = SkillCraftModels.DismantleRefundOf(state, book);
-                    Button(bookList, "BookLearn_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0167), 10, y + 75, 320,
-                        () => _client?.LearnBook(book.BookId, _learnPetId), true, !bookLocked);
-                    Button(bookList, "BookSeal_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0168), 345, y + 75, 360,
-                        () => _client?.SealBook(book.BookId), false, !bookLocked);
-                    Button(bookList, "BookDismantle_" + book.BookId, UiText.Format(UiTextIds.UI_SKILLS_0169,refund), 720, y + 75, 400,
-                        () => { _dismantleConfirmBookId = book.BookId; Render(); }, false, !bookLocked);
+                    var book = books[rowIdx];
+                    Label(rowRoot, "BookDesc_" + book.BookId, SkillCraftModels.DescribeBook(book, state, ResolveSkillName),
+                        10, 0, 1120, 70, 34, true, Ink);
+                    bool canDismantle = SkillCraftModels.CanDismantleBook(book);
+                    bool canSeal = SkillCraftModels.CanSealBook(book);
+                    if (canSeal && canDismantle)
+                    {
+                        uint refund = SkillCraftModels.DismantleRefundOf(state, book);
+                        Button(rowRoot, "BookLearn_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0167), 10, 75, 320,
+                            () => _client?.LearnBook(book.BookId, _learnPetId), true, !bookLocked);
+                        Button(rowRoot, "BookSeal_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0168), 345, 75, 360,
+                            () => _client?.SealBook(book.BookId), false, !bookLocked);
+                        Button(rowRoot, "BookDismantle_" + book.BookId, UiText.Format(UiTextIds.UI_SKILLS_0169, refund), 720, 75, 400,
+                            () => { _dismantleConfirmBookId = book.BookId; Render(); }, false, !bookLocked);
+                    }
+                    else
+                    {
+                        Button(rowRoot, "BookLearn_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0167), 10, 75, 480,
+                            () => _client?.LearnBook(book.BookId, _learnPetId), true, !bookLocked);
+                        if (canDismantle)
+                        {
+                            uint refund = SkillCraftModels.DismantleRefundOf(state, book);
+                            Button(rowRoot, "BookDismantle_" + book.BookId, UiText.Format(UiTextIds.UI_SKILLS_0170, refund), 520, 75, 580,
+                                () => { _dismantleConfirmBookId = book.BookId; Render(); }, false, !bookLocked);
+                        }
+                    }
                 }
                 else
                 {
-                    Button(bookList, "BookLearn_" + book.BookId, UiText.Get(UiTextIds.UI_SKILLS_0167), 10, y + 75, 480,
-                        () => _client?.LearnBook(book.BookId, _learnPetId), true, !bookLocked);
-                    if (canDismantle)
-                    {
-                        uint refund = SkillCraftModels.DismantleRefundOf(state, book);
-                        Button(bookList, "BookDismantle_" + book.BookId, UiText.Format(UiTextIds.UI_SKILLS_0170,refund), 520, y + 75, 580,
-                            () => { _dismantleConfirmBookId = book.BookId; Render(); }, false, !bookLocked);
-                    }
+                    var sealedItem = sealedBagBooks[rowIdx - books.Count];
+                    Label(rowRoot, "SealedBookDesc_" + sealedItem.ItemId,
+                        SkillCraftModels.DescribeSealedBook(sealedItem, ResolveSkillName),
+                        10, 0, 1120, 70, 34, true, Jade);
+                    ulong sealedItemId = sealedItem.ItemId;
+                    Button(rowRoot, "SealedBookUnseal_" + sealedItemId, UiText.Get(UiTextIds.UI_SKILLS_0171), 10, 75, 560,
+                        () => _client?.UnsealBook(sealedItemId), true, !bookLocked);
                 }
-            }
-            for (int i = 0; i < sealedBagBooks.Count; ++i)
-            {
-                var sealedItem = sealedBagBooks[i];
-                float y = (books.Count + i) * 225;
-                Label(bookList, "SealedBookDesc_" + sealedItem.ItemId,
-                    SkillCraftModels.DescribeSealedBook(sealedItem, ResolveSkillName),
-                    10, y, 1120, 70, 34, true, Jade);
-                ulong sealedItemId = sealedItem.ItemId;
-                Button(bookList, "SealedBookUnseal_" + sealedItemId, UiText.Get(UiTextIds.UI_SKILLS_0171), 10, y + 75, 560,
-                    () => _client?.UnsealBook(sealedItemId), true, !bookLocked);
-            }
+            });
             if (totalShelfRows == 0)
                 Label(_body, "BookshelfEmpty", UiText.Get(UiTextIds.UI_SKILLS_0172), 2630, 790, 1100, 160, 40, true, Muted);
         }
@@ -534,7 +533,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                     180, 290, 3600, 80, 36, true, Jade);
             }
 
-            Panel(_body, "MyProxyStallPaper", 130, 374, 3700, 308);
+            // detail-card-nine 九宫格最小高度 > 315；374..690 与上方安全横幅(368)及下方名匠榜(696)各留 6px 间距。
+            Panel(_body, "MyProxyStallPaper", 130, 374, 3700, 316);
             bool isMaster = SkillCraftModels.CanOpenProxyStall(state);
             if (state != null && !_draftFeesInitialized)
             {
@@ -642,46 +642,44 @@ namespace MmorpgClient.UI.Ugui.Skills
             CreateCompactPillButton(_body, "FilterTeamFree", UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 2572, toolbarY, 270, 68, () => { _stallFilterMode = ProxyStallFilterMode.TeamFree; Render(); }, _stallFilterMode == ProxyStallFilterMode.TeamFree);
 
             var stalls = SkillCraftModels.SortAndFilterProxyStalls(_client?.ProxyStalls, _stallSortMode, _stallFilterMode);
-            var list = Scroll(_body, "CityMastersViewport", 190, listTopY, 3580, listHeight, Math.Max(listHeight, stalls.Count * 165));
             var gmRowBadge = SeasonEconomyUiArt.LoadCraftIcon("icon_master_honor")
                 ?? SeasonEconomyUiArt.LoadTradeV2Slice("icon_master_seal")
                 ?? SeasonEconomyUiArt.LoadCraftControl("mastery_badge_grandmaster");
             var sealRowBg = SeasonEconomyUiArt.LoadCraftControl("seal_master_signature");
             var freeProxyBadge = SeasonEconomyUiArt.LoadCraftControl("badge_team_free_proxy");
-            for (int i = 0; i < stalls.Count; ++i)
+            VirtualScroll(_body, "CityMastersViewport", 190, listTopY, 3580, listHeight, stalls.Count, 165f, (rowRoot, i) =>
             {
                 var stall = stalls[i];
-                float y = i * 165;
                 float lineX = 10f;
                 if (gmRowBadge != null)
                 {
-                    var badgeImg = QdaoUguiFactory.CreateImage("MasterBadge_" + stall.MasterPlayerId, list, 8, y + 26, 92, 92, gmRowBadge, false);
+                    var badgeImg = QdaoUguiFactory.CreateImage("MasterBadge_" + stall.MasterPlayerId, rowRoot, 8, 26, 92, 92, gmRowBadge, false);
                     badgeImg.preserveAspect = true;
                     lineX = 112f;
                 }
                 if (sealRowBg != null)
                 {
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(list, "MasterSeal_" + stall.MasterPlayerId,
-                        lineX, y + 24, 2040f - lineX, 92, sealRowBg, new Color(0.95f, 0.91f, 0.80f, 0.92f));
-                    Label(list, "MasterLine_" + stall.MasterPlayerId, SkillCraftModels.DescribeProxyStall(stall),
-                        lineX + 48f, y + 24, 1980f - lineX, 92, 28, true, Ink);
+                    SeasonEconomyUiArt.CreateSlicedOrSimple(rowRoot, "MasterSeal_" + stall.MasterPlayerId,
+                        lineX, 24, 2040f - lineX, 92, sealRowBg, new Color(0.95f, 0.91f, 0.80f, 0.92f));
+                    Label(rowRoot, "MasterLine_" + stall.MasterPlayerId, SkillCraftModels.DescribeProxyStall(stall),
+                        lineX + 48f, 24, 1980f - lineX, 92, 28, true, Ink);
                 }
                 else
                 {
-                    Label(list, "MasterLine_" + stall.MasterPlayerId, SkillCraftModels.DescribeProxyStall(stall),
-                        lineX, y + 20, 2040f - lineX, 105, 30, true, Ink);
+                    Label(rowRoot, "MasterLine_" + stall.MasterPlayerId, SkillCraftModels.DescribeProxyStall(stall),
+                        lineX, 20, 2040f - lineX, 105, 30, true, Ink);
                 }
                 if (stall.ViewerGetsFreeProxy && freeProxyBadge != null)
                 {
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(list, "MasterFreeBadge_" + stall.MasterPlayerId,
-                        1820, y + 2, 220, 48, freeProxyBadge, Color.white);
-                    var freeLbl = Label(list, "MasterFreeBadgeText_" + stall.MasterPlayerId,
-                        UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 1844, y + 2, 172, 48, 28, false, SeasonEconomyUiArt.GoldText);
+                    SeasonEconomyUiArt.CreateSlicedOrSimple(rowRoot, "MasterFreeBadge_" + stall.MasterPlayerId,
+                        1820, 2, 220, 48, freeProxyBadge, Color.white);
+                    var freeLbl = Label(rowRoot, "MasterFreeBadgeText_" + stall.MasterPlayerId,
+                        UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 1844, 2, 172, 48, 28, false, SeasonEconomyUiArt.GoldText);
                     freeLbl.fontStyle = TMPro.FontStyles.Bold;
                     freeLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
                 ulong masterId = stall.MasterPlayerId;
-                Button(list, "ProxyCredit_" + masterId, UiText.Get(UiTextIds.UI_JUBAOZHAI_0253), 2060, y + 5, 250, () =>
+                Button(rowRoot, "ProxyCredit_" + masterId, UiText.Get(UiTextIds.UI_JUBAOZHAI_0253), 2060, 5, 250, () =>
                 {
                     Hide();
                     MmorpgClient.UI.Ugui.Jubaozhai.JubaozhaiUiRoot.Instance?.OpenSellerCredit(masterId, () =>
@@ -692,7 +690,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 });
                 if (stall.ForgeMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyForgeFeeGold > 0)
                 {
-                    Button(list, "ProxyEquip_" + stall.MasterPlayerId, UiText.Get(UiTextIds.UI_SKILLS_0197), 2330, y + 5, 570, () =>
+                    Button(rowRoot, "ProxyEquip_" + stall.MasterPlayerId, UiText.Get(UiTextIds.UI_SKILLS_0197), 2330, 5, 570, () =>
                     {
                         Hide();
                         RequestProxyEquipmentPolish?.Invoke(stall.MasterPlayerId);
@@ -700,14 +698,14 @@ namespace MmorpgClient.UI.Ugui.Skills
                 }
                 if (stall.ScrollMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyScrollFeeGold > 0)
                 {
-                    Button(list, "ProxyScroll_" + stall.MasterPlayerId, UiText.Get(UiTextIds.UI_SKILLS_0198), 2925, y + 5, 570, () =>
+                    Button(rowRoot, "ProxyScroll_" + stall.MasterPlayerId, UiText.Get(UiTextIds.UI_SKILLS_0198), 2925, 5, 570, () =>
                     {
                         _selectedProxyMasterId = stall.MasterPlayerId;
                         _page = SkillCraftPage.Scrolls;
                         Render();
                     }, true);
                 }
-            }
+            });
             if (stalls.Count == 0)
                 Label(_body, "CityMastersEmpty", _client?.ProxyStallsLoading == true ? UiText.Get(UiTextIds.UI_SKILLS_0199) : UiText.Get(UiTextIds.UI_SKILLS_0200),
                     220, listTopY + 60, 2600, 120, 44, true, Muted);
@@ -744,15 +742,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 var stall = topHot[i];
                 float cx = startX + i * (cardW + cardGap);
-                if (cardBg != null)
-                {
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "HotMasterCard_" + stall.HotRank, cx, cardY, cardW, cardH,
-                        cardBg, Cream);
-                }
-                else
-                {
-                    Panel(_body, "HotMasterCard_" + stall.HotRank, cx, cardY, cardW, cardH);
-                }
+                SeasonEconomyUiArt.CreateSlicedOrSimple(_body, "HotMasterCard_" + stall.HotRank, cx, cardY, cardW, cardH,
+                    cardBg, Cream);
 
                 var rankBadge = SeasonEconomyUiArt.LoadCraftProxyDigestSlice("badge_hot_rank_" + stall.HotRank);
                 string rankTag = SkillCraftModels.HotRankLabel(stall.HotRank);
@@ -1017,17 +1008,15 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             var state = _client?.State;
             var advices = SkillCraftModels.EvaluateBuildBookAdvisor(state);
-            var list = Scroll(_modalLayer, "BuildAdvisorViewport", 440, 325, 3080, 1020, Math.Max(1020, advices.Count * 225));
-            for (int i = 0; i < advices.Count; ++i)
+            VirtualScroll(_modalLayer, "BuildAdvisorViewport", 440, 325, 3080, 1020, advices.Count, 225f, (rowRoot, i) =>
             {
                 var adv = advices[i];
-                float y = i * 225;
-                string head = UiText.Format(UiTextIds.UI_SKILLS_0232,adv.Archetype.Name,adv.UnlockedCount,adv.Archetype.SkillIds.Length,adv.Archetype.Summary);
-                Label(list, "BuildArchHead_" + i, head, 15, y + 6, 3000, 56, 34, false,
+                string head = UiText.Format(UiTextIds.UI_SKILLS_0232, adv.Archetype.Name, adv.UnlockedCount, adv.Archetype.SkillIds.Length, adv.Archetype.Summary);
+                Label(rowRoot, "BuildArchHead_" + i, head, 15, 6, 3000, 56, 34, false,
                     adv.MissingSkills.Count == 0 ? SeasonEconomyUiArt.GoldHighlight : Jade);
                 if (adv.MissingSkills.Count == 0)
                 {
-                    Label(list, "BuildArchComplete_" + i, UiText.Get(UiTextIds.UI_SKILLS_0233), 15, y + 72, 1600, 64, 32, false, Jade);
+                    Label(rowRoot, "BuildArchComplete_" + i, UiText.Get(UiTextIds.UI_SKILLS_0233), 15, 72, 1600, 64, 32, false, Jade);
                 }
                 else
                 {
@@ -1037,8 +1026,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                         string scrollName = SkillCraftModels.ScrollNameOf(state, miss.ScrollId);
                         uint targetScroll = miss.ScrollId;
                         uint targetSkill = miss.SkillId;
-                        Button(list, $"BuildMiss_{i}_{targetSkill}", UiText.Format(UiTextIds.UI_SKILLS_0234,ResolveSkillName(targetSkill),scrollName),
-                            15 + m * 600, y + 74, 580, () =>
+                        Button(rowRoot, $"BuildMiss_{i}_{targetSkill}", UiText.Format(UiTextIds.UI_SKILLS_0234, ResolveSkillName(targetSkill), scrollName),
+                            15 + m * 600, 74, 580, () =>
                             {
                                 _modal = CraftModal.None;
                                 _page = SkillCraftPage.Scrolls;
@@ -1048,7 +1037,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                             }, false, targetScroll != 0);
                     }
                 }
-            }
+            });
         }
 
         private void RenderWantedBoardPage()
@@ -1155,31 +1144,32 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             var allOrders = _client?.WantedOrders ?? Array.Empty<global::Trade.WantedSkillBookOrderView>();
             bool hasMoreOrders = _client != null && _client.HasMoreWantedOrders;
-            var wantedList = Scroll(_body, "CityWantedViewport", 190, 880, 3580, 500,
-                Math.Max(500, (allOrders.Count + (hasMoreOrders ? 1 : 0)) * 145));
-            for (int i = 0; i < allOrders.Count; ++i)
+            int totalWantedRows = allOrders.Count + (hasMoreOrders ? 1 : 0);
+            VirtualScroll(_body, "CityWantedViewport", 190, 880, 3580, 500, totalWantedRows, 145f, (rowRoot, i) =>
             {
+                if (i == allOrders.Count)
+                {
+                    // 公开榜按游标分页(悬赏额从高到低),列表末尾一行续取下一页。
+                    Button(rowRoot, "CityWantedMoreBtn", UiText.Get(UiTextIds.UI_SKILLS_0259), 2730, 10, 790,
+                        () => _client?.RefreshWantedOrders(nextPage: true), false, !_client.WantedOrdersLoading);
+                    return;
+                }
                 var order = allOrders[i];
-                float y = i * 145;
-                Label(wantedList, "WantedOrderLine_" + order.OrderId,
+                Label(rowRoot, "WantedOrderLine_" + order.OrderId,
                     SkillCraftModels.DescribeWantedOrder(order, ResolveSkillName),
-                    15, y + 18, 2680, 96, 32, true, Ink);
+                    15, 18, 2680, 96, 32, true, Ink);
                 bool isMine = order.IsMine;
                 var match = isMine ? default : SkillCraftModels.FindMatchingFulfillSource(order, state, _bagSource?.CharacterBag);
                 string btnLabel = isMine ? UiText.Get(UiTextIds.UI_SKILLS_0255) :
                     match.SealedItemId != 0 ? UiText.Get(UiTextIds.UI_SKILLS_0256) :
                     match.BookshelfBookId != 0 ? UiText.Get(UiTextIds.UI_SKILLS_0257) : UiText.Get(UiTextIds.UI_SKILLS_0258);
                 string orderId = order.OrderId;
-                Button(wantedList, $"WantedFulfill_{orderId}", btnLabel, 2730, y + 10, 790, () =>
+                Button(rowRoot, $"WantedFulfill_{orderId}", btnLabel, 2730, 10, 790, () =>
                 {
                     if (match.SealedItemId != 0) _client?.FulfillWantedOrderWithSealedItem(orderId, match.SealedItemId);
                     else if (match.BookshelfBookId != 0) _client?.FulfillWantedOrderWithBookshelfBook(orderId, match.BookshelfBookId);
                 }, match.Found && !isMine, !writeLocked && !isMine && match.Found);
-            }
-            // 公开榜按游标分页(悬赏额从高到低),列表末尾一行续取下一页。
-            if (hasMoreOrders)
-                Button(wantedList, "CityWantedMoreBtn", UiText.Get(UiTextIds.UI_SKILLS_0259), 2730, allOrders.Count * 145 + 10, 790,
-                    () => _client?.RefreshWantedOrders(nextPage: true), false, !_client.WantedOrdersLoading);
+            });
             if (allOrders.Count == 0)
                 Label(_body, "CityWantedEmpty", _client?.WantedOrdersLoading == true ? UiText.Get(UiTextIds.UI_SKILLS_0260) : UiText.Get(UiTextIds.UI_SKILLS_0261),
                     220, 960, 2800, 120, 40, true, Muted);
@@ -1235,11 +1225,12 @@ namespace MmorpgClient.UI.Ugui.Skills
         {
             var growth = SeasonEconomyUiArt.LoadGrowthSkillIcon(skillId);
             if (growth != null) return growth;
-            // 优先取 UI/Skills/{id} 正式 512x512 图标（含卷 2/3/4/5/6），缺省再回退本地图鉴原型画芯。
-            var direct = skillId != 0u ? QdaoUguiTheme.LoadSprite("UI/Skills/" + skillId) : null;
+            // 优先取 UI/Skills/{id} 正式 512x512 图标（含卷 2/3/4/5/6），缺省静默回退本地图鉴原型画芯与卷轴兜底。
+            var direct = skillId != 0u ? QdaoUguiTheme.TryLoadSprite("UI/Skills/" + skillId) : null;
             if (direct != null) return direct;
             var def = SkillUiRoot.FindPresentation(skillId);
-            return def != null ? QdaoUguiTheme.LoadSprite(def.IconResource) : null;
+            var fromDef = def != null ? QdaoUguiTheme.TryLoadSprite(def.IconResource) : null;
+            return fromDef != null ? fromDef : QdaoUguiTheme.LoadSprite("UI/Ugui/GameplayV1/icon_scroll");
         }
 
         private static string ResolveSkillName(uint skillId)

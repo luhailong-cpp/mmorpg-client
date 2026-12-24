@@ -7,14 +7,33 @@ namespace MmorpgClient.UI.Ugui
     internal static class QdaoCoreFidelityArt
     {
         public const string Root = "UI/Ugui/CoreFidelity20261016/";
-        public static readonly Color Ink = QdaoUguiTheme.Html("#244C3E"), Ivory = QdaoUguiTheme.Html("#FFF3D3");
+        private const string TeamRoot = "UI/Ugui/TeamStyleCommon/";
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622"), Ivory = QdaoUguiTheme.Html("#FAF3E3");
+
+        private static string ResolveTeamKey(string key) => key switch
+        {
+            "main_frame" => "win_frame_9slice",
+            "content_panel" or "server_card_wide_normal" or "server_card_normal" or "server_card_wide_disabled"
+                or "server_card_disabled" or "role_card_normal" => "win_card_9slice",
+            "server_card_wide_selected" or "server_card_selected" or "role_card_selected" => "win_card_selected_9slice",
+            "list_row_normal" or "list_row_disabled" or "server_category_normal" or "clean_tab" or "tab_normal"
+                or "server_back" or "exact_server_back" or "role_back" or "exact_role_back" or "exact_role_create_back_face" => "win_btn_secondary",
+            "list_row_selected" or "tab_selected" or "server_category_selected" or "clean_primary"
+                or "primary_button_normal" or "primary_button_selected" or "server_enter" or "exact_server_enter"
+                or "role_enter" or "exact_role_enter" or "exact_role_create_enter_face" => "win_btn_primary",
+            "clean_search" or "search_normal" or "server_search" => "win_input_field",
+            "exact_role_seal" => "win_section_header",
+            _ => null
+        };
+
         public static Sprite Load(string key)
         {
-            // Existing approved transparent controls prevent a cropped scenery rectangle
-            // around new utility actions that live over the sky or inside a dialog.
-            if (key == "clean_tab") return QdaoRefreshArt.Load("tab_normal");
-            if (key == "clean_search") return QdaoRefreshArt.Load("search_normal");
-            if (key == "clean_primary") return QdaoRefreshArt.Load("primary_button_normal");
+            string teamKey = ResolveTeamKey(key);
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamRoot + teamKey);
+                if (ts != null) return ts;
+            }
             string alias = key switch {
                 "server_card_wide_normal" => "server_card_normal", "server_card_wide_selected" => "server_card_selected",
                 "server_card_wide_disabled" => "server_card_disabled", "list_row_normal" => "server_category_normal",
@@ -29,6 +48,11 @@ namespace MmorpgClient.UI.Ugui
             image.sprite = Load(key); image.color = Color.white;
             image.type = image.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
             image.preserveAspect = false;
+            if (ResolveTeamKey(key) != null)
+            {
+                image.pixelsPerUnitMultiplier = 1f;
+                return;
+            }
             image.pixelsPerUnitMultiplier = Mathf.Max(.01f, image.sprite.rect.height / Mathf.Max(1, image.rectTransform.rect.height));
         }
         public static Image Panel(string name, UnityEngine.Transform parent, float x, float y, float w, float h, string key = "content_panel")

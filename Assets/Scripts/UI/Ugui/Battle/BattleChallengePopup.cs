@@ -3,20 +3,21 @@ using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.Ranked;
 using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.Gameplay;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
     /// <summary>
-    /// 切磋挑战弹窗:OnChallengeInvite 时弹出,显示挑战者名 + 自定义规则摘要(公平3x3/易势/回合上限/禁控/公开观战)
-    /// + 公平模板下的应战者预设选择 + 到 expires_at_ms 的倒计时 + 应战/拒绝按钮;超时自动收起。
-    /// 所有界面文案均经 <see cref="UiText"/> + <see cref="UiTextIds"/> 获取,支持运行期语言热切换即时重绘。
+    /// 切磋挑战弹窗（统一对齐 team-ui-v2 居中宣纸金玉窗壳，支持横竖屏安全区 1:1 自适应）：
+    /// OnChallengeInvite 时弹出，显示挑战者名 + 自定义规则摘要 + 公平模板下的应战者预设选择 + 倒计时 + 应战/拒绝按钮。
     /// </summary>
     public sealed class BattleChallengePopup
     {
-        private const float PanelW = 760f;
-        private const float PanelH = 500f;
+        private const float PanelW = 860f;
+        private const float PanelH = 540f;
 
         private static readonly uint[] CharPresetIds = { 101u, 102u, 103u };
         private static readonly uint[] CharPresetTextIds =
@@ -35,7 +36,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private readonly BattleUiRoot _owner;
         private readonly RectTransform _root;
-        private readonly UnityEngine.UI.Image _rematchIcon;
+        private readonly Image _rematchIcon;
         private readonly TMP_Text _titleText;
         private readonly TMP_Text _bodyText;
         private readonly TMP_Text _rulesText;
@@ -63,57 +64,65 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             _owner = owner;
 
-            float x = (QdaoUguiTheme.DesignWidth - PanelW) * 0.5f;
-            float y = 260f;
-            var bg = BattleUiWidgets.CreatePanel("BattleChallengePopup", parent,
-                x, y, PanelW, PanelH, BattleUiStyle.PanelBgLight);
-            _root = (RectTransform)bg.transform;
+            _root = QdaoUguiFactory.CreateCenteredRect("BattleChallengePopup", parent, PanelW, PanelH);
+            var bg = _root.gameObject.AddComponent<Image>();
+            bg.raycastTarget = true;
+            QdaoMaster1to1.AttachSafeFit(_root, PanelW + 96f, PanelH + 110f);
 
             var rematchIconSprite = SeasonEconomyUiArt.LoadRankedPlayV7Asset("icon_rematch_swords");
             if (rematchIconSprite != null)
             {
-                _rematchIcon = QdaoUguiFactory.CreateImage("RematchIcon", _root, 208f, 29f, 36f, 36f, rematchIconSprite, false);
+                _rematchIcon = QdaoUguiFactory.CreateImage("RematchIcon", _root, 54f, 68f, 36f, 36f, rematchIconSprite, false);
                 _rematchIcon.preserveAspect = true;
                 _rematchIcon.gameObject.SetActive(false);
             }
-            _titleText = QdaoUguiFactory.CreateText("Title", _root, 0f, 24f, PanelW, 46f,
-                UiText.Get(UiTextIds.BATTLE_CHALLENGE_TITLE), 34f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-            _bodyText = QdaoUguiFactory.CreateText("Body", _root, 36f, 84f, PanelW - 72f, 42f,
-                string.Empty, 25f, QdaoUguiTheme.StatusCream, TextAlignmentOptions.Center);
-            _rulesText = QdaoUguiFactory.CreateText("Rules", _root, 36f, 134f, PanelW - 72f, 44f,
-                string.Empty, 20f, BattleUiStyle.WarnText, TextAlignmentOptions.Center);
-            _countdownText = QdaoUguiFactory.CreateText("Countdown", _root, 36f, 184f, PanelW - 72f, 36f,
-                string.Empty, 21f, QdaoUguiTheme.StatusCream, TextAlignmentOptions.Center);
 
-            var presetRect = QdaoUguiFactory.CreateRect("PresetRow", _root, 36f, 228f, PanelW - 72f, 132f);
+            _titleText = QdaoUguiFactory.CreateText("Title", _root, 0f, 20f, PanelW, 46f,
+                UiText.Get(UiTextIds.BATTLE_CHALLENGE_TITLE), 34f, BattleFidelityArt.Ivory, TextAlignmentOptions.Center);
+
+            QdaoTeamWindowShell.CreateCard(_root, "ChallengeSummaryCard", 36f, 64f, PanelW - 72f, 154f);
+            _bodyText = QdaoUguiFactory.CreateText("Body", _root, 56f, 76f, PanelW - 112f, 44f,
+                string.Empty, 25f, BattleFidelityArt.Ink, TextAlignmentOptions.Center);
+            _rulesText = QdaoUguiFactory.CreateText("Rules", _root, 56f, 124f, PanelW - 112f, 42f,
+                string.Empty, 20f, QdaoUguiTheme.Html("#8E5A1B"), TextAlignmentOptions.Center);
+            _countdownText = QdaoUguiFactory.CreateText("Countdown", _root, 56f, 168f, PanelW - 112f, 36f,
+                string.Empty, 21f, BattleFidelityArt.Muted, TextAlignmentOptions.Center);
+
+            var presetRect = QdaoUguiFactory.CreateRect("PresetRow", _root, 36f, 232f, PanelW - 72f, 164f);
+            QdaoTeamWindowShell.CreateCard(presetRect, "PresetCardBg", 0f, 0f, PanelW - 72f, 164f);
             _presetRowRoot = presetRect.gameObject;
-            _loadoutRowRoot = QdaoUguiFactory.CreateRect("LoadoutRow", _root, 36f, 232f, PanelW - 72f, 122f);
+            _loadoutRowRoot = QdaoUguiFactory.CreateRect("LoadoutRow", _root, 36f, 240f, PanelW - 72f, 144f);
             _loadoutRowRoot.gameObject.SetActive(false);
-            _presetHintText = QdaoUguiFactory.CreateText("PresetHint", presetRect, 0f, 0f, PanelW - 72f, 28f,
-                UiText.Get(UiTextIds.BATTLE_CHALLENGE_PRESET_HINT), 18f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+
+            _presetHintText = QdaoUguiFactory.CreateText("PresetHint", presetRect, 16f, 10f, PanelW - 104f, 28f,
+                UiText.Get(UiTextIds.BATTLE_CHALLENGE_PRESET_HINT), 18f, BattleFidelityArt.Muted, TextAlignmentOptions.Center);
             for (int i = 0; i < 3; ++i)
             {
                 uint cid = CharPresetIds[i];
                 _charButtons[i] = BattleUiWidgets.CreateTextButton("CharPreset_" + cid, presetRect,
-                    24f + i * 218f, 34f, 200f, 42f, UiText.Get(CharPresetTextIds[i]), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                    30f + i * 252f, 46f, 224f, 48f, UiText.Get(CharPresetTextIds[i]), 19f, Color.white, BattleFidelityArt.Ink);
                 _charButtons[i].Button.onClick.AddListener(() => { _responderCharPreset = cid; RefreshPresetHighlight(); });
             }
             for (int i = 0; i < 3; ++i)
             {
                 uint pid = PetPresetIds[i];
                 _petButtons[i] = BattleUiWidgets.CreateTextButton("PetPreset_" + pid, presetRect,
-                    24f + i * 218f, 84f, 200f, 42f, UiText.Get(PetPresetTextIds[i]), 18f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                    30f + i * 252f, 104f, 224f, 48f, UiText.Get(PetPresetTextIds[i]), 19f, Color.white, BattleFidelityArt.Ink);
                 _petButtons[i].Button.onClick.AddListener(() => { _responderPetPreset = pid; RefreshPresetHighlight(); });
             }
 
-            _acceptButton = BattleUiWidgets.CreateTextButton("Accept", _root, 100f, 392f, 250f, 76f,
-                UiText.Get(UiTextIds.BATTLE_CHALLENGE_ACCEPT), 28f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+            _acceptButton = BattleUiWidgets.CreateTextButton("Accept", _root, 128f, 424f, 272f, 76f,
+                UiText.Get(UiTextIds.BATTLE_CHALLENGE_ACCEPT), 28f, Color.white, BattleFidelityArt.Ivory);
             _acceptButton.Button.onClick.AddListener(() => Respond(true));
 
-            _declineButton = BattleUiWidgets.CreateTextButton("Decline", _root, 410f, 392f, 250f, 76f,
-                UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE), 28f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+            _declineButton = BattleUiWidgets.CreateTextButton("Decline", _root, 460f, 424f, 272f, 76f,
+                UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE), 28f, Color.white, BattleFidelityArt.Ink);
             _declineButton.Button.onClick.AddListener(() => Respond(false));
 
+            BattleFidelityArt.ApplyPanel(_root);
+            BattleFidelityArt.SetButtonSelected(_acceptButton, true);
+            BattleFidelityArt.SetButtonSelected(_declineButton, false);
+            RefreshPresetHighlight();
             HideSilently();
         }
 
@@ -128,7 +137,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             _isRankedRematch = invite.CustomRules != null && invite.CustomRules.RematchSourceBattleId != 0UL;
             _responderCharPreset = RankedFormatting.DefaultCharacterPresetId;
             _responderPetPreset = RankedFormatting.DefaultPetPresetId;
-            // 切磋坊每侧 1 人：支援预设（守心、护主）只在每侧 3 人及以上的对局提供，不摆出来。
             for (int i = 0; i < 3; ++i)
             {
                 _charButtons[i]?.Rect?.gameObject.SetActive(RankedFormatting.IsPresetOfferedForPvpTeamSize(CharPresetIds[i], 1u));
@@ -203,15 +211,15 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _owner?.Features,
                 _owner?.Client?.Phase ?? BattlePhase.None,
                 msg => _owner?.ShowToast(msg),
-                darkBackdrop: true);
+                darkBackdrop: false);
         }
 
         private void RefreshPresetHighlight()
         {
             for (int i = 0; i < 3; ++i)
             {
-                if (_charButtons[i]?.Plate != null) _charButtons[i].Plate.color = _responderCharPreset == CharPresetIds[i] ? BattleUiStyle.ButtonPlateAccent : BattleUiStyle.ButtonPlate;
-                if (_petButtons[i]?.Plate != null) _petButtons[i].Plate.color = _responderPetPreset == PetPresetIds[i] ? BattleUiStyle.ButtonPlateAccent : BattleUiStyle.ButtonPlate;
+                BattleFidelityArt.SetButtonSelected(_charButtons[i], _responderCharPreset == CharPresetIds[i]);
+                BattleFidelityArt.SetButtonSelected(_petButtons[i], _responderPetPreset == PetPresetIds[i]);
             }
         }
 

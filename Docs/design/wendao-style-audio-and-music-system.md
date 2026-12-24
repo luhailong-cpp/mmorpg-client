@@ -51,8 +51,8 @@
   - 真峰值（True Peak）：严格 **≤ -1.0 dBTP**，杜绝主总线削波失真；
   - SFX 峰值控制在 `-2.0 ~ -1.0 dBFS`，瞬态干脆无前导静音（Leading Silence < 2 ms）。
 - **双形态导入与内存预算（WebGL2 + App IL2CPP）**：
-  - **BGM（9 首，44100 Hz 立体声立体声场，无缝整小节循环）**：`forceToMono = false`、`loadInBackground = true`、`AudioClipLoadType.CompressedInMemory`、`Vorbis quality = 0.58`，单曲压缩体积极小且不阻塞 WebGL2 主线程；
-  - **战斗 / 节庆 / UI SFX（44100 Hz 单声道）**：`forceToMono = true`、`loadInBackground = false`、`AudioClipLoadType.DecompressOnLoad`、`Vorbis quality = 0.72`，零首帧解码卡顿。
+  - **BGM（9 首，44100 Hz 立体声声场，无缝整小节循环）**：`forceToMono = false`、`preloadAudioData = true`、`loadInBackground = false`、`AudioClipLoadType.CompressedInMemory`、`Vorbis quality = 0.58`（避免 Unity `preloadAudioData=0 + loadInBackground=1` 导致的首播 `Play()` 静默丢弃，同时 `CompressedInMemory` 保持极低内存占用且零阻塞 WebGL2 主线程）；
+  - **战斗 / 节庆 / UI SFX（44100 Hz 单声道）**：`forceToMono = true`、`preloadAudioData = true`、`loadInBackground = false`、`AudioClipLoadType.DecompressOnLoad`、`Vorbis quality = 0.72`，零首帧解码卡顿。
 
 ### 3.2 场景音乐与背景音乐总表（9 首原创立体声无缝循环）
 

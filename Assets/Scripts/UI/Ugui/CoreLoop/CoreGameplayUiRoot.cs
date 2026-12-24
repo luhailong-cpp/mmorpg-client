@@ -266,7 +266,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             // 1. 右侧「五行玩法」常驻入口（由 WorldHudNavigation 统一换装同源 V3 横卡与图标）
             _coreHubEntry = GameplayUiArt.Button(_hudDesign, UiText.Get(UiTextIds.UI_CORELOOP_0057), 0f, 0f, 264f, 74f,
-                OpenCoreHubModal, true, false, fontSize: 28f);
+                OpenCoreHubModal, primary: true, enabled: true, fontSize: 28f);
             _coreHubEntry.name = "CoreHubEntry";
             WorldHudNavigation.Register(WorldHudEntry.CoreHub, (RectTransform)_coreHubEntry.transform,
                 _coreHubEntry, _coreHubEntry.GetComponentInChildren<TMP_Text>(true));
@@ -274,7 +274,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             // 2. 左上角色信息框（440×104：真实角色头像 + 角色名/等级 + 气血条/灵力条 + 道行经验条 + 加点按钮）
             _expStripRoot = QdaoUguiFactory.CreateRect("CoreHudExpStrip", _hudDesign, 0f, 0f, 440f, 104f);
             var expBg = _expStripRoot.gameObject.AddComponent<Image>();
-            var plaqueSprite = QdaoWindowShellV3.LoadPaperCard() ?? Resources.Load<Sprite>(V3Art + "exp_strip");
+            var plaqueSprite = Resources.Load<Sprite>(V3Art + "player_plaque")
+                ?? QdaoWindowShellV3.LoadPaperCard()
+                ?? Resources.Load<Sprite>(V3Art + "exp_strip");
             expBg.sprite = plaqueSprite;
             expBg.type = plaqueSprite != null && plaqueSprite.border.sqrMagnitude > 0f
                 ? Image.Type.Sliced : Image.Type.Simple;
@@ -283,82 +285,93 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             var avatarFrameSprite = Resources.Load<Sprite>("UI/Ugui/TeamV2/portrait_frame");
             var avatarBtn = QdaoUguiFactory.CreateArtButton("PlayerAvatarButton", _expStripRoot,
-                10f, 18f, 64f, 64f, avatarFrameSprite, out var avatarFrameImg);
+                18f, 21f, 60f, 60f, avatarFrameSprite, out var avatarFrameImg);
             avatarFrameImg.type = Image.Type.Simple;
             avatarFrameImg.preserveAspect = true;
             if (avatarFrameSprite == null) avatarFrameImg.color = new Color(0.82f, 0.77f, 0.62f, 0.92f);
             avatarBtn.onClick.AddListener(() => AttributeUiRoot.Instance?.OpenPanel(false));
 
             _expAvatarImage = QdaoUguiFactory.CreateImage("PlayerAvatarPortrait", avatarBtn.transform,
-                4f, 4f, 56f, 56f, null, false);
+                4f, 4f, 52f, 52f, null, false);
             _expAvatarImage.preserveAspect = true;
             _expAvatarImage.gameObject.SetActive(false);
 
-            var taijiIcon = QdaoUguiFactory.CreateImage("ExpTaijiIcon", avatarBtn.transform, 7f, 7f, 50f, 50f,
+            var taijiIcon = QdaoUguiFactory.CreateImage("ExpTaijiIcon", avatarBtn.transform, 6f, 6f, 48f, 48f,
                 Resources.Load<Sprite>(V3Art + "icon_level_taiji") ?? CoreLoopUiArt.Load("badge"), false);
             taijiIcon.preserveAspect = true;
             _expAvatarFallback = taijiIcon.gameObject;
 
-            _playerNameLabel = CoreLoopUiArt.Text("PlayerNameText", _expStripRoot, 82f, 8f, 148f, 24f,
+            _playerNameLabel = CoreLoopUiArt.Text("PlayerNameText", _expStripRoot, 88f, 10f, 94f, 22f,
                 UiText.Get(UiTextIds.UI_ATTRIBUTE_0050), 17f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
             _playerNameLabel.enableAutoSizing = true;
-            _playerNameLabel.fontSizeMin = 13f;
+            _playerNameLabel.fontSizeMin = 12f;
             _playerNameLabel.fontSizeMax = 17f;
 
-            _expLabel = CoreLoopUiArt.Text("ExpLevelText", _expStripRoot, 230f, 8f, 186f, 24f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0058), 15f, CoreLoopUiArt.Muted, true, false, TextAlignmentOptions.MidlineRight);
+            _expLabel = CoreLoopUiArt.Text("ExpLevelText", _expStripRoot, 166f, 10f, 254f, 22f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0058), 13.5f, CoreLoopUiArt.Muted, true, false, TextAlignmentOptions.MidlineRight);
             _expLabel.enableAutoSizing = true;
-            _expLabel.fontSizeMin = 12f;
-            _expLabel.fontSizeMax = 15f;
+            _expLabel.fontSizeMin = 10.5f;
+            _expLabel.fontSizeMax = 13.5f;
 
-            var hpTrack = QdaoUguiFactory.CreateImage("HpTrack", _expStripRoot, 82f, 39f, 202f, 12f, null, false);
-            hpTrack.color = new Color(0.82f, 0.78f, 0.68f, 0.94f);
+            var barTrackSprite = Resources.Load<Sprite>(V3Art + "bar_track");
+            var hpFillSprite = Resources.Load<Sprite>(V3Art + "bar_fill_hp");
+            var mpFillSprite = Resources.Load<Sprite>(V3Art + "bar_fill_mp");
+            var expFillSprite = Resources.Load<Sprite>(V3Art + "bar_fill_exp");
+
+            var hpTrack = QdaoUguiFactory.CreateImage("HpTrack", _expStripRoot, 88f, 41f, 196f, 12f, barTrackSprite, false);
+            hpTrack.type = barTrackSprite != null && barTrackSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            hpTrack.color = barTrackSprite != null ? Color.white : new Color(0.82f, 0.78f, 0.68f, 0.94f);
             _hpTrackRect = hpTrack.rectTransform;
-            var hpFill = QdaoUguiFactory.CreateImage("HpFill", _hpTrackRect, 0f, 0f, 202f, 12f, null, false);
-            hpFill.color = QdaoUguiTheme.Html("#2E8B57");
+            var hpFill = QdaoUguiFactory.CreateImage("HpFill", _hpTrackRect, 0f, 0f, 196f, 12f, hpFillSprite, false);
+            hpFill.type = hpFillSprite != null && hpFillSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            hpFill.color = hpFillSprite != null ? Color.white : QdaoUguiTheme.Html("#2E8B57");
             _hpFillRect = hpFill.rectTransform;
-            _hpLabel = CoreLoopUiArt.Text("HpValueText", _expStripRoot, 290f, 35f, 126f, 20f,
+            _hpLabel = CoreLoopUiArt.Text("HpValueText", _expStripRoot, 290f, 37f, 130f, 20f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0384), 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
             _hpLabel.enableAutoSizing = true;
             _hpLabel.fontSizeMin = 10f;
             _hpLabel.fontSizeMax = 13f;
             _hpLabel.raycastTarget = false;
 
-            var mpTrack = QdaoUguiFactory.CreateImage("MpTrack", _expStripRoot, 82f, 60f, 202f, 12f, null, false);
-            mpTrack.color = new Color(0.82f, 0.78f, 0.68f, 0.94f);
+            var mpTrack = QdaoUguiFactory.CreateImage("MpTrack", _expStripRoot, 88f, 61f, 196f, 12f, barTrackSprite, false);
+            mpTrack.type = barTrackSprite != null && barTrackSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            mpTrack.color = barTrackSprite != null ? Color.white : new Color(0.82f, 0.78f, 0.68f, 0.94f);
             _mpTrackRect = mpTrack.rectTransform;
-            var mpFill = QdaoUguiFactory.CreateImage("MpFill", _mpTrackRect, 0f, 0f, 202f, 12f, null, false);
-            mpFill.color = QdaoUguiTheme.Html("#2E74A6");
+            var mpFill = QdaoUguiFactory.CreateImage("MpFill", _mpTrackRect, 0f, 0f, 196f, 12f, mpFillSprite, false);
+            mpFill.type = mpFillSprite != null && mpFillSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            mpFill.color = mpFillSprite != null ? Color.white : QdaoUguiTheme.Html("#2E74A6");
             _mpFillRect = mpFill.rectTransform;
-            _mpLabel = CoreLoopUiArt.Text("MpValueText", _expStripRoot, 290f, 56f, 126f, 20f,
+            _mpLabel = CoreLoopUiArt.Text("MpValueText", _expStripRoot, 290f, 57f, 130f, 20f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0386), 12f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineRight);
             _mpLabel.enableAutoSizing = true;
             _mpLabel.fontSizeMin = 10f;
             _mpLabel.fontSizeMax = 13f;
             _mpLabel.raycastTarget = false;
 
-            var trackImg = QdaoUguiFactory.CreateImage("ExpTrack", _expStripRoot, 82f, 84f, 334f, 10f, null, false);
-            trackImg.color = new Color(0.79f, 0.77f, 0.67f, 0.92f);
+            var trackImg = QdaoUguiFactory.CreateImage("ExpTrack", _expStripRoot, 88f, 82f, 332f, 10f, barTrackSprite, false);
+            trackImg.type = barTrackSprite != null && barTrackSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            trackImg.color = barTrackSprite != null ? Color.white : new Color(0.79f, 0.77f, 0.67f, 0.92f);
             _expTrackRect = trackImg.rectTransform;
-            var fillImg = QdaoUguiFactory.CreateImage("ExpFill", _expTrackRect, 0f, 0f, 0f, 10f, null, false);
-            fillImg.color = QdaoUguiTheme.Html("#C49238");
+            var fillImg = QdaoUguiFactory.CreateImage("ExpFill", _expTrackRect, 0f, 0f, 0f, 10f, expFillSprite, false);
+            fillImg.type = expFillSprite != null && expFillSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            fillImg.color = expFillSprite != null ? Color.white : QdaoUguiTheme.Html("#C49238");
             _expFillRect = fillImg.rectTransform;
 
             var jadePill = Resources.Load<Sprite>(V3Art + "pill_btn_jade");
-            _expAllocButton = QdaoUguiFactory.CreateArtButton("ExpAllocBtn", _expStripRoot, 0f, 0f, 94f, 26f,
+            _expAllocButton = QdaoUguiFactory.CreateArtButton("ExpAllocBtn", _expStripRoot, 0f, 0f, 92f, 24f,
                 jadePill, out var allocArt);
             var allocRect = (RectTransform)_expAllocButton.transform;
             allocRect.anchorMin = allocRect.anchorMax = allocRect.pivot = new Vector2(1f, 1f);
-            allocRect.anchoredPosition = new Vector2(-14f, -7f);
-            allocRect.sizeDelta = new Vector2(94f, 26f);
+            allocRect.anchoredPosition = new Vector2(-16f, -9f);
+            allocRect.sizeDelta = new Vector2(92f, 24f);
             allocArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             allocArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             _expAllocButton.onClick.AddListener(OpenAttributeAllocation);
-            _expAllocLabel = CoreLoopUiArt.Text("ExpAllocLabel", _expAllocButton.transform, 4f, 0f, 86f, 26f,
-                UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), 13f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
+            _expAllocLabel = CoreLoopUiArt.Text("ExpAllocLabel", _expAllocButton.transform, 4f, 0f, 84f, 24f,
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0110), 12f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
             _expAllocLabel.enableAutoSizing = true;
-            _expAllocLabel.fontSizeMin = 11f;
-            _expAllocLabel.fontSizeMax = 14f;
+            _expAllocLabel.fontSizeMin = 10f;
+            _expAllocLabel.fontSizeMax = 13f;
             _expAllocButton.gameObject.SetActive(false);
             WorldHudNavigation.RegisterComposite(WorldHudEntry.PlayerExp, _expStripRoot);
 
@@ -373,7 +386,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _chatBarRoot.anchoredPosition = Vector2.zero;
             _chatBarRoot.sizeDelta = new Vector2(0f, 40f);
             var chatBg = _chatBarRoot.gameObject.AddComponent<Image>();
-            chatBg.sprite = plaqueSprite ?? Resources.Load<Sprite>(V3Art + "progress_pill");
+            chatBg.sprite = Resources.Load<Sprite>(V3Art + "side_tab_normal")
+                ?? Resources.Load<Sprite>(V3Art + "progress_pill")
+                ?? plaqueSprite;
             chatBg.type = chatBg.sprite != null && chatBg.sprite.border.sqrMagnitude > 0f
                 ? Image.Type.Sliced : Image.Type.Simple;
             chatBg.color = chatBg.sprite != null ? new Color(1f, 1f, 1f, 0.94f) : new Color(0.95f, 0.92f, 0.85f, 0.94f);
@@ -383,10 +398,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var chatOpenRect = (RectTransform)chatOpenBtn.transform;
             chatOpenRect.anchorMin = Vector2.zero;
             chatOpenRect.anchorMax = Vector2.one;
-            chatOpenRect.offsetMin = new Vector2(8f, 2f);
-            chatOpenRect.offsetMax = new Vector2(-86f, -2f);
+            chatOpenRect.offsetMin = new Vector2(20f, 2f);
+            chatOpenRect.offsetMax = new Vector2(-96f, -2f);
             chatOpenBtn.onClick.AddListener(OpenWorldChatFromHud);
-            _chatPreviewText = CoreLoopUiArt.Text("ChatPreviewText", chatOpenBtn.transform, 10f, 0f, 420f, 36f,
+            _chatPreviewText = CoreLoopUiArt.Text("ChatPreviewText", chatOpenBtn.transform, 10f, 0f, 412f, 36f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0388), 16f, CoreLoopUiArt.DeepJade, false, false, TextAlignmentOptions.MidlineLeft);
             _chatPreviewText.rectTransform.anchorMin = Vector2.zero;
             _chatPreviewText.rectTransform.anchorMax = Vector2.one;
@@ -398,7 +413,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 0f, 0f, 70f, 30f, jadePill, out var collapseArt);
             var collapseRect = (RectTransform)chatCollapseBtn.transform;
             collapseRect.anchorMin = collapseRect.anchorMax = collapseRect.pivot = new Vector2(1f, 0.5f);
-            collapseRect.anchoredPosition = new Vector2(-10f, 0f);
+            collapseRect.anchoredPosition = new Vector2(-20f, 0f);
             collapseRect.sizeDelta = new Vector2(70f, 30f);
             collapseArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             collapseArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
@@ -407,7 +422,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 UiText.Get(UiTextIds.UI_CORELOOP_0389), 14f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
             collapseLbl.raycastTarget = false;
 
-            // 3b. 底部进度胶囊行（540×58）
+            // 3b. 底部进度胶囊行（540×58，避让两端 62px 淡金云纹卷首）
             var progressRow = QdaoUguiFactory.CreateRect("CoreProgressRow", _progressPillRoot, 0f, 0f, 540f, 58f);
             progressRow.anchorMin = new Vector2(0f, 0f);
             progressRow.anchorMax = new Vector2(1f, 0f);
@@ -421,41 +436,41 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             pillBg.color = pillBg.sprite != null ? Color.white : new Color(0.95f, 0.92f, 0.85f, 0.95f);
             pillBg.raycastTarget = true;
 
-            var crystal = QdaoUguiFactory.CreateImage("ProgressCrystalIcon", progressRow, 22f, 11f, 36f, 36f,
+            var crystal = QdaoUguiFactory.CreateImage("ProgressCrystalIcon", progressRow, 56f, 11f, 36f, 36f,
                 Resources.Load<Sprite>(V3Art + "icon_progress_crystal") ?? CoreLoopUiArt.Load("badge"), false);
             crystal.preserveAspect = true;
 
-            _progressPillLabel = CoreLoopUiArt.Text("ProgressSummaryText", progressRow, 0f, 0f, 356f, 40f,
+            _progressPillLabel = CoreLoopUiArt.Text("ProgressSummaryText", progressRow, 0f, 0f, 298f, 40f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0059), 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
             _progressPillLabel.rectTransform.anchorMin = new Vector2(0f, 0f);
             _progressPillLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
             _progressPillLabel.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            _progressPillLabel.rectTransform.offsetMin = new Vector2(66f, 8f);
-            _progressPillLabel.rectTransform.offsetMax = new Vector2(-118f, -8f);
+            _progressPillLabel.rectTransform.offsetMin = new Vector2(98f, 8f);
+            _progressPillLabel.rectTransform.offsetMax = new Vector2(-144f, -8f);
             _progressPillLabel.enableAutoSizing = true;
             _progressPillLabel.fontSizeMin = 13f;
             _progressPillLabel.fontSizeMax = 18f;
 
-            _chatExpandInlineButton = QdaoUguiFactory.CreateArtButton("ChatExpandInlineBtn", progressRow, 0f, 0f, 66f, 38f,
+            _chatExpandInlineButton = QdaoUguiFactory.CreateArtButton("ChatExpandInlineBtn", progressRow, 0f, 0f, 64f, 36f,
                 jadePill, out var expandInlineArt);
             var expandInlineRect = (RectTransform)_chatExpandInlineButton.transform;
             expandInlineRect.anchorMin = expandInlineRect.anchorMax = expandInlineRect.pivot = new Vector2(1f, 0.5f);
-            expandInlineRect.anchoredPosition = new Vector2(-118f, 0f);
-            expandInlineRect.sizeDelta = new Vector2(66f, 38f);
+            expandInlineRect.anchoredPosition = new Vector2(-144f, 0f);
+            expandInlineRect.sizeDelta = new Vector2(64f, 36f);
             expandInlineArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             expandInlineArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             _chatExpandInlineButton.onClick.AddListener(() => SetChatPreviewExpanded(true));
-            var expandLbl = CoreLoopUiArt.Text("ChatExpandInlineLabel", _chatExpandInlineButton.transform, 4f, 0f, 58f, 38f,
+            var expandLbl = CoreLoopUiArt.Text("ChatExpandInlineLabel", _chatExpandInlineButton.transform, 4f, 0f, 56f, 36f,
                 UiText.Get(UiTextIds.UI_SOCIAL_0037), 15f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
             expandLbl.raycastTarget = false;
             _chatExpandInlineButton.gameObject.SetActive(false);
 
-            var overviewBtn = QdaoUguiFactory.CreateArtButton("ProgressOverviewBtn", progressRow, 0f, 0f, 92f, 40f,
+            var overviewBtn = QdaoUguiFactory.CreateArtButton("ProgressOverviewBtn", progressRow, 0f, 0f, 86f, 38f,
                 jadePill, out var overviewArt);
             var ovRect = (RectTransform)overviewBtn.transform;
             ovRect.anchorMin = ovRect.anchorMax = ovRect.pivot = new Vector2(1f, 0.5f);
-            ovRect.anchoredPosition = new Vector2(-20f, 0f);
-            ovRect.sizeDelta = new Vector2(92f, 40f);
+            ovRect.anchoredPosition = new Vector2(-52f, 0f);
+            ovRect.sizeDelta = new Vector2(86f, 38f);
             overviewArt.type = jadePill != null && jadePill.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             overviewArt.color = jadePill != null ? Color.white : CoreLoopUiArt.Jade;
             overviewBtn.onClick.AddListener(OpenCoreHubModal);
@@ -808,11 +823,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     if (_expLabel != null)
                     {
                         _expLabel.text = $"Lv.{expSnap.Level} · {expSnap.CompactExpText}";
-                        float lblW = hasPoints ? 94f : 192f;
-                        _expLabel.rectTransform.sizeDelta = new Vector2(lblW, 24f);
+                        float lblW = hasPoints ? 158f : 254f;
+                        _expLabel.rectTransform.sizeDelta = new Vector2(lblW, 22f);
                     }
-                    const float vitalsBarW = 206f;
-                    const float expBarW = 342f;
+                    const float vitalsBarW = 196f;
+                    const float expBarW = 332f;
                     if (_hpFillRect != null && _hpLabel != null)
                     {
                         var derived = panelInfo?.Derived;
@@ -1183,16 +1198,15 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_windowLayer != null)
             {
                 _windowLayer.gameObject.SetActive(
-                    (_formalPvp?.IsVisible ?? false) || (_rotations?.IsVisible ?? false) ||
-                    (_wuxingTower?.IsVisible ?? false) ||
-                    (_customDuel?.IsVisible ?? false) ||
-                    (_spendPreview != null && _spendPreview.gameObject.activeSelf));
+                    _spendPreview != null && _spendPreview.gameObject.activeSelf);
             }
             if (_masterWindowLayer != null)
             {
                 _masterWindowLayer.gameObject.SetActive(
                     (_mainCity?.IsVisible ?? false) || (_bossTrials?.IsVisible ?? false) ||
-                    (_seasonSeal?.IsVisible ?? false));
+                    (_formalPvp?.IsVisible ?? false) || (_rotations?.IsVisible ?? false) ||
+                    (_seasonSeal?.IsVisible ?? false) || (_wuxingTower?.IsVisible ?? false) ||
+                    (_customDuel?.IsVisible ?? false));
             }
         }
 
@@ -1229,7 +1243,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_chatBarRoot != null) _chatBarRoot.gameObject.SetActive(_chatExpanded);
             if (_chatExpandInlineButton != null) _chatExpandInlineButton.gameObject.SetActive(!_chatExpanded);
             if (_progressPillLabel != null)
-                _progressPillLabel.rectTransform.offsetMax = new Vector2(_chatExpanded ? -118f : -190f, -8f);
+                _progressPillLabel.rectTransform.offsetMax = new Vector2(_chatExpanded ? -144f : -214f, -8f);
             float height = _chatExpanded ? 102f : 58f;
             if (_progressPillRoot != null)
             {

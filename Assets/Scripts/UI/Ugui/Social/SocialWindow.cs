@@ -65,16 +65,17 @@ namespace MmorpgClient.UI.Ugui.Social
         private static string PageName(SocialPage p)=>p==SocialPage.Groups?UiText.Get(UiTextIds.UI_SOCIAL_0028):p==SocialPage.World?UiText.Get(UiTextIds.GAME_SOCIAL_0051):UiText.Get(UiTextIds.UI_SOCIAL_0029);
         public void Show(SocialPage page=SocialPage.Groups,bool refreshHistory=true)
         {
-            bool opening=!IsVisible;if(opening)_returnFocus=EventSystem.current?.currentSelectedGameObject;
+            var es=EventSystem.current;
+            bool opening=!IsVisible;if(opening)_returnFocus=es!=null?es.currentSelectedGameObject:null;
             CloseModal(false);_forceBottom=true;_root.gameObject.SetActive(true);State.SelectPage(page);
-            if(opening)EventSystem.current?.SetSelectedGameObject(ActivePageTab(page).gameObject);
+            if(opening&&es!=null)es.SetSelectedGameObject(ActivePageTab(page).gameObject);
             if(refreshHistory&&!State.IsPreview&&page==SocialPage.World&&State.Supports(State.Channel))RefreshRequested?.Invoke(State.Channel);
         }
         /// <summary>聚焦已打开的聊天草稿，光标放到文末，不触发发送。</summary>
         public bool FocusComposer()
         {
             if(!IsVisible||State.Page!=SocialPage.World||_composer==null||!_composer.interactable)return false;
-            EventSystem.current?.SetSelectedGameObject(_composer.gameObject);
+            var es=EventSystem.current;if(es!=null)es.SetSelectedGameObject(_composer.gameObject);
             _composer.ActivateInputField();
             _composer.MoveTextEnd(false);
             return true;
@@ -83,30 +84,70 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             if(_root==null)return;
             bool wasVisible=IsVisible;CloseModal(false);_root.gameObject.SetActive(false);
-            if(wasVisible){EventSystem.current?.SetSelectedGameObject(_returnFocus!=null&&_returnFocus.activeInHierarchy?_returnFocus:null);Closed?.Invoke();}_returnFocus=null;
+            if(wasVisible){var es=EventSystem.current;if(es!=null)es.SetSelectedGameObject(_returnFocus!=null&&_returnFocus.activeInHierarchy?_returnFocus:null);Closed?.Invoke();}_returnFocus=null;
         }
         public void Back(){if(HasModal)CloseModal();else Hide();}
-        public void ResetSession(){Hide();Clear(_body);if(_fidelityContent!=null)Clear(_fidelityContent);_composer=null;_chatScroll=null;_countdowns.Clear();_groupSearch="";}
+        public void ResetSession(){Hide();DisposeFidelityVirtualLists();_messageHeightCache.Clear();Clear(_body);if(_fidelityContent!=null)Clear(_fidelityContent);_composer=null;_chatScroll=null;_countdowns.Clear();_groupSearch="";_hasRenderedFidelityPage=false;}
         public void Tick(float now=0)
         {
             if(!IsVisible)return;long second=State.NowMs/1000;if(second==_lastSecond)return;_lastSecond=second;
-            foreach(var pair in _countdowns)if(pair.Key!=null)pair.Key.text=FRumorStateLabel(pair.Value,pair.Key.name.StartsWith("SocialRumorArtCountdown_",StringComparison.Ordinal));
+            for(int i=_countdowns.Count-1;i>=0;i--)
+            {
+                var pair=_countdowns[i];
+                if(pair.Key==null){_countdowns.RemoveAt(i);continue;}
+                pair.Key.text=FRumorStateLabel(pair.Value,pair.Key.name.StartsWith("SocialRumorArtCountdown_",StringComparison.Ordinal));
+            }
             if(_channelClock!=null)_channelClock.text=UiText.Get(UiTextIds.UI_SOCIAL_0030)+TimeLabel(State.NowMs);
         }
         private void Changed(){if(!IsVisible)return;if(_modal!=null){_deferred=true;_status.text=State.Status;if(_fidelityStatus!=null)_fidelityStatus.text=State.Status;return;}Render();}
         private void Render()
         {
-            if(_rendering)return;_rendering=true;
-            var oldSelected=EventSystem.current?.currentSelectedGameObject;string focusName=oldSelected?.name;var oldInput=oldSelected?.GetComponent<TMP_InputField>();int caret=oldInput!=null?oldInput.stringPosition:0;
-            bool reading=_chatScroll!=null&&_chatScroll.verticalNormalizedPosition>.025f;float scrollValue=reading?_chatScroll.content.anchoredPosition.y:0;
-            Clear(_body);_composer=null;_chatScroll=null;_countdowns.Clear();_latestLabel=null;_channelClock=null;
-            _title.text=State.Page==SocialPage.Groups?UiText.Get(UiTextIds.UI_SOCIAL_0031):State.Page==SocialPage.World?UiText.Get(UiTextIds.UI_SOCIAL_0032):UiText.Get(UiTextIds.UI_SOCIAL_0033);
-            foreach(var pair in _tabs){var img=pair.Value.GetComponent<Image>();img.sprite=Load(State.Page==pair.Key?"button_primary":"button_secondary");var label=pair.Value.GetComponentInChildren<TMP_Text>();if(label!=null)label.color=State.Page==pair.Key?Cream:Ink;}
-            RenderFidelityPage();
-            _status.text=State.Status;Canvas.ForceUpdateCanvases();
-            if(_chatScroll!=null){if(_forceBottom||!reading)_chatScroll.verticalNormalizedPosition=0;else{float max=Mathf.Max(0,_chatScroll.content.rect.height-_chatScroll.viewport.rect.height);var point=_chatScroll.content.anchoredPosition;point.y=Mathf.Clamp(scrollValue,0,max);_chatScroll.content.anchoredPosition=point;}UpdateLatest();}
-            if(!string.IsNullOrEmpty(focusName)){var selected=_fidelityContent.GetComponentsInChildren<Selectable>().FirstOrDefault(s=>s.name==focusName&&s.IsInteractable());if(selected!=null){EventSystem.current?.SetSelectedGameObject(selected.gameObject);var nextInput=selected.GetComponent<TMP_InputField>();if(nextInput!=null&&oldInput!=null){nextInput.ActivateInputField();nextInput.stringPosition=Mathf.Min(caret,nextInput.text.Length);}}}
-            _forceBottom=false;_rendering=false;Tick();
+            if(_rendering||_root==null)return;_rendering=true;
+            try
+            {
+                // EventSystem.currentSelectedGameObject can hold a destroyed GameObject until EventSystem.Update;
+                // use Unity == null checks instead of C# ?. to avoid MissingReferenceException.
+                bool reading=_chatScroll!=null&&_chatScroll.verticalNormalizedPosition>.025f;float scrollValue=reading?_chatScroll.content.anchoredPosition.y:0;
+                if(CanPatchWorldChatInPlace())
+                {
+                    PatchFidelityWorldInPlace();
+                    _status.text=State.Status;
+                    if(_chatScroll!=null)
+                    {
+                        if(_forceBottom||!reading)_chatScroll.verticalNormalizedPosition=0;
+                        else
+                        {
+                            float max=Mathf.Max(0,_chatScroll.content.sizeDelta.y-_chatScroll.viewport.rect.height);
+                            var point=_chatScroll.content.anchoredPosition;point.y=Mathf.Clamp(scrollValue,0,max);_chatScroll.content.anchoredPosition=point;
+                        }
+                        _chatVirtualList?.SyncNow();
+                        UpdateLatest();
+                    }
+                    _forceBottom=false;
+                    return;
+                }
+
+                var es=EventSystem.current;
+                var oldSelected=es!=null?es.currentSelectedGameObject:null;
+                string focusName=oldSelected!=null?oldSelected.name:null;
+                var oldInput=oldSelected!=null?oldSelected.GetComponent<TMP_InputField>():null;
+                bool hadInput=oldInput!=null;
+                int caret=hadInput?oldInput.stringPosition:0;
+                DisposeFidelityVirtualLists();
+                Clear(_body);_composer=null;_chatScroll=null;_countdowns.Clear();_latestLabel=null;_channelClock=null;
+                _title.text=State.Page==SocialPage.Groups?UiText.Get(UiTextIds.UI_SOCIAL_0031):State.Page==SocialPage.World?UiText.Get(UiTextIds.UI_SOCIAL_0032):UiText.Get(UiTextIds.UI_SOCIAL_0033);
+                foreach(var pair in _tabs){var img=pair.Value.GetComponent<Image>();img.sprite=Load(State.Page==pair.Key?"button_primary":"button_secondary");var label=pair.Value.GetComponentInChildren<TMP_Text>();if(label!=null)label.color=State.Page==pair.Key?Cream:Ink;}
+                RenderFidelityPage();
+                _status.text=State.Status;Canvas.ForceUpdateCanvases();
+                if(_chatScroll!=null){if(_forceBottom||!reading)_chatScroll.verticalNormalizedPosition=0;else{float max=Mathf.Max(0,_chatScroll.content.rect.height-_chatScroll.viewport.rect.height);var point=_chatScroll.content.anchoredPosition;point.y=Mathf.Clamp(scrollValue,0,max);_chatScroll.content.anchoredPosition=point;}_chatVirtualList?.SyncNow();UpdateLatest();}
+                if(!string.IsNullOrEmpty(focusName)&&_fidelityContent!=null){var selected=_fidelityContent.GetComponentsInChildren<Selectable>().FirstOrDefault(s=>s!=null&&s.name==focusName&&s.IsInteractable());if(selected!=null){var curEs=EventSystem.current;if(curEs!=null)curEs.SetSelectedGameObject(selected.gameObject);var nextInput=selected.GetComponent<TMP_InputField>();if(nextInput!=null&&hadInput){nextInput.ActivateInputField();nextInput.stringPosition=Mathf.Min(caret,nextInput.text.Length);}}}
+                _forceBottom=false;
+            }
+            finally
+            {
+                _rendering=false;
+            }
+            Tick();
         }
         private void Empty(UnityEngine.Transform parent,string title,string message,float w,float h,string icon="round_badge_taiji")
         {
@@ -252,12 +293,13 @@ namespace MmorpgClient.UI.Ugui.Social
         private static string TimeLabel(long value){try{return DateTimeOffset.FromUnixTimeMilliseconds(value).ToLocalTime().ToString("HH:mm:ss");}catch{return UiText.Get(UiTextIds.GAME_SOCIAL_0044);}}
         private RectTransform Modal(string title,float w=930,float h=610)
         {
-            CloseModal(false);_modalReturnFocus=EventSystem.current?.currentSelectedGameObject;
+            var es=EventSystem.current;
+            CloseModal(false);_modalReturnFocus=es!=null?es.currentSelectedGameObject:null;
             _frameControls.interactable=false;_frameControls.blocksRaycasts=false;
             if(_fidelityControls!=null){_fidelityControls.interactable=false;_fidelityControls.blocksRaycasts=false;}
             _modal=QdaoUguiFactory.CreateStretch("SocialModal",_root,Vector4.zero);var shade=_modal.gameObject.AddComponent<Image>();shade.color=new Color(.02f,.10f,.07f,.73f);shade.raycastTarget=true;
             var panel=QdaoUguiFactory.CreateCenteredRect("SocialModalPanel",_modal,w,h);Art(panel,"window_frame",0,0,w,h);Text(panel,title,76,29,w-200,83,43,Jade,heading:true);
-            var close=Button(panel,"SocialModalClose","",w-99,23,65,65,()=>CloseModal(),key:"close_button");EventSystem.current?.SetSelectedGameObject(close.gameObject);
+            var close=Button(panel,"SocialModalClose","",w-99,23,65,65,()=>CloseModal(),key:"close_button");if(es!=null)es.SetSelectedGameObject(close.gameObject);
             return panel;
         }
         private void CloseModal(bool restore=true)
@@ -268,8 +310,8 @@ namespace MmorpgClient.UI.Ugui.Social
             string focusName=_modalReturnFocus!=null?_modalReturnFocus.name:null;
             if(_deferred){_deferred=false;if(IsVisible)Render();}
             if(restore){GameObject focus=_modalReturnFocus!=null&&_modalReturnFocus.activeInHierarchy?_modalReturnFocus:null;
-                if(focus==null&&!string.IsNullOrEmpty(focusName))focus=_root.GetComponentsInChildren<Selectable>().FirstOrDefault(s=>s.name==focusName&&s.IsInteractable())?.gameObject;
-                EventSystem.current?.SetSelectedGameObject(focus??ActivePageTab(State.Page).gameObject);}
+                if(focus==null&&!string.IsNullOrEmpty(focusName)&&_root!=null){var match=_root.GetComponentsInChildren<Selectable>().FirstOrDefault(s=>s!=null&&s.name==focusName&&s.IsInteractable());focus=match!=null?match.gameObject:null;}
+                var es=EventSystem.current;if(es!=null)es.SetSelectedGameObject(focus!=null?focus:ActivePageTab(State.Page).gameObject);}
             _modalReturnFocus=null;
         }
         private void ShowProfile(ulong id)
@@ -321,7 +363,7 @@ namespace MmorpgClient.UI.Ugui.Social
             var name=Input(panel,"SocialCreateName",UiText.Get(UiTextIds.UI_SOCIAL_0109), "",84,185,771,65,false,48);
             var error=Text(panel,UiText.Get(UiTextIds.UI_SOCIAL_0110),84,267,771,80,24,Muted,wrap:true,name:"SocialModalFeedback");
             Button(panel,"SocialCreateConfirm",UiText.Get(UiTextIds.UI_SOCIAL_0062),573,390,282,61,()=>{if(State.CreateGroup(name.text)){CloseModal();}else error.text=State.Status;},true,size:27);
-            Button(panel,"SocialModalCancel",UiText.Get(UiTextIds.COMMON_CANCEL),305,390,231,61,()=>CloseModal(),size:27);EventSystem.current?.SetSelectedGameObject(name.gameObject);name.ActivateInputField();
+            Button(panel,"SocialModalCancel",UiText.Get(UiTextIds.COMMON_CANCEL),305,390,231,61,()=>CloseModal(),size:27);var es=EventSystem.current;if(es!=null)es.SetSelectedGameObject(name.gameObject);name.ActivateInputField();
         }
         private void ShowEdit()
         {
@@ -438,6 +480,6 @@ namespace MmorpgClient.UI.Ugui.Social
             MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiRoot.EnsureSpawned();
             MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiRoot.Instance?.WatchSolutionById(puzzleId);
         }
-        public void Dispose(){State.Changed-=Changed;Hide();_countdowns.Clear();}
+        public void Dispose(){State.Changed-=Changed;DisposeFidelityVirtualLists();_messageHeightCache.Clear();Hide();_countdowns.Clear();}
     }
 }

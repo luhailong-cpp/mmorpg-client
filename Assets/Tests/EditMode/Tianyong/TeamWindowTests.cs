@@ -1022,8 +1022,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             _window.Show();
             var skin = _root.GetComponentsInChildren<Image>(true).Single(image => image.name == "TeamSkin");
-            Assert.That(skin.sprite, Is.SameAs(Resources.Load<Sprite>("UI/Ugui/TeamV2/Fidelity20261016/team_skin")));
-            Assert.That(skin.type, Is.EqualTo(Image.Type.Simple));
+            Assert.That(skin.sprite, Is.SameAs(Resources.Load<Sprite>("UI/Ugui/TeamStyleCommon/win_frame_9slice")));
+            Assert.That(skin.type, Is.EqualTo(Image.Type.Sliced));
             Assert.That(skin.raycastTarget, Is.False);
             var fallback = _root.GetComponentsInChildren<Image>(true).Single(image => image.name == "Exact_summary-fallback");
             Assert.That(fallback.gameObject.activeSelf, Is.False);
@@ -1167,7 +1167,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Image paper = FindContainer(rowName).GetComponentsInChildren<Image>()
                 .SingleOrDefault(image => image.name == "Exact_" + key);
             Assert.That(paper, Is.Not.Null, "未找到原稿行底图：" + rowName);
-            Assert.That(paper.sprite, Is.SameAs(Resources.Load<Sprite>("UI/Ugui/TeamExact20261017/" + key)));
+            Assert.That(paper.sprite, Is.SameAs(Resources.Load<Sprite>("UI/Ugui/TeamStyleCommon/win_card_9slice")));
             return paper;
         }
     }

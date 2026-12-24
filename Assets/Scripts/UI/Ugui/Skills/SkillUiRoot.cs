@@ -217,6 +217,11 @@ namespace MmorpgClient.UI.Ugui.Skills
             if (safe.width <= 0 || safe.height <= 0) safe = pixels;
 
             float unit = _canvas.scaleFactor;
+            var vp = Viewport.ViewportProfileService.Current;
+            if (vp.HasMinigameCapsule && vp.IsPortrait)
+            {
+                safe.yMax = Mathf.Min(safe.yMax, pixels.yMax - 56f * unit);
+            }
             _skillWindowRoot.anchoredPosition = (safe.center - pixels.center) / unit;
             // Including the title plaque and the close tassel, the painted window
             // fits within 1660 x 1010, centered inside the existing design canvas.

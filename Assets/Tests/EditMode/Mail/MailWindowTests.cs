@@ -136,7 +136,7 @@ namespace MmorpgClient.Tests.EditMode.Mail
             _window.Show();
             var frameImage=_window.Frame.GetComponentsInChildren<Image>(true)
                 .Single(image=>image.name=="mail_empty_frame");
-            Assert.That(frameImage.sprite,Is.SameAs(Resources.Load<Sprite>("UI/Ugui/MailV1Fidelity/mail_empty_frame")));
+            Assert.That(frameImage.sprite,Is.SameAs(Resources.Load<Sprite>("UI/Ugui/TeamStyleCommon/win_frame_9slice")));
             Assert.That(Text("MailTitle").text,Is.EqualTo("仙  笺"));
             Assert.That(Text("MailSubtitle").text,Is.EqualTo("邮件"));
         }

@@ -114,7 +114,7 @@ namespace MmorpgClient.Tests.EditMode.Ugui
             Click("SelectServer");
             Assert.That(Required<RectTransform>("ServerPage").gameObject.activeSelf, Is.True);
             Assert.That(AssetDatabase.GetAssetPath(Required<Image>("ScreenArtwork").sprite),
-                Is.EqualTo("Assets/Resources/UI/Ugui/CoreFidelity20261016/server_shell.png"));
+                Is.EqualTo("Assets/Resources/UI/Ugui/RefreshV8/sanctuary_background.png"));
             Assert.That(Required<RectTransform>("LoginPage").gameObject.activeSelf, Is.False);
             Click("BackButton");
             Assert.That(AssetDatabase.GetAssetPath(Required<Image>("ScreenArtwork").sprite),
@@ -138,7 +138,7 @@ namespace MmorpgClient.Tests.EditMode.Ugui
             Assert.That(Required<Image>("ServerEmblem_0").sprite.name,Is.EqualTo("exact_server_emblem_0"));
             Assert.That(Required<Image>("ServerEmblem_1").sprite.name,Is.EqualTo("exact_server_emblem_1"));
             Assert.That(Required<TMP_Text>("ServerName_0").text,Is.Not.Empty);
-            Assert.That(Required<TMP_Text>("EnterButtonText").gameObject.activeSelf,Is.False,"普通状态显示原稿固定文字");
+            Assert.That(Required<TMP_Text>("EnterButtonText").gameObject.activeSelf,Is.True,"TeamStyle 通用金扣按钮始终显示原生书法文案");
             Set("_busy",true);Invoke("RefreshVisualState");
             Assert.That(Required<TMP_Text>("EnterButtonText").gameObject.activeSelf,Is.True);Assert.That(Required<TMP_Text>("EnterButtonText").text,Is.EqualTo("进入中…"));
             Assert.That(Required<Button>("EnterButton").interactable,Is.False);

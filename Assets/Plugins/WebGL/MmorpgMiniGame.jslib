@@ -7,7 +7,7 @@ mergeInto(LibraryManager.library, {
 
   // 开一条 WebSocket,返回连接号。事件一律在本函数返回之后才回调 C#(C# 侧拿到连接号才登记)。
   //   onOpen(id);onBinary(id, ptr, len):一条二进制消息,指针只在回调期间有效;onClosed(id, reason):连不上、对端关闭、出错,至多一次。
-  MmorpgWebSocketOpen__deps: ['$MmorpgWebSockets'],
+  MmorpgWebSocketOpen__deps: ['$MmorpgWebSockets', '$UTF8ToString', '$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   MmorpgWebSocketOpen: function (urlPtr, onOpen, onBinary, onClosed) {
     var url = UTF8ToString(urlPtr);
     var id = MmorpgWebSockets.next++;
@@ -100,6 +100,7 @@ mergeInto(LibraryManager.library, {
   },
 
   // 向宿主要一次性的登录 code(wx.login / tt.login),回调带 code;失败回空串。只在 MmorpgMiniGameHost() 非 0 时调用。
+  MmorpgMiniGameLogin__deps: ['$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   MmorpgMiniGameLogin: function (callback) {
     function reply(text) {
       var size = lengthBytesUTF8(text) + 1;

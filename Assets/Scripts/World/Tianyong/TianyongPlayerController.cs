@@ -212,7 +212,31 @@ namespace MmorpgClient.World.Tianyong
             }
 
             _motor = GetComponent<CharacterController>();
-            if (_motor == null) _motor = gameObject.AddComponent<CharacterController>();
+            if (_motor == null)
+            {
+                // Unity validates CharacterController's default stepOffset against lossyScale inside AddComponent;
+                // small map visual scales (e.g. map40140 = 0.211) violate it before ConfigureMotor runs.
+                var lossy = transform.lossyScale;
+                bool needsNeutralScale = Mathf.Abs(lossy.x) < 0.99f || Mathf.Abs(lossy.y) < 0.99f || Mathf.Abs(lossy.z) < 0.99f;
+                var savedScale = transform.localScale;
+                if (needsNeutralScale)
+                {
+                    var parentScale = transform.parent != null ? transform.parent.lossyScale : Vector3.one;
+                    transform.localScale = new Vector3(
+                        Mathf.Abs(parentScale.x) > 1e-4f ? 1f / Mathf.Abs(parentScale.x) : 1f,
+                        Mathf.Abs(parentScale.y) > 1e-4f ? 1f / Mathf.Abs(parentScale.y) : 1f,
+                        Mathf.Abs(parentScale.z) > 1e-4f ? 1f / Mathf.Abs(parentScale.z) : 1f);
+                }
+                try
+                {
+                    _motor = gameObject.AddComponent<CharacterController>();
+                    _motor.stepOffset = 0f;
+                }
+                finally
+                {
+                    if (needsNeutralScale) transform.localScale = savedScale;
+                }
+            }
 
             ConfigureMotor(navigation);
 
@@ -276,10 +300,14 @@ namespace MmorpgClient.World.Tianyong
             var height = navigation != null && navigation.IsAuthoredFlat ? 1.8f : _mapConfig != null ? _mapConfig.PlayerHeight : DefaultHeight;
             var radius = navigation != null && navigation.IsAuthoredFlat ? 0.4f : _mapConfig != null ? _mapConfig.PlayerRadius : DefaultRadius;
             var stepOffset = navigation != null && navigation.IsAuthoredFlat ? 0.3f : _mapConfig != null ? _mapConfig.PlayerStepOffset : DefaultStepOffset;
+            float scaleY = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
+            float scaleXZ = Mathf.Max(0.05f, Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z)));
+            _motor.stepOffset = 0f;
             _motor.height = Mathf.Max(0.5f, height);
             _motor.radius = Mathf.Clamp(radius, 0.1f, _motor.height * 0.49f);
             _motor.center = Vector3.up * (_motor.height * 0.5f);
-            _motor.stepOffset = Mathf.Clamp(stepOffset, 0f, _motor.height * 0.49f);
+            float scaledCapsuleHeight = Mathf.Max(_motor.height * scaleY, _motor.radius * 2f * scaleXZ);
+            _motor.stepOffset = Mathf.Clamp(stepOffset * visualScale, 0f, scaledCapsuleHeight * 0.49f);
             _motor.slopeLimit = 45f;
             _motor.skinWidth = Mathf.Clamp(_motor.radius * 0.15f, 0.02f, 0.1f);
             _motor.minMoveDistance = 0f;

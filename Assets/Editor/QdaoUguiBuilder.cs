@@ -257,6 +257,7 @@ namespace MmorpgClient.UI.EditorTools
             {
                 if (atlas != null && !AssetDatabase.Contains(atlas))
                 {
+                    atlas.hideFlags = HideFlags.None;
                     atlas.name = "SimKai SDF Atlas";
                     AssetDatabase.AddObjectToAsset(atlas, fontAsset);
                 }

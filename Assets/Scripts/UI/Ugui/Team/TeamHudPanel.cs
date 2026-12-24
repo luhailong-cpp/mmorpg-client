@@ -40,9 +40,10 @@ namespace MmorpgClient.UI.Ugui.Team
         {
             if (mount == null) throw new ArgumentNullException(nameof(mount));
             _root = QdaoUguiFactory.CreateRect("TeamHudPanel", mount, 0, 0, 416, 582);
-            // 旧TeamV2/title_plate边缘带示例人数，使用已核查无文字的玉绿页签底板。
+            // 优先使用 team-ui-v2 同风格青翠玉底页签，缺省回退旧底板。
             var title = QdaoUguiFactory.CreateImage("TeamHudTitlePlate", _root, 0, 0, 416, 44,
-                QdaoUguiTheme.RequireSprite("UI/Ugui/WorldHud20261022/chrome/tab-selected"));
+                Resources.Load<Sprite>("UI/Ugui/WorldHudV3/tab_selected")
+                ?? QdaoUguiTheme.RequireSprite("UI/Ugui/WorldHud20261022/chrome/tab-selected"));
             title.type = Image.Type.Sliced;
             Label(UiText.Get(UiTextIds.UI_TEAM_0015), "TeamHudTitle", _root, 18, 2, 380, 40, 27,
                 TeamUiArt.Cream, TextAlignmentOptions.Center);

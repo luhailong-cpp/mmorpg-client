@@ -14,6 +14,7 @@ mergeInto(LibraryManager.library, {
     currentUnitId: ''
   },
 
+  $MinigameAdReply__deps: ['$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   $MinigameAdReply: function (callback, requestId, text) {
     if (!callback) return;
     var size = lengthBytesUTF8(text) + 1;
@@ -91,7 +92,7 @@ mergeInto(LibraryManager.library, {
     return entry;
   },
 
-  MinigameAdPreload__deps: ['$MinigameAdState', '$MinigameAdGetOrCreate', '$MinigameAdNotifyReady'],
+  MinigameAdPreload__deps: ['$MinigameAdState', '$MinigameAdGetOrCreate', '$MinigameAdNotifyReady', '$UTF8ToString'],
   MinigameAdPreload: function (unitIdPtr) {
     try {
       var unitId = UTF8ToString(unitIdPtr);
@@ -117,7 +118,7 @@ mergeInto(LibraryManager.library, {
     }
   },
 
-  MinigameAdIsReady__deps: ['$MinigameAdState'],
+  MinigameAdIsReady__deps: ['$MinigameAdState', '$UTF8ToString'],
   MinigameAdIsReady: function (unitIdPtr) {
     try {
       var unitId = UTF8ToString(unitIdPtr);
@@ -128,7 +129,7 @@ mergeInto(LibraryManager.library, {
     }
   },
 
-  MinigameAdShow__deps: ['$MinigameAdState', '$MinigameAdGetOrCreate', '$MinigameAdReply', '$MinigameAdNotifyReady'],
+  MinigameAdShow__deps: ['$MinigameAdState', '$MinigameAdGetOrCreate', '$MinigameAdReply', '$MinigameAdNotifyReady', '$UTF8ToString'],
   MinigameAdShow: function (requestId, unitIdPtr, callback) {
     try {
       var unitId = UTF8ToString(unitIdPtr);

@@ -1,0 +1,211 @@
+{
+  "schema": "qdao-battle-skill-detail-same-source-v1",
+  "masterWidth": 1536,
+  "masterHeight": 896,
+  "clientWidth": 768,
+  "clientHeight": 448,
+  "scaleRatio": 0.5,
+  "masterFile": "master_battle_skill_detail.png",
+  "masterSha256": "8e329d57b2a70d2b2c9c019e4c11ddc3fe086116d09d54a037e6b9af181adbbc",
+  "staticLockDiffMax": 0,
+  "rects": {
+    "titleLabel": [
+      280,
+      37,
+      208,
+      38
+    ],
+    "closeHit": [
+      683,
+      41,
+      57,
+      56
+    ],
+    "iconSlot": [
+      100,
+      82,
+      120,
+      118
+    ],
+    "skillIcon": [
+      111,
+      93,
+      98,
+      96
+    ],
+    "nameLabel": [
+      235,
+      93,
+      163,
+      36
+    ],
+    "categoryPill": [
+      407,
+      96,
+      136,
+      34
+    ],
+    "statusPill": [
+      555,
+      95,
+      113,
+      36
+    ],
+    "statChip0": [
+      232,
+      139,
+      147,
+      57
+    ],
+    "statChip1": [
+      381,
+      139,
+      136,
+      57
+    ],
+    "statChip2": [
+      521,
+      139,
+      155,
+      57
+    ],
+    "descHeading": [
+      113,
+      217,
+      130,
+      22
+    ],
+    "descViewport": [
+      98,
+      249,
+      559,
+      90
+    ],
+    "scrollTrack": [
+      664,
+      245,
+      18,
+      97
+    ],
+    "actionHint": [
+      98,
+      367,
+      264,
+      36
+    ],
+    "btnSecondary": [
+      370,
+      364,
+      143,
+      42
+    ],
+    "btnPrimary": [
+      513,
+      356,
+      182,
+      51
+    ]
+  },
+  "assets": {
+    "icon_slot": {
+      "file": "slices/icon_slot.png",
+      "hdFile": "slices_hd/icon_slot.png",
+      "width": 120,
+      "height": 118,
+      "hdWidth": 240,
+      "hdHeight": 236,
+      "sha256": "e3be104ec6e012688cc59b14a49147bf262c1989eb0c06cfa918195574546c06",
+      "hdSha256": "1147c8ceb4666f211da3a36a5a0fee56242bab62e1326b47f0dfb9ef91a8170e"
+    },
+    "pill_category": {
+      "file": "slices/pill_category.png",
+      "hdFile": "slices_hd/pill_category.png",
+      "width": 136,
+      "height": 34,
+      "hdWidth": 272,
+      "hdHeight": 68,
+      "sha256": "9bc0b4953a0d94adb4497c1a2bfaeceda82285d5325f0eb332b6aa05677ea94b",
+      "hdSha256": "5fab2e96abf7057984d46b5f945c5092f616720b1d121ce76e33828a5ae5fb60"
+    },
+    "pill_status_blocked": {
+      "file": "slices/pill_status_blocked.png",
+      "hdFile": "slices_hd/pill_status_blocked.png",
+      "width": 136,
+      "height": 34,
+      "hdWidth": 272,
+      "hdHeight": 68,
+      "sha256": "89a1ab27917fa4098aae16a360f53652eb98e14e016e025d3926b87c5fe4db84",
+      "hdSha256": "3a9975cd689592434b0ffdfff7ed8cb4f6c2af8ad91024263864682bb0186673"
+    },
+    "pill_status_ready": {
+      "file": "slices/pill_status_ready.png",
+      "hdFile": "slices_hd/pill_status_ready.png",
+      "width": 113,
+      "height": 36,
+      "hdWidth": 226,
+      "hdHeight": 72,
+      "sha256": "e025e5eb36d07f0e898b4ca61d4f878f34e4e40355a0244dcc42acce65980d80",
+      "hdSha256": "132eeb3f6d21a206219072c633f5438e55bfb7d02a9363fa71e27106a9ada78e"
+    },
+    "stat_chip": {
+      "file": "slices/stat_chip.png",
+      "hdFile": "slices_hd/stat_chip.png",
+      "width": 147,
+      "height": 57,
+      "hdWidth": 294,
+      "hdHeight": 114,
+      "sha256": "6d259b171ac8c5efb0a5672451e23aa64838ae4976a63f66e030cdcd562d1a21",
+      "hdSha256": "23f2ddf9f836598435807de9a8bbb852af59c9822547cfbf86adacd0257ccafb"
+    },
+    "scroll_track": {
+      "file": "slices/scroll_track.png",
+      "hdFile": "slices_hd/scroll_track.png",
+      "width": 18,
+      "height": 97,
+      "hdWidth": 36,
+      "hdHeight": 194,
+      "sha256": "6584088d1532add4bc4b4ed804f3c09cff5895543bcb227599a0d2b3f96cc77d",
+      "hdSha256": "f324b0c66e56e74f36eb936b89293f3b39a29b064663cf7f2a93c473b6cf0ea4"
+    },
+    "scroll_thumb": {
+      "file": "slices/scroll_thumb.png",
+      "hdFile": "slices_hd/scroll_thumb.png",
+      "width": 11,
+      "height": 40,
+      "hdWidth": 22,
+      "hdHeight": 80,
+      "sha256": "588cd04f1ace210b95817b8405322cd0a15cdabc67fb0d82a49c2b53ceb2508e",
+      "hdSha256": "440f9d6a794728440e8f641a00e1222fb36f1087fdfbe67cacfbf2598ca41d63"
+    },
+    "btn_secondary": {
+      "file": "slices/btn_secondary.png",
+      "hdFile": "slices_hd/btn_secondary.png",
+      "width": 143,
+      "height": 42,
+      "hdWidth": 286,
+      "hdHeight": 84,
+      "sha256": "9e3590586d9f878981d031c7fc5baa898b9e2ce82bd3daae443bd868b4448897",
+      "hdSha256": "4f30c54bc5c5b8765f5e35e366c5ce4deae65ddf186928026d5a09afaec87a10"
+    },
+    "btn_primary": {
+      "file": "slices/btn_primary.png",
+      "hdFile": "slices_hd/btn_primary.png",
+      "width": 182,
+      "height": 51,
+      "hdWidth": 364,
+      "hdHeight": 102,
+      "sha256": "2ebb7466d3472de910aa42b124503add0aeb60166393e56cafef831f127f613a",
+      "hdSha256": "318e0fb2b6220845797a141c4337e4dd29c2a46ef4c546ff1e3bf2b55c0f5dbc"
+    },
+    "shell_empty": {
+      "file": "slices/shell_empty.png",
+      "hdFile": "slices_hd/shell_empty.png",
+      "width": 768,
+      "height": 448,
+      "hdWidth": 1536,
+      "hdHeight": 896,
+      "sha256": "b3529c51d8a77ec37f0a3834e78c8c25abbe10e37907b33d4ff134a636fc9c97",
+      "hdSha256": "8bb38081dad3c2180b0baf533ba0456852e85e9ea719d232a22038d7b18b05db"
+    }
+  }
+}

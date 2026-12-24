@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Teampb;
-#if (MMORPG_ENABLE_LIVEKIT_SDK && !UNITY_WEBGL) || (UNITY_WEBGL && !UNITY_EDITOR && MMORPG_ENABLE_LIVEKIT_WEBGL_SDK)
+#if MMORPG_ENABLE_LIVEKIT_SDK && !UNITY_WEBGL
+using System.Collections;
+using LiveKit;
+using UnityEngine;
+#elif UNITY_WEBGL && !UNITY_EDITOR && MMORPG_ENABLE_LIVEKIT_WEBGL_SDK
 using System.Collections;
 using LiveKit;
 using UnityEngine;
@@ -11,7 +15,7 @@ namespace MmorpgClient.Game.Team.Voice
 {
     /// <summary>
     /// LiveKit 实时语音通道适配器（PC / iOS / Android 原生 App 与标准浏览器 WebGL 全端互通）：
-    /// - PC / iOS / Android：安装 UPM 包 https://github.com/livekit/client-sdk-unity.git 并定义 MMORPG_ENABLE_LIVEKIT_SDK；
+    /// - PC / iOS / Android：安装 UPM 包 io.livekit.livekit-sdk (v2.2.0) 并定义 MMORPG_ENABLE_LIVEKIT_SDK；
     /// - 标准浏览器 WebGL：安装 UPM 包 https://github.com/livekit/client-sdk-unity-web.git 并定义 MMORPG_ENABLE_LIVEKIT_WEBGL_SDK；
     /// - 未定义对应编译宏时（默认首审纯净包），<see cref="IsCompiledEnabled"/> 为 false 且零第三方 SDK 符号残留。
     /// </summary>
@@ -65,9 +69,26 @@ namespace MmorpgClient.Game.Team.Voice
 #if MMORPG_ENABLE_LIVEKIT_SDK && !UNITY_WEBGL
         private sealed class CoroutineRunner : MonoBehaviour { }
 
+        private sealed class RemoteAudioBinding
+        {
+            public readonly AudioStream Stream;
+            public readonly AudioSource Source;
+            public readonly GameObject Host;
+
+            public RemoteAudioBinding(AudioStream stream, AudioSource source, GameObject host)
+            {
+                Stream = stream;
+                Source = source;
+                Host = host;
+            }
+        }
+
         private Room _room;
         private CoroutineRunner _runner;
-        private readonly List<AudioSource> _remoteSources = new List<AudioSource>();
+        private MicrophoneSource _localMicSource;
+        private LocalAudioTrack _localAudioTrack;
+        private GameObject _localMicHost;
+        private readonly Dictionary<string, RemoteAudioBinding> _remoteAudio = new Dictionary<string, RemoteAudioBinding>();
         private int _connectGen;
 
         public void Join(TeamVoiceJoinRequest request, Action<TeamVoiceOpResult> onCompleted)
@@ -105,6 +126,7 @@ namespace MmorpgClient.Game.Team.Voice
             if (_disposed || gen != _connectGen || !ReferenceEquals(_room, room))
             {
                 room.Disconnect();
+                room.Dispose();
                 yield break;
             }
             if (connect.IsError)
@@ -115,10 +137,95 @@ namespace MmorpgClient.Game.Team.Voice
                 yield break;
             }
 
-            ApplyMicState();
             ApplySpeakerState();
             SetState(TeamVoiceConnectionState.Connected, string.Empty);
             onCompleted?.Invoke(TeamVoiceOpResult.Ok());
+            yield return PublishLocalMicrophoneRoutine(gen, room);
+        }
+
+        private IEnumerator PublishLocalMicrophoneRoutine(int gen, Room room)
+        {
+            if (!Application.HasUserAuthorization(UserAuthorization.Microphone))
+            {
+                yield return Application.RequestUserAuthorization(UserAuthorization.Microphone);
+            }
+            if (_disposed || gen != _connectGen || !ReferenceEquals(_room, room) || _runner == null)
+            {
+                yield break;
+            }
+            if (!Application.HasUserAuthorization(UserAuthorization.Microphone))
+            {
+                Debug.LogWarning("[TeamVoice] Microphone permission denied; joined LiveKit room in listen-only mode.");
+                _micMuted = true;
+                yield break;
+            }
+            string[] devices = Microphone.devices;
+            if (devices == null || devices.Length == 0)
+            {
+                Debug.LogWarning("[TeamVoice] No microphone device detected; joined LiveKit room in listen-only mode.");
+                _micMuted = true;
+                yield break;
+            }
+
+            string deviceName = devices[0];
+            var micHost = new GameObject("LiveKitLocalMic");
+            micHost.transform.SetParent(_runner.transform, false);
+            var processing = new AudioProcessingOptions
+            {
+                EchoCancellation = true,
+                NoiseSuppression = true,
+                AutoGainControl = true,
+            };
+
+            MicrophoneSource micSource = null;
+            LocalAudioTrack audioTrack = null;
+            try
+            {
+                micSource = new MicrophoneSource(deviceName, micHost, processing);
+                audioTrack = LocalAudioTrack.CreateAudioTrack("microphone", micSource, room);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[TeamVoice] Failed to initialize local microphone track: " + ex.Message);
+                micSource?.Dispose();
+                UnityEngine.Object.Destroy(micHost);
+                yield break;
+            }
+
+            var publishOptions = new LiveKit.Proto.TrackPublishOptions
+            {
+                AudioEncoding = new LiveKit.Proto.AudioEncoding { MaxBitrate = 48000 },
+                Source = LiveKit.Proto.TrackSource.SourceMicrophone,
+            };
+            var publish = room.LocalParticipant.PublishTrack(audioTrack, publishOptions);
+            yield return publish;
+
+            if (_disposed || gen != _connectGen || !ReferenceEquals(_room, room))
+            {
+                micSource.Dispose();
+                UnityEngine.Object.Destroy(micHost);
+                yield break;
+            }
+            if (publish.IsError)
+            {
+                Debug.LogWarning("[TeamVoice] Failed to publish LiveKit microphone track.");
+                micSource.Dispose();
+                UnityEngine.Object.Destroy(micHost);
+                yield break;
+            }
+
+            _localMicHost = micHost;
+            _localMicSource = micSource;
+            _localAudioTrack = audioTrack;
+            try
+            {
+                _localMicSource.Start();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[TeamVoice] Failed to start MicrophoneSource: " + ex.Message);
+            }
+            ApplyMicState();
         }
 
         public void Leave()
@@ -160,31 +267,64 @@ namespace MmorpgClient.Game.Team.Voice
 
         private void ApplyMicState()
         {
-            if (_room?.LocalParticipant == null) return;
-            _room.LocalParticipant.SetMicrophoneEnabled(!_micMuted);
+            if (_localAudioTrack == null) return;
+            try
+            {
+                ((ILocalTrack)_localAudioTrack).SetMute(_micMuted);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[TeamVoice] Failed to apply LiveKit mic mute state: " + ex.Message);
+            }
         }
 
         private void ApplySpeakerState()
         {
-            for (int i = _remoteSources.Count - 1; i >= 0; i--)
+            foreach (var binding in _remoteAudio.Values)
             {
-                if (_remoteSources[i] == null) { _remoteSources.RemoveAt(i); continue; }
-                _remoteSources[i].mute = _speakerMuted;
+                if (binding.Source != null)
+                {
+                    binding.Source.mute = _speakerMuted;
+                }
             }
         }
 
         private void HandleTrackSubscribed(IRemoteTrack track, RemoteTrackPublication publication, RemoteParticipant participant)
         {
             if (_disposed || _runner == null || !(track is RemoteAudioTrack audioTrack)) return;
-            var source = _runner.gameObject.AddComponent<AudioSource>();
+            string sid = audioTrack.Sid ?? string.Empty;
+            if (string.IsNullOrEmpty(sid)) return;
+            RemoveRemoteAudio(sid);
+
+            var host = new GameObject("RemoteAudio_" + sid);
+            host.transform.SetParent(_runner.transform, false);
+            var source = host.AddComponent<AudioSource>();
             source.mute = _speakerMuted;
-            audioTrack.AttachAudioSource(source);
-            _remoteSources.Add(source);
+            try
+            {
+                var stream = new AudioStream(audioTrack, source);
+                _remoteAudio[sid] = new RemoteAudioBinding(stream, source, host);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[TeamVoice] Failed to attach LiveKit remote AudioStream: " + ex.Message);
+                UnityEngine.Object.Destroy(host);
+            }
         }
 
         private void HandleTrackUnsubscribed(IRemoteTrack track, RemoteTrackPublication publication, RemoteParticipant participant)
         {
-            ApplySpeakerState();
+            if (track == null || string.IsNullOrEmpty(track.Sid)) return;
+            RemoveRemoteAudio(track.Sid);
+        }
+
+        private void RemoveRemoteAudio(string sid)
+        {
+            if (!_remoteAudio.TryGetValue(sid, out var binding)) return;
+            _remoteAudio.Remove(sid);
+            try { binding.Stream?.Dispose(); } catch { }
+            if (binding.Source != null) binding.Source.Stop();
+            if (binding.Host != null) UnityEngine.Object.Destroy(binding.Host);
         }
 
         private void HandleActiveSpeakersChanged(List<Participant> speakers)
@@ -211,6 +351,30 @@ namespace MmorpgClient.Game.Team.Voice
         private void LeaveInternal(bool emitDisconnected)
         {
             ++_connectGen;
+            if (_localAudioTrack != null && _room != null && _room.IsConnected && !string.IsNullOrEmpty(_localAudioTrack.Sid))
+            {
+                try { _room.LocalParticipant?.UnpublishTrack(_localAudioTrack, false); } catch { }
+            }
+            _localAudioTrack = null;
+            if (_localMicSource != null)
+            {
+                try { _localMicSource.Stop(); } catch { }
+                try { _localMicSource.Dispose(); } catch { }
+                _localMicSource = null;
+            }
+            if (_localMicHost != null)
+            {
+                UnityEngine.Object.Destroy(_localMicHost);
+                _localMicHost = null;
+            }
+            if (_remoteAudio.Count > 0)
+            {
+                var sids = new List<string>(_remoteAudio.Keys);
+                for (int i = 0; i < sids.Count; i++)
+                {
+                    RemoveRemoteAudio(sids[i]);
+                }
+            }
             if (_room != null)
             {
                 var room = _room;
@@ -220,12 +384,8 @@ namespace MmorpgClient.Game.Team.Voice
                 room.TrackSubscribed -= HandleTrackSubscribed;
                 room.TrackUnsubscribed -= HandleTrackUnsubscribed;
                 room.Disconnect();
+                room.Dispose();
             }
-            for (int i = 0; i < _remoteSources.Count; i++)
-            {
-                if (_remoteSources[i] != null) UnityEngine.Object.Destroy(_remoteSources[i]);
-            }
-            _remoteSources.Clear();
             if (_speakers.Count > 0)
             {
                 _speakers.Clear();

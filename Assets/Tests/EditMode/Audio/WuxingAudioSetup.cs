@@ -125,9 +125,10 @@ namespace MmorpgClient.Tests.EditMode.Audio
                     importer.forceToMono = targetForceToMono;
                     changed = true;
                 }
-                if (importer.loadInBackground != isBgm)
+                // 严禁开启 loadInBackground + preloadAudioData=false，否则首播 Play() 静默丢失（见 optimize-audio troubleshooting）。
+                if (importer.loadInBackground)
                 {
-                    importer.loadInBackground = isBgm;
+                    importer.loadInBackground = false;
                     changed = true;
                 }
 
@@ -138,11 +139,13 @@ namespace MmorpgClient.Tests.EditMode.Audio
 
                 if (settings.loadType != targetLoad ||
                     settings.compressionFormat != targetComp ||
+                    !settings.preloadAudioData ||
                     Mathf.Abs(settings.quality - targetQuality) > 0.01f)
                 {
                     settings.loadType = targetLoad;
                     settings.compressionFormat = targetComp;
                     settings.quality = targetQuality;
+                    settings.preloadAudioData = true;
                     settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
                     importer.defaultSampleSettings = settings;
                     changed = true;

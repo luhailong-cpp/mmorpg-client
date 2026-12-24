@@ -54,23 +54,23 @@ namespace MmorpgClient.UI.Ugui.Battle
             // ── 左侧高光时刻快捷跳转条 ──
             var strip = BattleUiWidgets.CreatePanel("ReplayHighlightStrip", hudParent,
                 HighlightStripRect.x, HighlightStripRect.y, HighlightStripRect.width, HighlightStripRect.height,
-                BattleUiStyle.PanelBg, raycastTarget: false);
+                Color.white, raycastTarget: false);
             _highlightRoot = (RectTransform)strip.transform;
-            BattleRoundCounter.ApplyNineSlice(strip, "panel_9slice");
+            BattleFidelityArt.SkinCard(strip, selected: false);
 
             var stripTitle = QdaoUguiFactory.CreateText("HighlightTitle", _highlightRoot,
                 14f, 10f, HighlightStripRect.width - 28f, 32f,
-                UiText.Get(UiTextIds.UI_BATTLE_0065), 18f, QdaoUguiTheme.Cream, TextAlignmentOptions.MidlineLeft);
-            stripTitle.fontStyle = FontStyles.Bold;
+                UiText.Get(UiTextIds.UI_BATTLE_0065), 18f, BattleFidelityArt.Ink, TextAlignmentOptions.MidlineLeft);
+            QdaoUguiTheme.ApplyTypography(stripTitle, QdaoUiTypographyRole.Heading);
 
             _highlightList = QdaoUguiFactory.CreateRect("HighlightList", _highlightRoot,
                 12f, 48f, HighlightStripRect.width - 24f, HighlightStripRect.height - 58f);
 
             // ── 居中数据复盘面板 ──
-            var statsBg = BattleUiWidgets.CreatePanel("ReplayStatsPanel", hudParent,
-                StatsPanelRect.x, StatsPanelRect.y, StatsPanelRect.width, StatsPanelRect.height,
-                BattleUiStyle.PanelBg);
-            _statsRoot = (RectTransform)statsBg.transform;
+            _statsRoot = QdaoUguiFactory.CreateCenteredRect("ReplayStatsPanel", hudParent, StatsPanelRect.width, StatsPanelRect.height);
+            var statsBg = _statsRoot.gameObject.AddComponent<Image>();
+            statsBg.raycastTarget = true;
+            QdaoMaster1to1.AttachSafeFit(_statsRoot, StatsPanelRect.width + 112f, StatsPanelRect.height + 120f);
 
             QdaoUguiFactory.CreateText("Title", _statsRoot, 24f, 16f, 420f, 44f,
                 UiText.Get(UiTextIds.UI_BATTLE_0066), 28f, QdaoUguiTheme.Cream);
@@ -168,8 +168,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 var h = _analysis.Highlights[i];
                 float y = i * (PillHeight + PillGap);
                 var btn = BattleUiWidgets.CreateTextButton($"Highlight_{h.RoundNumber}", _highlightList,
-                    0f, y, w, PillHeight, h.Label, 18f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
-                BattleRoundCounter.ApplyNineSlice(btn.Plate, "button_9slice");
+                    0f, y, w, PillHeight, h.Label, 18f, Color.white, BattleFidelityArt.Ink);
+                BattleFidelityArt.SetButtonSelected(btn, false);
                 btn.Label.name = "HighlightPillText";
 
                 string iconKey = h.Kind switch

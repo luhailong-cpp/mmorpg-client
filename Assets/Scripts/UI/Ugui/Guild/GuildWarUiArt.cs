@@ -136,12 +136,18 @@ namespace MmorpgClient.UI.Ugui.Guild
 
         public static Image Card(UnityEngine.Transform parent, string name, float x, float y, float w, float h, Color? bg = null)
         {
-            var img = QdaoUguiFactory.CreateImage(name, parent, x, y, w, h, null);
-            img.color = bg ?? PaperSoft;
-            var outline = img.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(GoldBorder.r, GoldBorder.g, GoldBorder.b, 0.55f);
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
-            return img;
+            var cardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (cardSp != null)
+            {
+                var img = QdaoUguiFactory.CreateImage(name, parent, x, y, w, h, cardSp);
+                img.type = cardSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                img.pixelsPerUnitMultiplier = 1f;
+                img.color = Color.white;
+                return img;
+            }
+            var fallback = QdaoUguiFactory.CreateImage(name, parent, x, y, w, h, null);
+            fallback.color = bg ?? PaperSoft;
+            return fallback;
         }
 
         public static TextMeshProUGUI Label(UnityEngine.Transform parent, string name, string text,
@@ -153,6 +159,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             tmp.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             tmp.overflowMode = TextOverflowModes.Ellipsis;
             if (wrap) tmp.alignment = TextAlignmentOptions.TopLeft;
+            QdaoUguiTheme.ApplyTypographyAuto(tmp);
             return tmp;
         }
 

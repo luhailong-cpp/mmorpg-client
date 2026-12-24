@@ -274,7 +274,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.Show();
 
             var skin = _root.GetComponentsInChildren<Image>(true).Single(image => image.name == "scene_skin");
-            Assert.That(skin.sprite, Is.SameAs(QdaoUguiTheme.RequireSprite("UI/Ugui/SceneSelectV1/Fidelity20261016/scene_skin")));
+            Assert.That(skin.sprite, Is.SameAs(QdaoUguiTheme.RequireSprite("UI/Ugui/TeamStyleCommon/win_frame_9slice")));
 
             var close = FindButton(SceneChannelWindow.CloseButtonName);
             Assert.That(((Image)close.targetGraphic).sprite, Is.SameAs(QdaoUguiTheme.RequireSprite("UI/Ugui/SceneSelectV1/Fidelity20261016/button_secondary")));

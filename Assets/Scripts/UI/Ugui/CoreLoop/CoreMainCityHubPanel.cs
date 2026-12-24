@@ -1,26 +1,26 @@
 using MmorpgClient.Game;
 using MmorpgClient.Game.CoreLoop;
+using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.Gameplay;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.CoreLoop
 {
     /// <summary>
     /// 《五行奇谈 · 玩法总览》精装宣纸模态大窗（默认隐藏，点击主城右列「五行玩法」或左下轻进度胶囊打开）：
-    /// 采用与主城 HUD 同源的 WorldHudV3/core_hub_shell（1493×985 原生 1:1 空底壳，零拉伸），
-    /// 完整保留 3 项权威进度、5 大核心玩法入口、五行阵法/道友切磋坊及 4 项零战力预览，
-    /// 不再常驻铺满主城屏幕，彻底消除大世界 UI 重叠与信息过载。
+    /// 严格按 01-wuxing-hub-preview.png 的 1491×813 1:1 构图与间距，使用 QdaoTeamWindowShell V2
+    /// 公共模块化图集底座（极细青玉金边外框 + 极细双线切角金卡 + 金扣翠玉/宣纸钮 + 122px 宋画圆徽），
+    /// 零整屏死图，1920×1080 画布下以 scale=1.000 原生像素渲染。
     /// </summary>
     public sealed class CoreMainCityHubPanel : MonoBehaviour
     {
         private const string V3Art = "UI/Ugui/WorldHudV3/";
-        private const float ShellWidth = 1493f;
-        private const float ShellHeight = 985f;
-        private const float ShellOffsetX = (2560f - ShellWidth) * 0.5f; // 533.5
-        private const float ShellOffsetY = (1080f - ShellHeight) * 0.5f; // 47.5
+        private const string HubIconsRoot = "UI/Ugui/TeamStyleCommon/Icons/";
+        private const float BodyWidth = 1491f;
+        private const float BodyHeight = 813f;
 
         private CoreGameplayUiRoot _root;
         private CoreGameplayLoopClient _core;
@@ -83,233 +83,212 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var journalState = _game?.TrialJournal?.Snapshot;
             bool seasonJournalReady = seasonState?.Available == true && journalState?.Available == true;
 
-            // ── 1. 同源 1:1 精装无字宣纸空底壳（1493×985 原比例居中，零拉伸）─────
-            var shellRoot = QdaoUguiFactory.CreateCenteredRect("CoreHubShellRoot", transform, ShellWidth, ShellHeight);
-            QdaoMaster1to1.AttachSafeFit(shellRoot, ShellWidth, ShellHeight);
-            var shellSprite = Resources.Load<Sprite>(V3Art + "core_hub_shell");
-            if (shellSprite != null)
-            {
-                var shellImg = QdaoUguiFactory.CreateImage("CoreHubShellBg", shellRoot,
-                    0f, 0f, ShellWidth, ShellHeight, shellSprite, raycastTarget: true);
-                shellImg.preserveAspect = true;
-            }
-            else
-            {
-                CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0071), _root.CloseCurrent);
-            }
+            // ── 1. 全游共享 team-ui-v2 V2 模块化母壳（1491×813，1:1 对齐 01-wuxing-hub-preview.png）──
+            var win = QdaoTeamWindowShell.CreateWindow(
+                transform, "CoreHub", BodyWidth, BodyHeight,
+                UiText.Get(UiTextIds.UI_CORELOOP_0071), _root.CloseCurrent);
+            var content = win.ContentRoot;
 
-            // 顶部居中翡翠玉匾标题（精确落在 core_hub_shell 绿玉匾内区 x=518..993, y=57..126）
-            var titleText = CoreLoopUiArt.Text("CoreHubTitle", shellRoot,
-                518f, 57f, 476f, 68f, UiText.Get(UiTextIds.UI_CORELOOP_0071), 36f, CoreLoopUiArt.Ivory,
-                bold: true, wrap: false, alignment: TextAlignmentOptions.Center);
-            titleText.enableAutoSizing = true;
-            titleText.fontSizeMin = 24f;
-            titleText.fontSizeMax = 36f;
-
-            // 右上朱砂圆扣关闭钮（精确对准 core_hub_shell 圆心 1392.5, 89.0，半径 40）
-            var closeBtn = QdaoUguiFactory.CreateHitButton("CoreHubClose", shellRoot, 1353f, 48f, 80f, 82f);
-            closeBtn.onClick.AddListener(_root.CloseCurrent);
-            var closeGlyph = CoreLoopUiArt.Text("CoreHubCloseGlyph", closeBtn.transform,
-                0f, 0f, 80f, 82f, "✕", 36f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
-            closeGlyph.raycastTarget = false;
-
-            // ── 2. 顶层：权威进度三联卡（x=188..1318, y=166..278，宽 1130）────────
-            var cardSprite = Resources.Load<Sprite>(V3Art + "action_card");
-            DrawProgressCard(shellRoot, cardSprite, "Materials", 188f, 166f, 364f, 112f,
+            // ── 2. 顶层：权威进度三联卡（y=58..166，紧贴原画留白，零流苏遮挡）────────
+            const float topPadX = 36f;
+            const float topGap = 12f;
+            float topCardW = (BodyWidth - topPadX * 2f - topGap * 2f) / 3f; // 465
+            DrawProgressCard(content, "Materials", topPadX, 58f, topCardW, 108f,
                 materialReady ? view.MaterialProgressLabel : UiText.Get(UiTextIds.UI_CORELOOP_0072),
                 materialReady ? view.MaterialProgressValue : UiText.Get(UiTextIds.UI_CORELOOP_0073),
                 view.ClaimableMaterialUnits > 0 ? UiText.Get(UiTextIds.UI_CORELOOP_0074) : null,
                 view.ClaimableMaterialUnits > 0 ? _root.OpenMaterialClaim : null,
                 null);
 
-            DrawProgressCard(shellRoot, cardSprite, "FormalPvp", 571f, 166f, 364f, 112f,
+            DrawProgressCard(content, "FormalPvp", topPadX + topCardW + topGap, 58f, topCardW, 108f,
                 view.FormalPvpLabel,
                 rankedProfile == null ? UiText.Get(UiTextIds.UI_CORELOOP_0073)
                     : rankedProfile.CurrentProgress == null ? UiText.Get(UiTextIds.UI_CORELOOP_0075) : view.FormalPvpValue,
                 UiText.Get(UiTextIds.UI_CORELOOP_0076), _root.OpenFormalPvp, null);
 
-            DrawProgressCard(shellRoot, cardSprite, "SeasonJournal", 954f, 166f, 364f, 112f,
+            DrawProgressCard(content, "SeasonJournal", topPadX + (topCardW + topGap) * 2f, 58f, topCardW, 108f,
                 view.SeasonAndJournalLabel,
                 seasonJournalReady ? view.SeasonAndJournalValue
                     : seasonState == null || journalState == null ? UiText.Get(UiTextIds.UI_CORELOOP_0073) : UiText.Get(UiTextIds.UI_CORELOOP_0077),
                 UiText.Get(UiTextIds.GAME_CORELOOP_0251), _root.OpenSeasonSeal,
-                SeasonV1UiArt.LoadHudSealIcon());
+                LoadHubIcon("icon_hub_seal_v5", null) ?? SeasonV1UiArt.LoadHudSealIcon());
 
-            // ── 3. 中区：核心玩法 2×3 对称网格（x=188..1318, y=296..666）──────────
-            DrawFeatureCard(shellRoot, cardSprite, "BossTrial", 188f, 296f, 554f, 114f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0078), UiText.Get(UiTextIds.UI_CORELOOP_0079), "icon_hub_boss",
+            // ── 3. 中区：核心玩法 2×3 对称网格（y=177 / 321 / 467，单卡高 136px，122px 宋画圆徽）──
+            const float midPadX = 35f;
+            const float midGapX = 16f;
+            float featW = (BodyWidth - midPadX * 2f - midGapX) * 0.5f; // 702.5
+            float col1X = midPadX + featW + midGapX;
+
+            DrawFeatureCard(content, "BossTrial", midPadX, 177f, featW, 136f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0078), UiText.Get(UiTextIds.UI_CORELOOP_0079),
+                LoadHubIcon("icon_hub_boss_v5", "icon_hub_boss"),
                 UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenBossTrials);
-            DrawFeatureCard(shellRoot, cardSprite, "FormalPvpEntry", 764f, 296f, 554f, 114f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0081), UiText.Get(UiTextIds.UI_CORELOOP_0082), "icon_hub_pvp",
+            DrawFeatureCard(content, "FormalPvpEntry", col1X, 177f, featW, 136f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0081), UiText.Get(UiTextIds.UI_CORELOOP_0082),
+                LoadHubIcon("icon_hub_pvp_v5", "icon_hub_pvp"),
                 UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenFormalPvp);
 
-            DrawFeatureCard(shellRoot, cardSprite, "SeasonRotation", 188f, 424f, 554f, 114f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0083), UiText.Get(UiTextIds.UI_CORELOOP_0084), "icon_hub_rotation",
+            DrawFeatureCard(content, "SeasonRotation", midPadX, 321f, featW, 136f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0083), UiText.Get(UiTextIds.UI_CORELOOP_0084),
+                LoadHubIcon("icon_hub_rotation_v5", "icon_hub_rotation"),
                 UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenRotations);
-            DrawFeatureCard(shellRoot, cardSprite, "EquipmentPets", 764f, 424f, 554f, 114f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0085), UiText.Get(UiTextIds.UI_CORELOOP_0086), "icon_hub_equip_pet",
-                UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), _root.OpenEquipment, UiText.Get(UiTextIds.GAME_BATTLE_0168), _root.OpenPets);
+            DrawFeatureCard(content, "EquipmentPets", col1X, 321f, featW, 136f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0085), UiText.Get(UiTextIds.UI_CORELOOP_0086),
+                LoadHubIcon("icon_hub_equip_pet_v5", "icon_hub_equip_pet"),
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), _root.OpenEquipment,
+                UiText.Get(UiTextIds.GAME_BATTLE_0168), _root.OpenPets);
 
-            DrawFeatureCard(shellRoot, cardSprite, "WuxingTower", 188f, 552f, 554f, 114f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0087), UiText.Get(UiTextIds.UI_CORELOOP_0088), "icon_hub_rotation",
-                UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenWuxingTower,
-                customIcon: WuxingExpansionsUiArt.LoadRealmEntryIcon() ?? WuxingExpansionsUiArt.LoadFormationCompassBg());
-            DrawFeatureCard(shellRoot, cardSprite, "WuxingFormationsAndDuel", 764f, 552f, 554f, 114f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0089), UiText.Get(UiTextIds.UI_CORELOOP_0090), "icon_hub_pvp",
-                UiText.Get(UiTextIds.UI_CORELOOP_0091), _root.OpenWuxingFormations, UiText.Get(UiTextIds.UI_CORELOOP_0092), () => _root.OpenCustomDuel(),
-                customIcon: WuxingExpansionsUiArt.LoadFormationCompassBg() ?? Resources.Load<Sprite>(V3Art + "icon_core_hub"));
+            DrawFeatureCard(content, "WuxingTower", midPadX, 467f, featW, 136f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0087), UiText.Get(UiTextIds.UI_CORELOOP_0088),
+                LoadHubIcon("icon_hub_tower_v5", null)
+                    ?? WuxingExpansionsUiArt.LoadRealmEntryIcon()
+                    ?? WuxingExpansionsUiArt.LoadFormationCompassBg(),
+                UiText.Get(UiTextIds.UI_CORELOOP_0080), _root.OpenWuxingTower);
+            DrawFeatureCard(content, "WuxingFormationsAndDuel", col1X, 467f, featW, 136f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0089), UiText.Get(UiTextIds.UI_CORELOOP_0090),
+                LoadHubIcon("icon_hub_formation_v5", null)
+                    ?? Resources.Load<Sprite>(V3Art + "icon_core_hub")
+                    ?? WuxingExpansionsUiArt.LoadFormationCompassBg(),
+                UiText.Get(UiTextIds.UI_CORELOOP_0091), _root.OpenWuxingFormations,
+                UiText.Get(UiTextIds.UI_CORELOOP_0092), () => _root.OpenCustomDuel());
 
-            // ── 4. 底层：零战力外观与便利直达（x=226..1318，避开左下玉兔花灯，零蹭边）──
-            CoreLoopUiArt.Text("SpendSectionHeader", shellRoot, 228f, 684f, 660f, 34f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0093), 21f, CoreLoopUiArt.DeepJade, true);
-            CoreLoopUiArt.Badge(shellRoot, "SpendHeaderBadge", 1006f, 680f, 312f,
-                UiText.Get(UiTextIds.GAME_CORELOOP_0255), CoreLoopUiArt.Warning);
+            // ── 4. 底层：细金祥云分隔线 + 零战力外观与便利直达（y=615..783，与底角桃花零重叠）──
+            var spendHeader = QdaoTeamWindowShell.CreateInkText(content, "SpendSectionHeader",
+                68f, 619f, 456f, 34f, UiText.Get(UiTextIds.UI_CORELOOP_0093), 24f,
+                QdaoTeamWindowShell.Ink, wrap: false, role: QdaoUiTypographyRole.Heading);
+            spendHeader.enableAutoSizing = true;
+            spendHeader.fontSizeMin = 17f;
+            spendHeader.fontSizeMax = 24f;
+
+            QdaoTeamWindowShell.CreateCloudDivider(content, "SpendDivider", 534f, 619f, 678f);
+            var zeroStatBtn = QdaoTeamWindowShell.CreateButton(content, "SpendHeaderBadge",
+                BodyWidth - 43f - 208f, 614f, 208f, 44f,
+                UiText.Get(UiTextIds.GAME_CORELOOP_0255), null, primary: false, compact: true, fontSize: 19f);
+            var badgeColors = zeroStatBtn.colors;
+            badgeColors.disabledColor = Color.white;
+            zeroStatBtn.colors = badgeColors;
+            zeroStatBtn.interactable = false;
 
             var slots = view.SmallSpendSlots;
             if (slots == null) return;
+            const float spendPadX = 43f;
+            const float spendGap = 10f;
+            float spendW = (BodyWidth - spendPadX * 2f - spendGap * 3f) / 4f; // 343.75
             for (int i = 0; i < slots.Count && i < 4; ++i)
             {
                 var slot = slots[i];
                 if (slot == null) continue;
-                float x = 226f + i * 276f;
-                CreateV3PaperCard(shellRoot, cardSprite, "SpendSlot" + i, x, 728f, 264f, 156f);
-                var sTitle = CoreLoopUiArt.Text("SpendTitle" + i, shellRoot, x + 18f, 738f, 228f, 30f,
-                    slot.Title, 18f, CoreLoopUiArt.Ink, true);
+                float x = spendPadX + i * (spendW + spendGap);
+                QdaoTeamWindowShell.CreateCard(content, "SpendSlot" + i, x, 665f, spendW, 118f);
+
+                var sTitle = QdaoTeamWindowShell.CreateInkText(content, "SpendTitle" + i,
+                    x + 26f, 688f, spendW - 140f, 34f, slot.Title, 23f,
+                    QdaoTeamWindowShell.Ink, wrap: false, role: QdaoUiTypographyRole.Heading);
                 sTitle.enableAutoSizing = true;
-                sTitle.fontSizeMin = 14f;
-                sTitle.fontSizeMax = 18f;
+                sTitle.fontSizeMin = 16f;
+                sTitle.fontSizeMax = 23f;
 
                 string subtitle = slot.SlotKey == "convenience_loadouts"
                     ? (_afkStateKnown
                         ? (_afkActive
-                            ? UiText.Format(UiTextIds.UI_CORELOOP_0096,unlockedLoadoutSlots,(stage2Tradable ? UiText.Get(UiTextIds.UI_CORELOOP_0094) : UiText.Get(UiTextIds.UI_CORELOOP_0095)))
-                            : UiText.Format(UiTextIds.UI_CORELOOP_0097,unlockedLoadoutSlots))
+                            ? UiText.Format(UiTextIds.UI_CORELOOP_0096, unlockedLoadoutSlots, (stage2Tradable ? UiText.Get(UiTextIds.UI_CORELOOP_0094) : UiText.Get(UiTextIds.UI_CORELOOP_0095)))
+                            : UiText.Format(UiTextIds.UI_CORELOOP_0097, unlockedLoadoutSlots))
                         : UiText.Get(UiTextIds.UI_CORELOOP_0098))
                     : slot.Subtitle;
-                var sSub = CoreLoopUiArt.Text("SpendSubtitle" + i, shellRoot, x + 18f, 770f, 228f, 58f,
-                    subtitle, 15f, CoreLoopUiArt.Muted, false, true);
-                sSub.overflowMode = TextOverflowModes.Ellipsis;
+                var sSub = QdaoTeamWindowShell.CreateInkText(content, "SpendSubtitle" + i,
+                    x + 26f, 728f, spendW - 140f, 38f, subtitle, 15f,
+                    QdaoTeamWindowShell.MutedInk, wrap: true, role: QdaoUiTypographyRole.Body);
+                sSub.maxVisibleLines = 2;
 
                 var slotKey = slot.SlotKey;
-                CoreLoopUiArt.Text("SpendZeroStat" + i, shellRoot, x + 18f, 838f, 126f, 28f,
-                    slot.PaymentEnabled ? slot.StatusBadge : UiText.Get(UiTextIds.UI_CORELOOP_0099), 14f, CoreLoopUiArt.Warning, true);
-                CreateV3SmallButton(shellRoot, "SpendOpen" + i, x + 154f, 834f, 92f, 36f,
-                    UiText.Get(UiTextIds.UI_CORELOOP_0100), () => OpenSpend(slotKey), primary: false, fontSize: 16f);
+                QdaoTeamWindowShell.CreateButton(content, "SpendOpen" + i, x + spendW - 114f, 701f, 96f, 44f,
+                    UiText.Get(UiTextIds.UI_CORELOOP_0100), () => OpenSpend(slotKey),
+                    primary: false, compact: true, fontSize: 19f);
             }
         }
 
-        private static void CreateV3PaperCard(UnityEngine.Transform parent, Sprite cardSprite, string name,
-            float x, float y, float width, float height)
+        private static Sprite LoadHubIcon(string teamStyleIconKey, string legacyFallbackKey)
         {
-            if (cardSprite != null)
-            {
-                var img = QdaoUguiFactory.CreateImage(name, parent, x, y, width, height, cardSprite, false);
-                img.type = Image.Type.Sliced;
-                img.color = Color.white;
-            }
-            else
-            {
-                CoreLoopUiArt.Card(parent, name, x, y, width, height);
-            }
+            var sprite = QdaoUguiTheme.TryLoadSprite(HubIconsRoot + teamStyleIconKey);
+            if (sprite != null) return sprite;
+            return !string.IsNullOrEmpty(legacyFallbackKey) ? CoreLoopUiArt.LoadV2(legacyFallbackKey) : null;
         }
 
-        private static Button CreateV3SmallButton(UnityEngine.Transform parent, string name,
-            float x, float y, float width, float height, string label, System.Action onClick,
-            bool primary, float fontSize)
-        {
-            var sprite = Resources.Load<Sprite>(primary ? V3Art + "pill_btn_jade" : V3Art + "side_collapse_btn");
-            if (sprite != null)
-            {
-                var btn = QdaoUguiFactory.CreateArtButton(name, parent, x, y, width, height, sprite, out var art);
-                art.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
-                art.color = Color.white;
-                if (onClick != null) btn.onClick.AddListener(() => onClick());
-                var txt = CoreLoopUiArt.Text(name + "Label", btn.transform, 8f, 0f, width - 16f, height,
-                    label, fontSize, primary ? CoreLoopUiArt.Ivory : CoreLoopUiArt.DeepJade,
-                    bold: true, wrap: false, alignment: TextAlignmentOptions.Center);
-                txt.enableAutoSizing = true;
-                txt.fontSizeMin = 13f;
-                txt.fontSizeMax = fontSize;
-                return btn;
-            }
-            return CoreLoopUiArt.Button(name, parent, x, y, width, height, label, onClick, true, primary, fontSize);
-        }
-
-        private static void DrawProgressCard(UnityEngine.Transform parent, Sprite cardSprite, string key,
+        private static void DrawProgressCard(UnityEngine.Transform parent, string key,
             float x, float y, float width, float height, string label, string value,
             string actionLabel, System.Action action, Sprite trailingIcon)
         {
-            CreateV3PaperCard(parent, cardSprite, key + "Card", x, y, width, height);
-            var lbl = CoreLoopUiArt.Text(key + "Label", parent, x + 24f, y + 14f, width - 48f, 28f,
-                label, 18f, CoreLoopUiArt.Muted, true);
+            QdaoTeamWindowShell.CreateCard(parent, key + "Card", x, y, width, height);
+            var lbl = QdaoTeamWindowShell.CreateInkText(parent, key + "Label", x + 28f, y + 16f, width - 56f, 26f,
+                label, 18f, QdaoTeamWindowShell.MutedInk, wrap: false, role: QdaoUiTypographyRole.Body);
             lbl.enableAutoSizing = true;
             lbl.fontSizeMin = 14f;
             lbl.fontSizeMax = 18f;
 
-            float valueWidth = string.IsNullOrEmpty(actionLabel) ? width - 48f : width - 152f;
-            var val = CoreLoopUiArt.Text(key + "Value", parent, x + 24f, y + 48f, valueWidth, 46f,
-                value, 22f, CoreLoopUiArt.DeepJade, true, true);
+            float valueWidth = string.IsNullOrEmpty(actionLabel)
+                ? width - 56f
+                : width - (trailingIcon != null ? 216f : 172f);
+            var val = QdaoTeamWindowShell.CreateInkText(parent, key + "Value", x + 28f, y + 52f, valueWidth, 40f,
+                value, 25f, QdaoTeamWindowShell.Ink, wrap: false, role: QdaoUiTypographyRole.Heading);
             val.enableAutoSizing = true;
-            val.fontSizeMin = 15f;
-            val.fontSizeMax = 22f;
+            val.fontSizeMin = 17f;
+            val.fontSizeMax = 25f;
 
             if (trailingIcon != null)
             {
-                var icon = QdaoUguiFactory.CreateImage(key + "Icon", parent, x + width - 150f, y + 54f, 34f, 34f,
+                var icon = QdaoUguiFactory.CreateImage(key + "Icon", parent, x + width - 188f, y + 48f, 42f, 42f,
                     trailingIcon, false);
                 icon.preserveAspect = true;
             }
             if (!string.IsNullOrEmpty(actionLabel) && action != null)
             {
-                CreateV3SmallButton(parent, key + "Action", x + width - 112f, y + 54f, 96f, 38f,
-                    actionLabel, action, primary: true, fontSize: 17f);
+                QdaoTeamWindowShell.CreateButton(parent, key + "Action", x + width - 140f, y + 44f, 120f, 46f,
+                    actionLabel, action, primary: true, compact: true, fontSize: 20f);
             }
         }
 
-        private static void DrawFeatureCard(UnityEngine.Transform parent, Sprite cardSprite, string key,
-            float x, float y, float width, float height, string title, string subtitle, string iconKey,
+        private static void DrawFeatureCard(UnityEngine.Transform parent, string key,
+            float x, float y, float width, float height, string title, string subtitle, Sprite icon,
             string primaryLabel, System.Action primaryAction,
-            string secondaryLabel = null, System.Action secondaryAction = null,
-            Sprite customIcon = null)
+            string secondaryLabel = null, System.Action secondaryAction = null)
         {
-            CreateV3PaperCard(parent, cardSprite, key + "Card", x, y, width, height);
-            var icon = customIcon ?? CoreLoopUiArt.LoadV2(iconKey);
+            QdaoTeamWindowShell.CreateCard(parent, key + "Card", x, y, width, height);
             if (icon != null)
             {
-                var iconImg = QdaoUguiFactory.CreateImage(key + "Icon", parent, x + 18f, y + 23f, 68f, 68f, icon, false);
+                var iconImg = QdaoUguiFactory.CreateImage(key + "Icon", parent, x + 26f, y + 7f, 122f, 122f, icon, false);
                 iconImg.preserveAspect = true;
             }
             else
             {
-                CoreLoopUiArt.Image(key + "Icon", parent, x + 18f, y + 23f, 68f, 68f,
+                CoreLoopUiArt.Image(key + "Icon", parent, x + 26f, y + 7f, 122f, 122f,
                     "badge", new Color(.82f, .9f, .82f, .8f));
             }
 
             bool hasSecondary = !string.IsNullOrEmpty(secondaryLabel) && secondaryAction != null;
-            float textWidth = hasSecondary ? width - 310f : width - 216f;
-            var titleLbl = CoreLoopUiArt.Text(key + "Title", parent, x + 98f, y + 18f, textWidth, 38f,
-                title, 26f, CoreLoopUiArt.DeepJade, true);
+            float textWidth = hasSecondary ? width - 456f : width - 372f;
+            var titleLbl = QdaoTeamWindowShell.CreateInkText(parent, key + "Title", x + 174f, y + 26f, textWidth, 44f,
+                title, 33f, QdaoTeamWindowShell.Ink, wrap: false, role: QdaoUiTypographyRole.Heading);
             titleLbl.enableAutoSizing = true;
-            titleLbl.fontSizeMin = 20f;
-            titleLbl.fontSizeMax = 26f;
+            titleLbl.fontSizeMin = 24f;
+            titleLbl.fontSizeMax = 33f;
 
-            var sumLbl = CoreLoopUiArt.Text(key + "Summary", parent, x + 98f, y + 60f, textWidth, 38f,
-                subtitle, 17f, CoreLoopUiArt.Muted, false, true);
+            var sumLbl = QdaoTeamWindowShell.CreateInkText(parent, key + "Summary", x + 174f, y + 76f, textWidth, 34f,
+                subtitle, 19f, QdaoTeamWindowShell.MutedInk, wrap: false, role: QdaoUiTypographyRole.Body);
             sumLbl.enableAutoSizing = true;
-            sumLbl.fontSizeMin = 13f;
-            sumLbl.fontSizeMax = 17f;
+            sumLbl.fontSizeMin = 14f;
+            sumLbl.fontSizeMax = 19f;
 
             if (hasSecondary)
             {
-                CreateV3SmallButton(parent, key + "Primary", x + width - 198f, y + 36f, 88f, 42f,
-                    primaryLabel, primaryAction, primary: true, fontSize: 18f);
-                CreateV3SmallButton(parent, key + "Secondary", x + width - 102f, y + 36f, 88f, 42f,
-                    secondaryLabel, secondaryAction, primary: false, fontSize: 18f);
+                QdaoTeamWindowShell.CreateButton(parent, key + "Primary", x + width - 266f, y + 42f, 118f, 52f,
+                    primaryLabel, primaryAction, primary: true, compact: true, fontSize: 22f);
+                QdaoTeamWindowShell.CreateButton(parent, key + "Secondary", x + width - 138f, y + 42f, 118f, 52f,
+                    secondaryLabel, secondaryAction, primary: false, compact: true, fontSize: 22f);
             }
             else
             {
-                CreateV3SmallButton(parent, key + "Open", x + width - 114f, y + 36f, 96f, 42f,
-                    primaryLabel, primaryAction, primary: true, fontSize: 19f);
+                QdaoTeamWindowShell.CreateButton(parent, key + "Open", x + width - 182f, y + 42f, 158f, 52f,
+                    primaryLabel, primaryAction, primary: true, compact: false, fontSize: 24f);
             }
         }
 

@@ -631,6 +631,44 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(actor.localPosition.x, Is.EqualTo(origin.x + 9f * ActorWorld.MaxExtrapolationSeconds).Within(0.01f));
         }
 
+        [Test]
+        public void SmallMapVisualScale_InitializesAndRescalesCharacterControllerWithoutStepOffsetError()
+        {
+            var errors = new List<string>();
+            void OnLog(string condition, string stackTrace, LogType type)
+            {
+                if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+                    errors.Add(condition);
+            }
+
+            Application.logMessageReceived += OnLog;
+            try
+            {
+                _world = CreateWorld();
+                float map40140Scale = 1f / 4.75f;
+                _world.SetActorVisualScale(map40140Scale);
+                _world.SpawnActor(101, ActorKind.Player, 0, Vector3.zero, Vector3.zero);
+                var actor = _world.Actors[101].Go;
+                var ctrl = actor.AddComponent<TianyongPlayerController>();
+                ctrl.Initialize(null, null, null);
+
+                Assert.That(ctrl.Motor, Is.Not.Null);
+                Assert.That(actor.transform.localScale.y, Is.EqualTo(map40140Scale).Within(0.0001f));
+                Assert.That(ctrl.Motor.stepOffset, Is.LessThanOrEqualTo(ctrl.Motor.height * map40140Scale * 0.5f));
+
+                // 模拟从 1x 切回极小缩放地图：缩小时也应提前压低 stepOffset，避免 PhysX 报错。
+                _world.SetActorVisualScale(1f);
+                ctrl.Initialize(null, null, null);
+                _world.SetActorVisualScale(0.1f);
+                Assert.That(ctrl.Motor.stepOffset, Is.LessThanOrEqualTo(ctrl.Motor.height * 0.1f * 0.5f));
+                Assert.That(errors, Is.Empty, string.Join("\n", errors));
+            }
+            finally
+            {
+                Application.logMessageReceived -= OnLog;
+            }
+        }
+
         private static ActorWorld CreateWorld()
             => new($"[ActorWorld.Test.{Guid.NewGuid():N}]");
     }

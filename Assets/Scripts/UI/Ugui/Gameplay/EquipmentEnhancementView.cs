@@ -116,49 +116,48 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             float listHeight = PanelHeight - listTop - 44;
             var content = EquipmentUiArt.Scroll(parent, "EnhancementInventoryScroll", 40, listTop, 1040, listHeight,
                 Math.Max(listHeight, candidates.Count * ListRowHeight));
-            var rows = new List<RectTransform>();
+            var scroll = content.parent.GetComponent<ScrollRect>();
+            var virtualList = new VirtualDynamicList(scroll, content);
             var buttons = new List<Button>();
             var worn = new HashSet<ulong>(client?.Equipment?.Items.Select(item => item.ItemId) ?? Enumerable.Empty<ulong>());
             if (client?.CharacterBag != null)
                 foreach (var item in client.CharacterBag.Items) worn.Remove(item.ItemId);
 
-            foreach (var item in candidates)
-            {
-                var row = QdaoUguiFactory.CreateRect("EnhancementItem_" + item.ItemId, content, 0, rows.Count * ListRowHeight, 1040, ListRowHeight);
-                rows.Add(row);
-                EquipmentUiArt.Icon(row, item, 0, 8, 128);
-                var tbBadge = SeasonEconomyUiArt.LoadTradeSlice(item.Bound ? "badge_item_bound_b" : "badge_item_tradable_t");
-                if (tbBadge != null)
-                {
-                    var badgeImg = QdaoUguiFactory.CreateImage("EnhancementItemTradeBadge_" + item.ItemId, row, 976, 36, 56, 56, tbBadge, false);
-                    badgeImg.preserveAspect = true;
-                }
-                string name = EquipDisplay.NameWithEnhance(EquipDisplay.ItemNameOr(item.Name, item.ConfigId), item.EnhanceLevel);
-                EquipmentUiArt.Button(row, "EnhancementChoose_" + item.ItemId, name, 148, 0, tbBadge != null ? 816 : 892,
-                    () => selectItem?.Invoke(item.ItemId), primary: item.ItemId == selectedId, enabled: selectItem != null);
-                string location = worn.Contains(item.ItemId) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0338);
-                string tradeTag = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0413) : UiText.Get(UiTextIds.UI_GAMEPLAY_0414);
-                EquipmentUiArt.Label(row, "EnhancementItemLocation", location + " · " + KindName(client, item.EquipKind) + " · " + tradeTag,
-                    162, 140, 862, 30, 28);
-            }
-
             string emptyText = client == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0415) :
                 client.CharacterBag == null || client.Equipment == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_0416) : UiText.Get(UiTextIds.UI_GAMEPLAY_0417);
-            EquipmentUiArt.Label(content, "EnhancementInventoryEmpty", candidates.Count == 0 ? emptyText : string.Empty,
+            var emptyLabel = EquipmentUiArt.Label(content, "EnhancementInventoryEmpty", candidates.Count == 0 ? emptyText : string.Empty,
                 40, 52, 960, 160, 44, true);
 
             void Filter(int index)
             {
                 uint? kind = filters[index];
-                int visible = 0;
-                for (int i = 0; i < rows.Count; ++i)
+                var filtered = new List<BagItemInfo>();
+                for (int i = 0; i < candidates.Count; ++i)
                 {
-                    bool show = !kind.HasValue || candidates[i].EquipKind == kind.Value;
-                    rows[i].gameObject.SetActive(show);
-                    if (show) rows[i].anchoredPosition = new Vector2(0, -visible++ * ListRowHeight);
+                    if (!kind.HasValue || candidates[i].EquipKind == kind.Value)
+                        filtered.Add(candidates[i]);
                 }
-                content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Math.Max(listHeight, visible * ListRowHeight));
+                emptyLabel.gameObject.SetActive(filtered.Count == 0);
                 content.anchoredPosition = Vector2.zero;
+                virtualList.SetFixed(filtered.Count, ListRowHeight, 0f, 0f, 0f, 1040f, listHeight, (rowRoot, i) =>
+                {
+                    var item = filtered[i];
+                    var row = QdaoUguiFactory.CreateRect("EnhancementItem_" + item.ItemId, rowRoot, 0, 0, 1040, ListRowHeight);
+                    EquipmentUiArt.Icon(row, item, 0, 8, 128);
+                    var tbBadge = SeasonEconomyUiArt.LoadTradeSlice(item.Bound ? "badge_item_bound_b" : "badge_item_tradable_t");
+                    if (tbBadge != null)
+                    {
+                        var badgeImg = QdaoUguiFactory.CreateImage("EnhancementItemTradeBadge_" + item.ItemId, row, 976, 36, 56, 56, tbBadge, false);
+                        badgeImg.preserveAspect = true;
+                    }
+                    string name = EquipDisplay.NameWithEnhance(EquipDisplay.ItemNameOr(item.Name, item.ConfigId), item.EnhanceLevel);
+                    EquipmentUiArt.Button(row, "EnhancementChoose_" + item.ItemId, name, 148, 0, tbBadge != null ? 816 : 892,
+                        () => selectItem?.Invoke(item.ItemId), primary: item.ItemId == selectedId, enabled: selectItem != null);
+                    string location = worn.Contains(item.ItemId) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0338);
+                    string tradeTag = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0413) : UiText.Get(UiTextIds.UI_GAMEPLAY_0414);
+                    EquipmentUiArt.Label(row, "EnhancementItemLocation", location + " · " + KindName(client, item.EquipKind) + " · " + tradeTag,
+                        162, 140, 862, 30, 28);
+                });
                 heading.text = UiText.Get(UiTextIds.UI_GAMEPLAY_0418) + (kind.HasValue ? KindName(client, kind.Value) : UiText.Get(UiTextIds.UI_BATTLE_0091));
                 for (int i = 0; i < buttons.Count; ++i) buttons[i].interactable = i != index;
             }

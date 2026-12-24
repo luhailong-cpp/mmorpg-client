@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "used_openai_api_key": true,
+  "used_local_codex": false,
+  "route": "openai_images_api",
+  "endpoint": "https://api.openai.com/v1/images/edits",
+  "model_requested": "gpt-image-2.6-sunburst",
+  "quality_requested": "max",
+  "size_requested": "1024x1024",
+  "background_requested": "transparent",
+  "key_source": "dpapi_slot_1",
+  "key_slot": 1,
+  "key_label": "account-1",
+  "key_masked": "sk-proj-...crkA",
+  "references": [
+    "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Art\\Characters\\2DRig\\xl_109_luya_daoren\\directions\\dir_NE.png"
+  ],
+  "output_path": "C:\\Users\\luyua\\.gemini\\antigravity\\brain\\442029a2-caff-4395-adcf-cdcd5c059d9b\\scratch\\p0_fixes\\xl_109_dir_NE.png",
+  "sha256": "dd2a5669b8737c89b0941a6347b52076a83171b695cf21dc90a345788196ff8e",
+  "bytes": 1486956,
+  "created_utc": "2026-12-24T02:22:06Z",
+  "usage": {
+    "input_tokens": 1304,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 280
+    },
+    "output_tokens": 7024,
+    "output_tokens_details": {
+      "image_tokens": 7024,
+      "text_tokens": 0
+    },
+    "total_tokens": 8328
+  }
+}

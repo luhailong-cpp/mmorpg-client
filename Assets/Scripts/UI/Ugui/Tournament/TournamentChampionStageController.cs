@@ -113,12 +113,11 @@ namespace MmorpgClient.UI.Ugui.Tournament
             txtGo.transform.SetParent(plaqueGo.transform, false);
             txtGo.transform.localPosition = new UnityEngine.Vector3(0f, 0f, -0.05f);
             _plaqueText = txtGo.AddComponent<TextMeshPro>();
-            var plaqueFont = QdaoUguiTheme.ResolveFont();
-            if (plaqueFont != null) _plaqueText.font = plaqueFont;
             _plaqueText.fontSize = 2.6f;
             _plaqueText.alignment = TextAlignmentOptions.Center;
             _plaqueText.color = TournamentArtCatalog.Ink;
             _plaqueText.sortingOrder = 12;
+            QdaoUguiTheme.ApplyTypography(_plaqueText, QdaoUiTypographyRole.Heading);
         }
 
         private void UpdateBillboard(Camera cam)

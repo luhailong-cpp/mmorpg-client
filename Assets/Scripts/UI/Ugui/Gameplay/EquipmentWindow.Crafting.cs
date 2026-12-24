@@ -31,21 +31,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var recipes = EquipmentScreenModel.RecipeList(rules, _recipeKind);
             var owned = OwnedEquipment().Where(i => i.EquipProfile != 0 && i.EquipKind == _recipeKind).ToList();
             int count = _craftOwnedMode ? owned.Count : recipes.Count;
-            var list = Scroll(_body, "CraftRecipeList", 880, 490, 590, 730, Math.Max(730, count * 170));
-            for (int i = 0; i < count; ++i)
+            bool ownedMode = _craftOwnedMode;
+            VirtualScroll(_body, "CraftRecipeList", 880, 490, 590, 730, count, 170f, (rowRoot, i) =>
             {
-                var item = _craftOwnedMode ? owned[i] : recipes[i].Product;
-                bool selected = _craftOwnedMode ? _selectedItem == item.ItemId : _recipeConfig == item.ConfigId;
-                var button = ChoiceRow(list, "CraftSelection_" + (_craftOwnedMode ? item.ItemId : item.ConfigId), "", 5, i * 170, 545, 150, () =>
+                var item = ownedMode ? owned[i] : recipes[i].Product;
+                bool selected = ownedMode ? _selectedItem == item.ItemId : _recipeConfig == item.ConfigId;
+                var button = ChoiceRow(rowRoot, "CraftSelection_" + (ownedMode ? item.ItemId : item.ConfigId), "", 5, 0, 545, 150, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
-                    if (_craftOwnedMode) { _selectedItem = item.ItemId; _craft.ClearSelection(); }
+                    if (ownedMode) { _selectedItem = item.ItemId; _craft.ClearSelection(); }
                     else { _recipeConfig = item.ConfigId; _craft.SelectRecipe(item.ConfigId); }
                     Render();
                 }, selected, !_craft.Pending && !_craft.Busy);
                 Icon(button.transform, item, 10, 15, 110);
                 Label(button.transform, "CraftSelectionLabel", UiText.Format(UiTextIds.UI_GAMEPLAY_0549, item.EquipLevel, Name(item)), 145, 20, 370, 110, 38, true);
-            }
+            });
             if (count == 0) Label(_body, "CraftRecipeEmpty", _craft.LoadingRules ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0009) : _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0550) : UiText.Get(UiTextIds.UI_GAMEPLAY_0551), 930, 620, 450, 220, 44, true, Muted);
             Button(_body, "CraftMode", _craftOwnedMode ? UiText.Get(UiTextIds.UI_GAMEPLAY_0552) : UiText.Get(UiTextIds.UI_GAMEPLAY_0553), 170, 1350, 1350, () =>
             { _craftOwnedMode = !_craftOwnedMode; _craft.ClearSelection(); _scroll.Clear(); Render(); }, enabled: !_craft.Pending);
@@ -170,17 +170,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var candidates = _craft.Rules?.Affixes.Where(a => a.Pool == position?.Pool).OrderBy(a => a.AffixId).ToList() ?? new List<EquipFixedAffixInfo>();
             Label(_modalLayer, "AffixPickerTitle", UiText.Format(UiTextIds.UI_GAMEPLAY_1252, EquipmentScreenModel.PoolName(position?.Pool ?? 0)), 750, 210, 2380, 100, 64, color: Jade);
             Label(_modalLayer, "AffixPickerContext", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0569), 760, 325, 2350, 90, 40, color: Muted);
-            var list = Scroll(_modalLayer, "AffixCandidateList", 740, 440, 1250, 735, Math.Max(735, candidates.Count * 160));
             var choice = _craft.Choice;
-            for (int i = 0; i < candidates.Count; i++)
+            VirtualScroll(_modalLayer, "AffixCandidateList", 740, 440, 1250, 735, candidates.Count, 160f, (rowRoot, i) =>
             {
                 var affix = candidates[i];
                 bool duplicate = item.FixedAffixSlots.Any(s => s.Selected?.AffixId == affix.AffixId);
                 string text = affix.Name + "  " + EquipmentScreenModel.AffixValue(affix) + (duplicate ? UiText.Get(UiTextIds.UI_GAMEPLAY_0570) : "");
-                ChoiceRow(list, "AffixOption_" + affix.AffixId, text, 5, i * 160, 1190, 140, () =>
+                ChoiceRow(rowRoot, "AffixOption_" + affix.AffixId, text, 5, 0, 1190, 140, () =>
                     _craft.SelectAffix(_affixItem, _affixSlot, affix.AffixId, false, _affixProxyMasterId), choice?.AffixId == affix.AffixId,
                     !duplicate && position?.Selected == null && !_craft.Pending && !_craft.Busy);
-            }
+            });
             var selected = candidates.FirstOrDefault(a => a.AffixId == choice?.AffixId);
             Label(_modalLayer, "AffixSelectedHeading", selected?.Name ?? UiText.Get(UiTextIds.UI_GAMEPLAY_0571), 2110, 450, 1050, 90, 52, color: Jade);
             if (selected != null)
@@ -234,22 +233,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 Button(_body, "ArtifactEquippedSlot_" + slot.Slot, slot.Name + " · " + Name(slot.Item), 230 + i * 1770, 310, 1680, () =>
                 { _page = EquipmentPage.Overview; _targetSlot = slot.Slot; _selectedItem = slot.Item?.ItemId ?? 0; _craft.ClearSelection(); Render(); });
             }
-            var list = Scroll(_body, "ArtifactCatalog", 190, 490, 3570, 800, Math.Max(800, (recipes.Count + 3) / 4 * 400));
-            for (int i = 0; i < recipes.Count; i++)
+            int artifactRowCount = (recipes.Count + 3) / 4;
+            VirtualScroll(_body, "ArtifactCatalog", 190, 490, 3570, 800, artifactRowCount, 400f, (rowRoot, gridRow) =>
             {
-                var recipe = recipes[i]; var product = recipe.Product;
-                int owned = EquipmentScreenModel.OwnedCount(_client?.CharacterBag, _client?.Equipment, product.ConfigId);
-                int worn = EquipmentScreenModel.EquippedCount(_client?.Equipment, product.ConfigId);
-                var card = ChoiceRow(list, "ArtifactRecipe_" + product.ConfigId, "", i % 4 * 875 + 5, i / 4 * 400 + 5, 840, 370, () =>
-                { if (_craft.Busy || _craft.Pending) return; _artifactConfig = product.ConfigId; _craft.SelectRecipe(product.ConfigId); Render(); }, _artifactConfig == product.ConfigId, !_craft.Pending && !_craft.Busy);
-                Icon(card.transform, product, 20, 20, 200);
-                Label(card.transform, "ArtifactName", Name(product), 245, 25, 560, 65, 52, color: Jade);
-                Label(card.transform, "ArtifactCount", UiText.Format(UiTextIds.UI_GAMEPLAY_0580,owned,worn), 245, 115, 565, 65, 36);
-                Label(card.transform, "ArtifactRecipeCost", UiText.Get(UiTextIds.UI_GAMEPLAY_0581) + recipe.MaterialCount + UiText.Get(UiTextIds.UI_GAMEPLAY_0582), 245, 185, 565, 65, 36, color: Muted);
-                // A dedicated click target opens the full restrictions, never truncating the only copy of the effect.
-                Button(card.transform, "ArtifactDetails_" + product.ConfigId, UiText.Get(UiTextIds.UI_GAMEPLAY_0583), 320, 230, 490, () =>
-                { _detailProduct = product.Clone(); _modal = Modal.Detail; Render(); });
-            }
+                for (int col = 0; col < 4; col++)
+                {
+                    int idx = gridRow * 4 + col;
+                    if (idx >= recipes.Count) break;
+                    var recipe = recipes[idx]; var product = recipe.Product;
+                    int owned = EquipmentScreenModel.OwnedCount(_client?.CharacterBag, _client?.Equipment, product.ConfigId);
+                    int worn = EquipmentScreenModel.EquippedCount(_client?.Equipment, product.ConfigId);
+                    var card = ChoiceRow(rowRoot, "ArtifactRecipe_" + product.ConfigId, "", col * 875 + 5, 5, 840, 370, () =>
+                    { if (_craft.Busy || _craft.Pending) return; _artifactConfig = product.ConfigId; _craft.SelectRecipe(product.ConfigId); Render(); }, _artifactConfig == product.ConfigId, !_craft.Pending && !_craft.Busy);
+                    Icon(card.transform, product, 20, 20, 200);
+                    Label(card.transform, "ArtifactName", Name(product), 245, 25, 560, 65, 52, color: Jade);
+                    Label(card.transform, "ArtifactCount", UiText.Format(UiTextIds.UI_GAMEPLAY_0580, owned, worn), 245, 115, 565, 65, 36);
+                    Label(card.transform, "ArtifactRecipeCost", UiText.Get(UiTextIds.UI_GAMEPLAY_0581) + recipe.MaterialCount + UiText.Get(UiTextIds.UI_GAMEPLAY_0582), 245, 185, 565, 65, 36, color: Muted);
+                    // A dedicated click target opens the full restrictions, never truncating the only copy of the effect.
+                    Button(card.transform, "ArtifactDetails_" + product.ConfigId, UiText.Get(UiTextIds.UI_GAMEPLAY_0583), 320, 230, 490, () =>
+                    { _detailProduct = product.Clone(); _modal = Modal.Detail; Render(); });
+                }
+            });
             if (recipes.Count == 0) Label(_body, "ArtifactCatalogEmpty", _craft.LoadingRules ? UiText.Get(UiTextIds.UI_GAMEPLAY_0584) : UiText.Get(UiTextIds.UI_GAMEPLAY_0585), 700, 650, 2600, 180, 56, true, Muted);
             var preview = _craft.Preview;
             RenderMaterialCost(_body, preview, 230, 1340, 2450);

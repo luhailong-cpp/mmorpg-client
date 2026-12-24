@@ -9,9 +9,30 @@ namespace MmorpgClient.UI.Ugui.Social
     internal static class SocialUiArt
     {
         public const string ResourceRoot="UI/Ugui/SocialV1/";
-        public static readonly Color Ink=QdaoUguiTheme.GuildInk, Muted=QdaoUguiTheme.GuildMuted, Cream=QdaoUguiTheme.GuildTabCream, Jade=QdaoUguiTheme.GuildDeepJade, Gold=QdaoUguiTheme.Html("#B59B62");
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
+        public static readonly Color Ink=QdaoUguiTheme.Html("#1C2622"), Muted=QdaoUguiTheme.Html("#4E4A3E"), Cream=QdaoUguiTheme.Html("#FAF3E3"), Jade=QdaoUguiTheme.Html("#2E6650"), Gold=QdaoUguiTheme.Html("#B59B62");
         public static TMP_FontAsset BodyFont => QdaoUguiTheme.ResolveFont();
-        public static Sprite Load(string key)=>QdaoUguiTheme.RequireSprite(ResourceRoot+key);
+        public static Sprite Load(string key)
+        {
+            string teamKey = key switch
+            {
+                "window_frame" or "main_frame" => "win_frame_9slice",
+                "content_panel" or "application_card" or "row_normal" => "win_card_9slice",
+                "row_selected" => "win_card_selected_9slice",
+                "button_primary" or "tab_selected" => "win_btn_primary",
+                "button_secondary" or "tab_normal" => "win_btn_secondary",
+                "title_plate" => "win_title_plaque",
+                "close" or "close_button" => "win_close_btn",
+                "close_tassel" => "win_close_tassel",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamCommonRoot + teamKey);
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.RequireSprite(ResourceRoot + key);
+        }
         public static Image Art(UnityEngine.Transform parent,string key,float x,float y,float w,float h,bool aspect=false)
         {
             var image=QdaoUguiFactory.CreateImage(key,parent,x,y,w,h,Load(key));image.preserveAspect=aspect;image.type=!aspect&&image.sprite.border.sqrMagnitude>0?Image.Type.Sliced:Image.Type.Simple;return image;

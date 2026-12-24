@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.Pet;
+using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Guild;
 using MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using MmorpgClient.World;
 using TMPro;
 using UnityEngine;
@@ -325,13 +327,17 @@ namespace MmorpgClient.UI.Ugui.Pet
             backdropImg.color = BackdropDim;
             backdropImg.raycastTarget = true;
 
-            // 1932×814 原生零拉伸底壳容器（1920×1080 严格 1:1；2560×1080 同帮会窗等比放大铺满，灯笼/玉兔/关闭钮零变形）
+            // TeamStyleCommon V2 1:1 模块化窗壳（淘汰旧 guild_empty_shell 灯笼玉兔整屏壳，全游统一 15px 细金玉框+太极云匾+破框桃花流苏）
             _shell = CreateCenteredShell("PetCultivationShell", _root);
-            Art("CultivationFrame", _shell, 0f, 0f, ShellNativeWidth, ShellNativeHeight, "guild_empty_shell");
+            const float frameX = 120f, frameY = 50f, frameW = 1692f, frameH = 746f;
+            var frameImg = Art("CultivationFrame", _shell, frameX, frameY, frameW, frameH, "window_frame", raycast: true);
+            CharacterAttributeVisuals.DecorateTeamWindow(frameImg.rectTransform, 1f);
             Art("CultivationFrameInput", _shell, 125f, 70f, 1660f, 712f, "shell-close-hit", true);
-            Label("CultivationTitle", _shell, 726f, 20f, 480f, 62f, UiText.Get(UiTextIds.UI_PET_0049), 44f, TitleCream,
+            Art("CultivationTitlePlaque", _shell, frameX + (frameW - 520f) * 0.5f, -14f, 520f, 96f, "title_plate");
+            Label("CultivationTitle", _shell, 746f, 10f, 440f, 50f, UiText.Get(UiTextIds.UI_PET_0049), 36f, TitleCream,
                 TextAlignmentOptions.Center, role: QdaoUiTypographyRole.Title);
-            ActionButton("CultivationClose", _shell, 1780f, 22f, 88f, 84f, "", false, RequestClose, "shell-close-hit");
+            Art("CultivationCloseTassel", _shell, frameX + frameW - 20f, frameY + 35f, 62f, 142f, "close_tassel");
+            ActionButton("CultivationClose", _shell, frameX + frameW - 76f, frameY - 58f, 108f, 112f, "", false, RequestClose, "close-jade");
 
             _body = Rect("CultivationBody", _shell, 0f, 0f, ShellNativeWidth, ShellNativeHeight);
 
@@ -786,8 +792,8 @@ namespace MmorpgClient.UI.Ugui.Pet
             var img = button.targetGraphic as Image;
             if (img != null)
             {
-                string key = ready ? "guild_button_primary" : "guild_button_secondary";
-                var sprite = Resources.Load<Sprite>(GuildUiArt.FidelityRoot + key);
+                var sprite = QdaoTeamWindowShell.LoadCommon(ready ? "win_btn_primary" : "win_btn_secondary")
+                    ?? Resources.Load<Sprite>(GuildUiArt.FidelityRoot + (ready ? "guild_button_primary" : "guild_button_secondary"));
                 if (sprite != null)
                 {
                     img.sprite = sprite;
@@ -812,24 +818,40 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         private static Image Art(string name, UnityEngine.Transform parent, float x, float y, float w, float h, string key, bool raycast = false)
         {
-            string guildKey = key switch
+            string teamKey = key switch
             {
-                "button_primary" => "guild_button_primary",
-                "button_secondary" => "guild_button_secondary",
-                "mail_tab_selected" => "guild_tab_selected",
-                "mail_tab_normal" => "guild_tab_normal",
-                "mail_row_normal" => "guild_row_normal",
-                "pet_card_selected" => "guild_row_self",
-                "close-jade" => "guild_close",
-                _ when key.StartsWith("guild_", StringComparison.Ordinal) => key,
+                "window_frame" or "guild_empty_shell" => "win_frame_9slice",
+                "title_plate" => "win_title_plaque",
+                "close_tassel" => "win_close_tassel",
+                "close-jade" or "guild_close" => "win_close_btn",
+                "button_primary" or "guild_button_primary" or "mail_tab_selected" or "guild_tab_selected" => "win_btn_primary",
+                "button_secondary" or "guild_button_secondary" or "mail_tab_normal" or "guild_tab_normal" => "win_btn_secondary",
+                "mail_row_normal" or "guild_row_normal" or "guild_announcement" or "guild_table_header" or "application_card" => "win_card_9slice",
+                "pet_card_selected" or "guild_row_self" => "win_card_selected_9slice",
                 _ => null,
             };
-            var sprite = guildKey == null ? null : Resources.Load<Sprite>(GuildUiArt.FidelityRoot + guildKey);
+            Sprite sprite = teamKey != null ? QdaoTeamWindowShell.LoadCommon(teamKey) : null;
+            if (sprite == null)
+            {
+                string guildKey = key switch
+                {
+                    "button_primary" => "guild_button_primary",
+                    "button_secondary" => "guild_button_secondary",
+                    "mail_tab_selected" => "guild_tab_selected",
+                    "mail_tab_normal" => "guild_tab_normal",
+                    "mail_row_normal" => "guild_row_normal",
+                    "pet_card_selected" => "guild_row_self",
+                    "close-jade" => "guild_close",
+                    _ when key != null && key.StartsWith("guild_", StringComparison.Ordinal) => key,
+                    _ => null,
+                };
+                sprite = guildKey == null ? null : Resources.Load<Sprite>(GuildUiArt.FidelityRoot + guildKey);
+            }
             var image = QdaoUguiFactory.CreateImage(name, parent, x, y, w, h, sprite ?? CharacterPetArt.Get(key), raycast);
             if (key == "shell-close-hit") image.color = Color.clear;
             image.type = image.sprite != null && image.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
             image.pixelsPerUnitMultiplier = 1f;
-            if (key == "close-jade" || key == "guild_close") image.preserveAspect = true;
+            if (key == "close-jade" || key == "guild_close" || key == "close_tassel") image.preserveAspect = true;
             return image;
         }
 

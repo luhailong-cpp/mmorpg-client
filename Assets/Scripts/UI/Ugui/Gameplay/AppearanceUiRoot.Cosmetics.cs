@@ -23,18 +23,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     {
         private sealed class CosmeticRowView
         {
+            public int PoolIndex;
             public uint ConfigId;
+            public WardrobeCategoryTab Category;
             public GameObject Root;
+            public RectTransform Rect;
             public Button Button;
             public Image Background;
             public Image IconImage;
             public TMP_Text IconMissingText;
             public TMP_Text NameText;
             public TMP_Text StateText;
+            public string LoadedIconKey;
         }
 
         private readonly WardrobeCosmeticTabState _cosmeticState = new();
-        private readonly List<CosmeticRowView> _cosmeticRows = new();
+        private VirtualFixedList<CosmeticRowView> _cosmeticListVirtual;
+        private uint _selectedCosmeticConfigId;
         private readonly List<WardrobePetTargetOption> _petTargetBuffer = new();
         private readonly List<WardrobeSkillTargetOption> _skillTargetBuffer = new();
         private List<WardrobeCosmeticRowView> _currentCosmeticRowViews = new();
@@ -222,6 +227,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             AppearanceUiArt.AddVerticalScrollbar(_cosmeticListScroll, _cosmeticsRoot,
                 "CosmeticListScrollbar", 622f, 224f, 12f, 610f);
             _cosmeticListScrollbarObj = _cosmeticsRoot.Find("CosmeticListScrollbar")?.gameObject;
+            _cosmeticListVirtual = new VirtualFixedList<CosmeticRowView>(
+                _cosmeticListScroll, _cosmeticListContent,
+                itemHeight: 96f, spacing: 12f, topPadding: 6f, bottomPadding: 12f,
+                rowX: 4f, contentWidth: 510f, minViewportHeight: 610f,
+                createSlot: CreateCosmeticRowSlot,
+                bindSlot: BindCosmeticRowSlot,
+                recycleSlot: RecycleCosmeticRowSlot,
+                getSlotRect: row => row.Rect);
 
             _cosmeticEmptyLabel = QdaoUguiFactory.CreateText("CosmeticEmptyLabel", _cosmeticsRoot,
                 114f, 340f, 490f, 120f, "", 24f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
@@ -725,7 +738,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void SyncCosmeticListRows(IReadOnlyList<WardrobeCosmeticRowView> rows, uint selectedConfigId)
         {
-            if (_cosmeticListContent == null) return;
+            if (_cosmeticListContent == null || _cosmeticListVirtual == null) return;
+            _selectedCosmeticConfigId = selectedConfigId;
             var sigSb = new System.Text.StringBuilder(rows.Count * 16);
             for (int i = 0; i < rows.Count; i++)
             {
@@ -733,39 +747,92 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 sigSb.Append((int)rows[i].Category).Append(':').Append(rows[i].ConfigId).Append(':').Append(rows[i].Name);
             }
             string sig = sigSb.ToString();
-            if (sig != _cosmeticListSignature)
+            bool listChanged = sig != _cosmeticListSignature;
+            if (listChanged) _cosmeticListSignature = sig;
+
+            _cosmeticListVirtual.Refresh(rows.Count, rebindVisible: true);
+            if (listChanged && _cosmeticListScroll != null)
+                _cosmeticListVirtual.SetVerticalNormalizedPosition(_cosmeticState.SavedScroll(_cosmeticState.ActiveCategory));
+        }
+
+        private CosmeticRowView CreateCosmeticRowSlot(RectTransform parent, int poolIndex)
+        {
+            var ringSprite = AppearanceUiArt.LoadWardrobeCosmetic("portrait-ring");
+            var rowSprite = AppearanceUiArt.LoadWardrobeCosmetic("row-default");
+            const float rowW = 496f;
+            const float rowH = 96f;
+
+            var row = new CosmeticRowView { PoolIndex = poolIndex };
+            var btn = QdaoUguiFactory.CreateArtButton("CosmeticRow_Pool_" + poolIndex,
+                parent, 4f, 0f, rowW, rowH, rowSprite, out var bg);
+            bg.type = Image.Type.Simple;
+            bg.preserveAspect = false;
+            btn.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+            btn.onClick.AddListener(() =>
             {
-                RebuildCosmeticRowObjects(rows);
-                _cosmeticListSignature = sig;
-                if (_cosmeticListScroll != null)
-                {
-                    _cosmeticListScroll.velocity = Vector2.zero;
-                    _cosmeticListScroll.verticalNormalizedPosition = _cosmeticState.SavedScroll(_cosmeticState.ActiveCategory);
-                }
+                if (_state.HasOverlay || row.ConfigId == 0u) return;
+                float scroll = _cosmeticListScroll != null ? _cosmeticListScroll.verticalNormalizedPosition : 1f;
+                _cosmeticState.SelectRow(row.Category, row.ConfigId, scroll, openCompactDetail: _compactLayout);
+                Render();
+            });
+
+            var ring = AppearanceUiArt.FixedArt(btn.transform, "PortraitRing", ringSprite,
+                16f, 11f, 74f, 74f, AppearanceUiArt.PortraitPlaceholderBg, preserveAspect: true);
+            var icon = QdaoUguiFactory.CreateImage("Icon", ring.transform, 7f, 7f, 60f, 60f, null);
+            icon.preserveAspect = true;
+            icon.enabled = false;
+            var miss = QdaoUguiFactory.CreateText("Missing", ring.transform, 4f, 20f, 66f, 34f,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0117), 16f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+            miss.richText = false;
+
+            var nameLbl = QdaoUguiFactory.CreateText("Name", btn.transform,
+                108f, 0f, 236f, rowH, "", 26f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
+            nameLbl.richText = false;
+
+            var stateLbl = QdaoUguiFactory.CreateText("State", btn.transform,
+                348f, 0f, 132f, rowH, "", 21f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineRight);
+            stateLbl.richText = false;
+
+            row.Root = btn.gameObject;
+            row.Rect = (RectTransform)btn.transform;
+            row.Button = btn;
+            row.Background = bg;
+            row.IconImage = icon;
+            row.IconMissingText = miss;
+            row.NameText = nameLbl;
+            row.StateText = stateLbl;
+            ApplySingleCosmeticRowLayout(row, _compactLayout);
+            return row;
+        }
+
+        private void BindCosmeticRowSlot(CosmeticRowView view, int index)
+        {
+            if (view == null || index < 0 || index >= _currentCosmeticRowViews.Count) return;
+            var item = _currentCosmeticRowViews[index];
+            view.ConfigId = item.ConfigId;
+            view.Category = item.Category;
+            view.Root.name = $"CosmeticRow_{item.Category}_{item.ConfigId}";
+
+            bool selected = item.ConfigId == _selectedCosmeticConfigId;
+            if (view.Background != null)
+            {
+                var sp = AppearanceUiArt.LoadWardrobeCosmetic(selected ? "row-selected" : "row-default");
+                view.Background.sprite = sp;
+                view.Background.color = sp != null
+                    ? Color.white
+                    : (selected ? QdaoUguiTheme.Html("#D4E8CF") : AppearanceUiArt.ParchmentCard);
             }
+            view.NameText.text = item.Name;
+            view.NameText.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
+            view.StateText.text = item.StateLabel;
+            view.StateText.color = item.State == WardrobeCosmeticRowState.Equipped
+                ? AppearanceUiArt.TrialGreen
+                : (item.IsOwned ? AppearanceUiArt.MutedInk : AppearanceUiArt.CrimsonInk);
 
-            var normalSprite = AppearanceUiArt.LoadWardrobeCosmetic("row-default");
-            var selectedSprite = AppearanceUiArt.LoadWardrobeCosmetic("row-selected");
-            for (int i = 0; i < _cosmeticRows.Count && i < rows.Count; i++)
+            string iconKey = $"{(int)item.Category}:{item.ConfigId}:{item.VisualArtKey}:{item.VisualPetTableId}:{item.AssetKey}:{item.FxId}:{item.SkillTableId}";
+            if (view.LoadedIconKey != iconKey)
             {
-                var view = _cosmeticRows[i];
-                var item = rows[i];
-                bool selected = item.ConfigId == selectedConfigId;
-                if (view.Background != null)
-                {
-                    var sp = selected ? selectedSprite : normalSprite;
-                    view.Background.sprite = sp;
-                    view.Background.color = sp != null
-                        ? Color.white
-                        : (selected ? QdaoUguiTheme.Html("#D4E8CF") : AppearanceUiArt.ParchmentCard);
-                }
-                view.NameText.text = item.Name;
-                view.NameText.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
-                view.StateText.text = item.StateLabel;
-                view.StateText.color = item.State == WardrobeCosmeticRowState.Equipped
-                    ? AppearanceUiArt.TrialGreen
-                    : (item.IsOwned ? AppearanceUiArt.MutedInk : AppearanceUiArt.CrimsonInk);
-
+                view.LoadedIconKey = iconKey;
                 Sprite icon = item.Category == WardrobeCategoryTab.Pet
                     ? LoadPetArtPortrait(item.VisualArtKey, item.VisualPetTableId, 0u)
                     : (item.Category == WardrobeCategoryTab.Showcase
@@ -777,77 +844,26 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
         }
 
-        private void RebuildCosmeticRowObjects(IReadOnlyList<WardrobeCosmeticRowView> rows)
+        private static void RecycleCosmeticRowSlot(CosmeticRowView row)
         {
-            ClearCosmeticRows();
-            var ringSprite = AppearanceUiArt.LoadWardrobeCosmetic("portrait-ring");
-            var rowSprite = AppearanceUiArt.LoadWardrobeCosmetic("row-default");
-            const float rowW = 496f;
-            const float rowH = 96f;
-            const float gap = 12f;
-            float y = 6f;
-
-            for (int i = 0; i < rows.Count; i++)
+            if (row == null) return;
+            row.ConfigId = 0u;
+            row.LoadedIconKey = null;
+            if (row.IconImage != null)
             {
-                var item = rows[i];
-                uint capturedId = item.ConfigId;
-                var capturedCategory = item.Category;
-
-                var btn = QdaoUguiFactory.CreateArtButton($"CosmeticRow_{capturedCategory}_{capturedId}",
-                    _cosmeticListContent, 4f, y, rowW, rowH, rowSprite, out var bg);
-                bg.type = Image.Type.Simple;
-                bg.preserveAspect = false;
-                btn.navigation = new Navigation { mode = Navigation.Mode.Automatic };
-                btn.onClick.AddListener(() =>
-                {
-                    if (_state.HasOverlay) return;
-                    float scroll = _cosmeticListScroll != null ? _cosmeticListScroll.verticalNormalizedPosition : 1f;
-                    _cosmeticState.SelectRow(capturedCategory, capturedId, scroll, openCompactDetail: _compactLayout);
-                    Render();
-                });
-
-                var ring = AppearanceUiArt.FixedArt(btn.transform, "PortraitRing", ringSprite,
-                    16f, 11f, 74f, 74f, AppearanceUiArt.PortraitPlaceholderBg, preserveAspect: true);
-                var icon = QdaoUguiFactory.CreateImage("Icon", ring.transform, 7f, 7f, 60f, 60f, null);
-                icon.preserveAspect = true;
-                icon.enabled = false;
-                var miss = QdaoUguiFactory.CreateText("Missing", ring.transform, 4f, 20f, 66f, 34f,
-                    UiText.Get(UiTextIds.UI_GAMEPLAY_0117), 16f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
-                miss.richText = false;
-
-                var nameLbl = QdaoUguiFactory.CreateText("Name", btn.transform,
-                    108f, 0f, 236f, rowH, item.Name, 26f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
-                nameLbl.richText = false;
-
-                var stateLbl = QdaoUguiFactory.CreateText("State", btn.transform,
-                    348f, 0f, 132f, rowH, item.StateLabel, 21f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineRight);
-                stateLbl.richText = false;
-
-                _cosmeticRows.Add(new CosmeticRowView
-                {
-                    ConfigId = capturedId,
-                    Root = btn.gameObject,
-                    Button = btn,
-                    Background = bg,
-                    IconImage = icon,
-                    IconMissingText = miss,
-                    NameText = nameLbl,
-                    StateText = stateLbl,
-                });
-                y += rowH + gap;
+                row.IconImage.sprite = null;
+                row.IconImage.enabled = false;
             }
-            _cosmeticListContent.sizeDelta = new Vector2(510f, Mathf.Max(610f, y + 12f));
+            if (row.Root != null)
+            {
+                row.Root.name = "CosmeticRow_Pool_" + row.PoolIndex;
+                row.Root.SetActive(false);
+            }
         }
 
         private void ClearCosmeticRows()
         {
-            for (int i = 0; i < _cosmeticRows.Count; i++)
-            {
-                if (_cosmeticRows[i].Root == null) continue;
-                if (Application.isPlaying) Destroy(_cosmeticRows[i].Root);
-                else DestroyImmediate(_cosmeticRows[i].Root);
-            }
-            _cosmeticRows.Clear();
+            _cosmeticListVirtual?.Refresh(0, rebindVisible: false);
             _cosmeticListSignature = "";
         }
 
@@ -1233,25 +1249,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             ApplyCosmeticRowLayout(compact);
         }
 
-        private void ApplyCosmeticRowLayout(bool compact)
+        private static void ApplySingleCosmeticRowLayout(CosmeticRowView row, bool compact)
         {
+            if (row == null || row.Rect == null) return;
             float rowW = compact ? 1004f : 496f;
-            float contentW = compact ? 1020f : 510f;
             float nameW = compact ? 540f : 236f;
             float stateX = compact ? 660f : 348f;
             float stateW = compact ? 320f : 132f;
-            for (int i = 0; i < _cosmeticRows.Count; i++)
+            row.Rect.sizeDelta = new Vector2(rowW, 96f);
+            if (row.Background != null) row.Background.rectTransform.sizeDelta = row.Rect.sizeDelta;
+            if (row.NameText != null) PlaceTopLeft(row.NameText.rectTransform, 108f, 0f, nameW, 96f);
+            if (row.StateText != null) PlaceTopLeft(row.StateText.rectTransform, stateX, 0f, stateW, 96f);
+        }
+
+        private void ApplyCosmeticRowLayout(bool compact)
+        {
+            float contentW = compact ? 1020f : 510f;
+            float minViewH = compact ? 368f : 610f;
+            if (_cosmeticListVirtual != null)
             {
-                var row = _cosmeticRows[i];
-                if (row.Root == null) continue;
-                var rt = (RectTransform)row.Root.transform;
-                rt.sizeDelta = new Vector2(rowW, 96f);
-                if (row.Background != null) row.Background.rectTransform.sizeDelta = rt.sizeDelta;
-                if (row.NameText != null) PlaceTopLeft(row.NameText.rectTransform, 108f, 0f, nameW, 96f);
-                if (row.StateText != null) PlaceTopLeft(row.StateText.rectTransform, stateX, 0f, stateW, 96f);
+                _cosmeticListVirtual.SetLayout(
+                    itemHeight: 96f, spacing: 12f, topPadding: 6f, bottomPadding: 12f,
+                    rowX: 4f, contentWidth: contentW, minViewportHeight: minViewH);
+                var slots = _cosmeticListVirtual.PoolSlots;
+                for (int i = 0; i < slots.Count; i++)
+                    ApplySingleCosmeticRowLayout(slots[i], compact);
+                _cosmeticListVirtual.Refresh(_currentCosmeticRowViews.Count, rebindVisible: false);
             }
-            if (_cosmeticListContent != null)
+            else if (_cosmeticListContent != null)
+            {
                 _cosmeticListContent.sizeDelta = new Vector2(contentW, _cosmeticListContent.sizeDelta.y);
+            }
         }
     }
 }

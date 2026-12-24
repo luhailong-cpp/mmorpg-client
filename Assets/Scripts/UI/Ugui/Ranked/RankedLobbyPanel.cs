@@ -78,11 +78,25 @@ namespace MmorpgClient.UI.Ugui.Ranked
         {
             _root = QdaoUguiFactory.CreateRect("RankedLobbyPanel", designParent, 0f, 0f, DesignWidth, DesignHeight);
 
-            // 1. 主窗口底板（严禁使用已退场的旧 ui-window / ui-window-clean；统一复用已验收帮会原图同源窗框）
-            CreateGuildArt("WindowBase", _root, 0f, 128f, DesignWidth, 824f, "guild_empty_shell", preserveAspect: true, raycastTarget: true);
+            // 1. 主窗口底板（统一复用 TeamStyleCommon V2.1 模块化母壳 + 真宣纸肌理）
+            var winBase = CreateGuildArt("WindowBase", _root, 96f, 152f, 1728f, 792f, "guild_empty_shell", preserveAspect: false, raycastTarget: true);
+            var grainSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_paper_grain_tile");
+            if (grainSp != null)
+            {
+                var grainImg = QdaoUguiFactory.CreateImage("PaperGrainOverlay", winBase.transform, 18f, 18f, 1692f, 756f, grainSp, false);
+                grainImg.type = Image.Type.Tiled;
+            }
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(winBase.rectTransform, 1728f, 792f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", _root, (DesignWidth - 735f) * 0.5f, 92f, 735f, 136f, plaqueSp, false).preserveAspect = true;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", _root, 1804f, 186f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
 
-            // 2. 顶部标题与导航（对齐 guild_empty_shell 翡翠题额 y=[162..222] 与右上关闭圆章）
-            CreateLabel("LobbyTitle", _root, 760f, 162f, 400f, 58f, UiText.Get(UiTextIds.UI_RANKED_0160), 44f, GoldCream, TextAlignmentOptions.Center, bold: true);
+            // 2. 顶部标题与导航
+            var lTitle = CreateLabel("LobbyTitle", _root, 760f, 132f, 400f, 58f, UiText.Get(UiTextIds.UI_RANKED_0160), 42f, GoldCream, TextAlignmentOptions.Center, bold: true);
+            QdaoUguiTheme.ApplyTypography(lTitle, QdaoUiTypographyRole.Title);
             CreateLabel("BrandTag", _root, 140f, 212f, 152f, 34f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0005), 24f, JadeHeading, bold: true);
             _seasonSubtitle = CreateLabel("SeasonSubtitle", _root, 296f, 214f, 336f, 32f, UiText.Get(UiTextIds.UI_RANKED_0178), 21f, InkMuted);
 
@@ -100,7 +114,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             recordNavBtn.onClick.AddListener(() => DrawerRequested?.Invoke(RankedDrawerTab.SeasonRecord));
 
             // 关闭按钮：贴合 guild_empty_shell 右上角手绘朱红金边圆章（避免在下方叠旧扁平白框）
-            var closeBtn = CreateGuildButton("LobbyClose", _root, 1776f, 164f, 83f, 78f,
+            var closeBtn = CreateGuildButton("LobbyClose", _root, 1752f, 94f, 108f, 112f,
                 "guild_close", "", 24f, Color.clear, out _, out _, preserveAspect: true);
             closeBtn.onClick.AddListener(() => CloseRequested?.Invoke());
 

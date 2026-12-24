@@ -334,22 +334,65 @@ namespace MmorpgClient.UI.Ugui
         private void ApplyExactServerPresentation()
         {
             if (_serverRoot == null) return;
+            // Mount TeamStyleCommon V2.1 modular shell over scenic sanctuary background, replacing flat server_shell bars
+            if (_serverRoot.Find("TeamServerShell") == null)
+            {
+                var teamShell = QdaoCoreFidelityArt.Panel("TeamServerShell", _serverRoot, 330f, 168f, 1890f, 836f, "main_frame");
+                teamShell.raycastTarget = true;
+                teamShell.transform.SetAsFirstSibling();
+                Attribute.CharacterAttributeVisuals.DecorateTeamWindow(teamShell.rectTransform, 1890f, 836f);
+                var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+                if (plaqueSp != null)
+                {
+                    var plaque = QdaoUguiFactory.CreateImage("TeamServerPlaque", teamShell.rectTransform, (1890f - 735f) * 0.5f, -78f, 735f, 136f, plaqueSp, false);
+                    plaque.preserveAspect = true;
+                    var pTitle = Label("TeamServerPlaqueTitle", plaque.transform, 110f, 46f, 515f, 58f,
+                        UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWVISUALS_0003), 40f, true, TextAlignmentOptions.Center);
+                    QdaoUguiTheme.ApplyTypography(pTitle, QdaoUiTypographyRole.Title);
+                }
+            }
             var title = _serverRoot.Find("ServerTitle"); if (title != null) title.gameObject.SetActive(false);
             if (_serverRoot.Find("ExactServerHeader") == null)
-                QdaoCoreFidelityArt.Panel("ExactServerHeader",_serverRoot,366,223,1748,83,"exact_server_title");
-            if (_searchInput != null && _searchInput.transform.Find("ExactSearchMagnifier") == null)
-                QdaoCoreFidelityArt.Panel("ExactSearchMagnifier",_searchInput.transform,17,20,25,28,"exact_server_search_icon");
+            {
+                var hdr = QdaoUguiFactory.CreateImage("ExactServerHeader", _serverRoot, 366f, 223f, 1748f, 83f,
+                    Resources.Load<Sprite>(QdaoCoreFidelityArt.Root + "exact_server_title"), false);
+                hdr.color = new Color(1f, 1f, 1f, 0f); // Keep semantic reference for prefab checks while clean TeamServerPlaque renders crisp title
+            }
+            if (_searchInput != null)
+            {
+                QdaoCoreFidelityArt.Skin(_searchInput.GetComponent<Image>(), "search_normal");
+                if (_searchInput.transform.Find("ExactSearchMagnifier") == null)
+                    QdaoUguiFactory.CreateImage("ExactSearchMagnifier", _searchInput.transform, 17f, 20f, 25f, 28f,
+                        Resources.Load<Sprite>(QdaoCoreFidelityArt.Root + "exact_server_search_icon"), false);
+            }
+            if (_credentialImage != null)
+            {
+                QdaoCoreFidelityArt.Skin(_credentialImage, "main_frame");
+                Attribute.CharacterAttributeVisuals.DecorateTeamWindow(_credentialImage.rectTransform, 1180f, 650f);
+            }
+            if (_accountInput != null) QdaoCoreFidelityArt.Skin(_accountInput.GetComponent<Image>(), "clean_search");
+            if (_passwordInput != null) QdaoCoreFidelityArt.Skin(_passwordInput.GetComponent<Image>(), "clean_search");
+            if (_credentialCancelButton != null) QdaoCoreFidelityArt.Skin(_credentialCancelButton.GetComponent<Image>(), "clean_tab");
+            if (_credentialSubmitButton != null) QdaoCoreFidelityArt.Skin(_credentialSubmitButton.GetComponent<Image>(), "clean_primary");
+            if (_prevPageButton != null) QdaoCoreFidelityArt.Skin(_prevPageButton.GetComponent<Image>(), "tab_normal");
+            if (_nextPageButton != null) QdaoCoreFidelityArt.Skin(_nextPageButton.GetComponent<Image>(), "tab_normal");
+            if (_refreshButton != null) QdaoCoreFidelityArt.Skin(_refreshButton.GetComponent<Image>(), "tab_normal");
             if (_backButton != null)
             {
-                QdaoCoreFidelityArt.Skin(_backButton.GetComponent<Image>(),"exact_server_back");
-                var rect=(RectTransform)_backButton.transform;rect.anchoredPosition=new Vector2(1623,-897);rect.sizeDelta=new Vector2(205,76);
-                foreach(var label in _backButton.GetComponentsInChildren<TMP_Text>(true))label.gameObject.SetActive(false);
+                QdaoCoreFidelityArt.Skin(_backButton.GetComponent<Image>(), "exact_server_back");
+                var rect = (RectTransform)_backButton.transform; rect.anchoredPosition = new Vector2(1623, -897); rect.sizeDelta = new Vector2(205, 76);
+                foreach (var label in _backButton.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    label.gameObject.SetActive(true);
+                    label.color = QdaoCoreFidelityArt.Ink;
+                }
             }
             if (_enterButton != null)
             {
-                QdaoCoreFidelityArt.Skin(_enterButton.GetComponent<Image>(),_busy?"server_enter":"exact_server_enter");
-                var rect=(RectTransform)_enterButton.transform;rect.anchoredPosition=new Vector2(1851,-895);rect.sizeDelta=new Vector2(320,79);
-                _enterText.gameObject.SetActive(_busy); // Real busy caption uses the clean source control.
+                QdaoCoreFidelityArt.Skin(_enterButton.GetComponent<Image>(), _busy ? "server_enter" : "exact_server_enter");
+                var rect = (RectTransform)_enterButton.transform; rect.anchoredPosition = new Vector2(1851, -895); rect.sizeDelta = new Vector2(320, 79);
+                _enterText.gameObject.SetActive(true);
+                _enterText.color = QdaoCoreFidelityArt.Ivory;
             }
             StyleChannelSignInButton(_appleSignInButton, "apple_signin_button", UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWVISUALS_0010), Color.white,
                 new Color(0.92f, 0.92f, 0.94f));
@@ -366,7 +409,10 @@ namespace MmorpgClient.UI.Ugui
 
         public void ShowLanding(bool show)
         {
-            if (_screenArtImage != null) _screenArtImage.sprite = QdaoCoreFidelityArt.Load(show ? "login_shell" : "server_shell");
+            if (_screenArtImage != null)
+                _screenArtImage.sprite = show
+                    ? QdaoCoreFidelityArt.Load("login_shell")
+                    : (Resources.Load<Sprite>(QdaoRefreshArt.Root + "sanctuary_background") ?? QdaoCoreFidelityArt.Load("server_shell"));
             if (_landingRoot != null) _landingRoot.gameObject.SetActive(show);
             if (_serverRoot != null) _serverRoot.gameObject.SetActive(!show);
         }

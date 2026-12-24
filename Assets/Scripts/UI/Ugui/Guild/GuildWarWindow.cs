@@ -73,20 +73,52 @@ namespace MmorpgClient.UI.Ugui.Guild
 
             _panelBg = Art(_frame, "GuildWarPanelBg", "panel_02_guild_war_main", 0f, 0f, PanelWidth, PanelHeight);
             _panelBg.raycastTarget = false;
+            _panelBg.color = Color.clear;
+            var teamShellSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_frame_9slice");
+            if (teamShellSp != null)
+            {
+                var teamShell = QdaoUguiFactory.CreateImage("GuildWarTeamShell", _frame, 108f, 36f, 1716f, 758f, teamShellSp, false);
+                teamShell.type = teamShellSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                Attribute.CharacterAttributeVisuals.DecorateTeamWindow(teamShell.rectTransform, 1716f, 758f);
+                var innerCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+                if (innerCardSp != null)
+                {
+                    var bodyCard = QdaoUguiFactory.CreateImage("GuildWarInnerCard", _frame, 140f, 146f, 1652f, 594f, innerCardSp, false);
+                    bodyCard.type = Image.Type.Sliced;
+                }
+                var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+                if (plaqueSp != null)
+                    QdaoUguiFactory.CreateImage("TeamTitlePlaque", _frame, (PanelWidth - 520f) * 0.5f, -14f, 520f, 96f, plaqueSp, false).preserveAspect = true;
+                var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+                if (closeTasselSp != null)
+                    QdaoUguiFactory.CreateImage("CloseTassel", _frame, 1802f, 72f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            }
 
-            _titleLabel = Label(_frame, "GuildWarTitle", UiText.Get(UiTextIds.UI_GUILD_0041), 746f, 24f, 440f, 52f, 40f, LightText, align: TextAlignmentOptions.Center);
+            _titleLabel = Label(_frame, "GuildWarTitle", UiText.Get(UiTextIds.UI_GUILD_0041), 746f, 8f, 440f, 50f, 36f, LightText, align: TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(_titleLabel, QdaoUiTypographyRole.Title);
 
             string[] navTitles = { UiText.Get(UiTextIds.UI_GUILD_0042), UiText.Get(UiTextIds.UI_GUILD_0043), UiText.Get(UiTextIds.UI_GUILD_0044), UiText.Get(UiTextIds.UI_GUILD_0045), UiText.Get(UiTextIds.UI_GUILD_0046), UiText.Get(UiTextIds.UI_GUILD_0047) };
             for (int i = 0; i < _navTabs.Length; i++)
             {
                 GuildWarPage target = (GuildWarPage)i;
                 _navTabs[i] = ActionButton(_frame, "GuildWarTab_" + target, navTitles[i],
-                    176f + i * 246f, 84f, 232f, 54f, () => ShowPage(target), primary: i == 0, fontSize: 24f);
+                    176f + i * 246f, 86f, 232f, 52f, () => ShowPage(target), primary: i == 0, fontSize: 23f);
             }
 
-            ActionButton(_frame, "GuildWarBackToGuild", UiText.Get(UiTextIds.UI_GUILD_0048), 1664f, 84f, 136f, 54f,
-                () => { Hide(); BackToGuildRequested?.Invoke(); }, fontSize: 21f);
-            ActionButton(_frame, "GuildWarClose", UiText.Get(UiTextIds.COMMON_CLOSE), 1776f, 22f, 110f, 54f, Hide, fontSize: 22f);
+            ActionButton(_frame, "GuildWarBackToGuild", UiText.Get(UiTextIds.UI_GUILD_0048), 1664f, 86f, 136f, 52f,
+                () => { Hide(); BackToGuildRequested?.Invoke(); }, fontSize: 20f);
+            var gwCloseSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (gwCloseSp != null)
+            {
+                var gwClose = QdaoUguiFactory.CreateArtButton("GuildWarClose", _frame, 1752f, -18f, 108f, 112f, gwCloseSp, out var gwcImg);
+                gwcImg.preserveAspect = true;
+                TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(gwClose);
+                gwClose.onClick.AddListener(Hide);
+            }
+            else
+            {
+                ActionButton(_frame, "GuildWarClose", UiText.Get(UiTextIds.COMMON_CLOSE), 1776f, 22f, 110f, 54f, Hide, fontSize: 22f);
+            }
 
             _body = QdaoUguiFactory.CreateRect("GuildWarBody", _frame, 148f, 152f, 1636f, 588f);
             _statusLabel = Label(_frame, "GuildWarStatus", "", 156f, 754f, 1280f, 38f, 21f, LabelBrown);

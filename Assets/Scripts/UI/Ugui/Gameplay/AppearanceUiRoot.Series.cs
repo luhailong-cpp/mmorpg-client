@@ -601,7 +601,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _state.SelectSeries(seriesId, CurrentListPosition());
             _compactDetail = false;
             Render();
-            if (_listScroll != null)
+            if (_listVirtual != null)
+            {
+                _listVirtual.SetVerticalNormalizedPosition(1f);
+            }
+            else if (_listScroll != null)
             {
                 _listScroll.velocity = Vector2.zero;
                 _listScroll.verticalNormalizedPosition = 1f;

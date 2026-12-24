@@ -68,11 +68,22 @@ namespace MmorpgClient.UI.Ugui.Ranked
         {
             _root = QdaoUguiFactory.CreateRect("RankedSettlementPanel", designParent, 0f, 0f, DesignWidth, DesignHeight);
 
-            // 严禁复用已退场旧窗框 ui-window-clean；统一使用已验收帮会同源道家窗框（guild_empty_shell，1932x814）
-            CreateGuildArt("SettlementBase", _root, 0f, 118f, DesignWidth, 844f, "guild_empty_shell", preserveAspect: true, raycastTarget: true);
+            // 统一使用 TeamStyleCommon V2.1 9-slice 极细金玉宣纸窗壳 + 顶中太极云纹匾
+            var settlementBase = CreateGuildArt("SettlementBase", _root, 96f, 128f, 1728f, 828f, "guild_empty_shell", preserveAspect: false, raycastTarget: true);
+            var grainSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_paper_grain_tile");
+            if (grainSp != null)
+            {
+                var grainImg = QdaoUguiFactory.CreateImage("PaperGrainOverlay", settlementBase.transform, 18f, 18f, 1692f, 792f, grainSp, false);
+                grainImg.type = Image.Type.Tiled;
+            }
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(settlementBase.rectTransform, 1728f, 828f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("SettlementTitlePlaque", _root, (DesignWidth - 735f) * 0.5f, 68f, 735f, 136f, plaqueSp, false).preserveAspect = true;
 
-            _outcomeTitle = CreateLabel("OutcomeTitle", _root, 560f, 160f, 800f, 54f,
-                UiText.Get(UiTextIds.UI_RANKED_0001), 42f, GoldCream, TextAlignmentOptions.Center, bold: true);
+            _outcomeTitle = CreateLabel("OutcomeTitle", _root, 640f, 110f, 640f, 54f,
+                UiText.Get(UiTextIds.UI_RANKED_0001), 40f, GoldCream, TextAlignmentOptions.Center, bold: true);
+            QdaoUguiTheme.ApplyTypography(_outcomeTitle, QdaoUiTypographyRole.Title);
             _metaLine = CreateLabel("OutcomeMeta", _root, 360f, 214f, 1200f, 36f,
                 "", 22f, InkSecondary, TextAlignmentOptions.Center);
             _confirmBadge = CreateLabel("ConfirmBadge", _root, 640f, 250f, 640f, 32f,

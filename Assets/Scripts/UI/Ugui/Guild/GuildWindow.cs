@@ -117,27 +117,42 @@ namespace MmorpgClient.UI.Ugui.Guild
             QdaoMaster1to1.AttachSafeFit(_frame, 1932f, 814f, 1915f, 814f);
             _frameInput = _frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(_frame);
-            // 使用透明去底正式底板 GuildFidelity20261016/guild_empty_shell，避免旧不透明外底遮挡场景。
-            var shell = Art(_frame, "guild_empty_shell", 0, 0, 1932, 814);
+            // 使用 TeamStyleCommon V2.1 模块化母壳拼装，彻底淘汰带黑底抠字与中秋兔灯的 guild_empty_shell。
+            var shell = Art(_frame, "guild_empty_shell", 118, 44, 1696, 748);
             shell.name = "GuildShell";
-            shell.type = Image.Type.Simple;
+            shell.type = shell.sprite != null && shell.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             shell.raycastTarget = false;
-            FidelityLabel(_frame, "GuildTitle", UiText.Get(UiTextIds.UI_GUILD_0185), 836, 28, 260, 55, 39, Color.clear, align: TextAlignmentOptions.Center);
-            ExactArt(_frame,"title",879,31,183,55);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(shell.rectTransform, 1696f, 748f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", _frame, (1932f - 520f) * 0.5f, -12f, 520f, 96f, plaqueSp, false).preserveAspect = true;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", _frame, 1794f, 78f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            var gTitle = FidelityLabel(_frame, "GuildTitle", UiText.Get(UiTextIds.UI_GUILD_0185), 836, 12, 260, 50, 36, Cream, align: TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(gTitle, QdaoUiTypographyRole.Title);
+            var innerCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (innerCardSp != null)
+            {
+                var leftRailCard = QdaoUguiFactory.CreateImage("GuildLeftRailCard", _frame, 168f, 160f, 574f, 614f, innerCardSp, false);
+                leftRailCard.type = Image.Type.Sliced;
+                var rightBodyCard = QdaoUguiFactory.CreateImage("GuildRightBodyCard", _frame, 776f, 160f, 996f, 522f, innerCardSp, false);
+                rightBodyCard.type = Image.Type.Sliced;
+            }
             string[] titles = { UiText.Get(UiTextIds.UI_GUILD_0186), UiText.Get(UiTextIds.UI_GUILD_0187), UiText.Get(UiTextIds.UI_GUILD_0188), UiText.Get(UiTextIds.UI_GUILD_0189), UiText.Get(UiTextIds.UI_GUILD_0190), UiText.Get(UiTextIds.UI_GUILD_0191) };
             for (int i = 0; i < _tabs.Length; i++)
             {
                 GuildPage page = (GuildPage)i;
-                // 全部 6 枚页签统一使用霞鹜文楷动态排版，彻底消除“4 枚旧切字图片 + 2 枚动态字体”混排割裂
                 _tabs[i] = NamedButton(_frame, "GuildTab_" + page, titles[i],
-                    190 + i * 264, 87, 257, 62, () => Show(page), key: "guild_tab_normal", fontSize: 29);
-                _tabMarkers[i] = Line(_tabs[i].transform, "SelectedTabMarker", 110, 54, 37, 2);
+                    190 + i * 264, 88, 257, 60, () => Show(page), key: "guild_tab_normal", fontSize: 28);
+                _tabMarkers[i] = Line(_tabs[i].transform, "SelectedTabMarker", 110, 52, 37, 2);
                 _tabMarkers[i].color = QdaoUguiTheme.Html("#E3C681");
             }
-            _openGuildWar = GuildWarUiArt.ActionButton(_frame, "OpenGuildWar", UiText.Get(UiTextIds.GAME_GUILD_0261), 1516, 28, 238, 52,
-                () => GuildWarRequested?.Invoke(), danger: true, fontSize: 24);
+            _openGuildWar = GuildWarUiArt.ActionButton(_frame, "OpenGuildWar", UiText.Get(UiTextIds.GAME_GUILD_0261), 1524, 34, 204, 46,
+                () => GuildWarRequested?.Invoke(), danger: true, fontSize: 22);
             _openGuildWar.gameObject.SetActive(false);
-            NamedButton(_frame, "CloseGuild", "", 1782, 25, 83, 78, Hide, key: "guild_close");
+            var closeGuildBtn = NamedButton(_frame, "CloseGuild", "", 1742, -14, 108, 112, Hide, key: "guild_close");
+            closeGuildBtn.GetComponent<Image>().preserveAspect = true;
             _rail = QdaoUguiFactory.CreateRect("GuildIdentity", _frame, 183, 171, 544, 595);
             _body = QdaoUguiFactory.CreateRect("GuildContent", _frame, 795, 175, 957, 503);
             FidelityLabel(_frame, "GuildContributionFooterLabel", UiText.Get(UiTextIds.UI_GUILD_0192), 798, 704, 315, 22, 17, Muted);
@@ -398,9 +413,9 @@ namespace MmorpgClient.UI.Ugui.Guild
             for (int i = 0; i < labels.Length; i++)
             {
                 float y = 181 + i * 38;
-                FidelityLabel(_rail, "GuildDetailLabel_" + i, labels[i], 19, y, 200, 34, 23, Color.clear);
+                FidelityLabel(_rail, "GuildDetailLabel_" + i, labels[i], 19, y, 200, 34, 23, Muted);
                 string[] originalLabel={"detail-leader","detail-id","detail-members","detail-funds"};
-                ExactArt(_rail,originalLabel[i],22,181+i*38,i==3?119:112,36).color=Ink;
+                ExactArt(_rail,originalLabel[i],22,181+i*38,i==3?119:112,36);
                 FidelityLabel(_rail, "GuildDetailValue_" + i, values[i], 241, y, 283, 34, 23, Ink);
                 if (i == 2) _rail.Find("GuildDetailValue_" + i).name = "GuildMemberCount";
                 if (i == 3) _rail.Find("GuildDetailValue_" + i).name = "GuildFunds";
@@ -424,8 +439,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                 filledText.fontStyle = upgradeFundsText.fontStyle;
             }
             Art(_rail, "guild_announcement", -2, 388, 546, 144);
-            FidelityLabel(_rail, "GuildAnnouncementHeading", UiText.Get(UiTextIds.UI_GUILD_0212), 37, 396, 471, 36, 27, Color.clear);
-            ExactArt(_rail,"announcement-heading",39,400,125,33).color=Ink;
+            FidelityLabel(_rail, "GuildAnnouncementHeading", UiText.Get(UiTextIds.UI_GUILD_0212), 37, 396, 471, 36, 26, Jade);
+            ExactArt(_rail,"announcement-heading",39,400,125,33);
             FidelityLabel(_rail, "GuildAnnouncementExcerpt", string.IsNullOrWhiteSpace(info.Announcement) ? UiText.Get(UiTextIds.UI_GUILD_0213) : info.Announcement,
                 39, 438, 466, 78, 23, Ink, true);
             NamedButton(_rail, "GuildMembersEntry", UiText.Get(UiTextIds.UI_GUILD_0214), 0, 540, 146, 58, () => Show(GuildPage.Members), fontSize: 25);
@@ -455,21 +470,21 @@ namespace MmorpgClient.UI.Ugui.Guild
                     : UiText.Get(UiTextIds.UI_GUILD_0228), 24, 532, 1460, 55, 28, Muted);
                 return;
             }
-            FidelityLabel(_body, "GuildOverviewMembersTitle", UiText.Get(UiTextIds.UI_GUILD_0187), 10, 0, 440, 41, 33, Color.clear);
-            ExactArt(_body,"members-heading",9,-4,149,42).color=Ink;
+            FidelityLabel(_body, "GuildOverviewMembersTitle", UiText.Get(UiTextIds.UI_GUILD_0187), 10, 0, 440, 41, 30, Jade);
+            ExactArt(_body,"members-heading",9,-4,149,42);
             int online = 0;
             foreach (var member in info.Members) if (member.Online) online++;
-            FidelityLabel(_body, "GuildOverviewOnlineLabel", UiText.Get(UiTextIds.UI_GUILD_0229), 676, 4, 77, 36, 25, Color.clear);
-            ExactArt(_body,"online-heading",799,1,65,35).color=Ink;
-            FidelityLabel(_body,"GuildOnlineFraction",online+"/"+info.Members.Count,875,0,72,36,26,Ink,align:TextAlignmentOptions.MidlineRight);
+            FidelityLabel(_body, "GuildOverviewOnlineLabel", UiText.Get(UiTextIds.UI_GUILD_0229), 776, 2, 92, 36, 23, Muted, align: TextAlignmentOptions.MidlineRight);
+            ExactArt(_body,"online-heading",799,1,65,35);
+            FidelityLabel(_body,"GuildOnlineFraction",online+"/"+info.Members.Count,875,0,72,36,25,Ink,align:TextAlignmentOptions.MidlineRight);
             FidelityLabel(_body, "GuildOnlineCount", online + UiText.Get(UiTextIds.UI_GUILD_0230), 753, 4, 95, 36, 25, Color.clear, align: TextAlignmentOptions.MidlineRight);
             FidelityLabel(_body, "GuildOverviewOnlineTotal", " / " + info.Members.Count, 848, 4, 99, 36, 25, Color.clear);
             ExactArt(_body,"table-header",-1,42,957,40);
-            FidelityLabel(_body, "GuildOverviewMemberColumn", UiText.Get(UiTextIds.GAME_TOURNAMENT_0104), 142, 43, 280, 36, 23, Color.clear);
-            FidelityLabel(_body,"GuildOverviewLevelColumn",UiText.Get(UiTextIds.UI_GUILD_0231),349,43,110,36,23,Color.clear);
-            FidelityLabel(_body, "GuildOverviewRoleColumn", UiText.Get(UiTextIds.UI_GUILD_0232), 490, 43, 110, 36, 23, Color.clear);
-            FidelityLabel(_body, "GuildOverviewContributionColumn", UiText.Get(UiTextIds.UI_GUILD_0233), 655, 43, 193, 36, 23, Muted);
-            FidelityLabel(_body, "GuildOverviewOnlineColumn", UiText.Get(UiTextIds.UI_GUILD_0234), 824, 43, 121, 36, 23, Color.clear);
+            FidelityLabel(_body, "GuildOverviewMemberColumn", UiText.Get(UiTextIds.GAME_TOURNAMENT_0104), 142, 43, 180, 36, 22, Muted);
+            FidelityLabel(_body,"GuildOverviewLevelColumn",UiText.Get(UiTextIds.UI_GUILD_0231),329,43,90,36,22,Muted,align:TextAlignmentOptions.Center);
+            FidelityLabel(_body, "GuildOverviewRoleColumn", UiText.Get(UiTextIds.UI_GUILD_0232), 490, 43, 110, 36, 22, Muted);
+            FidelityLabel(_body, "GuildOverviewContributionColumn", UiText.Get(UiTextIds.UI_GUILD_0233), 655, 43, 165, 36, 22, Muted);
+            FidelityLabel(_body, "GuildOverviewOnlineColumn", UiText.Get(UiTextIds.UI_GUILD_0234), 829, 43, 116, 36, 22, Muted);
             var members = new List<GuildMember>(info.Members);
             members.Sort((a,b) => { int rank = b.Role.CompareTo(a.Role); return rank != 0 ? rank : a.PlayerId.CompareTo(b.PlayerId); });
             for (int i = 0; i < Math.Min(5, members.Count); i++)
@@ -500,15 +515,22 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
         private void FidelityOverviewEntry(string name, string label, string key, GuildPage page, float x, float width)
         {
-            string original=key=="guild_entry_donate"?"entry-donate":key=="guild_entry_activity"?"entry-activities":key=="guild_entry_shop"?"entry-shop":"entry-ranking";
-            float sourceX=page==GuildPage.Donate?-1:page==GuildPage.Ranking?231:page==GuildPage.Activities?466:703;
-            width=page==GuildPage.Donate?217:page==GuildPage.Ranking?220:page==GuildPage.Activities?221:244;
-            var button = QdaoUguiFactory.CreateArtButton(name, _body, sourceX, 377, width, 126,
-                QdaoUguiTheme.RequireSprite("UI/Ugui/GuildExact20261017/"+original), out var image);
-            image.type = Image.Type.Simple;
+            float sourceX=page==GuildPage.Donate?0:page==GuildPage.Ranking?242:page==GuildPage.Activities?484:726;
+            width=page==GuildPage.Shop?230:228;
+            var cardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            var button = QdaoUguiFactory.CreateArtButton(name, _body, sourceX, 377, width, 122, cardSp, out var image);
+            image.type = cardSp != null && cardSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            image.color = Color.white;
+            TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(button);
             button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
             button.onClick.AddListener(() => Show(page));
-            FidelityLabel(button.transform, name + "Caption", label, 12, 94, width - 24, 31, 23, page==GuildPage.Ranking?Ink:Color.clear, align: TextAlignmentOptions.Center);
+            string iconKey = page == GuildPage.Donate ? "pill"
+                : page == GuildPage.Ranking ? "scroll"
+                : page == GuildPage.Activities ? "lantern"
+                : "furnace";
+            var ic = QdaoUguiFactory.CreateImage(name + "Icon", button.transform, (width - 62f) * 0.5f, 12f, 62f, 62f, GuildSprite(iconKey), false);
+            ic.preserveAspect = true;
+            FidelityLabel(button.transform, name + "Caption", label, 12, 80, width - 24, 34, 23, Ink, align: TextAlignmentOptions.Center);
         }
         private void OverviewMetric(string name, string label, string value, float x, int valueFontSize = 43)
         {
@@ -1551,9 +1573,31 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
         private static Image ExactArt(UnityEngine.Transform parent, string key, float x, float y, float w, float h)
         {
+            string teamKey = key switch
+            {
+                "table-header" or "row-self" => "win_card_selected_9slice",
+                "row-normal" => "win_card_9slice",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var teamSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (teamSp != null)
+                {
+                    var card = QdaoUguiFactory.CreateImage("Exact_" + key, parent, x, y, w, h, teamSp);
+                    card.type = teamSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    card.color = Color.white;
+                    card.raycastTarget = false;
+                    return card;
+                }
+            }
             var image = QdaoUguiFactory.CreateImage("Exact_" + key, parent, x, y, w, h,
                 QdaoUguiTheme.RequireSprite("UI/Ugui/GuildExact20261017/" + key));
-            image.type = Image.Type.Simple; image.raycastTarget = false; return image;
+            image.type = Image.Type.Simple;
+            image.raycastTarget = false;
+            // Hide legacy black-background text cutouts ("帮会公告" etc.) so native LXGWWenKaiLite typography shines cleanly
+            image.color = Color.clear;
+            return image;
         }
 
         private static Button NamedButton(UnityEngine.Transform parent, string name, string label, float x, float y, float w, float h,

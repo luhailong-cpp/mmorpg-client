@@ -350,24 +350,6 @@ namespace MmorpgClient.World
             "20_star_formation_master_girl",
         };
 
-        /// <summary>P2 剩余 13 位历史角色全量转制 30fps 5 动作 2D 骨骼（8 位 OriginalEntries + 5 位有原图 SocialV1 Entries）。</summary>
-        public static readonly string[] LegacyRemainingCharacterIds =
-        {
-            "11_jade_fist_flat_top_boy",
-            "12_iron_saber_flat_top_boy",
-            "13_short_hair_wind_blade_girl",
-            "16_golden_bell_dancer_girl",
-            "18_desert_sun_monk_girl",
-            "19_spirit_beast_tamer_boy",
-            "21_lidazui_hair_cook_boy",
-            "22_lidazui_hair_waiter_saber_boy",
-            "24_lu_dongbin",
-            "25_lion_drum_guard",
-            "27_ink_kite_ranger",
-            "29_he_xiangu",
-            "30_han_xiangzi",
-        };
-
         /// <summary>原版 7 只人形灵宠（保留各自原绘本画风转制为 30fps 2D 骨骼）。</summary>
         public static readonly string[] LegacyHumanoidPetRigIds =
         {
@@ -463,7 +445,6 @@ namespace MmorpgClient.World
         private static readonly HashSet<string> PainterlyStorybookSet = BuildHashSet(Style6PainterlyStorybookCharacterIds);
         private static readonly HashSet<string> Style7XianlingSet = BuildHashSet(Style7XianlingCharacterIds);
         private static readonly HashSet<string> LegacyOriginalSet = BuildHashSet(LegacyOriginalCharacterIds);
-        private static readonly HashSet<string> LegacyRemainingSet = BuildHashSet(LegacyRemainingCharacterIds);
         private static readonly HashSet<string> LegacyHumanoidPetSet = BuildHashSet(LegacyHumanoidPetRigIds);
         private static readonly HashSet<string> PetRigSet = BuildHashSet(RegisteredPetRigIds, Wave3BattlePetRigIds, Wave4BattlePetRigIds, LegacyHumanoidPetRigIds, LegacyQuadrupedPetRigIds, Style6PainterlyPetRigIds, Style5SoftPastelPetRigIds);
         private static readonly HashSet<string> MonsterRigSet = BuildHashSet(RegisteredMonsterRigIds, Wave4MonsterRigIds, BattleLegacyMonsterRigIds, Style6PainterlyMonsterRigIds, Style5SoftPastelMonsterRigIds);
@@ -583,10 +564,9 @@ namespace MmorpgClient.World
 
         private static string[] BuildRegisteredRigIds()
         {
-            var list = new List<string>(AllPureSkeletalCharacterIds.Length + LegacyOriginalCharacterIds.Length + LegacyRemainingCharacterIds.Length);
+            var list = new List<string>(AllPureSkeletalCharacterIds.Length + LegacyOriginalCharacterIds.Length);
             list.AddRange(AllPureSkeletalCharacterIds);
             list.AddRange(LegacyOriginalCharacterIds);
-            list.AddRange(LegacyRemainingCharacterIds);
             return list.ToArray();
         }
 
@@ -627,14 +607,10 @@ namespace MmorpgClient.World
                    || SoftPastelSet.Contains(characterId)
                    || PainterlyStorybookSet.Contains(characterId)
                    || Style7XianlingSet.Contains(characterId)
-                   || LegacyOriginalSet.Contains(characterId)
-                   || LegacyRemainingSet.Contains(characterId));
+                   || LegacyOriginalSet.Contains(characterId));
 
         public static bool IsLegacyOriginalCharacter(string characterId)
             => !string.IsNullOrWhiteSpace(characterId) && LegacyOriginalSet.Contains(characterId);
-
-        public static bool IsLegacyRemainingCharacter(string characterId)
-            => !string.IsNullOrWhiteSpace(characterId) && LegacyRemainingSet.Contains(characterId);
 
         public static bool IsLegacyHumanoidPet(string petArtKey)
             => !string.IsNullOrWhiteSpace(petArtKey) && LegacyHumanoidPetSet.Contains(petArtKey);
@@ -1159,19 +1135,6 @@ namespace MmorpgClient.World
                 case "14_short_hair_snow_summoner_girl": return "雪灵召唤师";
                 case "15_water_dragon_scholar_boy": return "水龙书生";
                 case "20_star_formation_master_girl": return "星阵宗师";
-                case "11_jade_fist_flat_top_boy": return "玉拳平头少年";
-                case "12_iron_saber_flat_top_boy": return "铁刀平头少年";
-                case "13_short_hair_wind_blade_girl": return "短发风刃少女";
-                case "16_golden_bell_dancer_girl": return "金铃舞姬";
-                case "18_desert_sun_monk_girl": return "大漠日僧少女";
-                case "19_spirit_beast_tamer_boy": return "灵兽驯师少年";
-                case "21_lidazui_hair_cook_boy": return "大嘴小厨师";
-                case "22_lidazui_hair_waiter_saber_boy": return "店小二刀客";
-                case "24_lu_dongbin": return "吕洞宾";
-                case "25_lion_drum_guard": return "狮鼓护卫";
-                case "27_ink_kite_ranger": return "墨鸢游侠";
-                case "29_he_xiangu": return "何仙姑";
-                case "30_han_xiangzi": return "韩湘子";
                 case "02-jiangling": return "绛铃";
                 case "04-guideng": return "桂灯童";
                 case "12-yuexianshi": return "月弦师";

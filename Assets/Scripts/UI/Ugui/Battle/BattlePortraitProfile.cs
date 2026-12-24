@@ -43,6 +43,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         // 技能 / 道具弹层（居中偏下，单手拇指易操作）
         public static readonly Rect SkillPanelRect = new Rect(40f, 760f, 1000f, 660f);
         public static readonly Rect ItemPanelRect = new Rect(140f, 920f, 800f, 340f);
+        // 技能详情浮卡（768×448 原生 1:1 尺寸：列表伴随态停靠面板上方；选目标态自动停靠非目标侧，零遮挡全部可选单位）
+        public static readonly Rect SkillDetailPanelDockRect = new Rect(156f, 276f, BattleSkillDetailCard.NativeWidth, BattleSkillDetailCard.NativeHeight);
+        public static readonly Rect SkillDetailEnemyTargetRect = new Rect(156f, 880f, BattleSkillDetailCard.NativeWidth, BattleSkillDetailCard.NativeHeight);
+        public static readonly Rect SkillDetailAllyTargetRect = new Rect(156f, 236f, BattleSkillDetailCard.NativeWidth, BattleSkillDetailCard.NativeHeight);
 
         // 手动 7 键（4 + 3 拇指双排大键，全宽 34..1046，所有按键高 ≥ 92px）
         private const float CmdMarginX = 34f;

@@ -350,16 +350,16 @@ namespace MmorpgClient.Audio
         public static string ResolveBattleBgmCue(bool isBossOrRanked)
             => isBossOrRanked ? BgmBattleBoss : BgmBattleNormal;
 
-        /// <summary>根据 BGM 曲目类型返回建议基准增益（留足战斗 SFX 穿透空间）。</summary>
+        /// <summary>根据 BGM 曲目类型返回建议基准增益（母带已按 -18 LUFS 标准化，避免二次过度衰减）。</summary>
         public static float ResolveBgmTargetGain(string bgmCue)
         {
             if (string.Equals(bgmCue, BgmBattleNormal, StringComparison.Ordinal) ||
                 string.Equals(bgmCue, BgmBattleBoss, StringComparison.Ordinal))
-                return 0.42f;
+                return 0.95f;
             if (string.Equals(bgmCue, BgmDungeonMystery, StringComparison.Ordinal) ||
                 string.Equals(bgmCue, BgmSectImmortal, StringComparison.Ordinal))
-                return 0.36f;
-            return 0.34f;
+                return 0.88f;
+            return 0.85f;
         }
 
         /// <summary>

@@ -783,29 +783,6 @@ namespace MmorpgClient.Editor.Unity2DRig
             Debug.Log($"[Qdao2DRig] P0+P1 batch build complete: {builtPets}/{Qdao2DSkeletalRigCatalog.LegacyQuadrupedPetRigIds.Length} quadruped pets + {builtMonsters}/{Qdao2DSkeletalRigCatalog.BattleLegacyMonsterRigIds.Length} battle legacy monsters + 2 showcase scenes saved.");
         }
 
-        [MenuItem("Tools/Qdao/2D Rig/Showcase/19. P2 剩余 13 位历史角色 2D 骨骼全员验收")]
-        public static void OpenP2LegacyRemainingShowcaseMenu()
-        {
-            OpenShowcaseSceneForIds(
-                "Assets/Scenes/World/Qdao2DRigShowcase_P2_LegacyRemaining13.unity",
-                Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds,
-                5,
-                "P2 剩余 13 位历史角色 2D 骨骼（8 位 OriginalEntries + 5 位 SocialV1 · 原画风还原 30fps 5 动作）",
-                PrefabOutputFolder);
-        }
-
-        [MenuItem("Tools/Qdao/2D Rig/Build P2 Remaining 13 Legacy Characters (30fps)")]
-        public static void BuildP2FromCommandLine()
-        {
-            int builtChars = 0;
-            foreach (var id in Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds)
-            {
-                if (BuildCharacterRig(id) != null) builtChars++;
-            }
-            OpenP2LegacyRemainingShowcaseMenu();
-            Debug.Log($"[Qdao2DRig] P2 batch build complete: {builtChars}/{Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds.Length} legacy characters + 1 showcase scene saved.");
-        }
-
         [MenuItem("Tools/Qdao/2D Rig/Showcase/21. Style 7 仙灵人形宠风 名著八方向全员 (200角 · 四大名著各50满员)")]
         public static void OpenStyle7Xianling8DirShowcaseMenu()
         {

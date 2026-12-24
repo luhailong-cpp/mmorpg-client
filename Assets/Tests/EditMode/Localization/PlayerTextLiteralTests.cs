@@ -25,6 +25,7 @@ namespace MmorpgClient.Tests.EditMode.Localization
             ["World/Qdao2DMountShowcaseDriver.cs"] = "mount showcase scene",
             ["World/Qdao2DSkeletalRigCatalog.cs"] = "rig names for the sandbox; players see QdaoCharacterCatalog.ResolvePlayerFacingName",
             ["World/Tianyong/TianyongSandboxBootstrap.cs"] = "sandbox scene",
+            ["World/ZhaoYun3DCompareDriver.cs"] = "dev-only 3D vs 2D experimental comparison showcase and sandbox scene",
         };
 
         // 正式代码里不当文字显示的单个字面量。

@@ -21,13 +21,11 @@ namespace MmorpgClient.UI.Ugui.Battle
     /// </summary>
     public sealed class BattleReportPanel
     {
-        private const float PanelX = 60f;
-        private const float PanelY = 90f;
-        private const float PanelW = 860f;
-        private const float PanelH = 900f;
+        private const float PanelW = 1040f;
+        private const float PanelH = 820f;
 
         private const float ListTop = 186f;
-        private const float ListBottomMargin = 92f;
+        private const float ListBottomMargin = 86f;
         private const float ListWidth = PanelW - 60f;
         private const float ListHeight = PanelH - ListTop - ListBottomMargin;
         private const float EntryH = 116f;
@@ -68,9 +66,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             _owner = owner;
 
-            var bg = BattleUiWidgets.CreatePanel("BattleReportPanel", parent,
-                PanelX, PanelY, PanelW, PanelH, BattleUiStyle.PanelBg);
-            _root = (RectTransform)bg.transform;
+            _root = QdaoUguiFactory.CreateCenteredRect("BattleReportPanel", parent, PanelW, PanelH);
+            var bg = _root.gameObject.AddComponent<Image>();
+            bg.raycastTarget = true;
+            QdaoMaster1to1.AttachSafeFit(_root, PanelW + 112f, PanelH + 120f);
 
             QdaoUguiFactory.CreateText("Title", _root, 24f, 16f, 360f, 44f,
                 UiText.Get(UiTextIds.UI_BATTLE_0075), 28f, QdaoUguiTheme.Cream);
@@ -328,6 +327,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             RefreshInteractable();
             BattleFidelityArt.ApplyPanel(_root);
+            BattleFidelityArt.SetButtonSelected(_refreshButton, true);
+            BattleFidelityArt.SetButtonSelected(_filterAllButton, !_showingBookmarks && _verdictFilter == BattleReportVerdictFilter.All);
+            BattleFidelityArt.SetButtonSelected(_filterWinButton, !_showingBookmarks && _verdictFilter == BattleReportVerdictFilter.Win);
+            BattleFidelityArt.SetButtonSelected(_filterLoseButton, !_showingBookmarks && _verdictFilter == BattleReportVerdictFilter.Lose);
+            BattleFidelityArt.SetButtonSelected(_filterModeButton, !_showingBookmarks && _modeFilter != Match.MatchMode.Unspecified);
+            BattleFidelityArt.SetButtonSelected(_bookmarksToggleButton, _showingBookmarks);
         }
 
         // ── 纯格式化工具 ─────────────────────────────────────

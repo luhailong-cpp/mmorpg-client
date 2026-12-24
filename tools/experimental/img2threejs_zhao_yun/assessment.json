@@ -1,0 +1,544 @@
+{
+  "targetName": "Zhao Yun",
+  "sourceImage": "../../../Assets/Art/Characters/2DRig/xl_02_zhao_yun/directions/dir_S.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "stylized-chibi-hero-character",
+      "primaryDomain": "character",
+      "formLanguage": [
+        "chibi-stylized",
+        "ornate-eastern-armor",
+        "flowing-drapery",
+        "layered-hair-masses"
+      ],
+      "structureKind": [
+        "articulated-humanoid-rig",
+        "multi-layer-armor",
+        "held-polearm-weapon"
+      ],
+      "motionPotential": [
+        "idle-breathing",
+        "8-dir-run-cycle",
+        "spear-thrust-attack",
+        "secondary-cloth-hair-sway"
+      ],
+      "materialFamilies": [
+        "matte-stylized-skin",
+        "brushed-silver-armor",
+        "royal-blue-silk",
+        "ivory-embroidered-cloth",
+        "warm-gold-trim",
+        "crimson-silk-tassel",
+        "anisotropic-dark-hair"
+      ],
+      "notes": "2.65-head chibi Three Kingdoms general Zhao Yun observed across 5 orthographic turnaround views (dir_S, dir_SE, dir_E, dir_NE, dir_N)."
+    },
+    "complexity": {
+      "tier": "ultra-complex",
+      "scores": {
+        "silhouetteComplexity": 3,
+        "componentCount": 3,
+        "hierarchyDepth": 3,
+        "repetitionDensity": 3,
+        "materialLayerCount": 3,
+        "localDetailDensity": 3,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 3
+      },
+      "estimatedCounts": {
+        "macroComponents": 8,
+        "mesoComponents": 28,
+        "microFeatureGroups": 14,
+        "materialLayers": 9,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "Chibi humanoid hero with multi-view ground truth (front, 3/4, profile, rear-3/4, rear).",
+        "Layered dragon-scale silver armor, twin dragon pauldrons, sculpted dragon crown, flowing dual-tone cape, high ponytail with silk ribbons, and crimson-tasseled silver dragon spear."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "ultra-complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "grid-3x3-and-multiview",
+      "targetMinDetails": 16,
+      "details": [
+        {
+          "id": "d01-amber-eyes",
+          "kind": "linework",
+          "zone": "head",
+          "description": "Large luminous amber-gold chibi eyes with dark upper lash arch and dual white catchlights",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "head/d01-amber-eyes"
+          }
+        },
+        {
+          "id": "d02-heroic-brows",
+          "kind": "linework",
+          "zone": "head",
+          "description": "Angled confident dark-brown eyebrows framing forehead bangs",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "head/d02-heroic-brows"
+          }
+        },
+        {
+          "id": "d03-dragon-crown-crest",
+          "kind": "ridge",
+          "zone": "dragon-crown",
+          "description": "Central sculpted silver dragon head and twin upward horns on forehead diadem",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "dragon-crown/d03-dragon-crown-crest"
+          }
+        },
+        {
+          "id": "d04-crown-sapphire",
+          "kind": "gloss",
+          "zone": "dragon-crown",
+          "description": "Oval royal-blue cabochon sapphire mounted in gold bezel at crown center",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "dragon-crown/d04-crown-sapphire"
+          }
+        },
+        {
+          "id": "d05-ear-guards",
+          "kind": "contour",
+          "zone": "ear-guard-l",
+          "description": "Paired curved silver wing-like temple/ear guards flanking cheeks",
+          "evidenceRef": "dir-e",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "ear-guard-l/d05-ear-guards"
+          }
+        },
+        {
+          "id": "d06-high-ponytail-locks",
+          "kind": "contour",
+          "zone": "high-ponytail",
+          "description": "Swept high dark-brown ponytail composed of curving tapered volumetric hair locks",
+          "evidenceRef": "dir-n",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "high-ponytail/d06-high-ponytail-locks"
+          }
+        },
+        {
+          "id": "d07-hair-ribbon-bow",
+          "kind": "seam",
+          "zone": "hair-ribbon",
+          "description": "Royal-blue knot bow with twin long white-and-blue cloud-gold bordered streaming ribbons",
+          "evidenceRef": "dir-n",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "hair-ribbon/d07-hair-ribbon-bow"
+          }
+        },
+        {
+          "id": "d08-dragon-pauldron-l",
+          "kind": "ridge",
+          "zone": "pauldron-l",
+          "description": "Left sculpted silver dragon-head pauldron with mane spikes and scale flange",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "pauldron-l/d08-dragon-pauldron-l"
+          }
+        },
+        {
+          "id": "d09-dragon-pauldron-r",
+          "kind": "ridge",
+          "zone": "pauldron-r",
+          "description": "Right sculpted silver dragon-head pauldron with roaring snout and layered scale plates",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "pauldron-r/d09-dragon-pauldron-r"
+          }
+        },
+        {
+          "id": "d10-fish-scale-cuirass",
+          "kind": "groove",
+          "zone": "chest",
+          "description": "Overlapping silver fish-scale lamellar breastplate with sculpted dragon chest crest",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "chest/d10-fish-scale-cuirass"
+          }
+        },
+        {
+          "id": "d11-waist-dragon-buckle",
+          "kind": "fastener",
+          "zone": "waist-buckle",
+          "description": "Central sculpted silver dragon-face belt buckle with twin royal-blue hanging tassels",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "waist-buckle/d11-waist-dragon-buckle"
+          }
+        },
+        {
+          "id": "d12-gold-dragon-tabard",
+          "kind": "decal",
+          "zone": "front-tabard",
+          "description": "Central royal-blue front tabard embroidered with golden serpentine dragon and gold border",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "front-tabard/d12-gold-dragon-tabard"
+          }
+        },
+        {
+          "id": "d13-layered-tassets",
+          "kind": "bevel",
+          "zone": "tasset-l",
+          "description": "Flanking layered silver-scale armored skirt tassets over blue and white cloud-hem under-robe",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "tasset-l/d13-layered-tassets"
+          }
+        },
+        {
+          "id": "d14-billowing-dragon-cape",
+          "kind": "decal",
+          "zone": "dragon-cape",
+          "description": "Double-sided cape with white dragon-embroidered exterior and royal-blue gold-cloud interior",
+          "evidenceRef": "dir-n",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "dragon-cape/d14-billowing-dragon-cape"
+          }
+        },
+        {
+          "id": "d15-silver-vambraces",
+          "kind": "bevel",
+          "zone": "forearm-l",
+          "description": "Paired contoured silver forearm gauntlets over puffed ivory sleeves and blue cuffs",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "forearm-l/d15-silver-vambraces"
+          }
+        },
+        {
+          "id": "d16-armored-greave-boots",
+          "kind": "bevel",
+          "zone": "shin-l",
+          "description": "Royal-blue boots clad with silver shin greaves, gold trim, and armored toe caps",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "shin-l/d16-armored-greave-boots"
+          }
+        },
+        {
+          "id": "d17-spear-dragon-collar",
+          "kind": "ridge",
+          "zone": "dragon-spear",
+          "description": "Sculpted silver dragon head biting the faceted diamond silver spear blade",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "dragon-spear/d17-spear-dragon-collar"
+          }
+        },
+        {
+          "id": "d18-crimson-spear-tassel",
+          "kind": "contour",
+          "zone": "spear-tassel",
+          "description": "Gold collar ring binding flowing multi-strand crimson-red silk spear tassel",
+          "evidenceRef": "full-object",
+          "mapsTo": {
+            "type": "component.localFeatures",
+            "ref": "spear-tassel/d18-crimson-spear-tassel"
+          }
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": true,
+      "styleHeads": 2.65,
+      "proportions": {
+        "headUnit": 0.255,
+        "torso": 0.92,
+        "legs": 0.78,
+        "shoulderWidth": 1.18,
+        "hipWidth": 0.86
+      },
+      "pose": {
+        "type": "heroic-stance-diagonal-spear",
+        "jointAngles": {
+          "neck": [
+            0,
+            0,
+            0
+          ],
+          "leftShoulder": [
+            -24,
+            18,
+            28
+          ],
+          "rightShoulder": [
+            16,
+            -15,
+            -22
+          ],
+          "leftElbow": [
+            -62,
+            0,
+            0
+          ],
+          "rightElbow": [
+            -45,
+            0,
+            0
+          ],
+          "leftWrist": [
+            0,
+            0,
+            12
+          ],
+          "rightWrist": [
+            0,
+            0,
+            -10
+          ],
+          "leftHip": [
+            0,
+            8,
+            6
+          ],
+          "rightHip": [
+            0,
+            -8,
+            -6
+          ],
+          "leftKnee": [
+            4,
+            0,
+            0
+          ],
+          "rightKnee": [
+            4,
+            0,
+            0
+          ],
+          "leftAnkle": [
+            0,
+            8,
+            0
+          ],
+          "rightAnkle": [
+            0,
+            -8,
+            0
+          ]
+        }
+      },
+      "faceLandmarks": {
+        "hairline": 0.14,
+        "eyeLine": 0.66,
+        "eyeSpacing": 0.22,
+        "noseBase": 0.77,
+        "mouthLine": 0.86,
+        "earTop": 0.56,
+        "earBottom": 0.78
+      },
+      "features": [
+        {
+          "id": "eyes-amber",
+          "region": "head-face",
+          "evidenceRef": "dir_S.png:x465-635,y295-360",
+          "note": "Large luminous amber-gold chibi eyes with dark upper lash line, dual catchlights, angled determined eyebrows"
+        },
+        {
+          "id": "dragon-crown",
+          "region": "head-crown",
+          "evidenceRef": "dir_S.png:x420-660,y78-225",
+          "note": "Ornate silver dragon crest diadem with central cobalt-blue sapphire gem and twin swept ear guards"
+        },
+        {
+          "id": "high-ponytail-ribbon",
+          "region": "hair-rear",
+          "evidenceRef": "dir_S.png:x195-560,y70-480;dir_N.png:x380-810,y70-480",
+          "note": "Voluminous dark espresso-brown high ponytail sweeping left/back with royal-blue and ivory cloud-gold ribbon bow"
+        },
+        {
+          "id": "dragon-pauldrons",
+          "region": "shoulders",
+          "evidenceRef": "dir_S.png:x370-680,y375-495",
+          "note": "Paired sculpted silver dragon-head pauldrons layered over scale-mail shoulder flaps"
+        },
+        {
+          "id": "scale-cuirass-tabard",
+          "region": "torso-pelvis",
+          "evidenceRef": "dir_S.png:x415-690,y420-765",
+          "note": "Overlapping silver fish-scale cuirass, dragon belt buckle, twin blue tassels, central royal-blue gold-dragon tabard and layered scale tassets"
+        },
+        {
+          "id": "flowing-dragon-cape",
+          "region": "back-cape",
+          "evidenceRef": "dir_S.png:x123-490,y445-835;dir_N.png:x360-885,y430-860",
+          "note": "Billowing double-sided cape: ivory outer silk with silver dragon & gold cloud embroidery, deep royal-blue lining with gold cloud border"
+        },
+        {
+          "id": "silver-dragon-spear",
+          "region": "weapon-hand",
+          "evidenceRef": "dir_S.png:x345-895,y135-770",
+          "note": "Diagonal silver spear with sculpted dragon collar, faceted spearhead, ornate pommel finial, and flowing crimson-red tassel"
+        }
+      ],
+      "confidence": 0.92
+    },
+    "sourceImage": "../../../Assets/Art/Characters/2DRig/xl_02_zhao_yun/directions/dir_S.png"
+  },
+  "qualityContract": {
+    "qualityBar": "ultra-complex",
+    "definitionOfDone": [
+      "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 5,
+      "mesoComponents": 16,
+      "microFeatureGroups": 8,
+      "materialLayers": 4,
+      "repetitionSystems": 2,
+      "reviewViewpoints": 5
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+      "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+      "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+  "localSpecSearch": {
+    "collection": "core_3d",
+    "query": "Zhao Yun",
+    "index": {
+      "status": "rebuilt",
+      "reason": "missing",
+      "fingerprint": "53d8d61faf97fb7ed231cd55ab6b314f1e5db8bc39e84c0e8cb68810caadfb3e"
+    },
+    "matches": []
+  }
+}

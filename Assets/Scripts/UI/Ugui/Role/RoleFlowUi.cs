@@ -318,7 +318,7 @@ namespace MmorpgClient.UI.Ugui.Role
             ClearCreationPortraitWindow();
             _creating = false;
             _title.text = UiText.Get(UiTextIds.UI_ROLE_0008);
-            _title.gameObject.SetActive(false);_exactSelectionTitle.gameObject.SetActive(true);_exactSelectionSeal.gameObject.SetActive(true);
+            _title.gameObject.SetActive(true);_exactSelectionTitle.gameObject.SetActive(true);_exactSelectionSeal.gameObject.SetActive(true);
             ApplySelectionDetails();
             _listHint.text = string.Empty;
             _createRoot.gameObject.SetActive(false);
@@ -666,12 +666,21 @@ namespace MmorpgClient.UI.Ugui.Role
             BattleUiWidgets.CreateStretchPanel("InputBlocker", _canvasGo.transform, QdaoUguiTheme.Letterbox);
             _designRoot = QdaoUguiFactory.CreateCenteredRect("RoleDesignRoot", _canvasGo.transform, 2560,1080);
             Viewport.UiViewportHost.Attach(_canvasGo, _designRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
-            QdaoUguiFactory.CreateImage("RoleOriginalShell",_designRoot,0,0,2560,1080,RoleFidelityArt.Load("role_shell"));
+            var bgSp = Resources.Load<Sprite>(QdaoRefreshArt.Root + "sanctuary_background") ?? RoleFidelityArt.Load("role_shell");
+            QdaoUguiFactory.CreateImage("RoleOriginalShell",_designRoot,0,0,2560,1080,bgSp);
+            var leftScroll = RoleFidelityArt.Panel("RoleLeftTeamShell", _designRoot, 118f, 128f, 644f, 932f, "main_frame");
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(leftScroll.rectTransform, 644f, 932f);
+            var leftPlaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (leftPlaqueSp != null)
+                QdaoUguiFactory.CreateImage("RoleLeftPlaque", leftScroll.rectTransform, (644f - 540f) * 0.5f, -58f, 540f, 100f, leftPlaqueSp, false).preserveAspect = true;
+            var rightScroll = RoleFidelityArt.Panel("RoleRightTeamShell", _designRoot, 1852f, 110f, 616f, 930f, "main_frame");
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(rightScroll.rectTransform, 616f, 930f);
             _hero=QdaoUguiFactory.CreateImage("CharacterArtwork",_designRoot,805,20,876,960,null);
             _hero.preserveAspect=true;
-            _title=Label("Title",_designRoot,180,87,510,84,UiText.Get(UiTextIds.UI_ROLE_0008),59,Ivory,TextAlignmentOptions.Center);
-            _exactSelectionTitle=RoleFidelityArt.Panel("ExactSelectionTitle",_designRoot,85,0,688,205,"exact_role_title");
-            _exactSelectionSeal=RoleFidelityArt.Panel("ExactSelectionSeal",_designRoot,1910,78,518,130,"exact_role_seal");
+            _title=Label("Title",_designRoot,180,87,510,84,UiText.Get(UiTextIds.UI_ROLE_0008),44,Ivory,TextAlignmentOptions.Center);
+            _exactSelectionTitle=RoleFidelityArt.Panel("ExactSelectionTitle",_designRoot,180,87,510,84,"exact_role_title");
+            _exactSelectionTitle.color = new Color(1f, 1f, 1f, 0f); // Keep active state contract while rendering clean TeamStyle plaque + Title
+            _exactSelectionSeal=RoleFidelityArt.Panel("ExactSelectionSeal",_designRoot,1910,78,500,82,"exact_role_seal");
             _listHint=Label("ListHint",_designRoot,150,200,540,38,"",26,Wood,TextAlignmentOptions.Center);
             BuildDetails();
             BuildSelectRoot();
@@ -726,17 +735,17 @@ namespace MmorpgClient.UI.Ugui.Role
                 UiText.Get(UiTextIds.UI_ROLE_0013), false);
             back.Button.onClick.AddListener(ResolveCancel);
             back.Rect.anchoredPosition=new Vector2(247,-956);back.Rect.sizeDelta=new Vector2(372,101);
-            RoleFidelityArt.Skin(back.Plate,"exact_role_back");back.Label.gameObject.SetActive(false);
+            RoleFidelityArt.Skin(back.Plate,"exact_role_back");back.Label.gameObject.SetActive(true);
             _gotoCreateButton = TextButton("CreateNewRole", _selectRoot, 166f, 700f, 540f,
                 UiText.Get(UiTextIds.UI_ROLE_0028), false);
             _gotoCreateButton.Button.onClick.AddListener(ShowCreateMode);
             _gotoCreateButton.Rect.SetParent(_rowContainer,false);
             _enterButton = TextButton("EnterSanctuary", _selectRoot, 1885f, 876f, 570f,
-                UiText.Get(UiTextIds.UI_ROLE_0029), true, 62f);
+                UiText.Get(UiTextIds.UI_ROLE_0029), true, 44f);
             _enterButton.Rect.anchoredPosition=new Vector2(1870,-854);
-            _enterButton.Rect.sizeDelta = new Vector2(580,164);
-            _enterButton.Label.rectTransform.sizeDelta = new Vector2(484f, 130f);
-            RoleFidelityArt.Skin(_enterButton.Plate, "exact_role_enter");_enterButton.Label.gameObject.SetActive(false);
+            _enterButton.Rect.sizeDelta = new Vector2(580,124);
+            _enterButton.Label.rectTransform.sizeDelta = new Vector2(484f, 110f);
+            RoleFidelityArt.Skin(_enterButton.Plate, "exact_role_enter");_enterButton.Label.gameObject.SetActive(true);
             _enterButton.Button.onClick.AddListener(() => ResolveSelect(_selectedPlayerId));
             // 详情窗第六行(修行方向之下):选中角色的角色名。建角模式下同一位置换成名字输入框。
             _roleNameValue = DetailRow("RoleName", UiText.Get(UiTextIds.UI_ROLE_0030), 718f, out _, _selectRoot);

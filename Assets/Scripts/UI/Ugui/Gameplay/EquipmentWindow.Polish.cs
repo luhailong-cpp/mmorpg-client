@@ -105,12 +105,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _polishItemId = items.FirstOrDefault()?.ItemId ?? 0;
                 _polishSlot = 0;
             }
-            var itemList = Scroll(_body, "PolishItemList", 190, 560, 740, 760, Math.Max(760, items.Count * 165));
-            for (int i = 0; i < items.Count; ++i)
+            VirtualScroll(_body, "PolishItemList", 190, 560, 740, 760, items.Count, 165f, (rowRoot, i) =>
             {
                 var item = items[i];
                 bool selected = item.ItemId == _polishItemId;
-                var row = ChoiceRow(itemList, "PolishItem_" + item.ItemId, "", 5, i * 165, 695, 145, () =>
+                var row = ChoiceRow(rowRoot, "PolishItem_" + item.ItemId, "", 5, 0, 695, 145, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
                     _polishItemId = item.ItemId;
@@ -128,8 +127,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     badgeImg.preserveAspect = true;
                 }
                 string bindText = item.Bound ? UiText.Get(UiTextIds.UI_GAMEPLAY_0743) : UiText.Get(UiTextIds.UI_CORELOOP_0094);
-                Label(row.transform, "PolishItemLabel", UiText.Format(UiTextIds.UI_GAMEPLAY_0744,Name(item),item.EquipLevel,bindText), 145, 15, tbBadge != null ? 465 : 530, 115, 36, true);
-            }
+                Label(row.transform, "PolishItemLabel", UiText.Format(UiTextIds.UI_GAMEPLAY_0744, Name(item), item.EquipLevel, bindText), 145, 15, tbBadge != null ? 465 : 530, 115, 36, true);
+            });
             if (items.Count == 0)
                 Label(_body, "PolishItemsEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0745), 210, 680, 700, 160, 42, true, Muted);
 
@@ -458,13 +457,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var candidates = _craft.Rules?.Affixes
                 .Where(a => a.Pool == position?.Pool)
                 .OrderBy(a => a.AffixId).ToList() ?? new List<EquipFixedAffixInfo>();
-            var list = Scroll(_modalLayer, "ReforgeCandidateList", 740, 410, 1250, 740, Math.Max(740, candidates.Count * 155));
-            for (int i = 0; i < candidates.Count; ++i)
+            VirtualScroll(_modalLayer, "ReforgeCandidateList", 740, 410, 1250, 740, candidates.Count, 155f, (rowRoot, i) =>
             {
                 var affix = candidates[i];
                 bool occupied = item != null && item.FixedAffixSlots.Any(s => s.Selected?.AffixId == affix.AffixId);
                 string label = $"{affix.Name}  {EquipmentScreenModel.AffixValue(affix)}" + (occupied ? UiText.Get(UiTextIds.UI_GAMEPLAY_0783) : "");
-                ChoiceRow(list, "ReforgeOption_" + affix.AffixId, label, 5, i * 155, 1190, 138, () =>
+                ChoiceRow(rowRoot, "ReforgeOption_" + affix.AffixId, label, 5, 0, 1190, 138, () =>
                 {
                     if (_craft.Busy || _craft.Pending) return;
                     _reforgeTargetAffixId = affix.AffixId;
@@ -472,7 +470,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _craft.SelectReforgeAffix(_polishItemId, _polishSlot, affix.AffixId, false);
                     Render();
                 }, _reforgeTargetAffixId == affix.AffixId, !occupied && currentAffix != null && !_craft.Busy && !_craft.Pending);
-            }
+            });
 
             var preview = _craft.Preview;
             string costText = EquipmentScreenModel.FormatCraftPreviewSummary(preview);
@@ -909,22 +907,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Label(_modalLayer, "InheritBanner",
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0830,Name(target),target?.EnhanceLevel ?? 0),
                 750, 296, 2380, 80, 36, true, Jade);
-            var list = Scroll(_modalLayer, "InheritSourceList", 750, 396, 1260, 740, Math.Max(740, sources.Count * 155));
-            for (int i = 0; i < sources.Count; i++)
-            {
-                var src = sources[i];
-                string label = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, $"{Name(src)}  +{src.EnhanceLevel}",
-                    UiText.Get(src.Bound ? UiTextIds.UI_CORELOOP_0095 : UiTextIds.UI_CORELOOP_0094));
-                ChoiceRow(list, "InheritSource_" + src.ItemId, label, 5, i * 155, 1200, 138, () =>
-                {
-                    if (_craft.Busy || _craft.Pending) return;
-                    _inheritSourceItemId = src.ItemId;
-                    _craft.SelectInheritEnhance(_talismanTargetItemId, _inheritSourceItemId);
-                    Render();
-                }, _inheritSourceItemId == src.ItemId, !_craft.Busy && !_craft.Pending);
-            }
             if (sources.Count == 0)
-                Label(list, "InheritSourceEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0831), 24, 48, 1180, 120, 40, true, Muted);
+            {
+                var emptyList = Scroll(_modalLayer, "InheritSourceList", 750, 396, 1260, 740, 740);
+                Label(emptyList, "InheritSourceEmpty", UiText.Get(UiTextIds.UI_GAMEPLAY_0831), 24, 48, 1180, 120, 40, true, Muted);
+            }
+            else
+            {
+                VirtualScroll(_modalLayer, "InheritSourceList", 750, 396, 1260, 740, sources.Count, 155f, (rowRoot, i) =>
+                {
+                    var src = sources[i];
+                    string label = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, $"{Name(src)}  +{src.EnhanceLevel}",
+                        UiText.Get(src.Bound ? UiTextIds.UI_CORELOOP_0095 : UiTextIds.UI_CORELOOP_0094));
+                    ChoiceRow(rowRoot, "InheritSource_" + src.ItemId, label, 5, 0, 1200, 138, () =>
+                    {
+                        if (_craft.Busy || _craft.Pending) return;
+                        _inheritSourceItemId = src.ItemId;
+                        _craft.SelectInheritEnhance(_talismanTargetItemId, _inheritSourceItemId);
+                        Render();
+                    }, _inheritSourceItemId == src.ItemId, !_craft.Busy && !_craft.Pending);
+                });
+            }
             string previewText = _inheritSourceItemId == 0
                 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0832)
                 : EquipmentScreenModel.FormatCraftPreviewSummary(preview);
@@ -977,24 +980,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 currentSummary + UiText.Get(UiTextIds.UI_GAMEPLAY_0838),
                 750, 294, 2400, 118, 34, true, Jade);
 
-            var list = Scroll(_modalLayer, "UpgradeTierList", 750, 428, 1220, 740, Math.Max(740, targets.Count * 155));
-            for (int i = 0; i < targets.Count; i++)
-            {
-                var target = targets[i];
-                bool overLevel = playerLevel > 0 && target.EquipLevel > playerLevel;
-                string label = UiText.Format(UiTextIds.UI_GAMEPLAY_0839,Name(target),target.EquipLevel) + (overLevel ? UiText.Get(UiTextIds.UI_GAMEPLAY_0840) : UiText.Get(UiTextIds.UI_GAMEPLAY_0841));
-                ChoiceRow(list, "UpgradeTierTarget_" + target.ConfigId, label, 5, i * 155, 1160, 138, () =>
-                {
-                    if (_craft.Busy || _craft.Pending || item == null) return;
-                    _upgradeTierTargetConfigId = target.ConfigId;
-                    _craft.SelectUpgradeTier(item.ItemId, target.ConfigId);
-                    Render();
-                }, _upgradeTierTargetConfigId == target.ConfigId, !_craft.Busy && !_craft.Pending);
-            }
             if (targets.Count == 0)
             {
+                var emptyList = Scroll(_modalLayer, "UpgradeTierList", 750, 428, 1220, 740, 740);
                 string emptyHint = _craft.LoadingRules ? UiText.Get(UiTextIds.UI_GAMEPLAY_0842) : UiText.Get(UiTextIds.UI_GAMEPLAY_0843);
-                Label(list, "UpgradeTierEmpty", emptyHint, 24, 48, 1140, 120, 40, true, Muted);
+                Label(emptyList, "UpgradeTierEmpty", emptyHint, 24, 48, 1140, 120, 40, true, Muted);
+            }
+            else
+            {
+                VirtualScroll(_modalLayer, "UpgradeTierList", 750, 428, 1220, 740, targets.Count, 155f, (rowRoot, i) =>
+                {
+                    var target = targets[i];
+                    bool overLevel = playerLevel > 0 && target.EquipLevel > playerLevel;
+                    string label = UiText.Format(UiTextIds.UI_GAMEPLAY_0839, Name(target), target.EquipLevel) + (overLevel ? UiText.Get(UiTextIds.UI_GAMEPLAY_0840) : UiText.Get(UiTextIds.UI_GAMEPLAY_0841));
+                    ChoiceRow(rowRoot, "UpgradeTierTarget_" + target.ConfigId, label, 5, 0, 1160, 138, () =>
+                    {
+                        if (_craft.Busy || _craft.Pending || item == null) return;
+                        _upgradeTierTargetConfigId = target.ConfigId;
+                        _craft.SelectUpgradeTier(item.ItemId, target.ConfigId);
+                        Render();
+                    }, _upgradeTierTargetConfigId == target.ConfigId, !_craft.Busy && !_craft.Pending);
+                });
             }
 
             var preview = _craft.Preview;

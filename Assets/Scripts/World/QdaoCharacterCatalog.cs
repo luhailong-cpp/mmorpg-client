@@ -564,13 +564,8 @@ namespace MmorpgClient.World
 
         private static readonly UiLocalizationCache<Definition[]> __EntriesLocCache = new UiLocalizationCache<Definition[]>(() => new Definition[] {
             new("23_lantern_courier", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0001)),
-            new("24_lu_dongbin", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0002)),
-            new("25_lion_drum_guard", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0003)),
             new("26_osmanthus_healer", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0004)),
-            new("27_ink_kite_ranger", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0005)),
             new("28_moon_rabbit_artificer", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0006)),
-            new("29_he_xiangu", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0007)),
-            new("30_han_xiangzi", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0008)),
         });
         private static Definition[] Entries => __EntriesLocCache.Value;
         private static readonly UiLocalizationCache<Definition[]> __OriginalEntriesLocCache = new UiLocalizationCache<Definition[]>(() => new Definition[] {
@@ -582,17 +577,9 @@ namespace MmorpgClient.World
             new("07_moon_shadow_assassin_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0009), true),
             new("09_bamboo_archer_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0044), true),
             new("10_crimson_spear_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0051), true),
-            new("11_jade_fist_flat_top_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0010), true),
-            new("12_iron_saber_flat_top_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0011), true),
-            new("13_short_hair_wind_blade_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0012), true),
             new("14_short_hair_snow_summoner_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0013), true),
             new("15_water_dragon_scholar_boy", UiText.Get(UiTextIds.GAME_APPEARANCE_0061), true),
-            new("16_golden_bell_dancer_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0014), true),
-            new("18_desert_sun_monk_girl", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0015), true),
-            new("19_spirit_beast_tamer_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0016), true),
             new("20_star_formation_master_girl", UiText.Get(UiTextIds.GAME_APPEARANCE_0069), true),
-            new("21_lidazui_hair_cook_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0018), true),
-            new("22_lidazui_hair_waiter_saber_boy", UiText.Get(UiTextIds.WORLD_QDAOCHARACTERCATALOG_0019), true),
         });
         private static Definition[] OriginalEntries => __OriginalEntriesLocCache.Value;
         private static readonly UiLocalizationCache<IReadOnlyList<Definition>> __OriginalAllLocCache =
@@ -733,16 +720,22 @@ namespace MmorpgClient.World
             switch (id)
             {
                 case LegacyId: return "00_reference_topright_boy";
+                case "11_jade_fist_flat_top_boy": return "02_fire_talisman_boy";
                 case "12_iron_saber_flat_top_boy": return "00_reference_topright_boy";
                 case "13_short_hair_wind_blade_girl": return "01_ice_sword_girl";
                 case "16_golden_bell_dancer_girl": return "05_celestial_musician_girl";
                 case "18_desert_sun_monk_girl": return "10_crimson_spear_girl";
+                case "19_spirit_beast_tamer_boy": return "15_water_dragon_scholar_boy";
+                case "21_lidazui_hair_cook_boy": return "00_reference_topright_boy";
                 case "22_lidazui_hair_waiter_saber_boy": return "00_reference_topright_boy";
                 case "23_lantern_courier": return "01_ice_sword_girl";
+                case "24_lu_dongbin": return "02_fire_talisman_boy";
                 case "25_lion_drum_guard": return "00_reference_topright_boy";
                 case "26_osmanthus_healer": return "09_bamboo_archer_girl";
+                case "27_ink_kite_ranger": return "15_water_dragon_scholar_boy";
                 case "28_moon_rabbit_artificer": return "20_star_formation_master_girl";
                 case "29_he_xiangu": return "03_lotus_healer_girl";
+                case "30_han_xiangzi": return "15_water_dragon_scholar_boy";
                 default: return id;
             }
         }
@@ -753,10 +746,10 @@ namespace MmorpgClient.World
             var female = gender == 2;
             switch (classId)
             {
-                case 1: return ResolveVisualId(female ? "23_lantern_courier" : "24_lu_dongbin");
-                case 2: return ResolveVisualId(female ? "28_moon_rabbit_artificer" : "30_han_xiangzi");
-                case 3: return ResolveVisualId(female ? "29_he_xiangu" : "27_ink_kite_ranger");
-                case 4: return ResolveVisualId(female ? "26_osmanthus_healer" : "25_lion_drum_guard");
+                case 1: return female ? "01_ice_sword_girl" : "02_fire_talisman_boy";
+                case 2: return female ? "20_star_formation_master_girl" : "15_water_dragon_scholar_boy";
+                case 3: return female ? "03_lotus_healer_girl" : "15_water_dragon_scholar_boy";
+                case 4: return female ? "09_bamboo_archer_girl" : "00_reference_topright_boy";
                 default: return DefaultId;
             }
         }

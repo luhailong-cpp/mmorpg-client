@@ -1,5 +1,6 @@
 using System;
 using MmorpgClient.UI.Ugui.Skills;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,8 +14,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
     /// <summary>04/05/06动态人物页。独立控件按已交付render坐标重建,窗外不加场景或遮罩。</summary>
     public sealed class CharacterSupportWindow
     {
-        private static readonly Color Ink = QdaoUguiTheme.GuildInk, Green = QdaoUguiTheme.GuildDeepJade,
-            Muted = QdaoUguiTheme.GuildMuted, Cream = QdaoUguiTheme.GuildTabCream;
+        private static readonly Color Ink = QdaoTeamWindowShell.Ink, Green = QdaoUguiTheme.Html("#1E5640"),
+            Muted = QdaoTeamWindowShell.MutedInk, Cream = QdaoTeamWindowShell.Ivory;
         private readonly AttributeUiRoot _owner;
         private readonly RectTransform _root, _overview, _effects, _details, _popup, _sourceRows, _renamePopup;
         private readonly TMP_Text _title, _overviewName, _overviewLevel, _overviewExpText, _detailName, _detailLevel, _skillName, _skillCategory;
@@ -39,12 +40,18 @@ namespace MmorpgClient.UI.Ugui.Attribute
         {
             _owner = owner;
             _root = Rect("CharacterSupportWindow", parent, 0, 0, 2560, 1080);
-            Picture("WindowFrame", _root, 133, 94, 2294, 921, "window_frame", true, true);
+            var mainWinFrame = Picture("WindowFrame", _root, 133, 94, 2294, 921, "window_frame", true, true);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(mainWinFrame.rectTransform, 1f);
             _root.gameObject.AddComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>();
-            Picture("TitlePlate", _root, 955, 54, 650, 110, "title_plate");
-            Picture("Taiji", _root, 1252, 23, 56, 56, "round_badge_taiji");
-            _title = Label("Title", _root, 955, 81, 650, 58, UiText.Get(UiTextIds.UI_ATTRIBUTE_0053), 46, QdaoUguiTheme.GuildTitleCream, TextAlignmentOptions.Top);
-            Action("Close", _root, 2350, 106, 61, 72, "", "close-jade", Hide, false);
+            Picture("TitlePlate", _root, 912.5f, 14f, 735f, 136f, "title_plate");
+            var taiji = Picture("Taiji", _root, 1252, 23, 56, 56, "round_badge_taiji");
+            taiji.gameObject.SetActive(false);
+            _title = Label("Title", _root, 1038, 60, 484, 58, UiText.Get(UiTextIds.UI_ATTRIBUTE_0053), 44, QdaoTeamWindowShell.Ivory, TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(_title, QdaoUiTypographyRole.Title);
+            var trTassel = QdaoTeamWindowShell.LoadCommon("win_close_tassel");
+            if (trTassel != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", _root, 2407f, 129f, 62f, 142f, trTassel, false).preserveAspect = true;
+            Action("Close", _root, 2351, 33, 108, 112, "", "close-jade", Hide, false);
 
             _overview = Rect("OverviewPage", _root, 0, 0, 2560, 1080);
             Picture("BaseCard", _overview, 179, 182, 799, 695, "application_card", true);
@@ -354,8 +361,9 @@ namespace MmorpgClient.UI.Ugui.Attribute
         }
         private static void Plate(Transform parent, string text, float x, float y)
         {
-            Picture(text + "Plate", parent, x, y, 282, 48, "section_plate");
-            Label(text + "Heading", parent, x + 4, y + 8, 230, 36, text, 28, Cream, TextAlignmentOptions.Top);
+            Picture(text + "Plate", parent, x, y, 320, 54, "section_plate", sliced: true);
+            var h = Label(text + "Heading", parent, x + 46, y + 6, 228, 42, text, 26, Cream, TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(h, QdaoUiTypographyRole.Primary);
         }
         private static RectTransform Rect(string name, Transform parent, float x, float y, float w, float h)
         {
@@ -366,9 +374,14 @@ namespace MmorpgClient.UI.Ugui.Attribute
         private static Image Picture(string name, Transform parent, float x, float y, float w, float h, string key, bool sliced = false, bool raycast = false, float borderScale = 1f)
         {
             var image = Rect(name, parent, x, y, w, h).gameObject.AddComponent<Image>();
-            image.sprite = key == null ? null : CharacterPetArt.Get(key); image.type = sliced ? Image.Type.Sliced : Image.Type.Simple;
-            image.pixelsPerUnitMultiplier = 1f / (key == "application_card" ? .85f : borderScale);
-            image.raycastTarget = raycast; image.enabled = image.sprite != null; return image;
+            image.sprite = key == null ? null : CharacterPetArt.Get(key);
+            bool hasBorder = image.sprite != null && image.sprite.border.sqrMagnitude > 0f;
+            image.type = (sliced || hasBorder) ? Image.Type.Sliced : Image.Type.Simple;
+            image.preserveAspect = image.type == Image.Type.Simple && key == "close-jade";
+            image.pixelsPerUnitMultiplier = 1f;
+            image.raycastTarget = raycast;
+            image.enabled = image.sprite != null;
+            return image;
         }
         private static TMP_Text Label(string name, Transform parent, float x, float y, float w, float h, string text, int size, Color color, TextAlignmentOptions alignment = TextAlignmentOptions.TopLeft)
         {
@@ -376,26 +389,21 @@ namespace MmorpgClient.UI.Ugui.Attribute
             label.richText = false; label.raycastTarget = false;
             label.textWrappingMode = TextWrappingModes.Normal; label.overflowMode = TextOverflowModes.Truncate;
             label.enableAutoSizing = true; label.fontSizeMin = Mathf.Max(16f, size - 8f); label.fontSizeMax = size;
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             return label;
         }
         private static Button Action(string name, Transform parent, float x, float y, float w, float h, string caption, string key, UnityEngine.Events.UnityAction callback, bool sliced = true)
         {
             var image = Picture(name, parent, x, y, w, h, key, sliced, true);
-            if (key == "button_primary" || key == "button_secondary") image.pixelsPerUnitMultiplier = 1.25f;
-            else if (key == "mail_tab_selected" || key == "mail_tab_normal") image.pixelsPerUnitMultiplier = 1f / .9f;
+            image.pixelsPerUnitMultiplier = 1f;
             var button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
-            button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+            QdaoTeamWindowShell.ConfigureButtonFeedback(button);
             bool isPrimary = key == "button_primary" || key == "mail_tab_selected";
-            var colors = button.colors;
-            colors.highlightedColor = new Color(1, .96f, .78f);
-            colors.pressedColor = new Color(.84f, .92f, .86f);
-            colors.disabledColor = isPrimary ? new Color(.82f, .88f, .84f, .88f) : new Color(.88f, .87f, .84f, .80f);
-            button.colors = colors;
             button.onClick.AddListener(callback);
             if (!string.IsNullOrEmpty(caption))
             {
-                var lbl = Label("Label", button.transform, 10, 0, w - 20, h, caption, 27,
-                    isPrimary ? Cream : QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.Center);
+                var lbl = Label("Label", button.transform, 12, 0, Mathf.Max(16f, w - 24), h, caption, 26,
+                    isPrimary ? Cream : Ink, TextAlignmentOptions.Center);
                 QdaoUguiTheme.ApplyTypography(lbl, isPrimary ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             }
             return button;

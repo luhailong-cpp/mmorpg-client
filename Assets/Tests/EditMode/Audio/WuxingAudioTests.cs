@@ -157,6 +157,8 @@ namespace MmorpgClient.Tests.EditMode.Audio
                 var importer = AssetImporter.GetAtPath(assetPath) as AudioImporter;
                 Assert.That(importer, Is.Not.Null, assetPath);
                 Assert.That(importer.forceToMono, Is.EqualTo(!isBgm), assetPath);
+                Assert.That(importer.loadInBackground, Is.False, assetPath);
+                Assert.That(importer.defaultSampleSettings.preloadAudioData, Is.True, assetPath);
                 Assert.That(importer.defaultSampleSettings.loadType,
                     Is.EqualTo(isBgm ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad),
                     assetPath);

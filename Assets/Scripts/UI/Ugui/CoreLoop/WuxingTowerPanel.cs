@@ -60,7 +60,6 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var season = _game.Season;
             var tower = season?.TowerSnapshot;
             CoreLoopUiArt.Clear(transform);
-            if (TryRenderMaster1to1(season, tower)) return;
             CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0305), _root.CloseCurrent);
 
             if (tower == null)

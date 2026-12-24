@@ -382,7 +382,7 @@
         0.5,
         0.08
       ],
-      "sha256": "b3690568f908a0d67d7759e312472d8fddf32a44149c829a81ca3f6093bf192a"
+      "sha256": "e9ee8e136c11cf6a5e313edfa95dd046ff78037ca8262f3daedf2ca7f98167bf"
     },
     {
       "id": "head_normal",
@@ -393,7 +393,7 @@
         0.5,
         0.08
       ],
-      "sha256": "c8843f45448ed9caf034903b651d2f5597a2a4540bcb3b9b81ea3183e9077943"
+      "sha256": "519f7c335a5a838a62ebc9a7f9fe94461b80c37b10ce4f70bf7710e91f7bcd6a"
     },
     {
       "id": "leg_back",

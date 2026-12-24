@@ -142,7 +142,14 @@ namespace MmorpgClient.World
             var vec = UnityEngine.Vector3.one * clamped;
             foreach (var v in _actors.Values)
             {
-                if (v?.Go != null) v.Go.transform.localScale = vec;
+                if (v?.Go == null) continue;
+                // CharacterController.stepOffset is in world units; clamp before shrinking localScale to avoid PhysX errors.
+                if (v.Go.TryGetComponent<CharacterController>(out var motor))
+                {
+                    float maxStep = Mathf.Max(0f, Mathf.Max(motor.height, motor.radius * 2f) * clamped * 0.49f);
+                    if (motor.stepOffset > maxStep) motor.stepOffset = maxStep;
+                }
+                v.Go.transform.localScale = vec;
             }
         }
 

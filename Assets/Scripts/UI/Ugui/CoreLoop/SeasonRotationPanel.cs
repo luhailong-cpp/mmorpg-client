@@ -77,7 +77,6 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             var profile = _game.Ranked?.Profile;
             ValidatePresetSelection(profile);
             CoreLoopUiArt.Clear(transform);
-            if (TryRenderMaster1to1(rotations, profile, hasAuthoritativeWeek, authoritativeWeek)) return;
             CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0178), _root.OpenHub);
             SeasonEconomyUiArt.DrawSeasonLobbyTabs(transform, 1,
                 _root.OpenBossTrials, _root.OpenRotations, _root.OpenFormalPvp);

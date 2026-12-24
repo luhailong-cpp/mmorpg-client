@@ -327,24 +327,56 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             label.fontSizeMax = compact ? 30 : 26;
         }
 
+        private bool _appliedRowLayoutCompact;
+        private bool _hasAppliedRowLayout;
+
+        private void ApplySingleAppearanceRowLayout(RowView row, bool compact)
+        {
+            if (row == null || row.Rect == null) return;
+            row.Rect.sizeDelta = new Vector2(compact ? 1020f : 580f, compact ? 102f : 98f);
+            if (row.CardBackground != null) row.CardBackground.rectTransform.sizeDelta = row.Rect.sizeDelta;
+            if (row.NameRect != null) PlaceTopLeft(row.NameRect, compact ? 114f : 104f, 14f, compact ? 450f : 248f, compact ? 44f : 38f);
+            if (row.SubRect != null) PlaceTopLeft(row.SubRect, compact ? 114f : 104f, 58f, compact ? 450f : 248f, 32f);
+            if (row.BadgeRect != null) PlaceTopLeft(row.BadgeRect, compact ? 610f : 362f, 23f, compact ? 380f : 206f, BadgeHeight);
+            if (row.NameText != null) row.NameText.fontSize = compact ? 30f : 27f;
+            if (row.SubText != null) row.SubText.fontSize = compact ? 24f : 19f;
+            if (row.BadgeLabel != null)
+            {
+                row.BadgeLabel.rectTransform.sizeDelta = new Vector2(compact ? 360f : 186f, BadgeHeight);
+                row.BadgeLabel.fontSize = compact ? 24f : 20f;
+            }
+        }
+
         private void ApplyReadingRowLayout(bool compact)
         {
-            foreach (var row in _rows)
+            if (_listVirtual != null)
             {
-                if (row.Root == null) continue;
-                var parent = row.Root.transform;
-                var rect = (RectTransform)parent;
-                rect.sizeDelta = new Vector2(compact ? 1020 : 580, compact ? 102 : 98);
-                if (row.CardBackground != null) row.CardBackground.rectTransform.sizeDelta = rect.sizeDelta;
-                MoveReadingElement(parent, "Name", compact ? 114 : 104, 14, compact ? 450 : 248, compact ? 44 : 38);
-                MoveReadingElement(parent, "Sub", compact ? 114 : 104, 58, compact ? 450 : 248, 32);
-                MoveReadingElement(parent, "Badge", compact ? 610 : 362, 23, compact ? 380 : 206, BadgeHeight);
-                row.NameText.fontSize = compact ? 30 : 27;
-                row.SubText.fontSize = compact ? 24 : 19;
-                row.BadgeLabel.rectTransform.sizeDelta = new Vector2(compact ? 360 : 186, BadgeHeight);
-                row.BadgeLabel.fontSize = compact ? 24 : 20;
+                bool modeChanged = !_hasAppliedRowLayout || _appliedRowLayoutCompact != compact;
+                _hasAppliedRowLayout = true;
+                _appliedRowLayoutCompact = compact;
+                float minViewH = _listScroll != null && _listScroll.viewport != null && _listScroll.viewport.sizeDelta.y > 1f
+                    ? _listScroll.viewport.sizeDelta.y
+                    : (compact ? 366f : 660f);
+                _listVirtual.SetLayout(
+                    itemHeight: compact ? 102f : 98f,
+                    spacing: 10f,
+                    topPadding: 6f,
+                    bottomPadding: 12f,
+                    rowX: 6f,
+                    contentWidth: compact ? 1036f : 594f,
+                    minViewportHeight: minViewH);
+                if (modeChanged)
+                {
+                    var slots = _listVirtual.PoolSlots;
+                    for (int i = 0; i < slots.Count; i++)
+                        ApplySingleAppearanceRowLayout(slots[i], compact);
+                }
+                _listVirtual.Refresh(_boundListEntries.Count, rebindVisible: false);
             }
-            if (_listContent != null) _listContent.sizeDelta = new Vector2(compact ? 1036 : 594, _listContent.sizeDelta.y);
+            else if (_listContent != null)
+            {
+                _listContent.sizeDelta = new Vector2(compact ? 1036f : 594f, _listContent.sizeDelta.y);
+            }
         }
 
         private static void RefreshFrameScale(UnityEngine.Transform parent, string name, float width, float height)

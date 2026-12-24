@@ -88,16 +88,40 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             frame.gameObject.AddComponent<GameplayDesignFit>();
             _frameControls = frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
-            _nativeFrame = QdaoUguiFactory.CreateImage("PageArtwork", frame, 0, 0, NativeWidth, NativeHeight, NativeSprite("inventory-frame"));
-            _title = NativeText(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0957), 755, 27, 420, 67, 52, Cream, TextAlignmentOptions.Center);
-            _title.enabled = false;
-            _nativeTitle = NativeArt(frame, "original-title-bag", 755, 27, 420, 67);
-            _nativeTitle.name = "OriginalPageTitle"; _nativeTitle.raycastTarget = false;
+            _nativeFrame = QdaoUguiFactory.CreateImage("PageArtwork", frame, 118, 44, 1696, 748, NativeSprite("inventory-frame"));
+            _nativeFrame.type = _nativeFrame.sprite != null && _nativeFrame.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(_nativeFrame.rectTransform, 1696f, 748f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", frame, (NativeWidth - 520f) * 0.5f, -12f, 520f, 96f, plaqueSp, false).preserveAspect = true;
+            _title = NativeText(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0957), 755, 12, 420, 50, 36, Cream, TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(_title, QdaoUiTypographyRole.Title);
+            _title.enabled = true;
+            _nativeTitle = QdaoUguiFactory.CreateImage("OriginalPageTitle", frame, 755, 27, 420, 67,
+                QdaoUguiTheme.RequireSprite(NativeRoot + "original-title-bag"), false);
+            _nativeTitle.color = Color.clear;
             _subtitle = NativeText(frame, "", 0, 0, 1, 1, 1); _subtitle.gameObject.SetActive(false);
-            NativeHit(frame, "CloseWindow", "", 1779, 24, 84, 80, Hide);
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", frame, 1794f, 78f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            var closeBtnSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeBtnSp != null)
+            {
+                var closeBtn = QdaoUguiFactory.CreateArtButton("CloseWindow", frame, 1742f, -14f, 108f, 112f, closeBtnSp, out var closeImg);
+                closeImg.preserveAspect = true;
+                closeBtn.onClick.AddListener(Hide);
+                TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(closeBtn);
+            }
+            else
+            {
+                NativeHit(frame, "CloseWindow", "", 1779, 24, 84, 80, Hide);
+            }
             _body = QdaoUguiFactory.CreateRect("PageContent", frame, 0, 0, NativeWidth, NativeHeight);
-            _search = QdaoUguiFactory.CreateInputField("BagSearch", frame, 1260, 260, 405, 35,
-                UiText.Get(UiTextIds.UI_GAMEPLAY_0958), 80, NativeSprite("bag-tab-normal"));
+            _search = QdaoUguiFactory.CreateInputField("BagSearch", frame, 1260, 260, 405, 38,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0958), 80, NativeSprite("input-field"));
+            var searchBg = _search.GetComponent<Image>();
+            if (searchBg != null && searchBg.sprite != null && searchBg.sprite.border.sqrMagnitude > 0f)
+                searchBg.type = Image.Type.Sliced;
             _search.textComponent.color = Ink; _search.textComponent.fontSize = 22;
             ((TMP_Text)_search.placeholder).color = Muted;
             _search.onValueChanged.AddListener(value => { _query = value; _bagPage = 0; _bagScroll = 1; if (Page == GameplayPage.Bag) Render(); });
@@ -117,8 +141,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Page = page; _root.gameObject.SetActive(true);
             _missionFilterMenu = false;
             _nativeFrame.sprite = NativeSprite(page == GameplayPage.Bag ? "inventory-frame" : page == GameplayPage.Missions ? "quests-frame" : "activities-frame");
+            _nativeFrame.type = _nativeFrame.sprite != null && _nativeFrame.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             _title.text = page == GameplayPage.Bag ? UiText.Get(UiTextIds.UI_GAMEPLAY_0957) : page == GameplayPage.Missions ? UiText.Get(UiTextIds.UI_GAMEPLAY_0959) : UiText.Get(UiTextIds.UI_GAMEPLAY_0960);
-            _nativeTitle.sprite = NativeSprite(page == GameplayPage.Bag ? "original-title-bag" : page == GameplayPage.Missions ? "original-title-missions" : "original-title-activities");
+            _nativeTitle.sprite = QdaoUguiTheme.RequireSprite(NativeRoot + (page == GameplayPage.Bag ? "original-title-bag" : page == GameplayPage.Missions ? "original-title-missions" : "original-title-activities"));
             _search.gameObject.SetActive(false); _bagTools = _activityTools = false; _activityDetails = 0;
             if (page == GameplayPage.Missions && _missionFilter == 0 && _missions?.Missions.Count > 0 &&
                 _missions.Missions.All(m => (int)m.Status == 0)) _missionFilter = 3;

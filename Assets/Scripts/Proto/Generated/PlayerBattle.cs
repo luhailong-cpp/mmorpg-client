@@ -30,7 +30,7 @@ public static partial class PlayerBattleReflection {
           "AiABKAQSFQoNZXhlY3V0ZV9yb3VuZBgDIAEoDRITCgtpbnRlbnRfa2luZBgE",
           "IAEoDRIOCgZzdGF0dXMYBSABKA0SDQoFbGFiZWwYBiABKAkSFwoPdGVsZWdy",
           "YXBoX3JvdW5kGAcgASgNEhUKDXN0YXRlX3ZlcnNpb24YCCABKAQSGAoQdGFy",
-          "Z2V0X2FjdG9yX2lkcxgJIAMoBCLeDQoOQmF0dGxlU3RhdGVTMkMSEQoJYmF0",
+          "Z2V0X2FjdG9yX2lkcxgJIAMoBCL+DQoOQmF0dGxlU3RhdGVTMkMSEQoJYmF0",
           "dGxlX2lkGAEgASgEEhMKC3JvdW5kX2luZGV4GAIgASgNEiEKBmFjdG9ycxgD",
           "IAMoCzIRLkJhdHRsZUFjdG9yU3RhdGUSGgoSYWN0aW9uX2RlYWRsaW5lX21z",
           "GAQgASgEEiAKB291dGNvbWUYBSABKA4yDy5lQmF0dGxlT3V0Y29tZRIZChFw",
@@ -69,147 +69,149 @@ public static partial class PlayerBattleReflection {
           "dGVfY2hhdF9lbmFibGVkGC8gASgIEi0KEHNraWxsX2Nsb25lX3J1bGUYMCAB",
           "KA4yEy5Ta2lsbENsb25lUnVsZUtpbmQSGAoQY2xvbmVkX3NraWxsX2lkcxgx",
           "IAMoDRIfChd0ZWFtX2FfY2xvbmVkX3NraWxsX2lkcxgyIAMoDRIfChd0ZWFt",
-          "X2JfY2xvbmVkX3NraWxsX2lkcxgzIAMoDSJDCg5CYXR0bGVTdGFydFMyQxIR",
-          "CgliYXR0bGVfaWQYASABKAQSHgoFc3RhdGUYAiABKAsyDy5CYXR0bGVTdGF0",
-          "ZVMyQyLDAQoNVHVyblJlc3VsdFMyQxIRCgliYXR0bGVfaWQYASABKAQSEwoL",
-          "cm91bmRfaW5kZXgYAiABKA0SIAoGZXZlbnRzGAMgAygLMhAuQmF0dGxlRXZl",
-          "bnRJdGVtEh4KBXN0YXRlGAQgASgLMg8uQmF0dGxlU3RhdGVTMkMSFAoMYWN0",
-          "aW9uX29yZGVyGAUgAygEEjIKE3Jlc29sdmVkX3RlbGVncmFwaHMYBiADKAsy",
-          "FS5CYXR0bGVUZWxlZ3JhcGhFbnRyeSLHAgoeRmVzdGl2YWxCZWFzdFNldHRs",
-          "ZW1lbnRTdW1tYXJ5EhwKFGFjdGl2aXR5X2luc3RhbmNlX2lkGAEgASgNEhcK",
-          "D3Jld2FyZF9pZGVudGl0eRgCIAEoCRITCgt3aW5zX2JlZm9yZRgDIAEoDRIS",
-          "Cgp3aW5zX2FmdGVyGAQgASgNEhUKDXJlcXVpcmVkX3dpbnMYBSABKA0SFgoO",
-          "bmV3bHlfZWxpZ2libGUYBiABKAgSHAoUbWF0ZXJpYWxfdW5pdHNfYWRkZWQY",
-          "ByABKA0SJQodbWF0ZXJpYWxfdHJhZGFibGVfdW5pdHNfYWRkZWQYCCABKA0S",
-          "JgoebWF0ZXJpYWxfYXZhaWxhYmxlX3VuaXRzX2FmdGVyGAkgASgEEikKIW1h",
-          "dGVyaWFsX2Vhcm5hYmxlX3JlbWFpbmluZ19hZnRlchgKIAEoDSKsBgoMQmF0",
-          "dGxlRW5kUzJDEhEKCWJhdHRsZV9pZBgBIAEoBBIgCgdvdXRjb21lGAIgASgO",
-          "Mg8uZUJhdHRsZU91dGNvbWUSKQoKc2V0dGxlbWVudBgDIAEoCzIVLkJhdHRs",
-          "ZVNldHRsZW1lbnREYXRhEhQKDGl0ZW1zX21haWxlZBgEIAEoCBIjChttYXRl",
-          "cmlhbF9jcmVkaXRfdW5pdHNfYWRkZWQYBSABKA0SEQoJc2Vhc29uX2lkGAYg",
-          "ASgNEiUKHW1hdGVyaWFsX3RyYWRhYmxlX3VuaXRzX2FkZGVkGAcgASgNEiQK",
-          "HG1hdGVyaWFsX3B2cF9sb3NzX2luZWxpZ2libGUYCCABKAgSQgoZZmVzdGl2",
-          "YWxfYmVhc3Rfc2V0dGxlbWVudBgJIAEoCzIfLkZlc3RpdmFsQmVhc3RTZXR0",
-          "bGVtZW50U3VtbWFyeRIgChhzZWFzb25fc2VhbF9wb2ludHNfYWRkZWQYCiAB",
-          "KA0SIgoac2Vhc29uX3NlYWxfcHJvZ3Jlc3NfYWZ0ZXIYCyABKA0SHgoWc2Vh",
-          "c29uX3NlYWxfbWF4X3BvaW50cxgMIAEoDRIjChtzZWFzb25faG9ub3JfbmV3",
-          "bHlfdW5sb2NrZWQYDSABKAgSFAoMbGV2ZWxfYmVmb3JlGA4gASgNEhMKC2xl",
-          "dmVsX2FmdGVyGA8gASgNEhAKCGV4cF9nYWluGBAgASgEEhMKC3NpbHZlcl9n",
-          "YWluGBEgASgEEhcKD3RvdGFsX2V4cF9hZnRlchgSIAEoBBIcChRuZXh0X2xl",
-          "dmVsX3RvdGFsX2V4cBgTIAEoBBIgChhiYXR0bGVfc2lsdmVyX2RpbWluaXNo",
-          "ZWQYFCABKAgSHQoVcmV0cm9faG9ub3Jfc2Vhc29uX2lkGBUgASgNEiAKGHJl",
-          "dHJvX2hvbm9yX3BvaW50c19hZGRlZBgWIAEoDRIiChpyZXRyb19ob25vcl9w",
-          "cm9ncmVzc19hZnRlchgXIAEoDRIeChZyZXRyb19ob25vcl9tYXhfcG9pbnRz",
-          "GBggASgNEiIKGnJldHJvX2hvbm9yX25ld2x5X3VubG9ja2VkGBkgASgIIicK",
-          "EkJhdHRsZVJlY29ubmVjdFMyQxIRCgliYXR0bGVfaWQYASABKAQiSgoQU3Bl",
-          "Y3RhdGVTdGF0ZVMyQxIeCgVzdGF0ZRgBIAEoCzIPLkJhdHRsZVN0YXRlUzJD",
-          "EhYKDm9ic2VydmVyX2NvdW50GAIgASgNImoKDlNwZWN0YXRlRW5kUzJDEhEK",
-          "CWJhdHRsZV9pZBgBIAEoBBIgCgdvdXRjb21lGAIgASgOMg8uZUJhdHRsZU91",
-          "dGNvbWUSIwoGcmVhc29uGAMgASgOMhMuZVNwZWN0YXRlRW5kUmVhc29uInQK",
-          "GVN1Ym1pdEJhdHRsZUFjdGlvblJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgE",
-          "Eh0KBmFjdGlvbhgCIAEoCzINLkJhdHRsZUFjdGlvbhIQCghhY3Rvcl9pZBgD",
-          "IAEoBBITCgtyb3VuZF9pbmRleBgEIAEoDSJEChpTdWJtaXRCYXR0bGVBY3Rp",
-          "b25SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01l",
-          "c3NhZ2UiKgoVR2V0QmF0dGxlU3RhdGVSZXF1ZXN0EhEKCWJhdHRsZV9pZBgB",
-          "IAEoBCIrChZTdG9wV2F0Y2hCYXR0bGVSZXF1ZXN0EhEKCWJhdHRsZV9pZBgB",
-          "IAEoBCJBChdTdG9wV2F0Y2hCYXR0bGVSZXNwb25zZRImCg1lcnJvcl9tZXNz",
-          "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2UiOgoUU2V0QXV0b0JhdHRsZVJl",
-          "cXVlc3QSEQoJYmF0dGxlX2lkGAEgASgEEg8KB2VuYWJsZWQYAiABKAgiPwoV",
-          "U2V0QXV0b0JhdHRsZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsy",
-          "Dy5UaXBJbmZvTWVzc2FnZSI6ChZTdXJyZW5kZXJCYXR0bGVSZXF1ZXN0EhEK",
-          "CWJhdHRsZV9pZBgBIAEoBBINCgVhZ3JlZRgCIAEoCCJwChdTdXJyZW5kZXJC",
-          "YXR0bGVSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5m",
-          "b01lc3NhZ2USLQoKdm90ZV9zdGF0ZRgCIAEoCzIZLkJhdHRsZVN1cnJlbmRl",
-          "clZvdGVTdGF0ZSJUChBTdXJyZW5kZXJWb3RlUzJDEhEKCWJhdHRsZV9pZBgB",
-          "IAEoBBItCgp2b3RlX3N0YXRlGAIgASgLMhkuQmF0dGxlU3VycmVuZGVyVm90",
-          "ZVN0YXRlIpoCChdVcGRhdGVCYXR0bGVQcmVwUmVxdWVzdBIRCgliYXR0bGVf",
-          "aWQYASABKAQSGAoQc2VsZWN0ZWRfc2VhbF9pZBgCIAEoDRIXCg9zZWxlY3Rl",
-          "ZF9wZXRfaWQYAyABKAQSDQoFcmVhZHkYBCABKAgSHAoUdXBkYXRlX2Jhbm5l",
-          "ZF9za2lsbHMYBSABKAgSGAoQYmFubmVkX3NraWxsX2lkcxgGIAMoDRIeChZ1",
-          "cGRhdGVfcHJvdGVjdGVkX3NraWxsGAcgASgIEhoKEnByb3RlY3RlZF9za2ls",
-          "bF9pZBgIIAEoDRIcChR1cGRhdGVfY2xvbmVkX3NraWxscxgJIAEoCBIYChBj",
-          "bG9uZWRfc2tpbGxfaWRzGAogAygNImgKGFVwZGF0ZUJhdHRsZVByZXBSZXNw",
-          "b25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2US",
-          "JAoKcHJlcF9zdGF0ZRgCIAEoCzIQLkJhdHRsZVByZXBTdGF0ZSJOChNCYXR0",
-          "bGVQcmVwVXBkYXRlUzJDEhEKCWJhdHRsZV9pZBgBIAEoBBIkCgpwcmVwX3N0",
-          "YXRlGAIgASgLMhAuQmF0dGxlUHJlcFN0YXRlImIKFVNlbmRCYXR0bGVQaW5n",
-          "UmVxdWVzdBIRCgliYXR0bGVfaWQYASABKAQSFwoPdGFyZ2V0X2FjdG9yX2lk",
-          "GAIgASgEEh0KBGtpbmQYAyABKA4yDy5CYXR0bGVQaW5nS2luZCJjChZTZW5k",
-          "QmF0dGxlUGluZ1Jlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5U",
-          "aXBJbmZvTWVzc2FnZRIhCgRwaW5nGAIgASgLMhMuQmF0dGxlVGFjdGljYWxQ",
-          "aW5nIkUKDUJhdHRsZVBpbmdTMkMSEQoJYmF0dGxlX2lkGAEgASgEEiEKBHBp",
-          "bmcYAiABKAsyEy5CYXR0bGVUYWN0aWNhbFBpbmcixwEKE0JhdHRsZVRpY2tl",
-          "dFBheWxvYWQSEQoJYmF0dGxlX2lkGAEgASgEEhEKCXBsYXllcl9pZBgCIAEo",
-          "BBIWCg5iYXR0bGVfbm9kZV9pZBgDIAEoDRIaChJiYXR0bGVfaW5zdGFuY2Vf",
-          "aWQYBCABKAkSFAoMZXhwaXJlX2F0X21zGAUgASgEEiAKBHJvbGUYBiABKA4y",
-          "Ei5lQmF0dGxlVGlja2V0Um9sZRIeChZzcGVjdGF0b3Jfb3BlcmF0aW9uX2lk",
-          "GAcgASgJIj4KGEJhdHRsZVRva2VuVmVyaWZ5UmVxdWVzdBIPCgdwYXlsb2Fk",
-          "GAEgASgMEhEKCXNpZ25hdHVyZRgCIAEoDCKLAQoZQmF0dGxlVG9rZW5WZXJp",
-          "ZnlSZXNwb25zZRIPCgdzdWNjZXNzGAEgASgIEg0KBWVycm9yGAIgASgJEhEK",
-          "CWJhdHRsZV9pZBgDIAEoBBIdChVoZWFydGJlYXRfaW50ZXJ2YWxfbXMYBCAB",
-          "KA0SHAoUaGVhcnRiZWF0X3RpbWVvdXRfbXMYBSABKA0iugEKEUJhdHRsZUFz",
-          "c2lnbmVkUzJDEhEKCWJhdHRsZV9pZBgBIAEoBBIMCgRob3N0GAIgASgJEgwK",
-          "BHBvcnQYAyABKA0SFQoNdG9rZW5fcGF5bG9hZBgEIAEoDBIXCg90b2tlbl9z",
-          "aWduYXR1cmUYBSABKAwSFAoMZXhwaXJlX2F0X21zGAYgASgEEiAKBHJvbGUY",
-          "ByABKA4yEi5lQmF0dGxlVGlja2V0Um9sZRIOCgZ3c191cmwYCCABKAkiLwoa",
-          "UmVxdWVzdEJhdHRsZVRpY2tldFJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgE",
-          "Im0KG1JlcXVlc3RCYXR0bGVUaWNrZXRSZXNwb25zZRImCg1lcnJvcl9tZXNz",
-          "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJgoKYXNzaWdubWVudBgCIAEo",
-          "CzISLkJhdHRsZUFzc2lnbmVkUzJDIq0DCgxCYXR0bGVSZXBsYXkSEQoJYmF0",
-          "dGxlX2lkGAEgASgEEhIKCm1hdGNoX21vZGUYAiABKA0SGAoQYmF0dGxlX2Nv",
-          "bmZpZ19pZBgDIAEoDRIVCg1zdGFydGVkX2F0X21zGAQgASgEEhYKDmZpbmlz",
-          "aGVkX2F0X21zGAUgASgEEiAKB291dGNvbWUYBiABKA4yDy5lQmF0dGxlT3V0",
-          "Y29tZRIrCgplbmRfcmVhc29uGAcgASgOMhcuZUJhdHRsZVJlcGxheUVuZFJl",
-          "YXNvbhIUCgx0b3RhbF9yb3VuZHMYCCABKA0SGQoRdGFibGVfZmluZ2VycHJp",
-          "bnQYCSABKAkSJAoLc3RhcnRfc3RhdGUYCiABKAsyDy5CYXR0bGVTdGF0ZVMy",
-          "QxIeCgZyb3VuZHMYCyADKAsyDi5UdXJuUmVzdWx0UzJDEiQKC2ZpbmFsX3N0",
-          "YXRlGAwgASgLMg8uQmF0dGxlU3RhdGVTMkMSEQoJdHJ1bmNhdGVkGA0gASgI",
-          "Ei4KDGFjdG9yX2J1aWxkcxgOIAMoCzIYLkJhdHRsZUFjdG9yQnVpbGRTdW1t",
-          "YXJ5InYKFEJhdHRsZVJlcGxheUVudmVsb3BlEhYKDmZvcm1hdF92ZXJzaW9u",
-          "GAEgASgNEiIKBWNvZGVjGAIgASgOMhMuZUJhdHRsZVJlcGxheUNvZGVjEhEK",
-          "CXJhd19ieXRlcxgDIAEoDRIPCgdwYXlsb2FkGAQgASgMKqYBChJlU3BlY3Rh",
-          "dGVFbmRSZWFzb24SFQoRU1BFQ1RBVEVfRU5EX05PTkUQABIgChxTUEVDVEFU",
-          "RV9FTkRfQkFUVExFX0ZJTklTSEVEEAESHwobU1BFQ1RBVEVfRU5EX0JBVFRM",
-          "RV9BQk9SVEVEEAISGAoUU1BFQ1RBVEVfRU5EX1JFTU9WRUQQAxIcChhTUEVD",
-          "VEFURV9FTkRfU09VUkNFX0xPU1QQBCp1ChFlQmF0dGxlVGlja2V0Um9sZRIb",
-          "ChdCQVRUTEVfVElDS0VUX1JPTEVfTk9ORRAAEiIKHkJBVFRMRV9USUNLRVRf",
-          "Uk9MRV9QQVJUSUNJUEFOVBABEh8KG0JBVFRMRV9USUNLRVRfUk9MRV9PQlNF",
-          "UlZFUhACKlAKEmVCYXR0bGVSZXBsYXlDb2RlYxIcChhCQVRUTEVfUkVQTEFZ",
-          "X0NPREVDX05PTkUQABIcChhCQVRUTEVfUkVQTEFZX0NPREVDX0daSVAQASqA",
-          "AQoWZUJhdHRsZVJlcGxheUVuZFJlYXNvbhIhCh1CQVRUTEVfUkVQTEFZX0VO",
-          "RF9VTlNQRUNJRklFRBAAEh4KGkJBVFRMRV9SRVBMQVlfRU5EX0ZJTklTSEVE",
-          "EAESIwofQkFUVExFX1JFUExBWV9FTkRfREVBRExJTkVfRFJBVxACMuIIChJC",
-          "YXR0bGVDbGllbnRQbGF5ZXISTQoSU3VibWl0QmF0dGxlQWN0aW9uEhouU3Vi",
-          "bWl0QmF0dGxlQWN0aW9uUmVxdWVzdBobLlN1Ym1pdEJhdHRsZUFjdGlvblJl",
-          "c3BvbnNlEjkKDkdldEJhdHRsZVN0YXRlEhYuR2V0QmF0dGxlU3RhdGVSZXF1",
-          "ZXN0Gg8uQmF0dGxlU3RhdGVTMkMSMwoRTm90aWZ5QmF0dGxlU3RhcnQSDy5C",
-          "YXR0bGVTdGFydFMyQxoGLkVtcHR5IgWImcgBAhIxChBOb3RpZnlUdXJuUmVz",
-          "dWx0Eg4uVHVyblJlc3VsdFMyQxoGLkVtcHR5IgWImcgBAhIvCg9Ob3RpZnlC",
-          "YXR0bGVFbmQSDS5CYXR0bGVFbmRTMkMaBi5FbXB0eSIFiJnIAQISOwoVTm90",
-          "aWZ5QmF0dGxlUmVjb25uZWN0EhMuQmF0dGxlUmVjb25uZWN0UzJDGgYuRW1w",
-          "dHkiBYiZyAECEkQKD1N0b3BXYXRjaEJhdHRsZRIXLlN0b3BXYXRjaEJhdHRs",
-          "ZVJlcXVlc3QaGC5TdG9wV2F0Y2hCYXR0bGVSZXNwb25zZRI+Cg1TZXRBdXRv",
-          "QmF0dGxlEhUuU2V0QXV0b0JhdHRsZVJlcXVlc3QaFi5TZXRBdXRvQmF0dGxl",
-          "UmVzcG9uc2USNwoTTm90aWZ5U3BlY3RhdGVTdGF0ZRIRLlNwZWN0YXRlU3Rh",
-          "dGVTMkMaBi5FbXB0eSIFiJnIAQISOQoYTm90aWZ5U3BlY3RhdGVUdXJuUmVz",
-          "dWx0Eg4uVHVyblJlc3VsdFMyQxoGLkVtcHR5IgWImcgBAhIzChFOb3RpZnlT",
-          "cGVjdGF0ZUVuZBIPLlNwZWN0YXRlRW5kUzJDGgYuRW1wdHkiBYiZyAECEjkK",
-          "FE5vdGlmeUJhdHRsZUFzc2lnbmVkEhIuQmF0dGxlQXNzaWduZWRTMkMaBi5F",
-          "bXB0eSIFiJnIAQISRAoPU3VycmVuZGVyQmF0dGxlEhcuU3VycmVuZGVyQmF0",
-          "dGxlUmVxdWVzdBoYLlN1cnJlbmRlckJhdHRsZVJlc3BvbnNlEjcKE05vdGlm",
-          "eVN1cnJlbmRlclZvdGUSES5TdXJyZW5kZXJWb3RlUzJDGgYuRW1wdHkiBYiZ",
-          "yAECEkcKEFVwZGF0ZUJhdHRsZVByZXASGC5VcGRhdGVCYXR0bGVQcmVwUmVx",
-          "dWVzdBoZLlVwZGF0ZUJhdHRsZVByZXBSZXNwb25zZRI9ChZOb3RpZnlCYXR0",
-          "bGVQcmVwVXBkYXRlEhQuQmF0dGxlUHJlcFVwZGF0ZVMyQxoGLkVtcHR5IgWI",
-          "mcgBAhJBCg5TZW5kQmF0dGxlUGluZxIWLlNlbmRCYXR0bGVQaW5nUmVxdWVz",
-          "dBoXLlNlbmRCYXR0bGVQaW5nUmVzcG9uc2USMQoQTm90aWZ5QmF0dGxlUGlu",
-          "ZxIOLkJhdHRsZVBpbmdTMkMaBi5FbXB0eSIFiJnIAQIaBYiowwEBQgxaBmJh",
-          "dHRsZZjUYR5iBnByb3RvMw=="));
+          "X2JfY2xvbmVkX3NraWxsX2lkcxgzIAMoDRIeChZhY3Rpb25fd2luZG93X3N0",
+          "YXJ0X21zGDQgASgEIkMKDkJhdHRsZVN0YXJ0UzJDEhEKCWJhdHRsZV9pZBgB",
+          "IAEoBBIeCgVzdGF0ZRgCIAEoCzIPLkJhdHRsZVN0YXRlUzJDIsMBCg1UdXJu",
+          "UmVzdWx0UzJDEhEKCWJhdHRsZV9pZBgBIAEoBBITCgtyb3VuZF9pbmRleBgC",
+          "IAEoDRIgCgZldmVudHMYAyADKAsyEC5CYXR0bGVFdmVudEl0ZW0SHgoFc3Rh",
+          "dGUYBCABKAsyDy5CYXR0bGVTdGF0ZVMyQxIUCgxhY3Rpb25fb3JkZXIYBSAD",
+          "KAQSMgoTcmVzb2x2ZWRfdGVsZWdyYXBocxgGIAMoCzIVLkJhdHRsZVRlbGVn",
+          "cmFwaEVudHJ5IscCCh5GZXN0aXZhbEJlYXN0U2V0dGxlbWVudFN1bW1hcnkS",
+          "HAoUYWN0aXZpdHlfaW5zdGFuY2VfaWQYASABKA0SFwoPcmV3YXJkX2lkZW50",
+          "aXR5GAIgASgJEhMKC3dpbnNfYmVmb3JlGAMgASgNEhIKCndpbnNfYWZ0ZXIY",
+          "BCABKA0SFQoNcmVxdWlyZWRfd2lucxgFIAEoDRIWCg5uZXdseV9lbGlnaWJs",
+          "ZRgGIAEoCBIcChRtYXRlcmlhbF91bml0c19hZGRlZBgHIAEoDRIlCh1tYXRl",
+          "cmlhbF90cmFkYWJsZV91bml0c19hZGRlZBgIIAEoDRImCh5tYXRlcmlhbF9h",
+          "dmFpbGFibGVfdW5pdHNfYWZ0ZXIYCSABKAQSKQohbWF0ZXJpYWxfZWFybmFi",
+          "bGVfcmVtYWluaW5nX2FmdGVyGAogASgNIqwGCgxCYXR0bGVFbmRTMkMSEQoJ",
+          "YmF0dGxlX2lkGAEgASgEEiAKB291dGNvbWUYAiABKA4yDy5lQmF0dGxlT3V0",
+          "Y29tZRIpCgpzZXR0bGVtZW50GAMgASgLMhUuQmF0dGxlU2V0dGxlbWVudERh",
+          "dGESFAoMaXRlbXNfbWFpbGVkGAQgASgIEiMKG21hdGVyaWFsX2NyZWRpdF91",
+          "bml0c19hZGRlZBgFIAEoDRIRCglzZWFzb25faWQYBiABKA0SJQodbWF0ZXJp",
+          "YWxfdHJhZGFibGVfdW5pdHNfYWRkZWQYByABKA0SJAocbWF0ZXJpYWxfcHZw",
+          "X2xvc3NfaW5lbGlnaWJsZRgIIAEoCBJCChlmZXN0aXZhbF9iZWFzdF9zZXR0",
+          "bGVtZW50GAkgASgLMh8uRmVzdGl2YWxCZWFzdFNldHRsZW1lbnRTdW1tYXJ5",
+          "EiAKGHNlYXNvbl9zZWFsX3BvaW50c19hZGRlZBgKIAEoDRIiChpzZWFzb25f",
+          "c2VhbF9wcm9ncmVzc19hZnRlchgLIAEoDRIeChZzZWFzb25fc2VhbF9tYXhf",
+          "cG9pbnRzGAwgASgNEiMKG3NlYXNvbl9ob25vcl9uZXdseV91bmxvY2tlZBgN",
+          "IAEoCBIUCgxsZXZlbF9iZWZvcmUYDiABKA0SEwoLbGV2ZWxfYWZ0ZXIYDyAB",
+          "KA0SEAoIZXhwX2dhaW4YECABKAQSEwoLc2lsdmVyX2dhaW4YESABKAQSFwoP",
+          "dG90YWxfZXhwX2FmdGVyGBIgASgEEhwKFG5leHRfbGV2ZWxfdG90YWxfZXhw",
+          "GBMgASgEEiAKGGJhdHRsZV9zaWx2ZXJfZGltaW5pc2hlZBgUIAEoCBIdChVy",
+          "ZXRyb19ob25vcl9zZWFzb25faWQYFSABKA0SIAoYcmV0cm9faG9ub3JfcG9p",
+          "bnRzX2FkZGVkGBYgASgNEiIKGnJldHJvX2hvbm9yX3Byb2dyZXNzX2FmdGVy",
+          "GBcgASgNEh4KFnJldHJvX2hvbm9yX21heF9wb2ludHMYGCABKA0SIgoacmV0",
+          "cm9faG9ub3JfbmV3bHlfdW5sb2NrZWQYGSABKAgiJwoSQmF0dGxlUmVjb25u",
+          "ZWN0UzJDEhEKCWJhdHRsZV9pZBgBIAEoBCJKChBTcGVjdGF0ZVN0YXRlUzJD",
+          "Eh4KBXN0YXRlGAEgASgLMg8uQmF0dGxlU3RhdGVTMkMSFgoOb2JzZXJ2ZXJf",
+          "Y291bnQYAiABKA0iagoOU3BlY3RhdGVFbmRTMkMSEQoJYmF0dGxlX2lkGAEg",
+          "ASgEEiAKB291dGNvbWUYAiABKA4yDy5lQmF0dGxlT3V0Y29tZRIjCgZyZWFz",
+          "b24YAyABKA4yEy5lU3BlY3RhdGVFbmRSZWFzb24idAoZU3VibWl0QmF0dGxl",
+          "QWN0aW9uUmVxdWVzdBIRCgliYXR0bGVfaWQYASABKAQSHQoGYWN0aW9uGAIg",
+          "ASgLMg0uQmF0dGxlQWN0aW9uEhAKCGFjdG9yX2lkGAMgASgEEhMKC3JvdW5k",
+          "X2luZGV4GAQgASgNIkQKGlN1Ym1pdEJhdHRsZUFjdGlvblJlc3BvbnNlEiYK",
+          "DWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZSIqChVHZXRC",
+          "YXR0bGVTdGF0ZVJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgEIisKFlN0b3BX",
+          "YXRjaEJhdHRsZVJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgEIkEKF1N0b3BX",
+          "YXRjaEJhdHRsZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5U",
+          "aXBJbmZvTWVzc2FnZSI6ChRTZXRBdXRvQmF0dGxlUmVxdWVzdBIRCgliYXR0",
+          "bGVfaWQYASABKAQSDwoHZW5hYmxlZBgCIAEoCCJ7ChVTZXRBdXRvQmF0dGxl",
+          "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
+          "YWdlEhoKEmFjdGlvbl9kZWFkbGluZV9tcxgCIAEoBBIeChZhY3Rpb25fd2lu",
+          "ZG93X3N0YXJ0X21zGAMgASgEIjoKFlN1cnJlbmRlckJhdHRsZVJlcXVlc3QS",
+          "EQoJYmF0dGxlX2lkGAEgASgEEg0KBWFncmVlGAIgASgIInAKF1N1cnJlbmRl",
+          "ckJhdHRsZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
+          "bmZvTWVzc2FnZRItCgp2b3RlX3N0YXRlGAIgASgLMhkuQmF0dGxlU3VycmVu",
+          "ZGVyVm90ZVN0YXRlIlQKEFN1cnJlbmRlclZvdGVTMkMSEQoJYmF0dGxlX2lk",
+          "GAEgASgEEi0KCnZvdGVfc3RhdGUYAiABKAsyGS5CYXR0bGVTdXJyZW5kZXJW",
+          "b3RlU3RhdGUimgIKF1VwZGF0ZUJhdHRsZVByZXBSZXF1ZXN0EhEKCWJhdHRs",
+          "ZV9pZBgBIAEoBBIYChBzZWxlY3RlZF9zZWFsX2lkGAIgASgNEhcKD3NlbGVj",
+          "dGVkX3BldF9pZBgDIAEoBBINCgVyZWFkeRgEIAEoCBIcChR1cGRhdGVfYmFu",
+          "bmVkX3NraWxscxgFIAEoCBIYChBiYW5uZWRfc2tpbGxfaWRzGAYgAygNEh4K",
+          "FnVwZGF0ZV9wcm90ZWN0ZWRfc2tpbGwYByABKAgSGgoScHJvdGVjdGVkX3Nr",
+          "aWxsX2lkGAggASgNEhwKFHVwZGF0ZV9jbG9uZWRfc2tpbGxzGAkgASgIEhgK",
+          "EGNsb25lZF9za2lsbF9pZHMYCiADKA0iaAoYVXBkYXRlQmF0dGxlUHJlcFJl",
+          "c3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2Fn",
+          "ZRIkCgpwcmVwX3N0YXRlGAIgASgLMhAuQmF0dGxlUHJlcFN0YXRlIk4KE0Jh",
+          "dHRsZVByZXBVcGRhdGVTMkMSEQoJYmF0dGxlX2lkGAEgASgEEiQKCnByZXBf",
+          "c3RhdGUYAiABKAsyEC5CYXR0bGVQcmVwU3RhdGUiYgoVU2VuZEJhdHRsZVBp",
+          "bmdSZXF1ZXN0EhEKCWJhdHRsZV9pZBgBIAEoBBIXCg90YXJnZXRfYWN0b3Jf",
+          "aWQYAiABKAQSHQoEa2luZBgDIAEoDjIPLkJhdHRsZVBpbmdLaW5kImMKFlNl",
+          "bmRCYXR0bGVQaW5nUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
+          "LlRpcEluZm9NZXNzYWdlEiEKBHBpbmcYAiABKAsyEy5CYXR0bGVUYWN0aWNh",
+          "bFBpbmciRQoNQmF0dGxlUGluZ1MyQxIRCgliYXR0bGVfaWQYASABKAQSIQoE",
+          "cGluZxgCIAEoCzITLkJhdHRsZVRhY3RpY2FsUGluZyLHAQoTQmF0dGxlVGlj",
+          "a2V0UGF5bG9hZBIRCgliYXR0bGVfaWQYASABKAQSEQoJcGxheWVyX2lkGAIg",
+          "ASgEEhYKDmJhdHRsZV9ub2RlX2lkGAMgASgNEhoKEmJhdHRsZV9pbnN0YW5j",
+          "ZV9pZBgEIAEoCRIUCgxleHBpcmVfYXRfbXMYBSABKAQSIAoEcm9sZRgGIAEo",
+          "DjISLmVCYXR0bGVUaWNrZXRSb2xlEh4KFnNwZWN0YXRvcl9vcGVyYXRpb25f",
+          "aWQYByABKAkiPgoYQmF0dGxlVG9rZW5WZXJpZnlSZXF1ZXN0Eg8KB3BheWxv",
+          "YWQYASABKAwSEQoJc2lnbmF0dXJlGAIgASgMIosBChlCYXR0bGVUb2tlblZl",
+          "cmlmeVJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkS",
+          "EQoJYmF0dGxlX2lkGAMgASgEEh0KFWhlYXJ0YmVhdF9pbnRlcnZhbF9tcxgE",
+          "IAEoDRIcChRoZWFydGJlYXRfdGltZW91dF9tcxgFIAEoDSK6AQoRQmF0dGxl",
+          "QXNzaWduZWRTMkMSEQoJYmF0dGxlX2lkGAEgASgEEgwKBGhvc3QYAiABKAkS",
+          "DAoEcG9ydBgDIAEoDRIVCg10b2tlbl9wYXlsb2FkGAQgASgMEhcKD3Rva2Vu",
+          "X3NpZ25hdHVyZRgFIAEoDBIUCgxleHBpcmVfYXRfbXMYBiABKAQSIAoEcm9s",
+          "ZRgHIAEoDjISLmVCYXR0bGVUaWNrZXRSb2xlEg4KBndzX3VybBgIIAEoCSIv",
+          "ChpSZXF1ZXN0QmF0dGxlVGlja2V0UmVxdWVzdBIRCgliYXR0bGVfaWQYASAB",
+          "KAQibQobUmVxdWVzdEJhdHRsZVRpY2tldFJlc3BvbnNlEiYKDWVycm9yX21l",
+          "c3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRImCgphc3NpZ25tZW50GAIg",
+          "ASgLMhIuQmF0dGxlQXNzaWduZWRTMkMirQMKDEJhdHRsZVJlcGxheRIRCgli",
+          "YXR0bGVfaWQYASABKAQSEgoKbWF0Y2hfbW9kZRgCIAEoDRIYChBiYXR0bGVf",
+          "Y29uZmlnX2lkGAMgASgNEhUKDXN0YXJ0ZWRfYXRfbXMYBCABKAQSFgoOZmlu",
+          "aXNoZWRfYXRfbXMYBSABKAQSIAoHb3V0Y29tZRgGIAEoDjIPLmVCYXR0bGVP",
+          "dXRjb21lEisKCmVuZF9yZWFzb24YByABKA4yFy5lQmF0dGxlUmVwbGF5RW5k",
+          "UmVhc29uEhQKDHRvdGFsX3JvdW5kcxgIIAEoDRIZChF0YWJsZV9maW5nZXJw",
+          "cmludBgJIAEoCRIkCgtzdGFydF9zdGF0ZRgKIAEoCzIPLkJhdHRsZVN0YXRl",
+          "UzJDEh4KBnJvdW5kcxgLIAMoCzIOLlR1cm5SZXN1bHRTMkMSJAoLZmluYWxf",
+          "c3RhdGUYDCABKAsyDy5CYXR0bGVTdGF0ZVMyQxIRCgl0cnVuY2F0ZWQYDSAB",
+          "KAgSLgoMYWN0b3JfYnVpbGRzGA4gAygLMhguQmF0dGxlQWN0b3JCdWlsZFN1",
+          "bW1hcnkidgoUQmF0dGxlUmVwbGF5RW52ZWxvcGUSFgoOZm9ybWF0X3ZlcnNp",
+          "b24YASABKA0SIgoFY29kZWMYAiABKA4yEy5lQmF0dGxlUmVwbGF5Q29kZWMS",
+          "EQoJcmF3X2J5dGVzGAMgASgNEg8KB3BheWxvYWQYBCABKAwqpgEKEmVTcGVj",
+          "dGF0ZUVuZFJlYXNvbhIVChFTUEVDVEFURV9FTkRfTk9ORRAAEiAKHFNQRUNU",
+          "QVRFX0VORF9CQVRUTEVfRklOSVNIRUQQARIfChtTUEVDVEFURV9FTkRfQkFU",
+          "VExFX0FCT1JURUQQAhIYChRTUEVDVEFURV9FTkRfUkVNT1ZFRBADEhwKGFNQ",
+          "RUNUQVRFX0VORF9TT1VSQ0VfTE9TVBAEKnUKEWVCYXR0bGVUaWNrZXRSb2xl",
+          "EhsKF0JBVFRMRV9USUNLRVRfUk9MRV9OT05FEAASIgoeQkFUVExFX1RJQ0tF",
+          "VF9ST0xFX1BBUlRJQ0lQQU5UEAESHwobQkFUVExFX1RJQ0tFVF9ST0xFX09C",
+          "U0VSVkVSEAIqUAoSZUJhdHRsZVJlcGxheUNvZGVjEhwKGEJBVFRMRV9SRVBM",
+          "QVlfQ09ERUNfTk9ORRAAEhwKGEJBVFRMRV9SRVBMQVlfQ09ERUNfR1pJUBAB",
+          "KoABChZlQmF0dGxlUmVwbGF5RW5kUmVhc29uEiEKHUJBVFRMRV9SRVBMQVlf",
+          "RU5EX1VOU1BFQ0lGSUVEEAASHgoaQkFUVExFX1JFUExBWV9FTkRfRklOSVNI",
+          "RUQQARIjCh9CQVRUTEVfUkVQTEFZX0VORF9ERUFETElORV9EUkFXEAIy4ggK",
+          "EkJhdHRsZUNsaWVudFBsYXllchJNChJTdWJtaXRCYXR0bGVBY3Rpb24SGi5T",
+          "dWJtaXRCYXR0bGVBY3Rpb25SZXF1ZXN0GhsuU3VibWl0QmF0dGxlQWN0aW9u",
+          "UmVzcG9uc2USOQoOR2V0QmF0dGxlU3RhdGUSFi5HZXRCYXR0bGVTdGF0ZVJl",
+          "cXVlc3QaDy5CYXR0bGVTdGF0ZVMyQxIzChFOb3RpZnlCYXR0bGVTdGFydBIP",
+          "LkJhdHRsZVN0YXJ0UzJDGgYuRW1wdHkiBYiZyAECEjEKEE5vdGlmeVR1cm5S",
+          "ZXN1bHQSDi5UdXJuUmVzdWx0UzJDGgYuRW1wdHkiBYiZyAECEi8KD05vdGlm",
+          "eUJhdHRsZUVuZBINLkJhdHRsZUVuZFMyQxoGLkVtcHR5IgWImcgBAhI7ChVO",
+          "b3RpZnlCYXR0bGVSZWNvbm5lY3QSEy5CYXR0bGVSZWNvbm5lY3RTMkMaBi5F",
+          "bXB0eSIFiJnIAQISRAoPU3RvcFdhdGNoQmF0dGxlEhcuU3RvcFdhdGNoQmF0",
+          "dGxlUmVxdWVzdBoYLlN0b3BXYXRjaEJhdHRsZVJlc3BvbnNlEj4KDVNldEF1",
+          "dG9CYXR0bGUSFS5TZXRBdXRvQmF0dGxlUmVxdWVzdBoWLlNldEF1dG9CYXR0",
+          "bGVSZXNwb25zZRI3ChNOb3RpZnlTcGVjdGF0ZVN0YXRlEhEuU3BlY3RhdGVT",
+          "dGF0ZVMyQxoGLkVtcHR5IgWImcgBAhI5ChhOb3RpZnlTcGVjdGF0ZVR1cm5S",
+          "ZXN1bHQSDi5UdXJuUmVzdWx0UzJDGgYuRW1wdHkiBYiZyAECEjMKEU5vdGlm",
+          "eVNwZWN0YXRlRW5kEg8uU3BlY3RhdGVFbmRTMkMaBi5FbXB0eSIFiJnIAQIS",
+          "OQoUTm90aWZ5QmF0dGxlQXNzaWduZWQSEi5CYXR0bGVBc3NpZ25lZFMyQxoG",
+          "LkVtcHR5IgWImcgBAhJECg9TdXJyZW5kZXJCYXR0bGUSFy5TdXJyZW5kZXJC",
+          "YXR0bGVSZXF1ZXN0GhguU3VycmVuZGVyQmF0dGxlUmVzcG9uc2USNwoTTm90",
+          "aWZ5U3VycmVuZGVyVm90ZRIRLlN1cnJlbmRlclZvdGVTMkMaBi5FbXB0eSIF",
+          "iJnIAQISRwoQVXBkYXRlQmF0dGxlUHJlcBIYLlVwZGF0ZUJhdHRsZVByZXBS",
+          "ZXF1ZXN0GhkuVXBkYXRlQmF0dGxlUHJlcFJlc3BvbnNlEj0KFk5vdGlmeUJh",
+          "dHRsZVByZXBVcGRhdGUSFC5CYXR0bGVQcmVwVXBkYXRlUzJDGgYuRW1wdHki",
+          "BYiZyAECEkEKDlNlbmRCYXR0bGVQaW5nEhYuU2VuZEJhdHRsZVBpbmdSZXF1",
+          "ZXN0GhcuU2VuZEJhdHRsZVBpbmdSZXNwb25zZRIxChBOb3RpZnlCYXR0bGVQ",
+          "aW5nEg4uQmF0dGxlUGluZ1MyQxoGLkVtcHR5IgWImcgBAhoFiKjDAQFCDFoG",
+          "YmF0dGxlmNRhHmIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::EmptyReflection.Descriptor, global::BattleDataReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::eSpectateEndReason), typeof(global::eBattleTicketRole), typeof(global::eBattleReplayCodec), typeof(global::eBattleReplayEndReason), }, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleTelegraphEntry), global::BattleTelegraphEntry.Parser, new[]{ "SourceActorId", "TargetActorId", "ExecuteRound", "IntentKind", "Status", "Label", "TelegraphRound", "StateVersion", "TargetActorIds" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::BattleStateS2C), global::BattleStateS2C.Parser, new[]{ "BattleId", "RoundIndex", "Actors", "ActionDeadlineMs", "Outcome", "PendingActorIds", "SelfItems", "Telegraphs", "ActivePolarity", "NextPolaritySwitchRound", "ProtectedGuardActorId", "LastResolvedTelegraphs", "BossPhase", "BossMomentumStacks", "BossStanceType", "BossStanceRemainRounds", "BossExposedPct", "BossExposedUntilRound", "BossTrialKind", "BattleDifficulty", "RoundLimit", "EscalationStacks", "EscalationStartRound", "SurrenderUnlockRound", "SurrenderVote", "PrepState", "TournamentContext", "TeamAFormationId", "TeamBFormationId", "TowerContext", "CustomDuelRules", "WuxingSynergyActiveThisRound", "SeasonWeeklyAffixId", "BossWeeklyAffixId", "TeamPings", "SelfStandbyPets", "SelfSummonPetRemaining", "SummonPetUnlockRound", "BannedSkillIds", "TeamABannedSkillIds", "TeamBBannedSkillIds", "TrialVowMask", "TacticalPuzzleContext", "TeamAProtectedSkillId", "TeamBProtectedSkillId", "CounteredBanSkillIds", "SpectateChatEnabled", "SkillCloneRule", "ClonedSkillIds", "TeamAClonedSkillIds", "TeamBClonedSkillIds" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::BattleStateS2C), global::BattleStateS2C.Parser, new[]{ "BattleId", "RoundIndex", "Actors", "ActionDeadlineMs", "Outcome", "PendingActorIds", "SelfItems", "Telegraphs", "ActivePolarity", "NextPolaritySwitchRound", "ProtectedGuardActorId", "LastResolvedTelegraphs", "BossPhase", "BossMomentumStacks", "BossStanceType", "BossStanceRemainRounds", "BossExposedPct", "BossExposedUntilRound", "BossTrialKind", "BattleDifficulty", "RoundLimit", "EscalationStacks", "EscalationStartRound", "SurrenderUnlockRound", "SurrenderVote", "PrepState", "TournamentContext", "TeamAFormationId", "TeamBFormationId", "TowerContext", "CustomDuelRules", "WuxingSynergyActiveThisRound", "SeasonWeeklyAffixId", "BossWeeklyAffixId", "TeamPings", "SelfStandbyPets", "SelfSummonPetRemaining", "SummonPetUnlockRound", "BannedSkillIds", "TeamABannedSkillIds", "TeamBBannedSkillIds", "TrialVowMask", "TacticalPuzzleContext", "TeamAProtectedSkillId", "TeamBProtectedSkillId", "CounteredBanSkillIds", "SpectateChatEnabled", "SkillCloneRule", "ClonedSkillIds", "TeamAClonedSkillIds", "TeamBClonedSkillIds", "ActionWindowStartMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleStartS2C), global::BattleStartS2C.Parser, new[]{ "BattleId", "State" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::TurnResultS2C), global::TurnResultS2C.Parser, new[]{ "BattleId", "RoundIndex", "Events", "State", "ActionOrder", "ResolvedTelegraphs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::FestivalBeastSettlementSummary), global::FestivalBeastSettlementSummary.Parser, new[]{ "ActivityInstanceId", "RewardIdentity", "WinsBefore", "WinsAfter", "RequiredWins", "NewlyEligible", "MaterialUnitsAdded", "MaterialTradableUnitsAdded", "MaterialAvailableUnitsAfter", "MaterialEarnableRemainingAfter" }, null, null, null, null),
@@ -223,7 +225,7 @@ public static partial class PlayerBattleReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::StopWatchBattleRequest), global::StopWatchBattleRequest.Parser, new[]{ "BattleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::StopWatchBattleResponse), global::StopWatchBattleResponse.Parser, new[]{ "ErrorMessage" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleRequest), global::SetAutoBattleRequest.Parser, new[]{ "BattleId", "Enabled" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleResponse), global::SetAutoBattleResponse.Parser, new[]{ "ErrorMessage" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleResponse), global::SetAutoBattleResponse.Parser, new[]{ "ErrorMessage", "ActionDeadlineMs", "ActionWindowStartMs" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SurrenderBattleRequest), global::SurrenderBattleRequest.Parser, new[]{ "BattleId", "Agree" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SurrenderBattleResponse), global::SurrenderBattleResponse.Parser, new[]{ "ErrorMessage", "VoteState" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SurrenderVoteS2C), global::SurrenderVoteS2C.Parser, new[]{ "BattleId", "VoteState" }, null, null, null, null),
@@ -913,6 +915,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     clonedSkillIds_ = other.clonedSkillIds_.Clone();
     teamAClonedSkillIds_ = other.teamAClonedSkillIds_.Clone();
     teamBClonedSkillIds_ = other.teamBClonedSkillIds_.Clone();
+    actionWindowStartMs_ = other.actionWindowStartMs_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -1666,6 +1669,22 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     get { return teamBClonedSkillIds_; }
   }
 
+  /// <summary>Field number for the "action_window_start_ms" field.</summary>
+  public const int ActionWindowStartMsFieldNumber = 52;
+  private ulong actionWindowStartMs_;
+  /// <summary>
+  /// 本回合指令收集窗口的正式起算时刻（Unix 毫秒；开局首回合即开局时刻，第 2 回合起为上一回合攻击演出结束时刻；终局与回放为 0）。
+  /// 攻击演出期间（now &lt; action_window_start_ms）单独计时、不倒扣指令时间；action_deadline_ms = action_window_start_ms + 指令窗口（手动 25s/18s，全自动 3s）。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong ActionWindowStartMs {
+    get { return actionWindowStartMs_; }
+    set {
+      actionWindowStartMs_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -1732,6 +1751,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     if(!clonedSkillIds_.Equals(other.clonedSkillIds_)) return false;
     if(!teamAClonedSkillIds_.Equals(other.teamAClonedSkillIds_)) return false;
     if(!teamBClonedSkillIds_.Equals(other.teamBClonedSkillIds_)) return false;
+    if (ActionWindowStartMs != other.ActionWindowStartMs) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -1790,6 +1810,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     hash ^= clonedSkillIds_.GetHashCode();
     hash ^= teamAClonedSkillIds_.GetHashCode();
     hash ^= teamBClonedSkillIds_.GetHashCode();
+    if (ActionWindowStartMs != 0UL) hash ^= ActionWindowStartMs.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -1970,6 +1991,10 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     clonedSkillIds_.WriteTo(output, _repeated_clonedSkillIds_codec);
     teamAClonedSkillIds_.WriteTo(output, _repeated_teamAClonedSkillIds_codec);
     teamBClonedSkillIds_.WriteTo(output, _repeated_teamBClonedSkillIds_codec);
+    if (ActionWindowStartMs != 0UL) {
+      output.WriteRawTag(160, 3);
+      output.WriteUInt64(ActionWindowStartMs);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -2142,6 +2167,10 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     clonedSkillIds_.WriteTo(ref output, _repeated_clonedSkillIds_codec);
     teamAClonedSkillIds_.WriteTo(ref output, _repeated_teamAClonedSkillIds_codec);
     teamBClonedSkillIds_.WriteTo(ref output, _repeated_teamBClonedSkillIds_codec);
+    if (ActionWindowStartMs != 0UL) {
+      output.WriteRawTag(160, 3);
+      output.WriteUInt64(ActionWindowStartMs);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -2277,6 +2306,9 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     size += clonedSkillIds_.CalculateSize(_repeated_clonedSkillIds_codec);
     size += teamAClonedSkillIds_.CalculateSize(_repeated_teamAClonedSkillIds_codec);
     size += teamBClonedSkillIds_.CalculateSize(_repeated_teamBClonedSkillIds_codec);
+    if (ActionWindowStartMs != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(ActionWindowStartMs);
+    }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -2432,6 +2464,9 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     clonedSkillIds_.Add(other.clonedSkillIds_);
     teamAClonedSkillIds_.Add(other.teamAClonedSkillIds_);
     teamBClonedSkillIds_.Add(other.teamBClonedSkillIds_);
+    if (other.ActionWindowStartMs != 0UL) {
+      ActionWindowStartMs = other.ActionWindowStartMs;
+    }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -2681,6 +2716,10 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
           teamBClonedSkillIds_.AddEntriesFrom(input, _repeated_teamBClonedSkillIds_codec);
           break;
         }
+        case 416: {
+          ActionWindowStartMs = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -2928,6 +2967,10 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
         case 410:
         case 408: {
           teamBClonedSkillIds_.AddEntriesFrom(ref input, _repeated_teamBClonedSkillIds_codec);
+          break;
+        }
+        case 416: {
+          ActionWindowStartMs = input.ReadUInt64();
           break;
         }
       }
@@ -7383,6 +7426,8 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public SetAutoBattleResponse(SetAutoBattleResponse other) : this() {
     errorMessage_ = other.errorMessage_ != null ? other.errorMessage_.Clone() : null;
+    actionDeadlineMs_ = other.actionDeadlineMs_;
+    actionWindowStartMs_ = other.actionWindowStartMs_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -7404,6 +7449,36 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     }
   }
 
+  /// <summary>Field number for the "action_deadline_ms" field.</summary>
+  public const int ActionDeadlineMsFieldNumber = 2;
+  private ulong actionDeadlineMs_;
+  /// <summary>
+  /// 成功时回填房间最新指令收集截止（Unix 毫秒；立即结算终局时为 0）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong ActionDeadlineMs {
+    get { return actionDeadlineMs_; }
+    set {
+      actionDeadlineMs_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "action_window_start_ms" field.</summary>
+  public const int ActionWindowStartMsFieldNumber = 3;
+  private ulong actionWindowStartMs_;
+  /// <summary>
+  /// 成功时回填房间本回合指令收集起算时刻（Unix 毫秒）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong ActionWindowStartMs {
+    get { return actionWindowStartMs_; }
+    set {
+      actionWindowStartMs_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -7420,6 +7495,8 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
       return true;
     }
     if (!object.Equals(ErrorMessage, other.ErrorMessage)) return false;
+    if (ActionDeadlineMs != other.ActionDeadlineMs) return false;
+    if (ActionWindowStartMs != other.ActionWindowStartMs) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -7428,6 +7505,8 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
   public override int GetHashCode() {
     int hash = 1;
     if (errorMessage_ != null) hash ^= ErrorMessage.GetHashCode();
+    if (ActionDeadlineMs != 0UL) hash ^= ActionDeadlineMs.GetHashCode();
+    if (ActionWindowStartMs != 0UL) hash ^= ActionWindowStartMs.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -7450,6 +7529,14 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
       output.WriteRawTag(10);
       output.WriteMessage(ErrorMessage);
     }
+    if (ActionDeadlineMs != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(ActionDeadlineMs);
+    }
+    if (ActionWindowStartMs != 0UL) {
+      output.WriteRawTag(24);
+      output.WriteUInt64(ActionWindowStartMs);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -7464,6 +7551,14 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
       output.WriteRawTag(10);
       output.WriteMessage(ErrorMessage);
     }
+    if (ActionDeadlineMs != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(ActionDeadlineMs);
+    }
+    if (ActionWindowStartMs != 0UL) {
+      output.WriteRawTag(24);
+      output.WriteUInt64(ActionWindowStartMs);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -7476,6 +7571,12 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     int size = 0;
     if (errorMessage_ != null) {
       size += 1 + pb::CodedOutputStream.ComputeMessageSize(ErrorMessage);
+    }
+    if (ActionDeadlineMs != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ActionDeadlineMs);
+    }
+    if (ActionWindowStartMs != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ActionWindowStartMs);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -7494,6 +7595,12 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
         ErrorMessage = new global::TipInfoMessage();
       }
       ErrorMessage.MergeFrom(other.ErrorMessage);
+    }
+    if (other.ActionDeadlineMs != 0UL) {
+      ActionDeadlineMs = other.ActionDeadlineMs;
+    }
+    if (other.ActionWindowStartMs != 0UL) {
+      ActionWindowStartMs = other.ActionWindowStartMs;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -7521,6 +7628,14 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
           input.ReadMessage(ErrorMessage);
           break;
         }
+        case 16: {
+          ActionDeadlineMs = input.ReadUInt64();
+          break;
+        }
+        case 24: {
+          ActionWindowStartMs = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -7545,6 +7660,14 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
             ErrorMessage = new global::TipInfoMessage();
           }
           input.ReadMessage(ErrorMessage);
+          break;
+        }
+        case 16: {
+          ActionDeadlineMs = input.ReadUInt64();
+          break;
+        }
+        case 24: {
+          ActionWindowStartMs = input.ReadUInt64();
           break;
         }
       }

@@ -58,6 +58,23 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
 
         public static Sprite LoadWindowSkin(string primaryKey, string chronicleFallback = null)
         {
+            string teamKey = primaryKey switch
+            {
+                "main_frame" or "modal_panel" => "win_frame_9slice",
+                "title_plate" => "win_title_plaque",
+                "section_header" => "win_section_header",
+                "card_panel" or "row_normal" => "win_card_9slice",
+                "row_selected" => "win_card_selected_9slice",
+                "button_primary" or "tab_selected" => "win_btn_primary",
+                "button_secondary" or "tab_idle" => "win_btn_secondary",
+                "close_button" => "win_close_btn",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
             if (!string.IsNullOrEmpty(primaryKey))
             {
                 var sp = LoadCached(SharedWindowRoot + primaryKey);

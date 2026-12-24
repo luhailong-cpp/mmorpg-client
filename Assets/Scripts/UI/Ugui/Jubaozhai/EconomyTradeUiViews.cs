@@ -30,20 +30,25 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         /// <summary>在容器背景安全叠加固定比例无字面板艺术图（不拉伸变形），优先 V1 切片并兼容 EconomyTradeV2 切片。</summary>
         public static void DrawPanelBackdrop(RectTransform parent, string sliceName, float alpha = 0.26f)
         {
-            var sprite = SeasonEconomyUiArt.LoadTradeSlice(sliceName) ?? SeasonEconomyUiArt.LoadTradeV2Slice(sliceName);
-            if (sprite == null) return;
-            var img = QdaoUguiFactory.CreateImage("Backdrop_" + sliceName, parent, 0f, 0f, parent.rect.width > 10f ? parent.rect.width : 2120f,
-                parent.rect.height > 10f ? parent.rect.height : 660f, sprite, false);
-            img.preserveAspect = true;
-            img.type = Image.Type.Simple;
-            img.color = new Color(1f, 1f, 1f, alpha);
+            // TeamStyle V2.1 已由外层母壳提供干净宣纸肌理与水墨远山，不再叠加旧 panel_01..09 擦字半透明水印。
         }
 
         private static RectTransform CreateCard(Transform parent, string name, float x, float y, float w, float h, Color? bg = null)
         {
             var rect = QdaoUguiFactory.CreateRect(name, parent, x, y, w, h);
             var img = rect.gameObject.AddComponent<Image>();
-            img.color = bg ?? IvoryScrim;
+            var cardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (cardSp != null)
+            {
+                img.sprite = cardSp;
+                img.type = cardSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                img.pixelsPerUnitMultiplier = 1f;
+                img.color = Color.white;
+            }
+            else
+            {
+                img.color = bg ?? IvoryScrim;
+            }
             img.raycastTarget = false;
             return rect;
         }

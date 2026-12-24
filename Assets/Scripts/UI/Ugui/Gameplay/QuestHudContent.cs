@@ -31,25 +31,25 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public QuestHudContent(UnityEngine.Transform mount)
         {
             Root = QdaoUguiFactory.CreateRect("QuestHudContent", mount, 0, 0, 416, 582);
-            _count = Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1060), 8, 0, 272, 34, 25);
-            _refresh = Control(Root, "QuestRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 314, 0, 94, 34,
-                () => RefreshRequested?.Invoke(), 20);
-            var viewport = QdaoUguiFactory.CreateRect("QuestCardsViewport", Root, 4, 40, 408, 430);
+            _count = Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1060), 16, 2, 264, 34, 24);
+            _refresh = Control(Root, "QuestRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 310, 1, 96, 34,
+                () => RefreshRequested?.Invoke(), 19);
+            var viewport = QdaoUguiFactory.CreateRect("QuestCardsViewport", Root, 6, 40, 404, 430);
             var hit = viewport.gameObject.AddComponent<Image>(); hit.color = Color.clear;
             viewport.gameObject.AddComponent<RectMask2D>();
-            _cards = QdaoUguiFactory.CreateRect("QuestCards", viewport, 0, 0, 408, 430);
+            _cards = QdaoUguiFactory.CreateRect("QuestCards", viewport, 0, 0, 404, 430);
             _scroll = viewport.gameObject.AddComponent<ScrollRect>();
             _scroll.viewport = viewport; _scroll.content = _cards;
             _scroll.horizontal = false; _scroll.vertical = true;
             _scroll.movementType = ScrollRect.MovementType.Clamped;
             _scroll.scrollSensitivity = 48;
-            Control(Root, "QuestScrollUp", UiText.Get(UiTextIds.UI_GAMEPLAY_1061), 8, 476, 80, 32,
+            Control(Root, "QuestScrollUp", UiText.Get(UiTextIds.UI_GAMEPLAY_1061), 12, 476, 80, 32,
                 () => MoveScroll(-240), 18);
-            Control(Root, "QuestScrollDown", UiText.Get(UiTextIds.UI_GAMEPLAY_1062), 94, 476, 80, 32,
+            Control(Root, "QuestScrollDown", UiText.Get(UiTextIds.UI_GAMEPLAY_1062), 98, 476, 80, 32,
                 () => MoveScroll(240), 18);
-            Control(Root, "QuestList", UiText.Get(UiTextIds.UI_GAMEPLAY_1063), 250, 476, 158, 36,
-                () => ListRequested?.Invoke(), 22);
-            var auto = Control(Root, "QuestAutoTrackingUnavailable", UiText.Get(UiTextIds.UI_GAMEPLAY_1064), 8, 514, 210, 32, null, 18);
+            Control(Root, "QuestList", UiText.Get(UiTextIds.UI_GAMEPLAY_1063), 248, 476, 158, 36,
+                () => ListRequested?.Invoke(), 21);
+            var auto = Control(Root, "QuestAutoTrackingUnavailable", UiText.Get(UiTextIds.UI_GAMEPLAY_1064), 12, 514, 206, 32, null, 17);
             auto.interactable = false;
             Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1065), 230, 514, 178, 32, 17, Muted);
             _status = Label(Root, UiText.Get(UiTextIds.UI_GAMEPLAY_1066), 44, 540, 328, 24, 17, Muted);
@@ -101,7 +101,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var label = Label(_cards, empty, 20, 120, 368, 110, 24, Muted);
                 label.textWrappingMode = TextWrappingModes.Normal;
             }
-            _cards.sizeDelta = new Vector2(408, Math.Max(430, y));
+            _cards.sizeDelta = new Vector2(404, Math.Max(430, y));
             _cards.anchoredPosition = new Vector2(0, Mathf.Clamp(offset, 0, Math.Max(0, y - 430)));
         }
 
@@ -110,13 +110,24 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             ulong key = MissionKey(mission);
             bool tracked = _tracking?.IsTracked(key) ?? false;
             bool expanded = _expanded.Contains(key);
-            var card = QdaoUguiFactory.CreateRect($"QuestCard_{mission.Scope}_{mission.MissionId}", _cards, 0, y, 408, 100);
-            // 大窗装饰缩到紧凑卡片会盖住首行；任务内容用细边纸色面板，外框仍由07绘制。
-            var panel = QdaoUguiFactory.CreateImage("QuestCardSurface", card, 0, 0, 408, 100, null, true);
-            panel.color = QdaoUguiTheme.Html(tracked ? "#E9EFDA" : "#FFF6E2");
-            var edge = panel.gameObject.AddComponent<Outline>();
-            edge.effectColor = QdaoUguiTheme.Html(tracked ? "#71895D" : "#C8B286");
-            edge.effectDistance = new Vector2(1, -1);
+            var card = QdaoUguiFactory.CreateRect($"QuestCard_{mission.Scope}_{mission.MissionId}", _cards, 0, y, 404, 100);
+            // 使用 team-ui-v2 同风格细边宣纸卡片切图，避免生硬纯色方块与外框割裂。
+            var cardSprite = Resources.Load<Sprite>(tracked
+                ? "UI/Ugui/WorldHudV3/quest_card_tracked"
+                : "UI/Ugui/WorldHudV3/quest_card_normal");
+            var panel = QdaoUguiFactory.CreateImage("QuestCardSurface", card, 0, 0, 404, 100, cardSprite, true);
+            if (cardSprite != null)
+            {
+                panel.type = cardSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                panel.color = Color.white;
+            }
+            else
+            {
+                panel.color = QdaoUguiTheme.Html(tracked ? "#EEF5E8" : "#FAF5E8");
+                var edge = panel.gameObject.AddComponent<Outline>();
+                edge.effectColor = QdaoUguiTheme.Html(tracked ? "#8EA88E" : "#D0BF9B");
+                edge.effectDistance = new Vector2(1, -1);
+            }
             panel.raycastTarget = true;
             var open = panel.gameObject.AddComponent<Button>(); open.targetGraphic = panel;
             open.onClick.AddListener(() => DetailsRequested?.Invoke(mission.Scope, mission.MissionId));
@@ -203,21 +214,33 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var rect = QdaoUguiFactory.CreateRect(name, parent, x, y, w, h);
             var surface = rect.gameObject.AddComponent<Image>();
-            surface.color = QdaoUguiTheme.Html("#E0E8CF");
-            var edge = rect.gameObject.AddComponent<Outline>();
-            edge.effectColor = QdaoUguiTheme.Html("#94A474");
-            edge.effectDistance = new Vector2(1, -1);
+            var btnSprite = QdaoUguiTheme.TryLoadSprite("UI/Ugui/TeamStyleCommon/win_btn_secondary")
+                ?? Resources.Load<Sprite>("UI/Ugui/WorldHudV3/side_collapse_btn");
+            if (btnSprite != null)
+            {
+                surface.sprite = btnSprite;
+                surface.type = btnSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                surface.color = Color.white;
+            }
+            else
+            {
+                surface.color = QdaoUguiTheme.Html("#F6EFE0");
+                var edge = rect.gameObject.AddComponent<Outline>();
+                edge.effectColor = QdaoUguiTheme.Html("#C4A76C");
+                edge.effectDistance = new Vector2(1, -1);
+            }
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = surface;
             button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
             var colors = button.colors;
-            colors.highlightedColor = new Color(.92f, 1, .85f);
-            colors.pressedColor = new Color(.8f, .9f, .73f);
-            colors.selectedColor = new Color(.95f, 1, .9f);
-            colors.disabledColor = new Color(.86f, .86f, .86f, .6f);
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, .96f, .86f);
+            colors.pressedColor = new Color(.88f, .86f, .78f);
+            colors.selectedColor = colors.highlightedColor;
+            colors.disabledColor = new Color(.82f, .82f, .82f, .62f);
             button.colors = colors;
             if (click != null) button.onClick.AddListener(() => click());
-            var text = Label(rect, label, 4, 0, w - 8, h, size);
+            var text = Label(rect, label, 6, 0, w - 12, h, size);
             text.alignment = TextAlignmentOptions.Center;
             return button;
         }

@@ -14,14 +14,18 @@ namespace MmorpgClient.UI.Ugui.Skills
     {
         private sealed class Row
         {
+            public int PoolIndex;
+            public int DataIndex = -1;
             public uint Id;
             public UiTextButton Button;
             public Image Icon;
             public RectTransform SeasonCornerBadge, EquippedBadge;
             public TMP_Text Name, Rank, Kind, Mana, Target;
+            public UnityEngine.Transform SelectedMark;
         }
         private readonly RectTransform _root, _studyRoot, _content, _descriptionContent, _seasonFreeBadge;
         private readonly ScrollRect _scroll, _descriptionScroll;
+        private readonly VirtualFixedList<Row> _listVirtual;
         private readonly TMP_Text _title, _classLabel, _classInfo, _empty, _description, _condition,
             _balance, _cost, _status, _selectedName;
         private readonly Image _selectedIcon;
@@ -32,8 +36,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         private readonly bool _canNavigate;
         private readonly UiTextButton[] _filters = new UiTextButton[6];
         private readonly UiTextButton[] _classes = new UiTextButton[4];
-        private readonly List<Row> _rows = new();
         private readonly List<SkillEntryState> _visible = new();
+        private static readonly Dictionary<string, Sprite> IconCache = new(StringComparer.Ordinal);
         private readonly Action _refreshAction;
         private readonly Action<uint, uint, uint> _upgradeAction;
         private readonly Action<uint> _openSupportDetail;
@@ -109,7 +113,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 _filters[i].Button.onClick.AddListener(() =>
                 {
                     _filter = captured;
-                    _scroll.verticalNormalizedPosition = 1f;
+                    _listVirtual?.SetVerticalNormalizedPosition(1f);
                     Rebuild();
                 });
             }
@@ -133,6 +137,14 @@ namespace MmorpgClient.UI.Ugui.Skills
             _scroll.movementType = ScrollRect.MovementType.Clamped;
             _scroll.scrollSensitivity = 38f;
             AddScrollbar(_studyRoot, _scroll, "SkillListScrollbar", 1907f, 228f, ListHeight);
+            _listVirtual = new VirtualFixedList<Row>(
+                _scroll, _content,
+                itemHeight: RowHeight, spacing: RowStep - RowHeight, topPadding: 0f, bottomPadding: 0f,
+                rowX: 0f, contentWidth: 957f, minViewportHeight: ListHeight,
+                createSlot: CreateRowSlot,
+                bindSlot: BindRowSlot,
+                recycleSlot: RecycleRowSlot,
+                getSlotRect: row => row.Button.Rect);
             _empty = Text("Empty", viewport, 110f, 132f, 1580f, 126f,
                 UiText.Get(UiTextIds.UI_SKILLS_0353), 31f, QdaoRefreshArt.Ink, TextAlignmentOptions.Center);
             _empty.textWrappingMode = TextWrappingModes.Normal;
@@ -255,7 +267,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 _filter = 0;
                 _loadoutMode = false;
                 _loadoutPanel.Reset();
-                _scroll.verticalNormalizedPosition = 1f;
+                _listVirtual?.SetVerticalNormalizedPosition(1f);
                 _descriptionScroll.verticalNormalizedPosition = 1f;
             }
             Rebuild();
@@ -274,44 +286,82 @@ namespace MmorpgClient.UI.Ugui.Skills
             var entry = _state?.Snapshot?.Find(_selectedId);
             if (CanUpgrade(_state, entry)) _upgradeAction?.Invoke(entry.Id, entry.Rank, count);
         }
-        private void BuildRow(int index)
+        private Row CreateRowSlot(RectTransform parent, int poolIndex)
         {
-            var row = new Row();
-            row.Button = CharacterAttributeVisuals.Button("SkillRow" + index, _content,
-                0f, index * RowStep, 1800f, RowHeight, string.Empty);
+            var row = new Row { PoolIndex = poolIndex };
+            row.Button = CharacterAttributeVisuals.Button("SkillRow_Pool" + poolIndex, parent,
+                0f, 0f, 957f, RowHeight, string.Empty);
             row.Button.Label.gameObject.SetActive(false);
-            row.Icon = QdaoUguiFactory.CreateImage("Icon", row.Button.Rect, 8f, 4f, 74f, 74f, null);
+            row.Icon = QdaoUguiFactory.CreateImage("Icon", row.Button.Rect, 8f, 4f, 50f, 50f, null);
             row.Icon.preserveAspect = true;
-            row.SeasonCornerBadge = SeasonV1UiArt.CreateSeasonCornerBadge(row.Icon.transform, "SeasonCornerBadge", 30f, 2f, 20f);
+            row.SeasonCornerBadge = SeasonV1UiArt.CreateSeasonCornerBadge(row.Icon.transform, "SeasonCornerBadge", 28f, 0f, 22f);
             row.SeasonCornerBadge.gameObject.SetActive(false);
             var equippedBadge = CharacterAttributeVisuals.Panel("EquippedBadge", row.Button.Rect, 658f, 16f, 78f, 28f, "stat_field");
             row.EquippedBadge = equippedBadge.rectTransform;
             Text("EquippedLabel", equippedBadge.transform, 0, 0, 78, 28, UiText.Get(UiTextIds.UI_SKILLS_0307), 15,
                 QdaoUguiTheme.Html("#205B46"), TextAlignmentOptions.Center).raycastTarget = false;
-            row.Name = Text("Name", row.Button.Rect, 138f, 2f, 440f, 78f, string.Empty, 29f);
-            row.Rank = Text("Rank", row.Button.Rect, 593f, 2f, 224f, 78f, string.Empty, 27f);
-            row.Kind = Text("Kind", row.Button.Rect, 838f, 2f, 215f, 78f, string.Empty, 27f);
-            row.Mana = Text("Mana", row.Button.Rect, 1098f, 2f, 435f, 78f, string.Empty, 26f);
-            row.Target = Text("Target", row.Button.Rect, 1563f, 2f, 225f, 78f, string.Empty, 26f);
+            row.Name = Text("Name", row.Button.Rect, 73f, 2f, 544f, 36f, string.Empty, 23f);
+            row.Rank = Text("Rank", row.Button.Rect, 759f, 21f, 63f, 26f, string.Empty, 13f);
+            row.Kind = Text("Kind", row.Button.Rect, 73f, 36f, 612f, 26f, string.Empty, 11f);
+            row.Mana = Text("Mana", row.Button.Rect, 834f, 10f, 111f, 25f, string.Empty, 13f);
+            row.Target = Text("Target", row.Button.Rect, 834f, 35f, 111f, 23f, string.Empty, 11f);
+            row.Mana.alignment = row.Target.alignment = TextAlignmentOptions.MidlineRight;
             row.Button.Button.onClick.AddListener(() =>
             {
+                if (row.Id == 0u) return;
                 _selectedId = row.Id;
                 _descriptionScroll.verticalNormalizedPosition = 1f;
                 Rebuild();
             });
             // 键盘焦点移到列表外的行时，把对应行滚入可视区域。
             var focus = row.Button.Rect.gameObject.AddComponent<SkillRowFocusRelay>();
-            focus.Selected = () => EnsureRowVisible(row.Button.Rect);
-            _rows.Add(row);
+            focus.Selected = () =>
+            {
+                if (row.DataIndex >= 0) _listVirtual?.EnsureIndexVisible(row.DataIndex);
+            };
+            return row;
         }
-        private void EnsureRowVisible(RectTransform row)
+
+        private void BindRowSlot(Row row, int index)
         {
-            float top = -row.anchoredPosition.y;
-            float position = _content.anchoredPosition.y;
-            if (top < position) position = top;
-            else if (top + RowHeight > position + ListHeight) position = top + RowHeight - ListHeight;
-            _content.anchoredPosition = new Vector2(0f, Mathf.Clamp(position, 0f,
-                Mathf.Max(0f, _content.sizeDelta.y - ListHeight)));
+            if (row == null || index < 0 || index >= _visible.Count) return;
+            bool readOnly = _state == null || _state.IsReadOnly;
+            bool pet = _state?.Context?.IsPet == true;
+            var entry = _visible[index];
+            var definition = entry.Definition;
+            row.DataIndex = index;
+            row.Id = entry.Id;
+            row.Button.Rect.name = "SkillRow" + index + "Plate";
+            row.Button.SetVisible(true);
+
+            row.Icon.sprite = LoadIcon(definition);
+            row.Icon.enabled = row.Icon.sprite != null;
+            row.Icon.color = !readOnly && entry.Rank == 0 ? new Color(.72f, .72f, .72f, 1f) : Color.white;
+            if (row.SeasonCornerBadge != null) row.SeasonCornerBadge.gameObject.SetActive(entry.IsSeasonal);
+            row.EquippedBadge.gameObject.SetActive(ShowEquipped(entry, pet));
+
+            row.Name.text = definition.name;
+            row.Rank.text = readOnly ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0054) : entry.Rank == 0 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0091) :
+                definition.maxRank > 0 ? $"{Math.Min(entry.Rank, definition.maxRank)}/{definition.maxRank}" : entry.Rank.ToString(); // 存储重数可能高于本版本上限(回滚窗口),按上限显示,与服务端「按本版本上限生效」一致;修习请求仍带存储重数
+            row.Kind.text = FormatRowMeta(entry, definition);
+            row.Mana.text = definition.IsPassive ? UiText.Get(UiTextIds.UI_PET_0167) :
+                UiText.Format(UiTextIds.UI_SKILLS_0364, definition.manaPercent * 100);
+            row.Target.text = definition.TargetLabel +
+                (definition.IsPassive || definition.targetTeam == "self" || definition.maxTargets == 0 ? string.Empty : " " + definition.maxTargets);
+
+            ApplyFidelityRowStyle(row, entry.Id == _selectedId);
+        }
+
+        private static void RecycleRowSlot(Row row)
+        {
+            if (row == null) return;
+            row.DataIndex = -1;
+            row.Id = 0u;
+            if (row.Button != null)
+            {
+                row.Button.Rect.name = "SkillRow_Pool" + row.PoolIndex + "Plate";
+                row.Button.SetVisible(false);
+            }
         }
         private bool MatchesFilter(SkillEntryState entry) => _filter switch
         {
@@ -355,31 +405,6 @@ namespace MmorpgClient.UI.Ugui.Skills
             uint previousSelectedId = _selectedId;
             if (!_visible.Exists(entry => entry.Id == _selectedId))
                 _selectedId = _visible.Count > 0 ? _visible[0].Id : 0;
-            while (_rows.Count < _visible.Count) BuildRow(_rows.Count);
-            _content.sizeDelta = new Vector2(1800f, Mathf.Max(ListHeight, _visible.Count * RowStep - 4f));
-            for (int i = 0; i < _rows.Count; i++)
-            {
-                var row = _rows[i];
-                row.Button.SetVisible(i < _visible.Count);
-                if (i >= _visible.Count) continue;
-                var entry = _visible[i];
-                var definition = entry.Definition;
-                row.Id = entry.Id;
-                row.Icon.sprite = LoadIcon(definition);
-                row.Icon.enabled = row.Icon.sprite != null;
-                row.Icon.color = !readOnly && entry.Rank == 0 ? new Color(.72f, .72f, .72f, 1f) : Color.white;
-                if (row.SeasonCornerBadge != null) row.SeasonCornerBadge.gameObject.SetActive(entry.IsSeasonal);
-                row.EquippedBadge.gameObject.SetActive(ShowEquipped(entry, pet));
-                row.Name.text = (entry.Id == _selectedId ? "✓ " : string.Empty) + definition.name;
-                row.Rank.text = readOnly ? UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0054) : entry.Rank == 0 ? UiText.Get(UiTextIds.UI_ATTRIBUTE_0091) :
-                    definition.maxRank > 0 ? $"{Math.Min(entry.Rank, definition.maxRank)}/{definition.maxRank}" : entry.Rank.ToString(); // 存储重数可能高于本版本上限(回滚窗口),按上限显示,与服务端「按本版本上限生效」一致;修习请求仍带存储重数
-                row.Kind.text = FormatRowMeta(entry, definition);
-                row.Mana.text = definition.IsPassive ? UiText.Get(UiTextIds.UI_PET_0167) :
-                    UiText.Format(UiTextIds.UI_SKILLS_0364,definition.manaPercent * 100);
-                row.Target.text = definition.TargetLabel +
-                    (definition.IsPassive || definition.targetTeam == "self" || definition.maxTargets == 0 ? string.Empty : " " + definition.maxTargets);
-                row.Button.Plate.color = entry.Id == _selectedId ? new Color(.82f, .94f, .85f) : Color.white;
-            }
             _empty.gameObject.SetActive(_visible.Count == 0);
             _empty.text = _state?.IsLoading == true ? UiText.Get(UiTextIds.UI_PET_0158) : pet && (readOnly || snapshot == null) ?
                 UiText.Get(UiTextIds.UI_SKILLS_0365) : snapshot == null ?
@@ -442,6 +467,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             else if (_battleLocked) SetStatus(UiText.Get(UiTextIds.GAME_SKILLS_0008));
             else SetStatus(_state?.Message ?? string.Empty);
             ApplyFidelityLayout();
+            _listVirtual?.Refresh(_visible.Count, rebindVisible: true);
             _loadoutPanel.Apply(_state, _battleLocked, _loadoutMode);
         }
         private static bool ShowEquipped(SkillEntryState entry, bool pet) =>
@@ -507,10 +533,16 @@ namespace MmorpgClient.UI.Ugui.Skills
             return false;
         }
 
-        private static Sprite LoadIcon(SkillDefinition definition) =>
-            (string.IsNullOrEmpty(definition.IconResource) ? null : Resources.Load<Sprite>(definition.IconResource)) ??
-            SeasonEconomyUiArt.LoadGrowthSkillIcon(definition.id) ??
-            QdaoUguiTheme.LoadSprite("UI/Ugui/GameplayV1/icon_scroll");
+        private static Sprite LoadIcon(SkillDefinition definition)
+        {
+            string key = !string.IsNullOrEmpty(definition.IconResource) ? definition.IconResource : ("#id:" + definition.id);
+            if (IconCache.TryGetValue(key, out var cached) && cached != null) return cached;
+            var sprite = (string.IsNullOrEmpty(definition.IconResource) ? null : Resources.Load<Sprite>(definition.IconResource)) ??
+                SeasonEconomyUiArt.LoadGrowthSkillIcon(definition.id) ??
+                QdaoUguiTheme.LoadSprite("UI/Ugui/GameplayV1/icon_scroll");
+            if (sprite != null) IconCache[key] = sprite;
+            return sprite;
+        }
     }
 }
 

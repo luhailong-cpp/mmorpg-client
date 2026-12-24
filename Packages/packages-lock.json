@@ -228,6 +228,15 @@
         "com.unity.modules.ui": "1.0.0"
       }
     },
+    "io.livekit.livekit-sdk": {
+      "version": "https://github.com/livekit/client-sdk-unity.git#v2.2.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      },
+      "hash": "ff7621631ec94838bac7a364ade2d9d216a1fe2c"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 1,

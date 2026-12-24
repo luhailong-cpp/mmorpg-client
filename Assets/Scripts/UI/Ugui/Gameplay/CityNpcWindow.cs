@@ -118,15 +118,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _fittedRoot = QdaoUguiFactory.CreateCenteredRect("CityNpcFittedRoot", _root, DesignWidth, DesignHeight);
             QdaoMaster1to1.AttachSafeFit(_fittedRoot, DesignWidth, DesignHeight);
 
-            // 主对话面板：严格按 Codex npc_dialog_panel.png 1560×820 内部几何锚点排布
-            var panelBg = CreateOptionalArt(_fittedRoot, "npc_dialog_panel", "panel_main", 0, 0, 1560, 820, true);
+            // 主对话面板：淘汰旧扁平绿框 npc_dialog_panel，按重绘 07-guiyuan-npc-dialog-preview 采用 TeamStyleCommon V2.1 模块化拼装
+            var panelBg = CreateOptionalArt(_fittedRoot, "npc_dialog_panel", "main_frame", 0, 16, 1560, 804, true);
             panelBg.raycastTarget = true;
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(panelBg.rectTransform, 1560f, 804f);
+            var leftCard = CreateOptionalArt(_fittedRoot, "npc_left_card", "content_panel", 56, 108, 514, 632, true);
+            leftCard.raycastTarget = false;
+            var rightCard = CreateOptionalArt(_fittedRoot, "npc_right_card", "content_panel", 596, 118, 888, 376, true);
+            rightCard.raycastTarget = false;
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", _fittedRoot, (1560f - 680f) * 0.5f, -42f, 680f, 126f, plaqueSp, false).preserveAspect = true;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", _fittedRoot, 1538f, 48f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
 
-            // 顶部玉匾（x=603, y=14, w=354, h=94）
-            _plaqueTitle = Text(_fittedRoot, UiText.Get(UiTextIds.UI_GAMEPLAY_0221), 612, 26, 336, 70, 29, Cream, alignment: TextAlignmentOptions.Center);
+            // 顶部玉匾
+            _plaqueTitle = Text(_fittedRoot, UiText.Get(UiTextIds.UI_GAMEPLAY_0221), 540, -2, 480, 62, 36, Cream, alignment: TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(_plaqueTitle, QdaoUiTypographyRole.Title);
 
-            // 关闭按钮（常规右上角；窄横屏/小游戏胶囊避让时切到左上角）
-            _closeButton = DedicatedButton(_fittedRoot, UiText.Get(UiTextIds.COMMON_CLOSE), 1408, 42, 112, 50, Hide, primary: false, fontSize: 22);
+            // 关闭按钮
+            var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeSp != null)
+            {
+                _closeButton = QdaoUguiFactory.CreateArtButton("NpcCloseBtn", _fittedRoot, 1484, -36, 108, 112, closeSp, out var cImg);
+                cImg.preserveAspect = true;
+                _closeButton.onClick.AddListener(Hide);
+            }
+            else
+            {
+                _closeButton = DedicatedButton(_fittedRoot, UiText.Get(UiTextIds.COMMON_CLOSE), 1408, 42, 112, 50, Hide, primary: false, fontSize: 22);
+            }
 
             // 左侧立绘龛（x=69, y=114, w=498, h=616）：8 位 1024×1024 独立全身立绘 + npc_name_ribbon + 寻路按钮
             _portrait = QdaoUguiFactory.CreateImage("NpcPortrait", _fittedRoot, 88, 126, 460, 444, null);
@@ -671,8 +693,25 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 () => _callingCardModal.gameObject.SetActive(false), primary: false, fontSize: 20);
         }
 
-        private static Sprite LoadDedicatedSprite(string key) =>
-            string.IsNullOrEmpty(key) ? null : Resources.Load<Sprite>(DedicatedArtRoot + key);
+        private static Sprite LoadDedicatedSprite(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            string teamKey = key switch
+            {
+                "npc_dialog_panel" => "win_frame_9slice",
+                "npc_left_card" or "npc_right_card" or "card_calling_panel" => "win_card_9slice",
+                "npc_name_ribbon" => "win_section_header",
+                "npc_action_btn_primary" => "win_btn_primary",
+                "npc_action_btn_secondary" => "win_btn_secondary",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
+            return Resources.Load<Sprite>(DedicatedArtRoot + key);
+        }
 
         private static Image CreateOptionalArt(UnityEngine.Transform parent, string dedicatedKey, string fallbackKey,
             float x, float y, float w, float h, bool allowSlice)

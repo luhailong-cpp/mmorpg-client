@@ -8,13 +8,29 @@ namespace MmorpgClient.UI.Ugui.Mail
     internal static class MailFidelityArt
     {
         public const string Root = "UI/Ugui/MailV1Fidelity/";
-        public static readonly Color Ink = QdaoUguiTheme.Html("#142D20"), Muted = QdaoUguiTheme.Html("#786A50"),
-            Jade = QdaoUguiTheme.Html("#285B40"), Cream = QdaoUguiTheme.Html("#FFF1CD"),
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622"), Muted = QdaoUguiTheme.Html("#4E4A3E"),
+            Jade = QdaoUguiTheme.Html("#2E6650"), Cream = QdaoUguiTheme.Html("#FAF3E3"),
             Gold = QdaoUguiTheme.Html("#B59A64"), Line = QdaoUguiTheme.Html("#C7B58B");
         public static TMP_FontAsset BodyFont => QdaoUguiTheme.ResolveFont();
         public static Sprite Load(string key)
         {
             if (string.IsNullOrEmpty(key) || key.Contains("/") || key.Contains("\\") || key.Contains("..") || key.Contains(":")) return null;
+            string teamKey = key switch
+            {
+                "mail_empty_frame" or "window_frame" => "win_frame_9slice",
+                "mail_system_letter_frame" or "mail_row_normal" or "content_panel" => "win_card_9slice",
+                "mail_row_selected" => "win_card_selected_9slice",
+                "button_primary" or "mail_button_all" or "mail_button_claim" or "mail_tab_selected" => "win_btn_primary",
+                "button_secondary" or "mail_button_clean" or "mail_button_delete" or "mail_button_event" or "mail_tab_normal" => "win_btn_secondary",
+                "mail_close" or "close_button" => "win_close_btn",
+                "close_tassel" => "win_close_tassel",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
             return Resources.Load<Sprite>(Root + key) ?? MailUiArt.Load(key);
         }
         public static Image Art(UnityEngine.Transform parent,string key,float x,float y,float w,float h,bool aspect=false)

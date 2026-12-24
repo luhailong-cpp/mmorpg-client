@@ -37,6 +37,7 @@ namespace MmorpgClient.UI.Ugui
         private const string SimKaiFontPath = "Fonts/SimKai";
 
         private static readonly Dictionary<string, Sprite> Sprites = new();
+        private static readonly HashSet<string> MissingSprites = new();
         private static TMP_FontAsset _font;
         private static TMP_FontAsset _cjkFallback;
         private static TMP_FontAsset _symbolFallback;
@@ -78,7 +79,30 @@ namespace MmorpgClient.UI.Ugui
             if (sprite == null)
                 Debug.LogError($"[QdaoUgui] Missing sprite: Resources/{resourcePath}.png");
             else
+            {
+                MissingSprites.Remove(resourcePath);
                 Sprites[resourcePath] = sprite;
+            }
+            return sprite;
+        }
+
+        /// <summary>尝试加载可选精灵（支持回退链），缺图时静默返回 null 并缓存缺失记录，不刷报错日志。</summary>
+        public static Sprite TryLoadSprite(string resourcePath)
+        {
+            if (string.IsNullOrWhiteSpace(resourcePath))
+                return null;
+
+            if (Sprites.TryGetValue(resourcePath, out var cached) && cached != null)
+                return cached;
+
+            if (MissingSprites.Contains(resourcePath))
+                return null;
+
+            var sprite = Resources.Load<Sprite>(resourcePath);
+            if (sprite != null)
+                Sprites[resourcePath] = sprite;
+            else
+                MissingSprites.Add(resourcePath);
             return sprite;
         }
 
@@ -287,45 +311,45 @@ namespace MmorpgClient.UI.Ugui
                 _matBase = font.material;
                 bool isWenKai = font.name != null && font.name.IndexOf("WenKai", StringComparison.OrdinalIgnoreCase) >= 0;
 
-                // 霞鹜文楷 Medium 自带手写笔锋与中粗字重，仅做轻度润笔防糊；回落 SimKai 时按细楷补厚
+                // 霞鹜文楷 Medium 自带清秀宋楷笔锋，轻度润笔与克制投影（对齐 team-ui-v2 原画字形，避免糊团）
                 _matSmall = new Material(_matBase) { name = "QdaoKaiSmall", hideFlags = SharedTypographyMaterialHideFlags };
                 _matSmall.SetFloat("_FaceDilate", isWenKai ? 0.0f : 0.02f);
                 _matSmall.SetFloat("_OutlineSoftness", 0.01f);
 
                 _matBody = new Material(_matBase) { name = "QdaoKaiBody", hideFlags = SharedTypographyMaterialHideFlags };
-                _matBody.SetFloat("_FaceDilate", isWenKai ? 0.015f : 0.055f);
-                _matBody.SetFloat("_OutlineSoftness", isWenKai ? 0.012f : 0.015f);
+                _matBody.SetFloat("_FaceDilate", isWenKai ? 0.016f : 0.045f);
+                _matBody.SetFloat("_OutlineSoftness", isWenKai ? 0.01f : 0.014f);
 
                 _matHeading = new Material(_matBase) { name = "QdaoKaiHeading", hideFlags = SharedTypographyMaterialHideFlags };
-                _matHeading.SetFloat("_FaceDilate", isWenKai ? 0.045f : 0.115f);
-                _matHeading.SetFloat("_OutlineSoftness", isWenKai ? 0.015f : 0.02f);
+                _matHeading.SetFloat("_FaceDilate", isWenKai ? 0.052f : 0.095f);
+                _matHeading.SetFloat("_OutlineSoftness", isWenKai ? 0.012f : 0.018f);
 
                 _matPrimarySmall = new Material(_matBase) { name = "QdaoKaiPrimarySmall", hideFlags = SharedTypographyMaterialHideFlags };
-                _matPrimarySmall.SetFloat("_FaceDilate", isWenKai ? 0.02f : 0.04f);
+                _matPrimarySmall.SetFloat("_FaceDilate", isWenKai ? 0.015f : 0.035f);
                 _matPrimarySmall.EnableKeyword("UNDERLAY_ON");
-                _matPrimarySmall.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.78f));
+                _matPrimarySmall.SetColor("_UnderlayColor", new Color(0.02f, 0.12f, 0.07f, 0.68f));
                 _matPrimarySmall.SetFloat("_UnderlayOffsetX", 0f);
-                _matPrimarySmall.SetFloat("_UnderlayOffsetY", isWenKai ? -0.26f : -0.28f);
-                _matPrimarySmall.SetFloat("_UnderlayDilate", isWenKai ? 0.03f : 0.04f);
-                _matPrimarySmall.SetFloat("_UnderlaySoftness", 0.16f);
+                _matPrimarySmall.SetFloat("_UnderlayOffsetY", isWenKai ? -0.22f : -0.24f);
+                _matPrimarySmall.SetFloat("_UnderlayDilate", isWenKai ? 0.02f : 0.03f);
+                _matPrimarySmall.SetFloat("_UnderlaySoftness", 0.14f);
 
                 _matPrimary = new Material(_matBase) { name = "QdaoKaiPrimary", hideFlags = SharedTypographyMaterialHideFlags };
-                _matPrimary.SetFloat("_FaceDilate", isWenKai ? 0.055f : 0.12f);
+                _matPrimary.SetFloat("_FaceDilate", isWenKai ? 0.038f : 0.095f);
                 _matPrimary.EnableKeyword("UNDERLAY_ON");
-                _matPrimary.SetColor("_UnderlayColor", new Color(0.01f, 0.09f, 0.045f, 0.82f));
+                _matPrimary.SetColor("_UnderlayColor", new Color(0.02f, 0.12f, 0.07f, 0.74f));
                 _matPrimary.SetFloat("_UnderlayOffsetX", 0f);
-                _matPrimary.SetFloat("_UnderlayOffsetY", isWenKai ? -0.34f : -0.36f);
-                _matPrimary.SetFloat("_UnderlayDilate", isWenKai ? 0.06f : 0.08f);
-                _matPrimary.SetFloat("_UnderlaySoftness", 0.18f);
+                _matPrimary.SetFloat("_UnderlayOffsetY", isWenKai ? -0.28f : -0.30f);
+                _matPrimary.SetFloat("_UnderlayDilate", isWenKai ? 0.04f : 0.06f);
+                _matPrimary.SetFloat("_UnderlaySoftness", 0.16f);
 
                 _matTitle = new Material(_matBase) { name = "QdaoKaiTitle", hideFlags = SharedTypographyMaterialHideFlags };
-                _matTitle.SetFloat("_FaceDilate", isWenKai ? 0.085f : 0.155f);
+                _matTitle.SetFloat("_FaceDilate", isWenKai ? 0.062f : 0.125f);
                 _matTitle.EnableKeyword("UNDERLAY_ON");
-                _matTitle.SetColor("_UnderlayColor", new Color(0.01f, 0.08f, 0.04f, 0.85f));
+                _matTitle.SetColor("_UnderlayColor", new Color(0.02f, 0.11f, 0.06f, 0.78f));
                 _matTitle.SetFloat("_UnderlayOffsetX", 0f);
-                _matTitle.SetFloat("_UnderlayOffsetY", isWenKai ? -0.40f : -0.44f);
-                _matTitle.SetFloat("_UnderlayDilate", isWenKai ? 0.08f : 0.11f);
-                _matTitle.SetFloat("_UnderlaySoftness", 0.20f);
+                _matTitle.SetFloat("_UnderlayOffsetY", isWenKai ? -0.34f : -0.38f);
+                _matTitle.SetFloat("_UnderlayDilate", isWenKai ? 0.06f : 0.08f);
+                _matTitle.SetFloat("_UnderlaySoftness", 0.18f);
             }
 
             // 字号保护：小字绝不使用重膨胀材质，杜绝模糊堵团
@@ -365,6 +389,7 @@ namespace MmorpgClient.UI.Ugui
         public static void ResetRuntimeCaches()
         {
             Sprites.Clear();
+            MissingSprites.Clear();
             _font = null;
             _cjkFallback = null;
             _symbolFallback = null;

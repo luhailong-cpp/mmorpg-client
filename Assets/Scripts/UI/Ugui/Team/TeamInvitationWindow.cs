@@ -237,8 +237,10 @@ namespace MmorpgClient.UI.Ugui.Team
                  (role.Name ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
             int pages = Math.Max(1, (visible.Count + PageSize - 1) / PageSize);
             PageIndex = Mathf.Clamp(PageIndex, 0, pages - 1);
-            string focus = EventSystem.current?.currentSelectedGameObject?.name;
-            bool rowFocus = EventSystem.current?.currentSelectedGameObject?.transform.IsChildOf(_list) == true;
+            var es = EventSystem.current;
+            var currentSelected = es != null ? es.currentSelectedGameObject : null;
+            string focus = currentSelected != null ? currentSelected.name : null;
+            bool rowFocus = currentSelected != null && currentSelected.transform.IsChildOf(_list);
             TeamUiArt.Clear(_list);
             foreach (var tab in _tabs)
             {

@@ -131,15 +131,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Panel(_body, "EquipmentCandidatePaper", 3110, 305, 720, 1040);
             Label(_body, "EquipmentCandidateHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0716), 3210, 370, 510, 75, 52, color: Jade);
             var candidates = _targetSlot.HasValue ? EquipBagModel.EquipCandidates(_client?.CharacterBag, _client?.Equipment, _targetSlot.Value) : new List<BagItemInfo>();
-            var list = Scroll(_body, "EquipmentCandidates", 3190, 480, 550, 730, Math.Max(730, candidates.Count * 180));
-            for (int i = 0; i < candidates.Count; i++)
+            VirtualScroll(_body, "EquipmentCandidates", 3190, 480, 550, 730, candidates.Count, 180f, (rowRoot, i) =>
             {
                 var item = candidates[i];
-                var button = ChoiceRow(list, "EquipmentCandidate_" + item.ItemId, "", 5, i * 180, 510, 160, () => BeginCompare(item.ItemId));
+                var button = ChoiceRow(rowRoot, "EquipmentCandidate_" + item.ItemId, "", 5, 0, 510, 160, () => BeginCompare(item.ItemId));
                 Icon(button.transform, item, 8, 15, 120);
                 Label(button.transform, "CandidateName", Name(item) + UiText.Get(UiTextIds.UI_GAMEPLAY_0717) + UiText.Format(UiTextIds.UI_ATTRIBUTE_0051, item.EquipLevel), 150, 15, 335, 130, 36, true);
                 DrawLoadoutInUseBadge(button.transform, item.ItemId, 360f, 114f, 138f, 36f);
-            }
+            });
             if (candidates.Count == 0) Label(_body, "EquipmentCandidatesEmpty", _client?.BagLoading == true ? UiText.Get(UiTextIds.UI_GAMEPLAY_0718) : UiText.Get(UiTextIds.UI_GAMEPLAY_0719), 3210, 600, 490, 180, 43, true, Muted);
             Button(_body, "EquipmentLoadoutEntry", UiText.Get(UiTextIds.UI_GAMEPLAY_0720), 3110, 1345, 355, OpenEquipLoadouts, primary: true);
             Button(_body, "EquipmentMaterialEntry", UiText.Get(UiTextIds.UI_GAMEPLAY_0686), 3480, 1345, 355, OpenMaterials);

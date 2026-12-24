@@ -65,12 +65,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
             string path = key switch
             {
                 "hud-entry-base" => "UI/Ugui/TournamentV1/hud-entry-base",
-                "window-frame" => "UI/Ugui/MailV1/window_frame",
-                "title-plate" => "UI/Ugui/MailV1/title_plate",
-                "button-primary" => "UI/Ugui/MailV1/button_primary",
-                "button-secondary" => "UI/Ugui/MailV1/button_secondary",
-                "close-button" => "UI/Ugui/MailV1/close_button",
-                "close-tassel" => "UI/Ugui/MailV1/close_tassel",
+                "window-frame" => "UI/Ugui/TeamStyleCommon/win_frame_9slice",
+                "title-plate" => "UI/Ugui/TeamStyleCommon/win_title_plaque",
+                "button-primary" => "UI/Ugui/TeamStyleCommon/win_btn_primary",
+                "button-secondary" => "UI/Ugui/TeamStyleCommon/win_btn_secondary",
+                "close-button" => "UI/Ugui/TeamStyleCommon/win_close_btn",
+                "close-tassel" => "UI/Ugui/TeamStyleCommon/win_close_tassel",
                 "notice-icon" => "UI/Ugui/MailV1/notice_icon",
                 "taiji-badge" => "UI/Ugui/MailV1/round_badge_taiji",
                 "portrait-frame" => "UI/Ugui/TeamV2/portrait_frame",

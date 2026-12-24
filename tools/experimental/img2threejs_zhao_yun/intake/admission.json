@@ -1,0 +1,14 @@
+{
+  "admitted": true,
+  "reasons": [],
+  "provenance": {
+    "viewpoint": "front",
+    "sourcePath": "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Art\\Characters\\2DRig\\xl_02_zhao_yun\\directions\\dir_S.png",
+    "width": 1024,
+    "height": 1024,
+    "foregroundCoverage": 0.3597,
+    "largestComponentFraction": 1.0,
+    "pHash": 16485423982228671578,
+    "duplicateOfHash": null
+  }
+}

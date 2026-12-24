@@ -199,7 +199,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var view = _forge.View;
             if (view.Stage == EquipForgeStage.Closed) { Hide(true); return; }
-            string selectedName = EventSystem.current?.currentSelectedGameObject?.name;
+            var es = EventSystem.current;
+            var currentSelected = es != null ? es.currentSelectedGameObject : null;
+            string selectedName = currentSelected != null ? currentSelected.name : null;
             int layer = view.Picker != null ? 1 : view.Confirm != null ? 2 : 0;
             if (layer != _activeLayer)
             {

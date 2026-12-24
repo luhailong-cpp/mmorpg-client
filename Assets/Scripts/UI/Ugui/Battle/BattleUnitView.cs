@@ -1904,8 +1904,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             if (sourceSkillId == 0u) return null;
             var def = Skills.SkillUiRoot.FindPresentation(sourceSkillId);
-            return (def != null && !string.IsNullOrEmpty(def.IconResource) ? QdaoUguiTheme.LoadSprite(def.IconResource) : null)
-                ?? QdaoUguiTheme.LoadSprite("UI/Skills/" + sourceSkillId)
+            return (def != null && !string.IsNullOrEmpty(def.IconResource) ? QdaoUguiTheme.TryLoadSprite(def.IconResource) : null)
+                ?? QdaoUguiTheme.TryLoadSprite("UI/Skills/" + sourceSkillId)
                 ?? SeasonEconomyUiArt.LoadGrowthSkillIcon(sourceSkillId);
         }
 

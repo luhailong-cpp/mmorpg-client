@@ -10,13 +10,38 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     public static class GameplayUiArt
     {
         public const string Root = "UI/Ugui/GameplayV1/";
+        private const string TeamRoot = "UI/Ugui/TeamStyleCommon/";
         /// <summary>挂机月卡 / 离线托管收获简报 / 队伍召集与阵型专属切片目录（缺图时各界面自动回退到现有功能底图）。</summary>
         public const string AfkPassTeamArtRoot = "UI/Ugui/AfkPassTeamV1/";
-        public static readonly Color Ink = QdaoUguiTheme.Html("#294F41");
-        public static readonly Color Muted = QdaoUguiTheme.Html("#77664D");
-        public static readonly Color Cream = QdaoUguiTheme.Html("#FFF3D6");
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622");
+        public static readonly Color Muted = QdaoUguiTheme.Html("#4E4A3E");
+        public static readonly Color Cream = QdaoUguiTheme.Html("#FAF3E3");
         public static readonly Color Gold = QdaoUguiTheme.Html("#AA803E");
-        public static Sprite Load(string key) => QdaoUguiTheme.RequireSprite(Root + key);
+
+        public static Sprite Load(string key)
+        {
+            string teamKey = key switch
+            {
+                "main_frame" => "win_frame_9slice",
+                "content_panel" or "pet_card_normal" => "win_card_9slice",
+                "pet_card_selected" => "win_card_selected_9slice",
+                "title_plate" => "win_title_plaque",
+                "section_header" => "win_section_header",
+                "button_primary" or "tab_selected" => "win_btn_primary",
+                "button_secondary" or "button_disabled" or "tab_normal" => "win_btn_secondary",
+                "close" => "win_close_btn",
+                "close_tassel" or "tassel" => "win_close_tassel",
+                "flower" => "win_blossom_br",
+                "paper_tile" => "win_paper_grain_tile",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var teamSprite = QdaoUguiTheme.LoadSprite(TeamRoot + teamKey);
+                if (teamSprite != null) return teamSprite;
+            }
+            return QdaoUguiTheme.RequireSprite(Root + key);
+        }
         public static Sprite TryLoadAfkTeamArt(string key) => Resources.Load<Sprite>(AfkPassTeamArtRoot + key);
 
         public static void ApplyOptionalAfkTeamSprite(Image image, string key)
@@ -45,6 +70,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             label.richText = false; // Server names and descriptions are plain text, never TMP markup.
             label.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             if (wrap) label.alignment = TextAlignmentOptions.TopLeft;
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             return label;
         }
 

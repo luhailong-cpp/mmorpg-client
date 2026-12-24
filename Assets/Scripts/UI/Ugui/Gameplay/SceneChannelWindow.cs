@@ -116,8 +116,36 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame=QdaoUguiFactory.CreateCenteredRect("SceneChannelFrame",_root,FrameWidth,FrameHeight);
             QdaoMaster1to1.AttachSafeFit(frame,FrameWidth,FrameHeight,1352f,FrameHeight);
-            FidelityArt(frame,"scene_skin",0,0,FrameWidth,FrameHeight);
-            var topClose=QdaoUguiFactory.CreateHitButton("SceneChannelTopClose",frame,1547,30,86,86);topClose.onClick.AddListener(Hide);
+            var shell = FidelityArt(frame,"scene_skin",305,101,1312,646);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(shell.rectTransform, 1312f, 646f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+            {
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", frame, (FrameWidth - 620f) * 0.5f, 20f, 620f, 114f, plaqueSp, false).preserveAspect = true;
+                var scTitle = Text(frame, TitleText, (FrameWidth - 420f) * 0.5f, 57f, 420f, 50f, 37f, Cream, alignment: TextAlignmentOptions.Center);
+                QdaoUguiTheme.ApplyTypography(scTitle, QdaoUiTypographyRole.Title);
+            }
+            var innerCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (innerCardSp != null)
+            {
+                var linesCard = QdaoUguiFactory.CreateImage("SceneChannelInnerCard", frame, 352f, 152f, 1226f, 500f, innerCardSp, false);
+                linesCard.type = Image.Type.Sliced;
+            }
+            QdaoUguiFactory.CreateImage("SceneChannelFooterRule", frame, 360f, 656f, 1210f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", frame, 1608f, 130f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeSp != null)
+            {
+                var topClose = QdaoUguiFactory.CreateArtButton("SceneChannelTopClose", frame, 1562, 42, 108, 112, closeSp, out var cImg);
+                cImg.preserveAspect = true;
+                topClose.onClick.AddListener(Hide);
+            }
+            else
+            {
+                var topClose=QdaoUguiFactory.CreateHitButton("SceneChannelTopClose",frame,1547,30,86,86);topClose.onClick.AddListener(Hide);
+            }
             _current=Text(frame,"",600,112,730,40,26,Ink,alignment:TextAlignmentOptions.Center);_current.name="SceneChannelCurrent";
             _list=QdaoUguiFactory.CreateRect("SceneChannelLines",frame,ListX,ListY,ListWidth,ListHeight);
             _status=Text(frame,"",375,660,1180,29,20,Muted,alignment:TextAlignmentOptions.Center);_status.name="SceneChannelStatus";
@@ -334,7 +362,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 行比底图原稿(高 114)矮:按高度等比缩小九宫格的边(只有中段横向拉伸),两端的云头和对勾才不会被压扁。
             // 做法同 QdaoRefreshArt.Skin。缩小后两端纹饰各占约 48,行内文字从 64 起排。
             var art = (Image)button.targetGraphic;
-            art.pixelsPerUnitMultiplier = Mathf.Max(1f, art.sprite.rect.height / RowHeight);
+            art.pixelsPerUnitMultiplier = 1f;
 
             // 工厂给的是居中的按钮文字;行里左边放线名、右边放状态,把它挪到左侧。
             var name = button.GetComponentInChildren<TMP_Text>(true);
@@ -364,14 +392,34 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         }
 
         private const string FidelityResourceRoot="UI/Ugui/SceneSelectV1/Fidelity20261016/";
+        private static Sprite FidelitySprite(string key)
+        {
+            if (key == "scene_skin")
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_frame_9slice");
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.RequireSprite(FidelityResourceRoot + key);
+        }
         private static Image FidelityArt(UnityEngine.Transform parent,string key,float x,float y,float w,float h)
-            => QdaoUguiFactory.CreateImage(key,parent,x,y,w,h,QdaoUguiTheme.RequireSprite(FidelityResourceRoot+key));
+        {
+            var sp = FidelitySprite(key);
+            var img = QdaoUguiFactory.CreateImage(key,parent,x,y,w,h,sp);
+            if (sp != null && sp.border.sqrMagnitude > 0f)
+            {
+                img.type = Image.Type.Sliced;
+                img.pixelsPerUnitMultiplier = 1f;
+            }
+            return img;
+        }
         private static Button FidelityButton(UnityEngine.Transform parent,string value,float x,float y,float w,float h,
             Action click,bool selected=false,float fontSize=26,bool enabled=true,bool row=false)
         {
-            var button=QdaoUguiFactory.CreateArtButton(value,parent,x,y,w,h,QdaoUguiTheme.RequireSprite(FidelityResourceRoot+
-                (row?(selected?"row_selected":"row_normal"):(selected?"button_primary":"button_secondary"))),out var image);
-            image.type=Image.Type.Simple;button.interactable=enabled;var colors=button.colors;colors.disabledColor=Color.white;button.colors=colors;button.navigation=new Navigation{mode=Navigation.Mode.Automatic};
+            var sp = FidelitySprite(row ? (selected ? "row_selected" : "row_normal") : (selected ? "button_primary" : "button_secondary"));
+            var button=QdaoUguiFactory.CreateArtButton(value,parent,x,y,w,h,sp,out var image);
+            image.type = sp != null && sp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            image.pixelsPerUnitMultiplier = 1f;
+            button.interactable=enabled;var colors=button.colors;colors.disabledColor=Color.white;button.colors=colors;button.navigation=new Navigation{mode=Navigation.Mode.Automatic};
             button.onClick.AddListener(()=>click?.Invoke());
             Text(button.transform,value,16,0,w-32,h,fontSize,selected?Cream:Ink,alignment:TextAlignmentOptions.Center);
             return button;

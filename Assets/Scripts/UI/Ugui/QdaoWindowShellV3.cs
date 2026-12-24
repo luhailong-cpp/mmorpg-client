@@ -155,7 +155,9 @@ namespace MmorpgClient.UI.Ugui
             return LoadCached(path);
         }
 
-        public static Sprite LoadPaperCard() => LoadCached("UI/Ugui/WorldHudV3/action_card");
+        public static Sprite LoadPaperCard() => LoadCached("UI/Ugui/TeamStyleCommon/win_card_9slice")
+            ?? LoadCached("UI/Ugui/WorldHudV3/quest_card_normal")
+            ?? LoadCached("UI/Ugui/WorldHudV3/action_card");
 
         private static Sprite LoadCached(string path)
         {
@@ -239,6 +241,110 @@ namespace MmorpgClient.UI.Ugui
             bool raycastShell = true)
         {
             var metrics = GetMetrics(kind);
+            var teamFrame = LoadCached("UI/Ugui/TeamStyleCommon/win_frame_9slice");
+            if (teamFrame != null)
+            {
+                // 按原母壳内宣纸区外扩精致留白，使调用方既有子控件坐标 100% 落入极细金玉 9-slice 框内，
+                // 同时彻底淘汰 WindowShellsV3 粗厚橘黄整屏大图，全游共用 650 KB TeamStyleCommon 图集。
+                float padX = Mathf.Min(28f, shellW * 0.022f);
+                float padTop = Mathf.Min(32f, shellH * 0.032f);
+                float padBot = Mathf.Min(26f, shellH * 0.028f);
+                float bodyX = shellX + shellW * metrics.ParchmentNx - padX;
+                float bodyY = shellY + shellH * metrics.ParchmentNy - padTop;
+                float bodyW = Mathf.Max(220f, shellW * metrics.ParchmentNw + padX * 2f);
+                float bodyH = Mathf.Max(180f, shellH * metrics.ParchmentNh + padTop + padBot);
+
+                var teamShellImg = QdaoUguiFactory.CreateImage(shellObjectName, parent, bodyX, bodyY, bodyW, bodyH, teamFrame, raycastShell);
+                teamShellImg.type = teamFrame.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                teamShellImg.color = Color.white;
+                var shellRt = teamShellImg.rectTransform;
+
+                var grain = LoadCached("UI/Ugui/TeamStyleCommon/win_paper_grain_tile");
+                if (grain != null && bodyW > 48f && bodyH > 48f)
+                {
+                    var grainImg = QdaoUguiFactory.CreateImage("PaperGrainOverlay", shellRt, 18f, 18f, bodyW - 36f, bodyH - 36f, grain, false);
+                    grainImg.type = Image.Type.Tiled;
+                }
+                var mtn = LoadCached("UI/Ugui/TeamStyleCommon/win_mountain_strip");
+                if (mtn != null && bodyW > 200f && bodyH > 160f)
+                {
+                    var mtnImg = QdaoUguiFactory.CreateImage("BottomMountain", shellRt, 24f, bodyH - 72f, bodyW - 48f, 62f, mtn, false);
+                    mtnImg.color = new Color(1f, 1f, 1f, 0.45f);
+                }
+                bool portraitCompact = bodyW < 760f;
+                if (!portraitCompact)
+                {
+                    var tlOrn = LoadCached("UI/Ugui/TeamStyleCommon/win_corner_tl_tassel");
+                    if (tlOrn != null)
+                        QdaoUguiFactory.CreateImage("CornerTlTassel", shellRt, -24f, -9f, 103f, 236f, tlOrn, false).preserveAspect = true;
+                }
+                var blOrn = LoadCached("UI/Ugui/TeamStyleCommon/win_blossom_bl");
+                if (blOrn != null)
+                {
+                    float s = portraitCompact ? 0.72f : 1f;
+                    QdaoUguiFactory.CreateImage("BlossomBL", shellRt, -20f * s, bodyH - 187f * s, 157f * s, 192f * s, blOrn, false).preserveAspect = true;
+                }
+                var brOrn = LoadCached("UI/Ugui/TeamStyleCommon/win_blossom_br");
+                if (brOrn != null)
+                {
+                    float s = portraitCompact ? 0.72f : 1f;
+                    QdaoUguiFactory.CreateImage("BlossomBR", shellRt, bodyW - 151f * s, bodyH - 165f * s, 172f * s, 170f * s, brOrn, false).preserveAspect = true;
+                }
+
+                TMP_Text teamTitle = null;
+                var plaqueSprite = LoadCached("UI/Ugui/TeamStyleCommon/win_title_plaque");
+                if (title != null)
+                {
+                    float plaqueW = Mathf.Clamp(bodyW - 160f, 340f, 735f);
+                    float plaqueH = plaqueW * (136f / 735f);
+                    var plaqueImg = QdaoUguiFactory.CreateImage("TitlePlaque", shellRt,
+                        (bodyW - plaqueW) * 0.5f, -plaqueH * 0.58f, plaqueW, plaqueH, plaqueSprite, false);
+                    plaqueImg.preserveAspect = true;
+                    if (plaqueSprite == null) plaqueImg.color = QdaoUguiTheme.Html("#2E6650");
+
+                    teamTitle = QdaoUguiFactory.CreateText(titleObjectName, parent,
+                        bodyX + (bodyW - plaqueW * 0.66f) * 0.5f, bodyY - plaqueH * 0.58f + plaqueH * 0.34f,
+                        plaqueW * 0.66f, plaqueH * 0.44f, title, titleFontMax, TitleCream, TextAlignmentOptions.Center);
+                    teamTitle.fontStyle = FontStyles.Normal;
+                    teamTitle.enableAutoSizing = true;
+                    teamTitle.fontSizeMin = titleFontMin;
+                    teamTitle.fontSizeMax = titleFontMax;
+                    teamTitle.textWrappingMode = TextWrappingModes.NoWrap;
+                    teamTitle.overflowMode = TextOverflowModes.Truncate;
+                    teamTitle.raycastTarget = false;
+                    QdaoUguiTheme.ApplyTypography(teamTitle, QdaoUiTypographyRole.Title);
+                }
+
+                Button teamClose = null;
+                if (createCloseButton)
+                {
+                    var trTassel = LoadCached("UI/Ugui/TeamStyleCommon/win_close_tassel");
+                    if (trTassel != null && !portraitCompact)
+                        QdaoUguiFactory.CreateImage("CloseTassel", shellRt, bodyW - 20f, 35f, 62f, 142f, trTassel, false).preserveAspect = true;
+                    var closeSprite = LoadCached("UI/Ugui/TeamStyleCommon/win_close_btn");
+                    if (closeSprite != null)
+                    {
+                        teamClose = QdaoUguiFactory.CreateArtButton(closeButtonName, parent,
+                            bodyX + bodyW - 76f, bodyY - 61f, 108f, 112f, closeSprite, out var closeArt);
+                        closeArt.preserveAspect = true;
+                        TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(teamClose);
+                    }
+                    else
+                    {
+                        teamClose = QdaoUguiFactory.CreateHitButton(closeButtonName, parent, bodyX + bodyW - 56f, bodyY - 40f, 80f, 80f);
+                        var glyph = QdaoUguiFactory.CreateText(closeButtonName + "Glyph", teamClose.transform,
+                            0f, 0f, 80f, 80f, "×", 36f, TitleCream, TextAlignmentOptions.Center);
+                        glyph.raycastTarget = false;
+                    }
+                    if (onClose != null) teamClose.onClick.AddListener(() => onClose());
+                }
+
+                if (parent is RectTransform teamParentRect)
+                    Tweening.UiInteractiveFeedback.AttachPopupReveal(teamParentRect);
+
+                return new MountedShell(true, teamShellImg, teamTitle, teamClose, new Rect(shellX, shellY, shellW, shellH));
+            }
+
             var sprite = LoadCached(metrics.ResourcePath);
             if (sprite == null)
                 return new MountedShell(false, null, null, null, new Rect(shellX, shellY, shellW, shellH));

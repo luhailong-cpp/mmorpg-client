@@ -33,10 +33,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public const string ShowcaseCosmeticsRoot = "UI/Ugui/ShowcaseCosmeticsV1/";
         public const string CelebrationPropsRoot = "World/CelebrationProps/";
 
-        public static readonly Color JadeInk = QdaoUguiTheme.Html("#304736");
-        public static readonly Color DeepJade = QdaoUguiTheme.Html("#205B46");
-        public static readonly Color MutedInk = QdaoUguiTheme.Html("#70634E");
-        public static readonly Color WarmCream = QdaoUguiTheme.Html("#FFF3D6");
+        public static readonly Color JadeInk = QdaoUguiTheme.Html("#1C2622");
+        public static readonly Color DeepJade = QdaoUguiTheme.Html("#2E6650");
+        public static readonly Color MutedInk = QdaoUguiTheme.Html("#4E4A3E");
+        public static readonly Color WarmCream = QdaoUguiTheme.Html("#FAF3E3");
         public static readonly Color CrimsonInk = QdaoUguiTheme.Html("#A13A2A");
         public static readonly Color TrialGreen = QdaoUguiTheme.Html("#2A6C4F");
         public static readonly Color ParchmentCard = QdaoUguiTheme.Html("#F7F0E1");
@@ -66,6 +66,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static Sprite LoadWardrobeCosmetic(string key)
         {
             if (string.IsNullOrWhiteSpace(key)) return null;
+            string teamKey = key switch
+            {
+                "frame" => "win_frame_9slice",
+                "button-primary" => "win_btn_primary",
+                "button-secondary" => "win_btn_secondary",
+                "close" => "win_close_btn",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
             return LoadSprite(WardrobeCosmeticsRoot + key);
         }
 
@@ -196,7 +209,28 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 default: return null;
             }
         }
-        public static Sprite LoadTeam(string key) => LoadSprite(StyleRoot + key);
+        public static Sprite LoadTeam(string key)
+        {
+            string teamKey = key switch
+            {
+                "main_frame" => "win_frame_9slice",
+                "title_plate" => "win_title_plaque",
+                "section_plate" => "win_section_header",
+                "application_card" or "member_row" => "win_card_9slice",
+                "appearance_card_slot" => "win_slot_normal",
+                "button_primary" => "win_btn_primary",
+                "button_secondary" => "win_btn_secondary",
+                "close" => "win_close_btn",
+                "close_tassel" => "win_close_tassel",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
+            return LoadSprite(StyleRoot + key);
+        }
 
         /// <summary>Compatibility for the existing window builder; every panel key maps to this skin.</summary>
         public static Sprite LoadGameplay(string key)
@@ -223,6 +257,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 RefreshFrameScale(img, w, h);
                 img.color = Color.white;
+                if (name == "AppearanceMainFrame" || (w >= 900f && h >= 600f))
+                {
+                    var grainSp = LoadSprite("UI/Ugui/TeamStyleCommon/win_paper_grain_tile");
+                    if (grainSp != null)
+                    {
+                        var grainImg = QdaoUguiFactory.CreateImage(name + "_Grain", img.transform, 18f, 18f, w - 36f, h - 36f, grainSp);
+                        grainImg.type = Image.Type.Tiled;
+                        grainImg.raycastTarget = false;
+                    }
+                    Attribute.CharacterAttributeVisuals.DecorateTeamWindow(img.rectTransform, w, h);
+                }
             }
             else
             {
@@ -235,7 +280,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (img == null || img.sprite == null) return;
             img.type = img.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
-            // 按宽/高较紧一边等比缩放四角与边框，窄横屏缩窗时不挤压内部纸面。
+            if (img.sprite.name == "win_frame_9slice" || img.sprite.name == "win_card_9slice")
+            {
+                img.pixelsPerUnitMultiplier = 1f;
+                return;
+            }
             float scaleX = img.sprite.rect.width / Mathf.Max(1f, w);
             float scaleY = img.sprite.rect.height / Mathf.Max(1f, h);
             img.pixelsPerUnitMultiplier = Mathf.Max(.01f, Mathf.Max(scaleX, scaleY));

@@ -29,13 +29,34 @@ namespace MmorpgClient.UI.Ugui.Pet
             _client = client;
             _root = QdaoUguiFactory.CreateRect("PetShop", parent, 40f, 46f, 1920f, 840f);
             var plate = _root.gameObject.AddComponent<Image>();
-            plate.color = PetUiStyle.WindowPaper;
+            var frameSp = TeamStyle.QdaoTeamWindowShell.LoadCommon("win_frame_9slice");
+            if (frameSp != null)
+            {
+                plate.sprite = frameSp;
+                plate.type = frameSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                plate.color = Color.white;
+                var grainSp = TeamStyle.QdaoTeamWindowShell.LoadCommon("win_paper_grain_tile");
+                if (grainSp != null)
+                {
+                    var grainImg = QdaoUguiFactory.CreateImage("ShopPaperGrain", _root, 18f, 18f, 1884f, 804f, grainSp, false);
+                    grainImg.type = Image.Type.Tiled;
+                }
+            }
+            else
+            {
+                plate.color = PetUiStyle.WindowPaper;
+            }
             plate.raycastTarget = true;
+            TeamStyle.QdaoTeamWindowShell.CreateCard(_root, "ShopListCard", 28f, 150f, 920f, 590f);
+            TeamStyle.QdaoTeamWindowShell.CreateCard(_root, "ShopDetailCard", 974f, 150f, 916f, 590f);
             QdaoUguiFactory.CreateText("ShopTitle", _root, 36f, 20f, 900f, 52f,
                 UiText.Get(UiTextIds.UI_PET_0247), 38f, PetUiStyle.FieldLabel);
             _refresh = Button("ShopRefresh", _root, 1500f, 20f, 180f, 52f, UiText.Get(UiTextIds.UI_BATTLE_0456));
+            BattleFidelityArt.SetButtonSelected(_refresh, false);
             _refresh.Button.onClick.AddListener(() => { _confirming = false; _client()?.RequestShop(); });
-            Button("ShopClose", _root, 1730f, 20f, 150f, 52f, UiText.Get(UiTextIds.COMMON_CLOSE)).Button.onClick.AddListener(() =>
+            var shopCloseBtn = Button("ShopClose", _root, 1730f, 20f, 150f, 52f, UiText.Get(UiTextIds.COMMON_CLOSE));
+            BattleFidelityArt.SetButtonSelected(shopCloseBtn, false);
+            shopCloseBtn.Button.onClick.AddListener(() =>
             {
                 Hide();
                 close?.Invoke();
@@ -57,6 +78,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             _details = BattleUiWidgets.CreateWrappedText("ShopDetails", _root, 1010f, 435f, 830f, 185f,
                 UiText.Get(UiTextIds.UI_PET_0248), 30f, PetUiStyle.FieldLabel);
             _buy = Button("ShopBuy", _root, 1070f, 650f, 720f, 70f, UiText.Get(UiTextIds.UI_GAMEPLAY_1034));
+            BattleFidelityArt.SetButtonSelected(_buy, true);
             _buy.Button.onClick.AddListener(BuySelected);
             _status = QdaoUguiFactory.CreateText("ShopStatus", _root, 36f, 765f, 1810f, 55f,
                 string.Empty, 26f, PetUiStyle.HintText);
@@ -103,6 +125,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 if (i >= count) continue;
                 var offer = shop.Offers[i];
                 _rows[i].SetText(UiText.Format(UiTextIds.UI_PET_0251,offer.Name,offer.PriceGold,offer.UnlockLevel));
+                BattleFidelityArt.SetButtonSelected(_rows[i], offer.PetTableId == _selectedId);
                 _rows[i].SetInteractable(client.IsReady && !client.Busy && !client.HasPendingPurchase);
             }
             _content.sizeDelta = new Vector2(880f, Mathf.Max(570f, count * 90f));

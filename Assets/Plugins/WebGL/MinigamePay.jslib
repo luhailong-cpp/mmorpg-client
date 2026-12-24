@@ -2,6 +2,7 @@
 // 回调一律把一个字符串交回 C#(空串 = 宿主报成功;支付结果仍以服务端为准)。
 mergeInto(LibraryManager.library, {
   // 把请求号与字符串交给 C# 回调(PayCallback),调用后释放。
+  $MinigamePayReply__deps: ['$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   $MinigamePayReply: function (callback, requestId, text) {
     var size = lengthBytesUTF8(text) + 1;
     var buffer = _malloc(size);
@@ -17,6 +18,7 @@ mergeInto(LibraryManager.library, {
     return 0;
   },
 
+  MinigamePayDeviceOs__deps: ['$lengthBytesUTF8', '$stringToUTF8', 'malloc'],
   MinigamePayDeviceOs: function () {
     var os = '';
     try {
@@ -55,7 +57,7 @@ mergeInto(LibraryManager.library, {
     }
   },
 
-  MinigamePayWechat__deps: ['$MinigamePayReply'],
+  MinigamePayWechat__deps: ['$MinigamePayReply', '$UTF8ToString'],
   MinigamePayWechat: function (requestId, signData, paySig, signature, callback) {
     var replied = false;
     var finish = function (value) {
@@ -76,7 +78,7 @@ mergeInto(LibraryManager.library, {
     }
   },
 
-  MinigamePayDouyin__deps: ['$MinigamePayReply'],
+  MinigamePayDouyin__deps: ['$MinigamePayReply', '$UTF8ToString'],
   MinigamePayDouyin: function (requestId, optionsJson, callback) {
     var replied = false;
     var finish = function (value) {

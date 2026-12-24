@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 54, y: 72, z: 34, w: 46}
+  spriteBorder: {x: 104, y: 134, z: 92, w: 138}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -94,11 +94,11 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 359
-        height: 309
+        width: 410
+        height: 332
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 54, y: 72, z: 34, w: 46}
+      border: {x: 104, y: 134, z: 92, w: 138}
       customData: 
       outline: []
       physicsShape: []

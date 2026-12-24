@@ -28,7 +28,19 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
         {
             if (string.IsNullOrEmpty(key)) return null;
             if (Cache.TryGetValue(key, out var cached)) return cached;
-            var sprite = Resources.Load<Sprite>(ResourcePrefix + key);
+            string teamKey = key switch
+            {
+                "window_frame" => "win_frame_9slice",
+                "title_plate" => "win_title_plaque",
+                "content_card" or "info_row" or "pet_display" => "win_card_9slice",
+                "button_primary" => "win_btn_primary",
+                "button_secondary" => "win_btn_secondary",
+                _ => null
+            };
+            var sprite = teamKey != null
+                ? QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey)
+                : null;
+            sprite ??= Resources.Load<Sprite>(ResourcePrefix + key);
             Cache[key] = sprite;
             return sprite;
         }
@@ -71,6 +83,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
                 label.fontSizeMin = Mathf.Max(16f, fontSize - 10f);
                 label.fontSizeMax = fontSize;
             }
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             return label;
         }
 

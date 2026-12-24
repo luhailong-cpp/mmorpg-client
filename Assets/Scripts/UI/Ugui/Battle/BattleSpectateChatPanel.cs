@@ -64,10 +64,10 @@ namespace MmorpgClient.UI.Ugui.Battle
         public BattleSpectateChatPanel(UnityEngine.Transform parent, Action<string> showToast = null)
         {
             _showToast = showToast;
-            var drawerSprite = Resources.Load<Sprite>(DrawerBgResourcePath);
-            _entryOpenSprite = Resources.Load<Sprite>(EntryOpenBgResourcePath);
-            _entrySilentSprite = Resources.Load<Sprite>(EntrySilentBgResourcePath);
-            var sendSprite = Resources.Load<Sprite>(SendBtnBgResourcePath);
+            var drawerSprite = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_frame_9slice") ?? Resources.Load<Sprite>(DrawerBgResourcePath);
+            _entryOpenSprite = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_btn_primary") ?? Resources.Load<Sprite>(EntryOpenBgResourcePath);
+            _entrySilentSprite = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_btn_secondary") ?? Resources.Load<Sprite>(EntrySilentBgResourcePath);
+            var sendSprite = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_btn_primary") ?? Resources.Load<Sprite>(SendBtnBgResourcePath);
             bool hasCustomDrawer = drawerSprite != null;
             _hasCustomSendSprite = sendSprite != null;
 

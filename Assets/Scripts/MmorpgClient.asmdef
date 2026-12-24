@@ -7,7 +7,8 @@
     "MmorpgClient.Proto",
     "UnityEngine.UI",
     "Unity.TextMeshPro",
-    "Unity.Purchasing"
+    "Unity.Purchasing",
+    "LiveKit"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

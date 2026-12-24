@@ -210,9 +210,9 @@ namespace MmorpgClient.World.Tianyong
             {
                 if (requireSameNavigation && !previousDefinition.SharesNavigationWith(definition))
                     throw new System.InvalidOperationException("An appearance of the same map must keep exactly the same navigation and effective bounds.");
-                // 跨不同地图切换（含世界地图点选直传）时，在旧地图退场前截取实时相机画面用于抖音式流转过渡
+                // 仅在非边沿步行过界的远距切图（如世界地图直传）前抓取清晰淡出帧；边沿过界由世界空间双图拼接无缝承接
                 if (previousMap != null && previousScene != 0u && previousScene != definition.SceneConfigId)
-                    _portalPresenter?.CaptureBeforeDirectSceneSwap(worldCamera);
+                    _portalPresenter?.CaptureBeforeDirectSceneSwap(worldCamera, definition.SceneConfigId);
                 candidate = CurrentMapBuilder.Build(transform, definition);
                 candidate.Root.SetActive(false);
                 // Prepare resources without registering another global NavMesh.
@@ -434,6 +434,7 @@ namespace MmorpgClient.World.Tianyong
         {
             if (_map == null) return;
             _cameraController?.Tick(Time.deltaTime, !GameplayInputGate.IsPointerBlocked);
+            _portalPresenter?.SyncEdgeCrossingVisuals();
             _map.UpdateCityTiles(worldCamera, GetFocusPosition());
         }
 

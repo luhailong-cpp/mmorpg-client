@@ -9,24 +9,41 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
     public static class JubaozhaiArt
     {
         public const string Root = "UI/Ugui/JubaozhaiV1/";
-        public static readonly Color Ink = QdaoUguiTheme.Html("#294F41");
-        public static readonly Color Muted = QdaoUguiTheme.Html("#77664D");
-        public static readonly Color Cream = QdaoUguiTheme.Html("#FFF3D6");
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622");
+        public static readonly Color Muted = QdaoUguiTheme.Html("#4E4A3E");
+        public static readonly Color Cream = QdaoUguiTheme.Html("#FAF3E3");
         public static readonly Color Gold = QdaoUguiTheme.Html("#AA803E");
-        public static readonly Color Paper = QdaoUguiTheme.Html("#F2E5CA");
+        public static readonly Color Paper = QdaoUguiTheme.Html("#FAF3E3");
 
         public static Sprite Load(string key)
         {
             if (string.IsNullOrEmpty(key) || key.Contains("..") || key.Contains(":") || key.Contains("/")) return null;
+            string teamKey = key switch
+            {
+                "main_frame" => "win_frame_9slice",
+                "panel" or "row_normal" or "content_panel" => "win_card_9slice",
+                "row_selected" => "win_card_selected_9slice",
+                "button_primary" or "tab_selected" => "win_btn_primary",
+                "button_secondary" or "tab_normal" => "win_btn_secondary",
+                "input" => "win_input_field",
+                "title_plate" => "win_title_plaque",
+                "close" => "win_close_btn",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamCommonRoot + teamKey);
+                if (ts != null) return ts;
+            }
             var sprite = Resources.Load<Sprite>(Root + key);
             if (sprite != null) return sprite;
-            // Graceful loading while importing the skin; final resources are validated by the editor builder.
             string common = key switch
             {
                 "panel" => "content_panel", "row_normal" => "content_panel",
                 "row_selected" => "content_panel", "empty_guide" => "icon_scroll", _ => key
             };
-            return Resources.Load<Sprite>(Gameplay.GameplayUiArt.Root + common);
+            return Gameplay.GameplayUiArt.Load(common);
         }
 
         public static Image Art(UnityEngine.Transform parent, string key, float x, float y, float w, float h, bool aspect = false)
@@ -44,6 +61,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             var text = QdaoUguiFactory.CreateText("Label", parent, x, y, w, h, value, size, color ?? Ink, alignment);
             text.richText = false;
             text.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+            QdaoUguiTheme.ApplyTypographyAuto(text);
             return text;
         }
 

@@ -184,6 +184,55 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void SetAutoBattle_Success_FlipsImmediately_AndAppliesEchoedCommandWindow()
+        {
+            PushBattleStart(myAuto: false);
+            int pulls = _net.CallsOf(MessageIds.GetBattleState).Count;
+
+            _client.SetAutoBattle(true);
+            _net.CallsOf(MessageIds.SetAutoBattle)[0].Respond(new SetAutoBattleResponse
+            {
+                ActionWindowStartMs = 10_000,
+                ActionDeadlineMs = 13_000,
+            });
+            Assert.That(_client.IsMyActorAuto, Is.True, "成功回执即切换,不等下一帧回合结果");
+            Assert.That(_autoChanges, Is.EqualTo(new[] { true }));
+            Assert.That(_client.State.PendingActorIds, Has.No.Member(MyId), "开启自动立即移出待行动名单");
+            Assert.That(_client.State.ActionWindowStartMs, Is.EqualTo(10_000UL));
+            Assert.That(_client.State.ActionDeadlineMs, Is.EqualTo(13_000UL));
+            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "响应已回填新截止,无需额外补拉");
+
+            _client.SetAutoBattle(false);
+            _net.CallsOf(MessageIds.SetAutoBattle)[1].Respond(new SetAutoBattleResponse
+            {
+                ActionWindowStartMs = 10_000,
+                ActionDeadlineMs = 35_000,
+            });
+            Assert.That(_client.IsMyActorAuto, Is.False);
+            Assert.That(_autoChanges, Is.EqualTo(new[] { true, false }));
+            Assert.That(_client.State.PendingActorIds, Has.Member(MyId), "取消自动立即回到待行动名单,命令环可马上手动出招");
+            Assert.That(_client.State.ActionWindowStartMs, Is.EqualTo(10_000UL));
+            Assert.That(_client.State.ActionDeadlineMs, Is.EqualTo(35_000UL));
+            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "响应带回完整 25s 截止时免补拉");
+        }
+
+        [Test]
+        public void CancelAuto_LegacyEmptyResponse_FallsBackToPullState()
+        {
+            PushBattleStart(myAuto: true);
+            PushTurnResult(myAuto: true); // 进 Resolving(播放中)
+            int pulls = _net.CallsOf(MessageIds.GetBattleState).Count;
+
+            _client.SetAutoBattle(false);
+            _net.CallsOf(MessageIds.SetAutoBattle)[0].Respond(new SetAutoBattleResponse());
+            Assert.That(_client.IsMyActorAuto, Is.False, "播放中也立即切换");
+            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "播放中不补拉(会改相位)");
+
+            _client.AckTurnPlayed();
+            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls + 1), "旧服未回填截止时播完回 WaitingAction 补拉");
+        }
+
+        [Test]
         public void OnAutoStateChanged_FollowsAuthoritativeState()
         {
             PushBattleStart(myAuto: false);

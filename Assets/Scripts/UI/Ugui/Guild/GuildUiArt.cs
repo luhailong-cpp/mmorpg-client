@@ -9,15 +9,34 @@ namespace MmorpgClient.UI.Ugui.Guild
     internal static class GuildUiArt
     {
         public const string Root = "UI/Ugui/GuildV2/";
-        public static readonly Color Ink = QdaoUguiTheme.GuildDeepJade;
-        public static readonly Color Muted = QdaoUguiTheme.GuildMuted;
-        public static readonly Color Cream = QdaoUguiTheme.GuildTabCream;
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622");
+        public static readonly Color Muted = QdaoUguiTheme.Html("#4E4A3E");
+        public static readonly Color Cream = QdaoUguiTheme.Html("#FAF3E3");
         public static readonly Color Gold = QdaoUguiTheme.Html("#AA803E");
+        public static readonly Color Jade = QdaoUguiTheme.Html("#2E6650");
         public static readonly Color Rule = new Color(.66f, .56f, .36f, .42f);
 
         public const string FidelityRoot = "UI/Ugui/GuildFidelity20261016/";
         public static Sprite Load(string key)
         {
+            string teamKey = key switch
+            {
+                "guild_empty_shell" or "window_frame" => "win_frame_9slice",
+                "stat_field" or "guild_announcement" or "guild_row_normal" or "content_panel" => "win_card_9slice",
+                "guild_row_self" => "win_card_selected_9slice",
+                "button_primary" or "guild_button_primary" or "guild_tab_selected" => "win_btn_primary",
+                "button_secondary" or "guild_button_secondary" or "guild_tab_normal" => "win_btn_secondary",
+                "title_plate" => "win_title_plaque",
+                "guild_close" or "close_button" => "win_close_btn",
+                "close_tassel" => "win_close_tassel",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamCommonRoot + teamKey);
+                if (ts != null) return ts;
+            }
             string alias = key switch {
                 "button_primary" => "guild_button_primary", "button_secondary" => "guild_button_secondary",
                 "stat_field" => "guild_announcement", "crest" => "guild_crest", _ => key };
@@ -32,6 +51,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             text.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             text.overflowMode = TextOverflowModes.Ellipsis;
             if (wrap) text.alignment = TextAlignmentOptions.TopLeft;
+            QdaoUguiTheme.ApplyTypographyAuto(text);
             return text;
         }
 
@@ -59,6 +79,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             label.richText = false;
             label.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             if (wrap) label.alignment = TextAlignmentOptions.TopLeft;
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             return label;
         }
 

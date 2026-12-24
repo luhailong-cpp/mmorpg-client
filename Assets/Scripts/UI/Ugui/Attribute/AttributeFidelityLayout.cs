@@ -1,4 +1,5 @@
 using MmorpgClient.UI.Ugui.Battle;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,7 +10,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
     // Local v10-preview geometry helpers. Existing global art/style helpers remain untouched.
     internal static class AttributeFidelityLayout
     {
-        internal static readonly Color Ink=QdaoUguiTheme.Html("#344638"),Muted=QdaoUguiTheme.Html("#7B6D53"),Value=QdaoUguiTheme.Html("#2F7155");
+        internal static readonly Color Ink=QdaoTeamWindowShell.Ink,Muted=QdaoTeamWindowShell.MutedInk,Value=QdaoUguiTheme.Html("#1E644A");
         internal const float Width=2278.4f,Height=912f;
         internal static void Place(RectTransform rect,float x,float y,float w,float h)
         { if(rect==null)return;rect.anchoredPosition=new Vector2(x,-y);rect.sizeDelta=new Vector2(w,h); }
@@ -41,8 +42,11 @@ namespace MmorpgClient.UI.Ugui.Attribute
         }
         internal static void Button(UiTextButton button,float x,float y,float w,float h,float size)
         {
-            if(button==null)return;Place(button.Rect,x,y,w,h);Place(button.Label.rectTransform,8,0,w-16,h);Font(button.Label,size);
-            button.Plate.pixelsPerUnitMultiplier=button.Plate.sprite==null?1:button.Plate.sprite.rect.height/h;
+            if(button==null)return;Place(button.Rect,x,y,w,h);Place(button.Label.rectTransform,12,0,Mathf.Max(16f,w-24),h);Font(button.Label,size);
+            if(button.Plate.sprite!=null&&button.Plate.sprite.border.sqrMagnitude>0f)
+                button.Plate.pixelsPerUnitMultiplier=1f;
+            else
+                button.Plate.pixelsPerUnitMultiplier=button.Plate.sprite==null?1:button.Plate.sprite.rect.height/h;
         }
         internal static void Point(UiPointRow row,float x,float y,float width,bool pet=false)
         {
@@ -157,12 +161,27 @@ namespace MmorpgClient.UI.Ugui.Attribute
         internal static void Header(RectTransform root,string title)
         {
             Place(root,140.8f,89.6f,Width,Height);
-            Place(root,"TitlePlate",753.6f,-52.8f,771.2f,131.2f);
-            Place(root,"Title",994.4f,-14.4f,289.6f,54.4f);
-            var titleImage=Find(root,"Title")?.GetComponent<Image>();if(titleImage!=null)titleImage.preserveAspect=false;
-            Place(root,"Close",2169.6f,-32,88,88);Place(root,"ClosePlate",2169.6f,-32,88,88);
-            Place(root,"CloseTassel",2222.4f,51.2f,38.4f,104);
-            if(Find(root,"V10GameBrand")==null)QdaoUguiFactory.CreateText("V10GameBrand",root,81.6f,48,440,48,UiText.Get(UiTextIds.UI_ATTRIBUTE_0005),35.2f,QdaoUguiTheme.Html("#826F47"));
+            CharacterAttributeVisuals.Skin(root.GetComponent<Image>(), "window_frame");
+            CharacterAttributeVisuals.DecorateTeamWindow(root, 1f);
+
+            var tp = Find(root, "TitlePlate");
+            Place(tp, (Width - 735f) * 0.5f, -78f, 735f, 136f);
+            if (tp != null) CharacterAttributeVisuals.Skin(tp.GetComponent<Image>(), "title_plate");
+
+            var oldTitle = Find(root, "Title");
+            var oldTitleImg = oldTitle != null ? oldTitle.GetComponent<Image>() : null;
+            if (oldTitleImg != null) oldTitleImg.enabled = false;
+            var titleTxt = Text(root, "TeamHeaderTitleText", (Width - 484f) * 0.5f, -32f, 484f, 58f, title, 42f, QdaoTeamWindowShell.Ivory);
+            titleTxt.alignment = TextAlignmentOptions.Center;
+            QdaoUguiTheme.ApplyTypography(titleTxt, QdaoUiTypographyRole.Title);
+
+            Place(root,"Close",Width - 76f,-61f,108f,112f);Place(root,"ClosePlate",Width - 76f,-61f,108f,112f);
+            var closePlate = Find(root, "Close")?.GetComponent<Image>();
+            if (closePlate != null) CharacterAttributeVisuals.Skin(closePlate, "close_button");
+            Place(root,"CloseTassel",Width - 20f,35f,62f,142f);
+            var tasselImg = Find(root, "CloseTassel")?.GetComponent<Image>();
+            if (tasselImg != null) CharacterAttributeVisuals.Skin(tasselImg, "close_tassel");
+            if(Find(root,"V10GameBrand")==null)QdaoUguiFactory.CreateText("V10GameBrand",root,81.6f,48,440,48,UiText.Get(UiTextIds.UI_ATTRIBUTE_0005),35.2f,Muted);
         }
     }
 

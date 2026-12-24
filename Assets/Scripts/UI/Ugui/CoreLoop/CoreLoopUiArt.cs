@@ -14,11 +14,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private static readonly Dictionary<string, Sprite> Sprites = new Dictionary<string, Sprite>();
         private static readonly Dictionary<string, Sprite> V2Sprites = new Dictionary<string, Sprite>();
 
-        internal static readonly Color Ink = QdaoUguiTheme.Html("#27483C");
-        internal static readonly Color Muted = QdaoUguiTheme.Html("#65786A");
+        internal static readonly Color Ink = QdaoUguiTheme.Html("#1C2622");
+        internal static readonly Color Muted = QdaoUguiTheme.Html("#4E4A3E");
         internal static readonly Color Jade = QdaoUguiTheme.Html("#285D4D");
-        internal static readonly Color DeepJade = QdaoUguiTheme.Html("#174A3D");
-        internal static readonly Color Ivory = QdaoUguiTheme.Html("#F7F1E2");
+        internal static readonly Color DeepJade = QdaoUguiTheme.Html("#1C3B30");
+        internal static readonly Color Ivory = QdaoUguiTheme.Html("#FAF4E2");
         internal static readonly Color Gold = QdaoUguiTheme.Html("#BD914B");
         internal static readonly Color Warning = QdaoUguiTheme.Html("#98601E");
 
@@ -88,12 +88,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft)
         {
             var label = QdaoUguiFactory.CreateText(name, parent, x, y, width, height, value, fontSize, color, alignment);
-            if (bold) label.fontStyle = FontStyles.Bold;
+            label.fontStyle = FontStyles.Normal;
             if (wrap)
             {
                 label.textWrappingMode = TextWrappingModes.Normal;
                 label.overflowMode = TextOverflowModes.Truncate;
             }
+            QdaoUguiTheme.ApplyTypography(label, bold ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
             return label;
         }
 
@@ -101,6 +102,31 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             string label, Action onClick, bool enabled = true, bool primary = true, float fontSize = 27f,
             string controlSpriteKey = null)
         {
+            bool effectivePrimary = controlSpriteKey == "tab_active" || (string.IsNullOrEmpty(controlSpriteKey) ? primary : controlSpriteKey != "tab_normal" && controlSpriteKey != "btn_secondary_paper");
+            var teamSprite = QdaoUguiTheme.TryLoadSprite(effectivePrimary
+                ? "UI/Ugui/TeamStyleCommon/win_btn_primary"
+                : "UI/Ugui/TeamStyleCommon/win_btn_secondary");
+            if (teamSprite != null)
+            {
+                var teamBtn = QdaoUguiFactory.CreateArtButton(name, parent, x, y, width, height, teamSprite, out var teamArt);
+                teamArt.type = teamSprite.border.sqrMagnitude > 0f ? UnityEngine.UI.Image.Type.Sliced : UnityEngine.UI.Image.Type.Simple;
+                teamArt.color = Color.white;
+                TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(teamBtn);
+                teamBtn.interactable = enabled;
+                if (onClick != null) teamBtn.onClick.AddListener(() => onClick());
+                float tPadX = Mathf.Min(20f, width * 0.12f);
+                var teamTxt = QdaoUguiFactory.CreateText(name + "Label", teamBtn.transform,
+                    tPadX, 0f, Mathf.Max(16f, width - tPadX * 2f), height, label ?? string.Empty,
+                    fontSize, effectivePrimary ? Ivory : Ink, TextAlignmentOptions.Center);
+                teamTxt.fontStyle = FontStyles.Normal;
+                teamTxt.enableAutoSizing = true;
+                teamTxt.fontSizeMin = Mathf.Max(13f, fontSize - 9f);
+                teamTxt.fontSizeMax = fontSize;
+                teamTxt.raycastTarget = false;
+                QdaoUguiTheme.ApplyTypography(teamTxt, effectivePrimary ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Body);
+                return teamBtn;
+            }
+
             Image art;
             string seasonKey = !string.IsNullOrEmpty(controlSpriteKey)
                 ? controlSpriteKey
@@ -159,12 +185,20 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         internal static void Frame(UnityEngine.Transform parent, string title, Action close)
         {
-            // CoreGameplayUiRoot 的窗口层已有整屏遮罩，面板只负责有形内容。
-            // 优先使用 1:1 宽幅精装宣纸母壳（core_wide_shell 2432×1044 等比居中，内置翠玉太极标题匾与右上朱砂关闭圆扣）。
+            // 若父容器挂在 1920×1080 Master 画布下，自动转为 2560×1080 安全等比舞台（可见宽 2300 覆盖右上关闭钮/流苏/桃花防裁切）。
+            if (parent is RectTransform rt && rt.anchorMin == Vector2.zero && rt.anchorMax == Vector2.one)
+            {
+                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.sizeDelta = new Vector2(2560f, 1080f);
+                QdaoMaster1to1.AttachSafeFit(rt, 2560f, 1080f, visibleW: 2300f, visibleH: 1060f);
+            }
+
+            // 优先使用 TeamStyleCommon 9-slice 极细金玉宣纸窗壳（由 QdaoWindowShellV3 统一拼装）。
             var mounted = QdaoWindowShellV3.MountByHeight(
                 parent, QdaoWindowShellKind.CoreWide, 64f, 18f, 1044f,
                 title, close, shellObjectName: "Frame", titleObjectName: "Title", closeButtonName: "Close",
-                titleFontMax: 38f, titleFontMin: 20f, createCloseButton: true, raycastShell: true);
+                titleFontMax: 40f, titleFontMin: 22f, createCloseButton: true, raycastShell: true);
             if (mounted.Mounted)
                 return;
 
@@ -198,6 +232,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         internal static void Card(UnityEngine.Transform parent, string name, float x, float y, float width, float height,
             bool selected = false)
         {
+            var teamCard = QdaoUguiTheme.TryLoadSprite(selected
+                ? "UI/Ugui/TeamStyleCommon/win_card_selected_9slice"
+                : "UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (teamCard != null)
+            {
+                var cardImg = QdaoUguiFactory.CreateImage(name, parent, x, y, width, height, teamCard, false);
+                cardImg.type = teamCard.border.sqrMagnitude > 0f ? UnityEngine.UI.Image.Type.Sliced : UnityEngine.UI.Image.Type.Simple;
+                cardImg.color = Color.white;
+                return;
+            }
             var image = Image(name, parent, x, y, width, height, "card", Ivory);
             if (image.sprite == null)
             {

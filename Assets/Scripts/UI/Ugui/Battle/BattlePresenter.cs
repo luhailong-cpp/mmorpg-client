@@ -30,8 +30,8 @@ namespace MmorpgClient.UI.Ugui.Battle
     /// </summary>
     public sealed class BattlePresenter
     {
-        /// <summary>自动战斗时的基础播放倍率(spec §3:1.5-2.0;预算不足时由 PlaybackBudget 再往上压)。</summary>
-        public const float AutoBattleSpeed = 1.5f;
+        /// <summary>自动战斗时的基础播放倍率(2026-12-24 负责人定:全程 1.0 倍正常速度,与手动一致,组队画面完全同步不快进)。</summary>
+        public const float AutoBattleSpeed = 1.0f;
         public const float SingleTargetFxSize = 300f;
         public const float MultiTargetFxSize = 380f;
         /// <summary>多段攻击每段错开的秒数。</summary>

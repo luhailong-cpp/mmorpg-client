@@ -10,26 +10,26 @@ using UnityEngine.InputSystem;
 
 namespace MmorpgClient.UI.Ugui
 {
-    public enum WorldHudCategory { Cultivation, Adventure, Social, Trade }
+    public enum WorldHudCategory { Cultivation, Adventure, Arena, Social, Trade }
     public enum WorldHudEntry
     {
         Role, Pet, Bag, Missions, Activities, Battle, Spectate, Rank,
         Team, Guild, Social, Mail, Trade, Map, Channel, Skills, MysteryMerchant, TeamFollow,
         BattleScript, // 追加在末尾:不挪动已有入口的枚举值
-        AfkPass, // 挂机月卡(AfkPassUiRoot);未单独归类,落在「历练」
-        BattleReport, // PVP 战报回放(BattleUiRoot);未单独归类,落在「历练」
+        AfkPass, // 挂机月卡(AfkPassUiRoot);落在「游历」
+        BattleReport, // PVP 战报回放(BattleUiRoot);落在「论剑」
         Appearance, // 角色形象切换与 1 小时免费试用(AppearanceUiRoot);落在「修行」
-        Ranked, // 论剑排位首发 V1(RankedUiRoot);落在「历练」
-        Tournament, // 全服赛季战队锦标赛《群仙问道赛》V1(TournamentUiRoot);落在「历练」
+        Ranked, // 论剑排位首发 V1(RankedUiRoot);落在「论剑」
+        Tournament, // 全服赛季战队锦标赛《群仙问道赛》V1(TournamentUiRoot);落在「论剑」
         SkillCraft, // 率土式分卷宗技能制书与未学书架(SkillUiRoot.OpenCrafting);落在「修行」
         ProxyCraft, // 主城西市名匠代打摊位(SkillUiRoot.OpenProxyStalls);落在「交易」
         SpiritShop, // 官方灵石百宝阁 V1(SpiritShopUiRoot);落在「交易」
-        JianghuDuel, // 天墉生死擂与江湖恩怨录(JianghuUiRoot);落在「历练」
-        PlayerExp, // 主城左上道行经验迷你玉带(CoreGameplayUiRoot);四象限常驻
-        CoreHub, // 主城右列「五行玩法」总览入口(CoreGameplayUiRoot);四象限常驻
-        CoreProgressPill, // 主城左下轻进度胶囊(CoreGameplayUiRoot);四象限常驻
-        CityNpc, // 主城右列「归元八友」入口(CityNpcUiRoot);归元城常驻
-        CitySettings // 城内游戏设置与横竖屏切换入口(CitySettingsUiRoot);落在「修行」
+        JianghuDuel, // 天墉生死擂与江湖恩怨录(JianghuUiRoot);落在「论剑」
+        PlayerExp, // 主城左上道行经验迷你玉带(CoreGameplayUiRoot);常驻
+        CoreHub, // 主城右下紧凑坞「五行玩法」入口(CoreGameplayUiRoot);常驻
+        CoreProgressPill, // 主城左下轻进度胶囊(CoreGameplayUiRoot);常驻
+        CityNpc, // 主城右下紧凑坞「归元八友」入口(CityNpcUiRoot);归元城常驻
+        CitySettings // 顶左独立游戏设置齿轮钮(CitySettingsUiRoot);常驻
     }
 
     /// <summary>
@@ -46,6 +46,7 @@ namespace MmorpgClient.UI.Ugui
             public CanvasGroup Visibility;
             public Button Button;
             public TMP_Text Label;
+            public Image Icon, HitImage;
             public GameObject NoticeDot;
             public float PreferredHeight;
             public bool Available => Source != null && Source.gameObject.activeInHierarchy;
@@ -53,10 +54,10 @@ namespace MmorpgClient.UI.Ugui
 
         private const float PanelX = 1420f, PanelY = 188f, PanelWidth = 708f;
         private const float TileWidth = 300f, TileHeight = 102f;
-        private const float CategoryFirstX = 1512f, CategoryY = 64f;
-        public const float MerchantEntryWidth = 480f;
+        private const float CategoryFirstX = 1320f, CategoryY = 20f;
+        public const float MerchantEntryWidth = 360f;
         public static Rect MerchantEntryBounds => new Rect(
-            CategoryFirstX - MerchantEntryWidth - 32f, CategoryY, MerchantEntryWidth, 80f);
+            CategoryFirstX - MerchantEntryWidth - 32f, CategoryY, MerchantEntryWidth, 68f);
 
         private static readonly WorldHudEntry[] EntryOrder =
             (WorldHudEntry[])System.Enum.GetValues(typeof(WorldHudEntry));
@@ -68,33 +69,47 @@ namespace MmorpgClient.UI.Ugui
         private static readonly Color DividerGold = new Color(0.75f, 0.62f, 0.36f, 0.65f);
         private static readonly UiLocalizationCache<string[]> CategoryNamesCache = new UiLocalizationCache<string[]>(() => new[]
         {
-            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0002), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0003), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0004)
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001),
+            UiText.Get(UiTextIds.UI_GAMEPLAY_0289),
+            UiText.Get(UiTextIds.UI_RANKED_0160),
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0003),
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0004)
         });
         private static string[] CategoryNames => CategoryNamesCache.Value;
         private static readonly UiLocalizationCache<string[]> CategoryDescriptionsCache = new UiLocalizationCache<string[]>(() => new[]
         {
-            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0005), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0006), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0007), UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0008)
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0005),
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0006),
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0023),
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0007),
+            UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0008)
         });
         private static string[] CategoryDescriptions => CategoryDescriptionsCache.Value;
         private static readonly string[] CategoryV3Icons =
         {
-            V3Art + "icon_cat_cultivation", V3Art + "icon_cat_adventure",
-            V3Art + "icon_cat_social", V3Art + "icon_cat_trade"
+            V3Art + "icon_cat_cultivation",
+            V3Art + "icon_cat_adventure",
+            V3Art + "icon_cat_arena",
+            V3Art + "icon_cat_social",
+            V3Art + "icon_cat_trade"
         };
         private static readonly string[] CategoryFallbackIcons =
         {
-            NewArt + "skills", NewArt + "missions", NewArt + "team", NewArt + "trade"
+            NewArt + "skills", NewArt + "missions", NewArt + "battle", NewArt + "team", NewArt + "trade"
         };
 
         private readonly List<Slot> _slots = new();
         private readonly Dictionary<WorldHudEntry, bool> _entryNotices = new();
-        private readonly Button[] _tabs = new Button[4];
-        private readonly Image[] _tabPlates = new Image[4];
-        private readonly TMP_Text[] _tabNames = new TMP_Text[4];
-        private readonly bool[] _categoryAvailable = new bool[4];
-        private readonly Sprite[] _categorySprites = new Sprite[4];
-        private Sprite _normalTab, _selectedTab, _actionCard, _goldDot;
+        private readonly Button[] _tabs = new Button[5];
+        private readonly Image[] _tabPlates = new Image[5];
+        private readonly Image[] _tabIcons = new Image[5];
+        private readonly TMP_Text[] _tabNames = new TMP_Text[5];
+        private readonly bool[] _categoryAvailable = new bool[5];
+        private readonly Sprite[] _categorySprites = new Sprite[5];
+        private Sprite _normalTab, _selectedTab, _actionCard, _actionCardPrimary, _goldDot;
+        private Sprite _battleOrbBg, _quickTileBg, _settingsBtnBg, _settingsIcon, _merchantCompactSprite;
         private GameObject _socialNotice;
+        private RectTransform _socialNoticeRect;
         private RectTransform _chrome, _panel, _close;
         private GameObject _dismiss;
         private TMP_Text _title, _description;
@@ -197,7 +212,13 @@ namespace MmorpgClient.UI.Ugui
             _normalTab = LoadPreferred(V3Art + "tab_normal", NewArt + "chrome/tab-normal");
             _selectedTab = LoadPreferred(V3Art + "tab_selected", NewArt + "chrome/tab-selected");
             _actionCard = LoadPreferred(V3Art + "action_card", NewArt + "chrome/entry-card");
+            _actionCardPrimary = LoadPreferred(V3Art + "action_card_primary", V3Art + "action_card");
             _goldDot = LoadPreferred(V3Art + "gold_dot_badge", "UI/Ugui/RefreshV8/status_dot_orange");
+            _battleOrbBg = Resources.Load<Sprite>(V3Art + "battle_orb_bg") ?? _actionCardPrimary;
+            _quickTileBg = Resources.Load<Sprite>(V3Art + "quick_tile_bg") ?? _actionCard;
+            _settingsBtnBg = Resources.Load<Sprite>(V3Art + "settings_btn_bg") ?? LoadPreferred(V3Art + "side_collapse_btn", V3Art + "tab_normal");
+            _settingsIcon = Resources.Load<Sprite>(V3Art + "icon_settings") ?? QdaoUguiTheme.RequireSprite("UI/Ugui/RefreshV8/round_badge_taiji");
+            _merchantCompactSprite = Resources.Load<Sprite>(V3Art + "merchant_banner_compact") ?? Resources.Load<Sprite>(V3Art + "merchant_pill");
 
             var dismiss = QdaoUguiFactory.CreateHitButton("CloseCategoriesOutside", _chrome, 0, 0, 2560, 1080);
             dismiss.onClick.AddListener(() => ShowCategory(null));
@@ -222,67 +243,69 @@ namespace MmorpgClient.UI.Ugui
             _categoryIllustration = QdaoUguiFactory.CreateImage("CategoryIllustration", _panel,
                 536, 18, 76, 76, EntryIcon(WorldHudEntry.Skills));
             _categoryIllustration.preserveAspect = true;
-            var close = QdaoUguiFactory.CreateArtButton("CloseCategory", _panel, 632, 26, 44, 44,
-                QdaoUguiTheme.RequireSprite("UI/Ugui/TeamV2/close"), out var closeImage);
+            var close = QdaoUguiFactory.CreateArtButton("CloseCategory", _panel, 630, 22, 52, 54,
+                LoadPreferred("UI/Ugui/TeamStyleCommon/win_close_btn", "UI/Ugui/TeamV2/close"), out var closeImage);
             closeImage.preserveAspect = true;
             _close = (RectTransform)close.transform;
             close.onClick.AddListener(() => ShowCategory(null));
             close.gameObject.name = UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0009);
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < _tabs.Length; i++)
             {
                 int index = i;
                 _categorySprites[i] = LoadPreferred(CategoryV3Icons[i], CategoryFallbackIcons[i]);
                 var tab = QdaoUguiFactory.CreateArtButton("WorldHudCategory_" + (WorldHudCategory)i,
-                    _chrome, CategoryFirstX + i * 142, CategoryY, 134, 86,
+                    _chrome, CategoryFirstX + i * 112, CategoryY, 106, 68,
                     _normalTab, out var plate);
                 plate.type = Image.Type.Sliced;
-                var icon = QdaoUguiFactory.CreateImage("CategoryIcon", tab.transform, 10, 17, 50, 50,
+                var icon = QdaoUguiFactory.CreateImage("CategoryIcon", tab.transform, 10, 14, 40, 40,
                     _categorySprites[i]);
                 icon.preserveAspect = true;
-                var name = QdaoUguiFactory.CreateText("CategoryName", tab.transform, 60, 18, 64, 50,
-                    CategoryNames[i], 28, Ink, TextAlignmentOptions.Center);
+                var name = QdaoUguiFactory.CreateText("CategoryName", tab.transform, 52, 10, 48, 48,
+                    CategoryNames[i], 24, Ink, TextAlignmentOptions.Center);
                 name.fontStyle = FontStyles.Bold;
                 if (i == (int)WorldHudCategory.Social)
                 {
                     var notice = QdaoUguiFactory.CreateImage("PendingMailOrTeamNotice", tab.transform,
-                        108, 4, 22, 22, _goldDot);
+                        82, 4, 20, 20, _goldDot);
                     notice.preserveAspect = true;
                     _socialNotice = notice.gameObject;
+                    _socialNoticeRect = (RectTransform)notice.transform;
                 }
                 ConfigureFeedback(tab);
                 tab.onClick.AddListener(() =>
                     ShowCategory(CurrentCategory == (WorldHudCategory)index ? null : (WorldHudCategory)index));
                 _tabs[i] = tab;
                 _tabPlates[i] = plate;
+                _tabIcons[i] = icon;
                 _tabNames[i] = name;
             }
 
-            // 右上小地图与线路整合宣纸横牌（红绸中国结与太极印记完整避让 + 右移缩略小地图 + 中间细金竖线）
-            var location = QdaoUguiFactory.CreateImage("LocationPaper", _chrome, 24, 24, 486, 86,
+            // 顶左紧凑地图与线路整合宣纸横牌（与右侧 56px 设置齿轮钮合宽 440px，严丝合缝对齐左栏）
+            var location = QdaoUguiFactory.CreateImage("LocationPaper", _chrome, 20, 20, 376, 68,
                 LoadPreferred(V3Art + "location_plate", NewArt + "chrome/location"));
             location.type = Image.Type.Sliced;
-            var minimapFrame = QdaoUguiFactory.CreateImage("MinimapThumbFrame", location.transform, 84, 21, 42, 42,
+            var minimapFrame = QdaoUguiFactory.CreateImage("MinimapThumbFrame", location.transform, 52, 15, 38, 38,
                 QdaoWindowShellV3.LoadPaperCard(), false);
             if (minimapFrame.sprite != null && minimapFrame.sprite.border.sqrMagnitude > 0f)
                 minimapFrame.type = Image.Type.Sliced;
-            var minimapArt = QdaoUguiFactory.CreateImage("MinimapThumbArt", minimapFrame.transform, 3, 3, 36, 36,
+            var minimapArt = QdaoUguiFactory.CreateImage("MinimapThumbArt", minimapFrame.transform, 3, 3, 32, 32,
                 Resources.Load<Sprite>("UI/Ugui/WorldMapV2/world_map_paper_panel")
                 ?? QdaoWindowShellV3.LoadPaperCard(), false);
             minimapArt.preserveAspect = true;
-            var minimapPin = QdaoUguiFactory.CreateImage("MinimapThumbPin", minimapFrame.transform, 10, 10, 22, 22,
+            var minimapPin = QdaoUguiFactory.CreateImage("MinimapThumbPin", minimapFrame.transform, 9, 9, 20, 20,
                 Resources.Load<Sprite>("UI/Ugui/WorldMapV2/map_pin_base_normal") ?? Resources.Load<Sprite>(V3Art + "icon_map"), false);
             minimapPin.preserveAspect = true;
-            var divider = QdaoUguiFactory.CreateImage("LocationDivider", location.transform, 346, 22, 2, 42, null);
+            var divider = QdaoUguiFactory.CreateImage("LocationDivider", location.transform, 262, 16, 2, 36, null);
             divider.color = DividerGold;
             divider.raycastTarget = false;
             _locationBoard = location.gameObject;
 
             _topCollapseButton = QdaoUguiFactory.CreateArtButton("TopCategoryCollapseBtn", _chrome,
-                0, 0, 54, 82, _normalTab, out var collapsePlate);
+                0, 0, 48, 68, LoadPreferred(V3Art + "side_collapse_btn", V3Art + "tab_normal"), out var collapsePlate);
             collapsePlate.type = Image.Type.Sliced;
             _topCollapseLabel = QdaoUguiFactory.CreateText("TopCategoryCollapseLabel", _topCollapseButton.transform,
-                4, 0, 46, 82, UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0031), 22, Ink, TextAlignmentOptions.Center);
+                4, 0, 40, 68, UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0031), 20, Ink, TextAlignmentOptions.Center);
             _topCollapseLabel.fontStyle = FontStyles.Bold;
             _topCollapseLabel.enableAutoSizing = true;
             _topCollapseLabel.fontSizeMin = 14;
@@ -316,9 +339,9 @@ namespace MmorpgClient.UI.Ugui
             _proxyCraft = CreateSlot(WorldHudEntry.ProxyCraft, (RectTransform)proxyCraft.transform, proxyCraft, proxyCraftLabel);
             proxyCraft.onClick.AddListener(() => ShowCategory(null));
 
-            var citySettings = QdaoUguiFactory.CreateHitButton("CitySettingsEntry", Root, 0, 0, TileWidth, TileHeight);
+            var citySettings = QdaoUguiFactory.CreateHitButton("CitySettingsEntry", Root, 0, 0, 56f, 64f);
             var citySettingsLabel = QdaoUguiFactory.CreateText("CitySettingsLabel", citySettings.transform, 0, 0,
-                TileWidth, 36, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003), 28, QdaoCoreFidelityArt.Ink, TextAlignmentOptions.Center);
+                56f, 64f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003), 18, Ink, TextAlignmentOptions.Center);
             citySettings.onClick.AddListener(CitySettingsUiRoot.Open);
             _citySettings = CreateSlot(WorldHudEntry.CitySettings, (RectTransform)citySettings.transform, citySettings, citySettingsLabel);
             citySettings.onClick.AddListener(() => ShowCategory(null));
@@ -375,22 +398,11 @@ namespace MmorpgClient.UI.Ugui
                 };
             }
 
-            if (id == WorldHudEntry.TeamFollow)
-            {
-                Place(rect, 0, 0, 196f, 76f);
-                return new Slot
-                {
-                    Id = id, Source = rect, Container = container, Button = button, Label = label,
-                    Visibility = group, Clip = clip, Proxy = _layout.Entry(id, false)
-                };
-            }
-
-            // 顶中神秘商人：外框严格保持 480×78 碰撞盒，内嵌同源双灯笼翡翠玉匾（Visual 无射线偏移，不挡下方）
+            // 顶中神秘商人：无下垂灯笼紧凑青玉轻玉匾（360×68 零越界）
             if (id == WorldHudEntry.MysteryMerchant)
             {
-                Place(rect, 0, 0, MerchantEntryWidth, 78f);
-                var merchantSprite = Resources.Load<Sprite>(V3Art + "merchant_pill");
-                if (merchantSprite != null && button != null)
+                Place(rect, 0, 0, MerchantEntryWidth, 68f);
+                if (_merchantCompactSprite != null && button != null)
                 {
                     var hitImg = button.GetComponent<Image>();
                     if (hitImg != null)
@@ -400,20 +412,19 @@ namespace MmorpgClient.UI.Ugui
                         hitImg.raycastTarget = true;
                     }
                     var visual = QdaoUguiFactory.CreateImage("MerchantPlaqueV3", button.transform,
-                        -10f, -6f, 500f, 164f, merchantSprite, raycastTarget: false);
+                        2f, -3f, 356f, 74f, _merchantCompactSprite, raycastTarget: false);
                     visual.preserveAspect = true;
                     visual.transform.SetAsFirstSibling();
                     if (label != null)
                     {
                         label.transform.SetAsLastSibling();
-                        // 精准居中落在翠绿翡翠玉匾正中（避开顶太极与双侧金祥云）
-                        Place(label.rectTransform, 64f, 24f, 352f, 44f);
+                        Place(label.rectTransform, 50f, 16f, 260f, 38f);
                         label.color = MerchantIvory;
                         label.fontStyle = FontStyles.Bold;
                         label.alignment = TextAlignmentOptions.Center;
                         label.enableAutoSizing = true;
-                        label.fontSizeMin = 18f;
-                        label.fontSizeMax = 26f;
+                        label.fontSizeMin = 14f;
+                        label.fontSizeMax = 20f;
                         label.textWrappingMode = TextWrappingModes.NoWrap;
                         label.overflowMode = TextOverflowModes.Overflow;
                         QdaoUguiTheme.ApplyTypographyAuto(label);
@@ -460,18 +471,60 @@ namespace MmorpgClient.UI.Ugui
             ConfigureFeedback(button);
 
             GameObject noticeDot = null;
-            if (IsReferenceEntry(id))
+            if (id == WorldHudEntry.CitySettings)
             {
-                // 右侧五项核心常驻入口（战斗 / 观战 / 角色 / 五行玩法 / 归元八友）：统一 264×76 同源宣纸金边横卡
-                Place(rect, 0, 0, 264f, 76f);
-                if (buttonRect != rect) Place(buttonRect, 0, 0, 264f, 76f);
-                Place(icon.rectTransform, 18f, 10f, 58f, 56f);
-                Place(label.rectTransform, 88f, 0f, 162f, 76f);
-                label.fontSize = label.fontSizeMax = 30f;
-                label.fontSizeMin = 21f;
+                Place(rect, 0, 0, 56f, 64f);
+                if (buttonRect != rect) Place(buttonRect, 0, 0, 56f, 64f);
+                if (hit != null)
+                {
+                    hit.sprite = _settingsBtnBg;
+                    hit.type = hit.sprite != null && hit.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    hit.color = Color.white;
+                }
+                icon.sprite = _settingsIcon;
+                Place(icon.rectTransform, 11f, 15f, 34f, 34f);
+                Place(label.rectTransform, 0f, 0f, 56f, 64f);
+                label.alpha = 0f; // 仅保留节点与文案供测试及无障碍语义读取
+            }
+            else if (id == WorldHudEntry.Battle)
+            {
+                Place(rect, 0, 0, 96f, 96f);
+                if (buttonRect != rect) Place(buttonRect, 0, 0, 96f, 96f);
+                if (hit != null)
+                {
+                    hit.sprite = _battleOrbBg;
+                    hit.type = Image.Type.Simple;
+                    hit.preserveAspect = true;
+                    hit.color = Color.white;
+                }
+                Place(icon.rectTransform, 22f, 13f, 52f, 42f);
+                Place(label.rectTransform, 8f, 55f, 80f, 26f);
+                label.alignment = TextAlignmentOptions.Center;
+                label.color = QdaoUguiTheme.Cream;
+                label.fontStyle = FontStyles.Normal;
+                label.fontSize = label.fontSizeMax = 21f;
+                label.fontSizeMin = 15f;
+                QdaoUguiTheme.ApplyTypography(label, QdaoUiTypographyRole.Primary);
+            }
+            else if (IsCompactTile(id))
+            {
+                Place(rect, 0, 0, 78f, 80f);
+                if (buttonRect != rect) Place(buttonRect, 0, 0, 78f, 80f);
+                if (hit != null)
+                {
+                    hit.sprite = _quickTileBg;
+                    hit.type = hit.sprite != null && hit.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    hit.color = Color.white;
+                }
+                Place(icon.rectTransform, 17f, 7f, 44f, 44f);
+                Place(label.rectTransform, 3f, 51f, 72f, 24f);
+                label.alignment = TextAlignmentOptions.Center;
+                label.color = Ink;
+                label.fontSize = label.fontSizeMax = 18f;
+                label.fontSizeMin = 12f;
                 if (id == WorldHudEntry.CoreHub)
                 {
-                    var dot = QdaoUguiFactory.CreateImage("CoreHubNoticeDot", button.transform, 236f, 2f, 22f, 22f, _goldDot);
+                    var dot = QdaoUguiFactory.CreateImage("CoreHubNoticeDot", button.transform, 56f, 2f, 18f, 18f, _goldDot);
                     dot.preserveAspect = true;
                     dot.raycastTarget = false;
                     noticeDot = dot.gameObject;
@@ -481,38 +534,34 @@ namespace MmorpgClient.UI.Ugui
             else if (id == WorldHudEntry.Map || id == WorldHudEntry.Channel)
             {
                 bool map = id == WorldHudEntry.Map;
-                float width = map ? 214f : 124f;
-                Place(rect, 0, 0, width, 76f);
-                if (buttonRect != rect) Place(buttonRect, 0, 0, width, 76f);
+                float width = map ? 152f : 98f;
+                Place(rect, 0, 0, width, 64f);
+                if (buttonRect != rect) Place(buttonRect, 0, 0, width, 64f);
                 if (hit != null) { hit.sprite = null; hit.color = new Color(1, 1, 1, .001f); }
-                if (map)
-                {
-                    Place(icon.rectTransform, 8f, 14f, 56f, 48f);
-                    Place(label.rectTransform, 70f, 0f, 140f, 76f);
-                    label.fontSize = label.fontSizeMax = 28f;
-                }
-                else
-                {
-                    icon.enabled = false;
-                    Place(label.rectTransform, 4f, 0f, 116f, 76f);
-                    label.alignment = TextAlignmentOptions.Center;
-                    label.fontSize = label.fontSizeMax = 26f;
-                }
-                button.targetGraphic = map ? (Graphic)icon : label;
+                icon.enabled = false;
+                Place(label.rectTransform, 4f, 0f, width - 8f, 64f);
+                label.alignment = TextAlignmentOptions.Center;
+                label.fontSize = label.fontSizeMax = map ? 24f : 22f;
+                label.fontSizeMin = 16f;
+                button.targetGraphic = label;
             }
             else if (id == WorldHudEntry.Bag)
             {
-                Place(rect, 0, 0, 196f, 148f);
-                if (buttonRect != rect) Place(buttonRect, 0, 0, 196f, 148f);
+                Place(rect, 0, 0, 88f, 96f);
+                if (buttonRect != rect) Place(buttonRect, 0, 0, 88f, 96f);
                 if (hit != null) { hit.sprite = null; hit.color = new Color(1, 1, 1, .001f); }
-                // 招财福袋 + 金铜钱 + 绿玉葫芦（同源 WorldHudV3/icon_bag），下方紧接同源宣纸名签
-                Place(icon.rectTransform, 14f, 0f, 166f, 114f);
+                Place(icon.rectTransform, 6f, 0f, 76f, 64f);
                 var plate = QdaoUguiFactory.CreateImage("QuickEntryPlaque", button.transform,
-                    12f, 104f, 172f, 44f, LoadPreferred(V3Art + "bag_plaque", NewArt + "chrome/name-tag"));
+                    2f, 64f, 84f, 30f, LoadPreferred(V3Art + "bag_plaque", NewArt + "chrome/name-tag"));
                 plate.type = Image.Type.Sliced;
-                Place(label.rectTransform, 18f, 105f, 160f, 42f);
+                plate.transform.SetAsLastSibling();
+                Place(label.rectTransform, 4f, 64f, 80f, 30f);
+                label.color = QdaoUguiTheme.Cream;
+                label.fontStyle = FontStyles.Normal;
                 label.alignment = TextAlignmentOptions.Center;
-                label.fontSize = label.fontSizeMax = 27f;
+                label.fontSize = label.fontSizeMax = 19f;
+                label.fontSizeMin = 14f;
+                QdaoUguiTheme.ApplyTypography(label, QdaoUiTypographyRole.Primary);
                 label.transform.SetAsLastSibling();
                 button.targetGraphic = icon;
             }
@@ -525,6 +574,7 @@ namespace MmorpgClient.UI.Ugui
             return new Slot
             {
                 Id = id, Source = rect, Container = container, Button = button, Label = label,
+                Icon = icon, HitImage = hit,
                 Visibility = group, Clip = clip, NoticeDot = noticeDot, Proxy = _layout.Entry(id, false)
             };
         }
@@ -650,12 +700,14 @@ namespace MmorpgClient.UI.Ugui
             _dismiss.SetActive(available && CurrentCategory.HasValue);
             _panel.gameObject.SetActive(available && CurrentCategory.HasValue);
             _locationBoard.SetActive(locationAvailable);
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < _tabs.Length; i++)
             {
                 _tabs[i].interactable = _categoryAvailable[i];
                 bool selected = CurrentCategory == (WorldHudCategory)i;
                 _tabPlates[i].sprite = selected ? _selectedTab : _normalTab;
                 _tabNames[i].color = selected ? QdaoUguiTheme.Cream : Ink;
+                _tabNames[i].fontStyle = FontStyles.Normal;
+                QdaoUguiTheme.ApplyTypography(_tabNames[i], selected ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             }
             _socialNotice.SetActive(socialNotice);
 
@@ -682,10 +734,9 @@ namespace MmorpgClient.UI.Ugui
             SetShown(_proxyCraft, proxyShown);
             _layout.Entry(WorldHudEntry.ProxyCraft, proxyShown);
             if (proxyShown) position++;
-            bool settingsShown = available && CurrentCategory == WorldHudCategory.Cultivation;
-            SetShown(_citySettings, settingsShown);
-            _layout.Entry(WorldHudEntry.CitySettings, settingsShown);
-            if (settingsShown) position++;
+            // 游戏设置提拔为顶左常驻齿轮钮，不再占分类抽屉格子
+            SetShown(_citySettings, available);
+            _layout.Entry(WorldHudEntry.CitySettings, available);
 
             if (_topCollapseLabel != null)
                 _topCollapseLabel.text = UiText.Get(_categoriesCollapsed ? UiTextIds.UI_WORLDHUDNAVIGATION_0032 : UiTextIds.UI_WORLDHUDNAVIGATION_0031);
@@ -711,6 +762,7 @@ namespace MmorpgClient.UI.Ugui
             }
 
             SyncAllLayout();
+            LayoutCategoryTabs();
             ApplyEntryNotices();
             WorldSideHudRoot.Instance?.ApplyResponsiveLayout(_layout.Side);
             if (CurrentCategory.HasValue)
@@ -754,6 +806,41 @@ namespace MmorpgClient.UI.Ugui
             SyncLayout(_citySettings);
         }
 
+        private void LayoutCategoryTabs()
+        {
+            for (int i = 0; i < _tabs.Length; i++)
+            {
+                if (_tabs[i] == null || _tabNames[i] == null) continue;
+                var tabRect = (RectTransform)_tabs[i].transform;
+                float tw = tabRect.rect.width > 1f ? tabRect.rect.width : 106f;
+                float th = tabRect.rect.height > 1f ? tabRect.rect.height : 68f;
+                bool compact = tw < 130f;
+                CenterIconAndLabel(_tabIcons[i], _tabNames[i], tw, th,
+                    compact ? 30f : 36f, compact ? 38f : 44f, compact ? 4f : 6f,
+                    compact ? 16f : 18f, compact ? 22f : 26f);
+                if (i == (int)WorldHudCategory.Social && _socialNoticeRect != null)
+                    Place(_socialNoticeRect, Mathf.Max(8f, tw - 24f), 4f, 18f, 18f);
+            }
+        }
+
+        private static void CenterIconAndLabel(Image icon, TMP_Text label, float width, float height,
+            float minIconSize, float maxIconSize, float gap, float minFontSize = 18f, float maxFontSize = 28f)
+        {
+            if (label == null) return;
+            float iconSize = icon != null ? Mathf.Clamp(height * 0.56f, minIconSize, maxIconSize) : 0f;
+            float availTextW = Mathf.Max(32f, width - iconSize - (icon != null ? gap : 0f) - 18f);
+            float prefW = Mathf.Min(availTextW, label.GetPreferredValues(label.text ?? string.Empty).x + 6f);
+            float groupW = iconSize + (icon != null ? gap : 0f) + prefW;
+            float startX = Mathf.Max(9f, (width - groupW) * 0.5f);
+            if (icon != null)
+                Place(icon.rectTransform, startX, (height - iconSize) * 0.5f, iconSize, iconSize);
+            Place(label.rectTransform, startX + iconSize + (icon != null ? gap : 0f), 0f, prefW, height);
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = minFontSize;
+            label.fontSizeMax = maxFontSize;
+        }
+
         private void HandleViewportChanged(ViewportSnapshot snapshot)
         {
             if (this == null) return;
@@ -762,18 +849,21 @@ namespace MmorpgClient.UI.Ugui
         }
 
         private static bool IsQuick(WorldHudEntry id)
-            => IsReferenceEntry(id) || id == WorldHudEntry.Bag || id == WorldHudEntry.Map ||
-                id == WorldHudEntry.Channel || id == WorldHudEntry.MysteryMerchant ||
-                id == WorldHudEntry.TeamFollow || id == WorldHudEntry.PlayerExp ||
-                id == WorldHudEntry.CoreProgressPill;
+            => IsCompactTile(id) || id == WorldHudEntry.Battle || id == WorldHudEntry.Bag ||
+                id == WorldHudEntry.Map || id == WorldHudEntry.Channel ||
+                id == WorldHudEntry.MysteryMerchant || id == WorldHudEntry.PlayerExp ||
+                id == WorldHudEntry.CoreProgressPill || id == WorldHudEntry.CitySettings;
 
-        private static bool IsReferenceEntry(WorldHudEntry id)
-            => id == WorldHudEntry.Battle || id == WorldHudEntry.Spectate || id == WorldHudEntry.Role ||
-                id == WorldHudEntry.CoreHub || id == WorldHudEntry.CityNpc;
+        private static bool IsCompactTile(WorldHudEntry id)
+            => id == WorldHudEntry.Spectate || id == WorldHudEntry.Role ||
+                id == WorldHudEntry.CoreHub || id == WorldHudEntry.CityNpc ||
+                id == WorldHudEntry.TeamFollow;
 
         private static WorldHudCategory Category(WorldHudEntry id) => id switch
         {
-            WorldHudEntry.Role or WorldHudEntry.Pet or WorldHudEntry.Skills or WorldHudEntry.Appearance or WorldHudEntry.SkillCraft => WorldHudCategory.Cultivation,
+            WorldHudEntry.Pet or WorldHudEntry.Skills or WorldHudEntry.SkillCraft or WorldHudEntry.Appearance => WorldHudCategory.Cultivation,
+            WorldHudEntry.Missions or WorldHudEntry.Activities or WorldHudEntry.BattleScript or WorldHudEntry.AfkPass => WorldHudCategory.Adventure,
+            WorldHudEntry.Ranked or WorldHudEntry.Tournament or WorldHudEntry.JianghuDuel or WorldHudEntry.Rank or WorldHudEntry.BattleReport => WorldHudCategory.Arena,
             WorldHudEntry.Team or WorldHudEntry.Guild or WorldHudEntry.Social or WorldHudEntry.Mail => WorldHudCategory.Social,
             WorldHudEntry.Trade or WorldHudEntry.ProxyCraft or WorldHudEntry.SpiritShop => WorldHudCategory.Trade,
             _ => WorldHudCategory.Adventure

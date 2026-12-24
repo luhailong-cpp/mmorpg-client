@@ -8,13 +8,30 @@ namespace MmorpgClient.UI.Ugui.Mail
     public static class MailUiArt
     {
         public const string Root = "UI/Ugui/MailV1/";
-        public static readonly Color Ink = QdaoUguiTheme.GuildInk, Muted = QdaoUguiTheme.GuildMuted,
-            Jade = QdaoUguiTheme.GuildDeepJade, Cream = QdaoUguiTheme.GuildTabCream,
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622"), Muted = QdaoUguiTheme.Html("#4E4A3E"),
+            Jade = QdaoUguiTheme.Html("#2E6650"), Cream = QdaoUguiTheme.Html("#FAF3E3"),
             Gold = QdaoUguiTheme.Html("#B59A64"), Line = QdaoUguiTheme.Html("#C7B58B");
         public static TMP_FontAsset BodyFont => QdaoUguiTheme.ResolveFont();
         public static Sprite Load(string key)
         {
             if (string.IsNullOrEmpty(key) || key.Contains("/") || key.Contains("\\") || key.Contains("..") || key.Contains(":")) return null;
+            string teamKey = key switch
+            {
+                "window_frame" or "mail_empty_frame" => "win_frame_9slice",
+                "content_panel" or "mail_system_letter_frame" or "mail_row_normal" => "win_card_9slice",
+                "mail_row_selected" => "win_card_selected_9slice",
+                "button_primary" or "mail_button_all" or "mail_button_claim" or "mail_tab_selected" => "win_btn_primary",
+                "button_secondary" or "mail_button_clean" or "mail_button_delete" or "mail_button_event" or "mail_tab_normal" => "win_btn_secondary",
+                "close_button" or "mail_close" => "win_close_btn",
+                "close_tassel" => "win_close_tassel",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamCommonRoot + teamKey);
+                if (ts != null) return ts;
+            }
             return Resources.Load<Sprite>(Root + key);
         }
         public static Image Art(UnityEngine.Transform parent,string key,float x,float y,float w,float h,bool aspect=false)

@@ -112,23 +112,48 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
-            // 1:1 原生 1672×941 同源母壳（福字灯笼、太极顶匾、朱砂关闭钮、玉兔花灯、底部淡墨山水条全部像素锁死）
+            // TeamStyleCommon V2.1 模块化母壳（替换带红叉与中秋兔灯的 shell_master_1672x941）
             _frame = QdaoUguiFactory.CreateCenteredRect("JianghuDuelFrame", _root, MasterWidth, MasterHeight);
             QdaoMaster1to1.AttachSafeFit(_frame, MasterWidth, MasterHeight);
             var shellSprite = LoadMasterSprite("shell_master_1672x941") ?? LoadOptionalSkin("window_frame") ?? Load("main_frame");
-            var shellImg = QdaoUguiFactory.CreateImage("JianghuFrameBg", _frame, 0f, 0f, MasterWidth, MasterHeight, shellSprite);
-            shellImg.type = Image.Type.Simple;
+            var shellImg = QdaoUguiFactory.CreateImage("JianghuFrameBg", _frame, 76f, 52f, MasterWidth - 152f, MasterHeight - 86f, shellSprite);
+            shellImg.type = shellSprite != null && shellSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            shellImg.pixelsPerUnitMultiplier = 1f;
             shellImg.preserveAspect = false;
             shellImg.raycastTarget = false;
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(shellImg.rectTransform, MasterWidth - 152f, MasterHeight - 86f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", _frame, (MasterWidth - 520f) * 0.5f, -6f, 520f, 96f, plaqueSp, false).preserveAspect = true;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", _frame, MasterWidth - 96f, 86f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
 
-            // 顶部居中牌匾题字「天墉生死擂」（修正母图错别字，采用全局霞鹜文楷 Title 材质）
+            // 顶部居中牌匾题字
             var title = StyledText(_frame, "JianghuTitle", UiText.Get(UiTextIds.UI_BATTLE_0470),
-                626f, 26f, 420f, 66f, 44f, TitleCream, QdaoUiTypographyRole.Title, TextAlignmentOptions.Center);
-            title.characterSpacing = 8f;
+                626f, 16f, 420f, 52f, 36f, TitleCream, QdaoUiTypographyRole.Title, TextAlignmentOptions.Center);
+            title.characterSpacing = 6f;
 
-            // 右上朱砂关闭钮热区（精准贴合母壳自带立体朱砂红 X 关闭钮）
-            var closeBtn = QdaoUguiFactory.CreateHitButton("JianghuClose", _frame, 1542f, 26f, 98f, 96f);
-            closeBtn.onClick.AddListener(Hide);
+            var innerCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (innerCardSp != null)
+            {
+                var topAssetBar = QdaoUguiFactory.CreateImage("JianghuTopAssetBar", _frame, 156f, 96f, 1388f, 62f, innerCardSp, false);
+                topAssetBar.type = Image.Type.Sliced;
+            }
+
+            // 右上青玉关闭钮
+            var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeSp != null)
+            {
+                var closeBtn = QdaoUguiFactory.CreateArtButton("JianghuClose", _frame, MasterWidth - 148f, -8f, 108f, 112f, closeSp, out var cImg);
+                cImg.preserveAspect = true;
+                closeBtn.onClick.AddListener(Hide);
+            }
+            else
+            {
+                var closeBtn = QdaoUguiFactory.CreateHitButton("JianghuClose", _frame, 1542f, 26f, 98f, 96f);
+                closeBtn.onClick.AddListener(Hide);
+            }
 
             // 顶栏资产与快捷操作条（y=98..158，严格对齐 01-challenge-approved.png）
             CreateMasterIcon(_frame, "HeaderSilverCoin", "icon_silver_coin", 183f, 104f, 56f, 44f);
@@ -147,13 +172,23 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             CreateHairline(_frame, "HeaderSep3", 1082f, 114f, 1.5f, 28f);
 
-            // 双色分离（零 richText）：深墨前缀「闭关免战：」+ 朱砂/玉绿状态词，1:1 对齐母图
-            _peaceToggleBtn = QdaoUguiFactory.CreateHitButton("JianghuPeaceToggle", _frame, 1094f, 104f, 262f, 48f);
+            // 双色分离（零 richText）：深墨前缀「闭关免战：」+ 朱砂/玉绿状态词，配宣纸胶囊底板
+            var peacePillSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_btn_secondary");
+            if (peacePillSp != null)
+            {
+                _peaceToggleBtn = QdaoUguiFactory.CreateArtButton("JianghuPeaceToggle", _frame, 1090f, 104f, 266f, 46f, peacePillSp, out var pImg);
+                pImg.type = peacePillSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(_peaceToggleBtn);
+            }
+            else
+            {
+                _peaceToggleBtn = QdaoUguiFactory.CreateHitButton("JianghuPeaceToggle", _frame, 1094f, 104f, 262f, 48f);
+            }
             _peaceToggleBtn.onClick.AddListener(HandlePeaceToggleClicked);
             StyledText(_peaceToggleBtn.transform, "JianghuPeacePrefix", UiText.Get(UiTextIds.UI_JIANGHU_0004),
-                0f, 0f, 126f, 48f, 23f, RichInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft);
+                14f, 0f, 122f, 46f, 21f, RichInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft);
             _peaceToggleLabel = StyledText(_peaceToggleBtn.transform, "JianghuPeaceToggleLabel", UiText.Get(UiTextIds.UI_JIANGHU_0005),
-                120f, 0f, 138f, 48f, 23f, DangerRed, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft);
+                130f, 0f, 126f, 46f, 21f, DangerRed, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft);
 
             var refreshBtn = MasterButton(_frame, "JianghuRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456),
                 1366f, 98f, 166f, 60f, () => _client?.RefreshAll(force: true),
@@ -179,7 +214,8 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             _innerFrameImage = QdaoUguiFactory.CreateImage("JianghuInnerFrameBg", _frame,
                 InnerFrameX, InnerFrameY, InnerFrameWidth, InnerFrameHeight,
                 LoadMasterSprite("frame_tab1_challenge"));
-            _innerFrameImage.type = Image.Type.Simple;
+            _innerFrameImage.type = _innerFrameImage.sprite != null && _innerFrameImage.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            _innerFrameImage.pixelsPerUnitMultiplier = 1f;
             _innerFrameImage.preserveAspect = false;
             _innerFrameImage.raycastTarget = false;
 
@@ -213,15 +249,21 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             var modalShell = LoadMasterSprite("popup_shell_clear") ?? LoadOptionalSkin("popup_frame") ?? Load("main_frame");
             var modalBg = QdaoUguiFactory.CreateImage("JianghuClearModalBg", modalFrame, 0f, 0f,
                 ClearPopupWidth, ClearPopupHeight, modalShell);
-            modalBg.type = Image.Type.Simple;
+            modalBg.type = modalShell != null && modalShell.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             modalBg.raycastTarget = false;
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(modalBg.rectTransform, ClearPopupWidth, ClearPopupHeight);
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("ClearModalPlaque", modalFrame, (ClearPopupWidth - 460f) * 0.5f, -38f, 460f, 86f, plaqueSp, false).preserveAspect = true;
 
             var modalTitle = StyledText(modalFrame, "JianghuClearModalTitle", UiText.Get(UiTextIds.UI_JIANGHU_0011),
-                320f, 22f, 415f, 56f, 36f, TitleCream, QdaoUiTypographyRole.Title, TextAlignmentOptions.Center);
+                320f, -18f, 415f, 48f, 32f, TitleCream, QdaoUiTypographyRole.Title, TextAlignmentOptions.Center);
             modalTitle.characterSpacing = 4f;
 
-            var modalCloseHit = QdaoUguiFactory.CreateHitButton("JianghuClearModalClose", modalFrame, 960f, 24f, 78f, 78f);
-            modalCloseHit.onClick.AddListener(CloseClearModal);
+            var modalCloseBtn = closeSp != null
+                ? QdaoUguiFactory.CreateArtButton("JianghuClearModalClose", modalFrame, ClearPopupWidth - 72f, -34f, 92f, 96f, closeSp, out var mcImg)
+                : QdaoUguiFactory.CreateHitButton("JianghuClearModalClose", modalFrame, 960f, 24f, 78f, 78f);
+            if (closeSp != null && modalCloseBtn.TryGetComponent<Image>(out var mci)) mci.preserveAspect = true;
+            modalCloseBtn.onClick.AddListener(CloseClearModal);
 
             _clearSubtitleText = StyledText(modalFrame, "JianghuClearSubtitle", string.Empty,
                 160f, 108f, 735f, 42f, 25f, RichInk, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
@@ -1201,7 +1243,22 @@ namespace MmorpgClient.UI.Ugui.Jianghu
         internal static Sprite LoadMasterSprite(string key)
         {
             if (string.IsNullOrWhiteSpace(key)) return null;
-            return QdaoUguiTheme.LoadSprite(MasterRoot + key.TrimStart('/'));
+            string clean = key.TrimStart('/');
+            string teamKey = clean switch
+            {
+                "shell_master_1672x941" or "popup_shell_clear" or "popup_shell_invite" => "win_frame_9slice",
+                "frame_tab1_challenge" or "frame_tab2_grudges" or "frame_tab3_guild_wall" or "row_normal" or "card_normal" => "win_card_9slice",
+                "row_selected" or "card_selected" => "win_card_selected_9slice",
+                "tab_selected" or "btn_primary" or "btn_challenge_primary" => "win_btn_primary",
+                "tab_normal" or "btn_refresh_small" or "btn_secondary" => "win_btn_secondary",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.LoadSprite(MasterRoot + clean);
         }
 
         internal static Sprite LoadOptionalSkin(string relativePath)

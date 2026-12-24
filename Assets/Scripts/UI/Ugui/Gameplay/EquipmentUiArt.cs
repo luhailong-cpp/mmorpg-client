@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.UI.Ugui.Attribute;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,22 +9,24 @@ using UnityEngine.UI;
 namespace MmorpgClient.UI.Ugui.Gameplay
 {
     /// <summary>
-    /// 装备窗口的原始像素绘制接缝。坐标从左上角起算，整个窗口由 EquipmentUiFit 等比适配。
-    /// 只加载独立图标与无字控件；使用限制见 Docs/EquipmentUI-20261117-assets.json。
+    /// 装备打造与典籍制书窗口的绘制底座（统一映射至 650 KB 公共 TeamStyleCommon V2 图集）：
+    /// 窗口工作坐标 3966×1586 由 EquipmentUiFit 等比缩放到屏幕（1080p 下约 0.44×），
+    /// 通过 TeamPpuMultiplier = 0.44f 反补偿九宫格线宽，使极细金玉边框在屏幕上精确呈现 1:1 原画 15px 锐利厚度。
     /// </summary>
     public static class EquipmentUiArt
     {
         public const float Width = 3966f;
         public const float Height = 1586f;
         public const string ResourceRoot = "UI/Ugui/Equipment20261117/";
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
+        private const float TeamPpuMultiplier = 0.44f;
 
-        public static readonly Color Ink = QdaoUguiTheme.Html("#29463B");
-        public static readonly Color Muted = QdaoUguiTheme.Html("#6A705C");
-        public static readonly Color Jade = QdaoUguiTheme.Html("#245A48");
-        public static readonly Color Cream = QdaoUguiTheme.Html("#FFF3D6");
+        public static readonly Color Ink = QdaoTeamWindowShell.Ink;
+        public static readonly Color Muted = QdaoTeamWindowShell.MutedInk;
+        public static readonly Color Jade = QdaoUguiTheme.Html("#1E5A46");
+        public static readonly Color Cream = QdaoTeamWindowShell.Ivory;
         public static readonly Color Danger = QdaoUguiTheme.Html("#A6362B");
 
-        // 仅供缺图时保持原有布局；图片存在时尺寸仍以 sprite.rect 为准。
         private static readonly Dictionary<string, Vector2> FixedControlSizes = new()
         {
             ["main-panel"] = new Vector2(345, 315),
@@ -46,6 +50,19 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             ["detail-card-nine"] = new Vector2(1774, 887),
         };
 
+        private static string MapToTeamKey(string controlKey) => controlKey switch
+        {
+            "main-panel" or "main-panel-nine" => "win_frame_9slice",
+            "detail-card" or "detail-card-nine" or "comparison-card" or "selection-dialog" or "tooltip-bubble" => "win_card_9slice",
+            "title-plaque" => "win_title_plaque",
+            "close-button" => "win_close_btn",
+            "tab" or "secondary-button" => "win_btn_secondary",
+            "primary-button" => "win_btn_primary",
+            "equipment-slot" or "empty-slot" => "win_slot_normal",
+            "selected-frame" => "win_slot_selected",
+            _ => null,
+        };
+
         public static TextMeshProUGUI Label(UnityEngine.Transform parent, string name, string text,
             float x, float y, float w, float h, float font = 44, bool wrap = false, Color? color = null)
         {
@@ -53,14 +70,28 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 color ?? Ink, wrap ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.MidlineLeft);
             label.richText = false;
             label.enableAutoSizing = false;
+            label.fontStyle = FontStyles.Normal;
             label.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             return label;
         }
 
-        /// <summary>仅两张新版面板允许双向九宫格；目标宽须大于 380、高须大于 315。</summary>
         public static Image Panel(UnityEngine.Transform parent, string name, float x, float y,
             float w, float h, bool main = false)
         {
+            string teamKey = main ? "win_frame_9slice" : "win_card_9slice";
+            var teamSprite = QdaoUguiTheme.TryLoadSprite(TeamCommonRoot + teamKey);
+            if (teamSprite != null)
+            {
+                var teamImg = Artwork(parent, name, teamSprite, x, y, w, h, Cream);
+                teamImg.type = teamSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                teamImg.preserveAspect = false;
+                teamImg.pixelsPerUnitMultiplier = TeamPpuMultiplier;
+                if (main && w >= 1600f && h >= 900f)
+                    CharacterAttributeVisuals.DecorateTeamWindow(teamImg.rectTransform, scale: 2.25f);
+                return teamImg;
+            }
+
             var sprite = Load(ResourceRoot + "Controls/" + (main ? "main-panel-nine" : "detail-card-nine"));
             if (w <= 380 || h <= 315)
             {
@@ -72,43 +103,72 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             return image;
         }
 
-        /// <summary>固定控件只按原图宽高绘制；四个横条必须走专用横向绘制路径。</summary>
         public static Image Control(UnityEngine.Transform parent, string key, float x, float y)
         {
             if (key == null || !FixedControlSizes.TryGetValue(key, out var size))
                 throw new ArgumentException("Control requires a fixed-size equipment control key; horizontal bars are not allowed.", nameof(key));
-            var sprite = Load(ResourceRoot + "Controls/" + key);
-            if (sprite != null) size = sprite.rect.size;
+
+            var legacySprite = QdaoUguiTheme.TryLoadSprite(ResourceRoot + "Controls/" + key);
+            if (legacySprite != null) size = legacySprite.rect.size;
+
+            string teamKey = MapToTeamKey(key);
+            var teamSprite = teamKey != null ? QdaoUguiTheme.TryLoadSprite(TeamCommonRoot + teamKey) : null;
+            if (teamSprite != null)
+            {
+                var tImg = Artwork(parent, key, teamSprite, x, y, size.x, size.y, Cream);
+                if (teamSprite.border.sqrMagnitude > 0f)
+                {
+                    tImg.type = Image.Type.Sliced;
+                    tImg.preserveAspect = false;
+                    tImg.pixelsPerUnitMultiplier = TeamPpuMultiplier;
+                }
+                else
+                {
+                    tImg.type = Image.Type.Simple;
+                    tImg.preserveAspect = true;
+                }
+                return tImg;
+            }
+
+            var sprite = legacySprite ?? Load(ResourceRoot + "Controls/" + key);
             var image = Artwork(parent, key, sprite, x, y, size.x, size.y, Cream);
             image.preserveAspect = true;
             return image;
         }
 
-        /// <summary>横向三段按钮，原高 140；宽度不足原图时保持原图最小宽度。</summary>
         public static Button Button(UnityEngine.Transform parent, string name, string text, float x, float y,
             float w, Action click, bool primary = false, bool enabled = true)
         {
             var key = primary ? "primary-button" : "secondary-button";
-            var sprite = Load(ResourceRoot + "Controls/" + key);
-            float width = Mathf.Max(w, sprite != null ? sprite.rect.width : primary ? 355f : 350f);
+            string teamKey = primary ? "win_btn_primary" : "win_btn_secondary";
+            var teamSprite = QdaoUguiTheme.TryLoadSprite(TeamCommonRoot + teamKey);
+            float minWidth = primary ? 355f : 350f;
+            float width = Mathf.Max(w, minWidth);
+
+            Sprite sprite = teamSprite ?? Load(ResourceRoot + "Controls/" + key);
             var button = QdaoUguiFactory.CreateArtButton(name, parent, x, y, width, 140, sprite, out var image);
-            if (sprite != null) Slice(image);
-            else image.color = primary ? Jade : Cream;
-            button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
-            button.transition = Selectable.Transition.ColorTint;
-            var colors = button.colors;
-            colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1f, .94f, .75f, 1f);
-            colors.selectedColor = new Color(1f, .85f, .48f, 1f);
-            colors.pressedColor = new Color(.78f, .87f, .76f, 1f);
-            colors.disabledColor = new Color(.67f, .67f, .62f, .65f);
-            colors.fadeDuration = .1f;
-            button.colors = colors;
+            if (teamSprite != null)
+            {
+                image.type = Image.Type.Sliced;
+                image.preserveAspect = false;
+                image.pixelsPerUnitMultiplier = TeamPpuMultiplier;
+            }
+            else if (sprite != null)
+            {
+                Slice(image);
+            }
+            else
+            {
+                image.color = primary ? Jade : Cream;
+            }
+
+            QdaoTeamWindowShell.ConfigureButtonFeedback(button);
             button.interactable = enabled;
             if (click != null) button.onClick.AddListener(() => click());
-            var label = Label(button.transform, "Label", text, 60, 0, width - 120, 140,
+            var label = Label(button.transform, "Label", text, 52, 0, width - 104, 140,
                 color: primary ? Cream : Ink);
             label.alignment = TextAlignmentOptions.Center;
+            QdaoUguiTheme.ApplyTypography(label, primary ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             return button;
         }
 
@@ -133,16 +193,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             return image;
         }
 
-        /// <summary>返回顶部原点的内容容器；调用方可在筛选后调整其高度。</summary>
         public static RectTransform Scroll(UnityEngine.Transform parent, string name,
             float x, float y, float w, float h, float contentHeight)
         {
             var viewport = QdaoUguiFactory.CreateRect(name, parent, x, y, w, h);
             var hit = viewport.gameObject.AddComponent<Image>();
-            hit.color = Color.white;
+            hit.color = new Color(1f, 1f, 1f, 0.001f);
             hit.raycastTarget = true;
-            var mask = viewport.gameObject.AddComponent<Mask>();
-            mask.showMaskGraphic = false;
+            viewport.gameObject.AddComponent<RectMask2D>();
             var content = QdaoUguiFactory.CreateRect("Content", viewport, 0, 0, w, Mathf.Max(h, contentHeight));
             var scroll = viewport.gameObject.AddComponent<ScrollRect>();
             scroll.viewport = viewport;
@@ -154,6 +212,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             scroll.scrollSensitivity = 80;
             scroll.verticalNormalizedPosition = 1;
             return content;
+        }
+
+        public static VirtualDynamicList VirtualScroll(UnityEngine.Transform parent, string name,
+            float x, float y, float w, float h, int count, float rowStride, Action<RectTransform, int> buildRow)
+        {
+            var content = Scroll(parent, name, x, y, w, h, Math.Max(h, count * rowStride));
+            var scroll = content.parent.GetComponent<ScrollRect>();
+            var list = new VirtualDynamicList(scroll, content);
+            list.SetFixed(count, rowStride, 0f, 0f, 0f, w, h, buildRow);
+            return list;
         }
 
         public static void Clear(UnityEngine.Transform parent) => GameplayUiArt.Clear(parent);
@@ -170,7 +238,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             image.type = Image.Type.Sliced;
             image.preserveAspect = false;
-            // 无论父 Canvas 的参考 PPU 如何，边距都按本窗口的源像素工作坐标计算。
             var canvas = image.GetComponentInParent<Canvas>();
             image.pixelsPerUnitMultiplier = canvas != null && image.sprite.pixelsPerUnit > 0
                 ? canvas.referencePixelsPerUnit / image.sprite.pixelsPerUnit : 1;

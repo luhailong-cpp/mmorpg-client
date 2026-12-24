@@ -275,6 +275,49 @@ namespace MmorpgClient.Tests.EditMode.Social
                 UnityEngine.Object.DestroyImmediate(host);
             }
         }
+
+        [Test]
+        public void WorldPushRenderWithDestroyedEventSystemSelectionDoesNotThrowOrFreeze()
+        {
+            var host = new UnityEngine.GameObject("SocialDestroyedSelectionTest", typeof(UnityEngine.RectTransform));
+            var design = MmorpgClient.UI.Ugui.QdaoUguiFactory.CreateCenteredRect("Design", host.transform, 2560, 1080);
+            var existingEs = UnityEngine.EventSystems.EventSystem.current;
+            UnityEngine.GameObject esGo = null;
+            UnityEngine.GameObject ephemeral = null;
+            var state = new SocialState();
+            state.Reset(8);
+            var window = new MmorpgClient.UI.Ugui.Social.SocialWindow(design, state);
+            try
+            {
+                if (existingEs == null)
+                {
+                    esGo = new UnityEngine.GameObject("TempEventSystem", typeof(UnityEngine.EventSystems.EventSystem));
+                    UnityEngine.EventSystems.EventSystem.current = esGo.GetComponent<UnityEngine.EventSystems.EventSystem>();
+                }
+                window.Show(SocialPage.World, refreshHistory: false);
+
+                ephemeral = new UnityEngine.GameObject("DestroyedFocusTarget");
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(ephemeral);
+                UnityEngine.Object.DestroyImmediate(ephemeral);
+                ephemeral = null;
+
+                Assert.DoesNotThrow(() => state.ApplyPushed(SocialChannel.World,
+                    new ChatMessage { Channel = ChatChannelType.World, SenderPlayerId = 9, Content = "推送测试", SendTimeMs = 1000 }));
+                Assert.DoesNotThrow(() => state.ApplyPushed(SocialChannel.World,
+                    new ChatMessage { Channel = ChatChannelType.World, SenderPlayerId = 9, Content = "二次推送仍可重绘", SendTimeMs = 2000 }));
+            }
+            finally
+            {
+                if (ephemeral != null) UnityEngine.Object.DestroyImmediate(ephemeral);
+                window.Dispose();
+                if (esGo != null)
+                {
+                    UnityEngine.EventSystems.EventSystem.current = existingEs;
+                    UnityEngine.Object.DestroyImmediate(esGo);
+                }
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
     }
 
     internal sealed class SocialFakeTransport:IBattleTransport

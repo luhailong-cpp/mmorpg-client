@@ -59,6 +59,25 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         /// <summary>优先加载 UI/Ugui/TrialJournalV2/ 专属切片，缺图时回落到既有共享切片。</summary>
         public static Sprite LoadSkin(string dedicatedKey, string chronicleFallbackKey = null)
         {
+            string teamKey = dedicatedKey switch
+            {
+                "main_frame" or "modal_panel" => "win_frame_9slice",
+                "title_plate" => "win_title_plaque",
+                "section_header" => "win_section_header",
+                "card_panel" or "row_normal" or "artifact_tray" => "win_card_9slice",
+                "row_selected" => "win_card_selected_9slice",
+                "artifact_slot_idle" => "win_slot_normal",
+                "artifact_slot_selected" => "win_slot_selected",
+                "button_primary" or "tab_selected" => "win_btn_primary",
+                "button_secondary" or "tab_idle" => "win_btn_secondary",
+                "close_button" => "win_close_btn",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
             if (!string.IsNullOrEmpty(dedicatedKey))
             {
                 var dedicated = LoadCached(DedicatedSkinRoot + dedicatedKey);

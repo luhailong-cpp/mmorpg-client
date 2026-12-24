@@ -1,5 +1,6 @@
 using MmorpgClient.UI.Ugui.Attribute;
 using MmorpgClient.UI.Ugui.Battle;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,32 +12,47 @@ namespace MmorpgClient.UI.Ugui.Skills
         // Exact relative geometry from skills HTML; outer Y keeps its title/footer inside the 1080 canvas.
         // Skills owns its 1660 x 940.296875 geometry and does not use the attribute layout helper.
         private bool _fidelityCanPreviewClasses;
-        private static readonly Color SkillsInk=QdaoUguiTheme.Html("#25231C"),SkillsMuted=QdaoUguiTheme.Html("#654A34"),SkillsRule=QdaoUguiTheme.Html("#CCBA95");
-        private static readonly Color SkillsJadeInk=QdaoUguiTheme.Html("#184833");
+        private static readonly Color SkillsInk=QdaoTeamWindowShell.Ink,SkillsMuted=QdaoTeamWindowShell.MutedInk,SkillsRule=QdaoUguiTheme.Html("#D5C49E");
+        private static readonly Color SkillsJadeInk=QdaoUguiTheme.Html("#1E5640");
         private static readonly UiLocalizationCache<string[]> __ClassRolesLocCache = new UiLocalizationCache<string[]>(() => new string[] {UiText.Get(UiTextIds.UI_ROLE_0001),UiText.Get(UiTextIds.UI_ROLE_0002),UiText.Get(UiTextIds.UI_ROLE_0003),UiText.Get(UiTextIds.UI_ROLE_0004)});
         private static string[] ClassRoles => __ClassRolesLocCache.Value;
         private void ApplyFidelityLayout()
         {
             Place(_root,(QdaoUguiTheme.DesignWidth-1660f)*.5f,90,1660,940.296875f);
-            // Existing client frame/title PNGs are byte-identical to the approved HTML assets.
-            _root.GetComponent<Image>().pixelsPerUnitMultiplier=2.49f;
-            Place(Find("TitlePlate"),630,-55,400,82);Place(_title.rectTransform,630,-55,400,82);
-            Font(_title,38,QdaoRefreshArt.Ivory);_title.fontStyle=FontStyles.Bold;_title.characterSpacing=9;
+            CharacterAttributeVisuals.Skin(_root.GetComponent<Image>(), "window_frame");
+            CharacterAttributeVisuals.DecorateTeamWindow(_root, 1f);
+            Place(Find("TitlePlate"),560f,-74f,540f,96f);
+            CharacterAttributeVisuals.Skin(Find("TitlePlate")?.GetComponent<Image>(), "title_plate");
+            Place(_title.rectTransform,620f,-48f,420f,50f);
+            Font(_title,36,QdaoTeamWindowShell.Ivory);_title.fontStyle=FontStyles.Normal;_title.characterSpacing=4;
             bool pet=_state?.Context?.IsPet==true,readOnly=_state==null||_state.IsReadOnly;
             var snapshot=_state?.Snapshot;var selected=snapshot?.Find(_selectedId);var skill=selected?.Definition;
             _title.text=pet?UiText.Get(UiTextIds.UI_PET_0156):UiText.Get(UiTextIds.UI_SKILLS_0388);
             PlaceClose();
             var closeImage = Find("Close")?.GetComponent<Image>();
             if (closeImage != null)
-            {
-                if (!HasLoadout || !ApplyGuildSprite(closeImage, "guild_close"))
-                    CharacterAttributeVisuals.Skin(closeImage, "close_button");
-                else closeImage.preserveAspect = true;
-            }
+                CharacterAttributeVisuals.Skin(closeImage, "close_button");
+            var closeTasselImg = Find("CloseTassel")?.GetComponent<Image>();
+            if (closeTasselImg != null)
+                CharacterAttributeVisuals.Skin(closeTasselImg, "close_tassel");
             Label("SkillsTopline",41,29,300,30,pet?UiText.Get(UiTextIds.UI_PET_0156):UiText.Get(UiTextIds.UI_ATTRIBUTE_0108),22,SkillsInk);
             Rule("SkillsTopRule",41,73.796875f,1578,1);Rule("SkillsClassRule",235,96.796875f,1,745.5f);
             Rule("SkillsDetailRule",1269,96.796875f,1,745.5f);Rule("SkillsCategoryRule",274,228.984375f,957,1);
             Rule("SkillsFooterRule",41,863.296875f,1578,1);
+            if (_studyRoot.Find("SkillsLeftRailCard") == null)
+            {
+                var leftRail = QdaoUguiFactory.CreateImage("SkillsLeftRailCard", _studyRoot, 29f, 88f, 194f, 764f, null);
+                CharacterAttributeVisuals.Skin(leftRail, "card");
+                leftRail.raycastTarget = false;
+                leftRail.transform.SetAsFirstSibling();
+            }
+            if (_studyRoot.Find("SkillsRightDetailCard") == null)
+            {
+                var rightCard = QdaoUguiFactory.CreateImage("SkillsRightDetailCard", _studyRoot, 1285f, 88f, 348f, 764f, null);
+                CharacterAttributeVisuals.Skin(rightCard, "card");
+                rightCard.raycastTarget = false;
+                rightCard.transform.SetAsFirstSibling();
+            }
             Label("V10ClassHeading",41,101.796875f,169,28,pet?UiText.Get(UiTextIds.UI_SKILLS_0389):UiText.Get(UiTextIds.UI_SKILLS_0390),21,SkillsMuted);
             for(int i=0;i<_classes.Length;i++)
             {
@@ -45,12 +61,12 @@ namespace MmorpgClient.UI.Ugui.Skills
                 // Catalog selection must never change the authoritative live character class.
                 _classes[i].SetInteractable(!pet&&readOnly&&_fidelityCanPreviewClasses);
                 bool selectedClass=snapshot?.ClassId==i+1;
-                if(!selectedClass)PlainControl(_classes[i],"class-normal");
+                PlainControl(_classes[i], selectedClass ? "category-selected" : "class-normal");
                 _classes[i].Label.alignment=TextAlignmentOptions.MidlineLeft;Place(_classes[i].Label.rectTransform,16,13.9f,137,35.1f);
-                _classes[i].Label.fontStyle=FontStyles.Bold;_classes[i].Label.characterSpacing=4;
-                _classes[i].Label.color=selectedClass?QdaoUguiTheme.Html("#FFF0C8"):SkillsInk;
+                _classes[i].Label.fontStyle=FontStyles.Normal;_classes[i].Label.characterSpacing=2;
+                _classes[i].Label.color=selectedClass?QdaoTeamWindowShell.Ivory:SkillsInk;
                 var classRole=Label("SkillsClassRole"+i,16,54.09375f,137,19.1875f,ClassRoles[i],12,
-                    QdaoUguiTheme.Html(selectedClass?"#E3EACB":"#70634E"),_classes[i].Rect,true);
+                    QdaoUguiTheme.Html(selectedClass?"#EAF0DF":"#70634E"),_classes[i].Rect,true);
                 classRole.characterSpacing=1;
             }
             uint classId=snapshot?.ClassId??0;
@@ -85,63 +101,35 @@ namespace MmorpgClient.UI.Ugui.Skills
                 filter.Label.text=filter.Label.text.Replace("✓ ",string.Empty);
                 bool selectedFilter=_filter==i;
                 PlainControl(filter,selectedFilter?"category-selected":"category-normal");
-                filter.Label.color=QdaoUguiTheme.Html(selectedFilter?"#2D6848":"#7D6A47");
-                filter.Label.characterSpacing=2;
+                filter.Label.color=selectedFilter?QdaoTeamWindowShell.Ivory:SkillsInk;
+                filter.Label.characterSpacing=1;
             }
             var studyHeader = _studyRoot.Find("StudyTableHeader") as RectTransform;
-            if (studyHeader == null && HasLoadout)
+            if (studyHeader == null)
             {
-                var header = QdaoUguiFactory.CreateImage("StudyTableHeader", _studyRoot, 274, 234, 957, 33, null);
-                ApplyGuildSprite(header, "guild_table_header");
+                var header = QdaoUguiFactory.CreateImage("StudyTableHeader", _studyRoot, 274, 234, 957, 34, null);
+                CharacterAttributeVisuals.Skin(header, "card");
                 studyHeader = header.rectTransform;
                 studyHeader.SetAsFirstSibling();
             }
-            if (studyHeader != null) studyHeader.gameObject.SetActive(HasLoadout);
+            else
+            {
+                CharacterAttributeVisuals.Skin(studyHeader.GetComponent<Image>(), "card");
+            }
+            studyHeader.gameObject.SetActive(true);
+
+            var iconSlotFrame = _studyRoot.Find("SelectedIconSlotFrame") as RectTransform;
+            if (iconSlotFrame == null)
+            {
+                var slotImg = QdaoTeamWindowShell.CreateSlot(_studyRoot, "SelectedIconSlotFrame", 1349f, 131f, 226f, selected: true);
+                slotImg.transform.SetSiblingIndex(Mathf.Max(0, _selectedIcon.transform.GetSiblingIndex()));
+            }
             Place(Find("NameHeader"),HasLoadout?380:347,236,650,28);Place(Find("RankHeader"),1033,236,63,28);Place(Find("ManaHeader"),1108,236,111,28);
             foreach(string name in new[]{"NameHeader","RankHeader","ManaHeader"})Font(Find(name)?.GetComponent<TMP_Text>(),HasLoadout?19:12,SkillsMuted,!HasLoadout);
             Find("ManaHeader").GetComponent<TMP_Text>().text=UiText.Get(UiTextIds.UI_SKILLS_0397);Find("ManaHeader").GetComponent<TMP_Text>().alignment=TextAlignmentOptions.MidlineRight;
             foreach(string name in new[]{"KindHeader","TargetHeader"})Find(name)?.gameObject.SetActive(false);
-            Place(_scroll.viewport,274,269.171875f,957,ListHeight);_content.sizeDelta=new Vector2(957,Mathf.Max(ListHeight,_visible.Count*RowStep-6));
+            Place(_scroll.viewport,274,269.171875f,957,ListHeight);
             Place(Find("SkillListScrollbar"),1237,269.171875f,10,ListHeight);Place(_empty.rectTransform,20,110,917,160);Font(_empty,22,SkillsMuted,true);
-            for(int i=0;i<_rows.Count;i++)
-            {
-                var row = _rows[i];
-                bool selectedRow = row.Id == _selectedId;
-                Place(row.Button.Rect, 0, i * RowStep, 957, RowHeight);
-                bool paintedRow = HasLoadout && ApplyGuildSprite(row.Button.Plate, selectedRow ? "guild_row_self" : "guild_row_normal");
-                var border = row.Button.Plate.GetComponent<Outline>();
-                if (paintedRow)
-                {
-                    if (border != null) border.enabled = false;
-                }
-                else
-                {
-                    row.Button.Plate.sprite = null;
-                    row.Button.Plate.type = Image.Type.Simple;
-                    row.Button.Plate.color = QdaoUguiTheme.Html(selectedRow ? "#DFE9D3" : "#FFF7E7");
-                    border ??= row.Button.Plate.gameObject.AddComponent<Outline>();
-                    border.enabled = true;
-                    border.effectColor = QdaoUguiTheme.Html(selectedRow ? "#789770" : "#D1C6A6");
-                    border.effectDistance = new Vector2(1, -1);
-                    border.useGraphicAlpha = true;
-                }
-                var mark = row.Button.Rect.Find("SelectedMark");
-                if (paintedRow && selectedRow && mark == null)
-                {
-                    SkillLoadoutSubPanel.AddSelectedMark(row.Button.Rect, 12, 22, 22);
-                    mark = row.Button.Rect.Find("SelectedMark");
-                }
-                if (mark != null) mark.gameObject.SetActive(paintedRow && selectedRow);
-                float textX = paintedRow ? 106 : 73;
-                Place(row.Icon.rectTransform,paintedRow?43:7,8,50,50);
-                if(row.SeasonCornerBadge!=null)Place(row.SeasonCornerBadge,28,0,22,22);
-                Place(row.Name.rectTransform,textX,2,544,36);Font(row.Name,paintedRow?25:23,selectedRow?SkillsJadeInk:SkillsInk);row.Name.text=row.Name.text.Replace("✓ ",string.Empty);
-                Place(row.Kind.rectTransform,textX,36,612,26);Font(row.Kind,paintedRow?18:11,SkillsMuted,!paintedRow);
-                Place(row.Rank.rectTransform,759,21,63,26);Font(row.Rank,paintedRow?18:13,SkillsInk,!paintedRow);
-                Place(row.Mana.rectTransform,834,10,111,25);Font(row.Mana,paintedRow?17:13,SkillsInk,!paintedRow);
-                Place(row.Target.rectTransform,834,35,111,23);Font(row.Target,paintedRow?17:11,SkillsMuted,!paintedRow);
-                row.Mana.alignment=row.Target.alignment=TextAlignmentOptions.MidlineRight;
-            }
             Label("SkillsDetailKicker",1305,104.796875f,314,25,className+(pet?UiText.Get(UiTextIds.UI_SKILLS_0398):UiText.Get(UiTextIds.UI_SKILLS_0399)),12,SkillsMuted).alignment=TextAlignmentOptions.Center;
             Place(_selectedIcon.rectTransform,1357,138.984375f,210,210);Place(_selectedName.rectTransform,1305,363.984375f,314,42);Font(_selectedName,32,SkillsInk);_selectedName.fontStyle=FontStyles.Bold;_selectedName.alignment=TextAlignmentOptions.Center;
             string tags=skill==null?string.Empty:skill.KindLabel+" · "+skill.TargetLabel
@@ -180,20 +168,42 @@ namespace MmorpgClient.UI.Ugui.Skills
             {
                 var rect=Find(tabs[i]);if(rect==null)continue;
                 bool studyTab = i == 2 && HasLoadout;
-                float width = studyTab ? 118 : 94, tabHeight = studyTab ? 44 : 40;
-                Place(rect,studyTab ? 1036 : 1310+i*102,studyTab ? 23 : 25,width,tabHeight);
+                float width = studyTab ? 118 : 104, tabHeight = 44;
+                Place(rect,studyTab ? 1036 : 1296+i*110,23,width,tabHeight);
                 bool active = i==2&&!_loadoutMode;
-                if (!HasLoadout || !ApplyGuildSprite(rect.GetComponent<Image>(), active ? "guild_tab_selected" : "guild_tab_normal"))
-                    CharacterAttributeVisuals.Skin(rect.GetComponent<Image>(),active?"button_primary":"button_secondary");
-                var label=rect.GetComponentInChildren<TMP_Text>();label.text=label.text.Replace("\n",string.Empty);Place(label.rectTransform,0,0,width,tabHeight);Font(label,HasLoadout?21:18,active?QdaoRefreshArt.Ivory:SkillsInk);
+                CharacterAttributeVisuals.Skin(rect.GetComponent<Image>(),active?"button_primary":"button_secondary");
+                var label=rect.GetComponentInChildren<TMP_Text>();label.text=label.text.Replace("\n",string.Empty);Place(label.rectTransform,0,0,width,tabHeight);Font(label,20,active?QdaoTeamWindowShell.Ivory:SkillsInk);
             }
             if(HasLoadout)
             {
-                Button(_loadoutTab,1164,23,128,44,21);
-                StyleGuildControl(_loadoutTab,_loadoutMode?"guild_tab_selected":"guild_tab_normal",
-                    _loadoutMode?QdaoRefreshArt.Ivory:SkillsInk);
+                Button(_loadoutTab,1164,23,128,44,20);
+                CharacterAttributeVisuals.Skin(_loadoutTab.Plate, _loadoutMode ? "button_primary" : "button_secondary");
+                Font(_loadoutTab.Label, 20, _loadoutMode ? QdaoTeamWindowShell.Ivory : SkillsInk);
             }
         }
+        private void ApplyFidelityRowStyle(Row row, bool selectedRow)
+        {
+            row.Button.Rect.sizeDelta = new Vector2(957f, RowHeight);
+            CharacterAttributeVisuals.Skin(row.Button.Plate, selectedRow ? "card_selected" : "card");
+            var border = row.Button.Plate.GetComponent<Outline>();
+            if (border != null) border.enabled = false;
+            if (selectedRow && row.SelectedMark == null)
+            {
+                SkillLoadoutSubPanel.AddSelectedMark(row.Button.Rect, 14, 22, 22);
+                row.SelectedMark = row.Button.Rect.Find("SelectedMark");
+            }
+            if (row.SelectedMark != null) row.SelectedMark.gameObject.SetActive(selectedRow);
+            const float textX = 106f;
+            Place(row.Icon.rectTransform, 42, 8, 50, 50);
+            if (row.SeasonCornerBadge != null) Place(row.SeasonCornerBadge, 28, 0, 22, 22);
+            Place(row.Name.rectTransform, textX, 2, 544, 36); Font(row.Name, 25, selectedRow ? SkillsJadeInk : SkillsInk);
+            Place(row.Kind.rectTransform, textX, 36, 612, 26); Font(row.Kind, 17, SkillsMuted, true);
+            Place(row.Rank.rectTransform, 759, 21, 63, 26); Font(row.Rank, 18, SkillsInk, true);
+            Place(row.Mana.rectTransform, 834, 10, 111, 25); Font(row.Mana, 17, SkillsInk, true);
+            Place(row.Target.rectTransform, 834, 35, 111, 23); Font(row.Target, 16, SkillsMuted, true);
+            row.Mana.alignment = row.Target.alignment = TextAlignmentOptions.MidlineRight;
+        }
+
         internal static void StyleGuildControl(UiTextButton button, string art, Color ink, bool preserveReadOnlyColor = false)
         {
             ApplyGuildSprite(button.Plate, art);
@@ -215,15 +225,16 @@ namespace MmorpgClient.UI.Ugui.Skills
         }
         private void PlaceClose()
         {
-            Place(Find("Close"), _closeOnLeft ? 27 : 1600, -28, 58, 58);
-            Place(Find("CloseTassel"), _closeOnLeft ? 2 : 1640, 25, 24, 65);
+            Place(Find("Close"), _closeOnLeft ? 12 : 1584, -61, 108, 112);
+            Place(Find("CloseTassel"), _closeOnLeft ? -8 : 1640, 35, 62, 142);
         }
-        // Only these HTML controls have CSS flat backgrounds; preserve the existing production callbacks.
         private static void PlainControl(UiTextButton button,string key)
         {
-            button.Plate.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/SkillsExact20261022/"+key);
-            button.Plate.type=Image.Type.Sliced;button.Plate.pixelsPerUnitMultiplier=1;button.Plate.color=Color.white;
-            var colors=button.Button.colors;colors.selectedColor=Color.white;button.Button.colors=colors;
+            string teamKey = key == "category-selected" ? "button_primary"
+                : key == "category-normal" ? "button_secondary"
+                : "card";
+            CharacterAttributeVisuals.Skin(button.Plate, teamKey);
+            QdaoTeamWindowShell.ConfigureButtonFeedback(button.Button);
         }
         private RectTransform Find(string name)
             => (_root.Find(name) ?? _root.Find(name + "Plate") ??
@@ -233,7 +244,15 @@ namespace MmorpgClient.UI.Ugui.Skills
         private static void Font(TMP_Text text,float size,Color? color=null,bool body=false)
         {if(text==null)return;text.fontSize=size;text.fontStyle=FontStyles.Normal;if(color.HasValue)text.color=color.Value;QdaoUguiTheme.ApplyTypographyAuto(text);}
         private static void Button(UiTextButton button,float x,float y,float width,float height,float size)
-        {Place(button.Rect,x,y,width,height);Place(button.Label.rectTransform,8,0,width-16,height);Font(button.Label,size);button.Plate.pixelsPerUnitMultiplier=button.Plate.sprite==null?1:button.Plate.sprite.rect.height/height;}
+        {
+            Place(button.Rect,x,y,width,height);
+            Place(button.Label.rectTransform,12,0,Mathf.Max(16f,width-24f),height);
+            Font(button.Label,size);
+            if (button.Plate.sprite != null && button.Plate.sprite.border.sqrMagnitude > 0f)
+                button.Plate.pixelsPerUnitMultiplier = 1f;
+            else
+                button.Plate.pixelsPerUnitMultiplier = button.Plate.sprite == null ? 1f : button.Plate.sprite.rect.height / height;
+        }
         private TMP_Text Label(string name,float x,float y,float width,float height,string value,float size,Color color,UnityEngine.Transform parent=null,bool body=false)
         {
             parent ??= name == "SkillsTopline" ? _root : _studyRoot;

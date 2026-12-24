@@ -466,32 +466,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void P2LegacyRemaining13Heroes_AllHave30fps2DRigsAnd1024Portraits()
-        {
-            var p2Heroes = Qdao2DSkeletalRigCatalog.LegacyRemainingCharacterIds;
-            Assert.That(p2Heroes.Length, Is.EqualTo(13), "8 remaining OriginalEntries + 5 SocialV1 Entries");
-            foreach (var id in p2Heroes)
-            {
-                Assert.That(Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(id), Is.True, id);
-                Assert.That(Qdao2DSkeletalRigCatalog.IsLegacyRemainingCharacter(id), Is.True, id);
-                Assert.That(QdaoCharacterCatalog.Find(id), Is.Not.Null, id);
-
-                var prefab = Qdao2DSkeletalRigCatalog.TryLoadPrefab(id);
-                Assert.That(prefab, Is.Not.Null, "Missing P2 legacy hero 2DRig prefab: " + id);
-                var ctrl = prefab.GetComponent<Qdao2DSkeletalActorController>();
-                Assert.That(ctrl?.RigAnimator?.runtimeAnimatorController, Is.Not.Null, id);
-                var clips = ctrl.RigAnimator.runtimeAnimatorController.animationClips.Select(c => c.name).ToArray();
-                Assert.That(clips.Length, Is.EqualTo(5), "P2 legacy hero must have 5 30fps clips: " + id);
-                Assert.That(clips.Any(n => n.EndsWith("_run_30fps")), Is.True, "P2 legacy hero must include 30fps run clip: " + id);
-
-                var portrait = QdaoCharacterCatalog.LoadPortrait(id);
-                Assert.That(portrait, Is.Not.Null, "Missing P2 legacy hero portrait: " + id);
-                Assert.That(portrait.texture.width, Is.EqualTo(1024), id);
-                Assert.That(portrait.texture.height, Is.EqualTo(1024), id);
-            }
-        }
-
-        [Test]
         public void P3Style6PainterlyEcosystem_8Pets_8Monsters_6Mounts_8Npcs_AllReady()
         {
             Assert.That(Qdao2DSkeletalRigCatalog.Style6PainterlyPetRigIds.Length, Is.EqualTo(8));

@@ -53,9 +53,9 @@ namespace MmorpgClient.UI.Ugui.Team
         public int ApplicationPageIndex { get; private set; }
         public int PageIndex => Page == TeamPage.Applications ? ApplicationPageIndex : MemberPageIndex;
 
-        private static readonly Color BodyInk = QdaoUguiTheme.Html("#304736");
-        private static readonly Color BodyMuted = QdaoUguiTheme.Html("#70634E");
-        private static readonly Color Jade = QdaoUguiTheme.Html("#205B46");
+        private static readonly Color BodyInk = QdaoUguiTheme.Html("#1C2622");
+        private static readonly Color BodyMuted = QdaoUguiTheme.Html("#4E4A3E");
+        private static readonly Color Jade = QdaoUguiTheme.Html("#2E6650");
         private static readonly Color Border = QdaoUguiTheme.Html("#C7B68E");
         private static readonly Color ErrorInk = QdaoUguiTheme.Html("#9A3B2E");
         private static string BusyHint => UiText.Get(UiTextIds.GAME_TEAM_0019);
@@ -98,45 +98,93 @@ namespace MmorpgClient.UI.Ugui.Team
             QdaoMaster1to1.AttachSafeFit(frame,1931f,814f,1744f,814f);
             _frameControls=frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);
-            // 使用透明去底正式底板 TeamV2/Fidelity20261016/team_skin，摘要与空余席位由原生文字渲染。
-            var skin = Art(frame, "team_skin", 0, 0, 1931, 814);
+            // 使用 TeamStyleCommon V2.1 公共 9-slice 母壳与破框贴片拼装，外框严格对齐 team-ui-v2.png 实测金框 (136, 86, 1656, 703)，使顶部云匾破框凸出 83px。
+            var skin = Art(frame, "team_skin", 136, 86, 1656, 703);
             skin.name = "TeamSkin";
-            skin.type = Image.Type.Simple;
+            skin.type = skin.sprite != null && skin.sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             skin.raycastTarget = false;
-            _close=QdaoUguiFactory.CreateHitButton("CloseTeamWindow",frame,1747,32,86,86);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(skin.rectTransform, 1656f, 703f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+            {
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", frame, (1931f - 720f) * 0.5f, 3f, 720f, 132f, plaqueSp, false).preserveAspect = true;
+                var heading = Label(frame, UiText.Get(UiTextIds.UI_TEAM_0015), (1931f - 500f) * 0.5f, 45f, 500f, 56f, 45f, Cream, TextAlignmentOptions.Center, bold: true);
+                QdaoUguiTheme.ApplyTypography(heading, QdaoUiTypographyRole.Title);
+            }
+            var subPill = Art(frame, "badge_self", (1931f - 252f) * 0.5f, 108f, 252f, 36f);
+            subPill.raycastTarget = false;
+            Label(frame, UiText.Get(UiTextIds.UI_TEAM_0094), (1931f - 232f) * 0.5f, 108f, 232f, 36f, 19f, Cream, TextAlignmentOptions.Center, bold: true);
+
+            // 左右双栏宣纸金线内框（1:1 对齐 team-ui-v2.png 实测像素：左框 y=157..721，右框 y=182..721）
+            var leftInnerCard = Art(frame, "content_panel", 183f, 157f, 884f, 564f);
+            leftInnerCard.name = "TeamMembersInnerCard";
+            leftInnerCard.raycastTarget = false;
+            var rightInnerCard = Art(frame, "content_panel", 1090f, 182f, 656f, 539f);
+            rightInnerCard.name = "TeamApplicationsInnerCard";
+            rightInnerCard.raycastTarget = false;
+
+            var leftHeader = Art(frame, "section_header", 175f, 122f, 426f, 71f);
+            leftHeader.raycastTarget = false;
+            Label(frame, UiText.Get(UiTextIds.GAME_TOURNAMENT_0104), 260f, 136f, 210f, 46f, 33f, Cream, TextAlignmentOptions.MidlineLeft, bold: true);
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", frame, 1784f, 112f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeSp != null)
+            {
+                _close = QdaoUguiFactory.CreateArtButton("CloseTeamWindow", frame, 1736f, 24f, 108f, 112f, closeSp, out var closeArt);
+                closeArt.preserveAspect = true;
+                TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(_close);
+            }
+            else
+            {
+                _close = QdaoUguiFactory.CreateHitButton("CloseTeamWindow", frame, 1747, 32, 86, 86);
+            }
             _close.navigation=new Navigation{mode=Navigation.Mode.Automatic};_close.onClick.AddListener(Hide);
             _summaryFallbackPlate=ExactArt(frame,"summary-fallback",1206,111,338,43);
             _summaryFallbackPlate.gameObject.SetActive(false);
-            _summary=Label(frame,UiText.Get(UiTextIds.UI_TEAM_0097),1207,112,332,36,20,BodyInk);
-            _summary.enableAutoSizing=true;_summary.fontSizeMin=14;_summary.fontSizeMax=20;
+            _summary=Label(frame,UiText.Get(UiTextIds.UI_TEAM_0097),1142,112,394,36,21,BodyInk,TextAlignmentOptions.MidlineRight);
+            _summary.enableAutoSizing=true;_summary.fontSizeMin=16;_summary.fontSizeMax=21;
             _teamCountValue=Label(frame,"",1288,114,51,36,20,BodyInk,TextAlignmentOptions.Center);
             _teamIdValue=Label(frame,"",1462,114,68,36,20,BodyInk,TextAlignmentOptions.Center);
-            _teamNumber = QdaoUguiFactory.CreateHitButton("ShowTeamNumbers", frame, 1344, 111, 198, 43);
+            _teamNumber = QdaoUguiFactory.CreateHitButton("ShowTeamNumbers", frame, 1280, 110, 260, 42);
             _teamNumber.navigation = new Navigation { mode = Navigation.Mode.Automatic };
             _teamNumber.onClick.AddListener(ShowTeamNumbers);
-            Art(frame,"badge_self",1545,110,159,44);
-            _leaderState=Label(frame,UiText.Get(UiTextIds.UI_TEAM_0044),1553,110,143,44,24,Cream,TextAlignmentOptions.Center);
+            Art(frame,"badge_self",1545,108,159,44);
+            _leaderState=Label(frame,UiText.Get(UiTextIds.UI_TEAM_0044),1553,108,143,44,24,Cream,TextAlignmentOptions.Center);
             _exactLeaderState=ExactArt(frame,"leader-state",1543,108,161,47);
-            _memberCount=Label(frame,"",913,162,134,34,25,BodyMuted,TextAlignmentOptions.MidlineRight);
-            _memberVacancyValue=Label(frame,"",973,162,30,34,25,BodyMuted,TextAlignmentOptions.Center);
+            _memberCount=Label(frame,"",896,160,151,34,25,BodyMuted,TextAlignmentOptions.MidlineRight);
+            _memberVacancyValue=Label(frame,"",973,160,30,34,25,BodyMuted,TextAlignmentOptions.Center);
             _memberVacancyValue.enableAutoSizing=true;_memberVacancyValue.fontSizeMin=16;_memberVacancyValue.fontSizeMax=25;
-            ExactArt(frame,"application-title-empty",1180,164,177,56);
-            _applicationTitle=Text(frame,UiText.Get(UiTextIds.UI_TEAM_0098),1185,165,186,49,35,Cream);
-            _exactApplicationTitle=ExactArt(frame,"application-title",1180,164,177,56);
-            var countDot=ExactArt(frame,"application-count-empty",1367,168,50,48);countDot.name="ApplicationCountBadge";
-            _applicationCount=Label(frame,"",1370,168,45,48,32,Cream,TextAlignmentOptions.Center);
+            ExactArt(frame,"application-title-empty",1102,152,420,68);
+            _applicationTitle=Text(frame,UiText.Get(UiTextIds.UI_TEAM_0098),1190,163,174,44,33,Cream);
+            _applicationTitle.alignment = TextAlignmentOptions.MidlineLeft;
+            QdaoUguiTheme.ApplyTypography(_applicationTitle, QdaoUiTypographyRole.Title);
+            _exactApplicationTitle=ExactArt(frame,"application-title",1102,152,420,68);
+            var countDot=ExactArt(frame,"application-count-empty",1368,163,46,44);countDot.name="ApplicationCountBadge";
+            _applicationCount=Label(frame,"",1370,163,42,44,25,Cream,TextAlignmentOptions.Center);
             _applicationCount.enableAutoSizing=true;_applicationCount.fontSizeMin=18;_applicationCount.fontSizeMax=32;
             _applicationCount.name="TeamApplicationCount";
             _members=QdaoUguiFactory.CreateRect("TeamMembers",frame,197,201,851,516);
             _applications=QdaoUguiFactory.CreateRect("TeamApplications",frame,1110,238,619,399);
-            _memberPrevious=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0365),638,150,83,37,()=>MovePage(TeamPage.Members,-1),size:20);_memberPrevious.name="MemberPreviousPage";
-            _memberPageLabel=Label(frame,"",724,150,85,37,20,BodyMuted,TextAlignmentOptions.Center);
-            _memberNext=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0366),812,150,83,37,()=>MovePage(TeamPage.Members,1),size:20);_memberNext.name="MemberNextPage";
-            _applicationPrevious=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0365),1529,178,66,37,()=>MovePage(TeamPage.Applications,-1),size:18);_applicationPrevious.name="ApplicationPreviousPage";
-            _applicationPageLabel=Label(frame,"",1595,178,60,37,18,BodyMuted,TextAlignmentOptions.Center);
-            _applicationNext=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0366),1656,178,66,37,()=>MovePage(TeamPage.Applications,1),size:18);_applicationNext.name="ApplicationNextPage";
-            _status=Label(frame,"",1112,667,612,45,23,BodyMuted,TextAlignmentOptions.Center);
+            _memberPrevious=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0365),638,160,83,35,()=>MovePage(TeamPage.Members,-1),size:20);_memberPrevious.name="MemberPreviousPage";
+            _memberPageLabel=Label(frame,"",724,160,85,35,20,BodyMuted,TextAlignmentOptions.Center);
+            _memberNext=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0366),812,160,83,35,()=>MovePage(TeamPage.Members,1),size:20);_memberNext.name="MemberNextPage";
+            _applicationPrevious=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0365),1532,190,66,36,()=>MovePage(TeamPage.Applications,-1),size:18);_applicationPrevious.name="ApplicationPreviousPage";
+            _applicationPageLabel=Label(frame,"",1598,190,60,36,18,BodyMuted,TextAlignmentOptions.Center);
+            _applicationNext=Control(frame,UiText.Get(UiTextIds.UI_GUILD_0366),1658,190,66,36,()=>MovePage(TeamPage.Applications,1),size:18);_applicationNext.name="ApplicationNextPage";
+            var divSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_divider_cloud");
+            if (divSp != null)
+            {
+                var statusDivL = QdaoUguiFactory.CreateImage("TeamApplyHintRuleL", frame, 1144f, 678f, 110f, 14f, divSp, false);
+                statusDivL.color = new Color(1f, 1f, 1f, 0.72f);
+                var statusDivR = QdaoUguiFactory.CreateImage("TeamApplyHintRuleR", frame, 1582f, 678f, 110f, 14f, divSp, false);
+                statusDivR.color = new Color(1f, 1f, 1f, 0.72f);
+            }
+            _status=Label(frame,"",1112,663,612,44,23,BodyMuted,TextAlignmentOptions.Center);
             _exactInstruction=ExactArt(frame,"application-instruction",1276,664,283,39);
+            var syncDot = Art(frame, "status_online", 246f, 740f, 29f, 29f, true);
+            syncDot.raycastTarget = false;
             _footerSync=Label(frame,UiText.Get(UiTextIds.UI_BATTLE_0368),288,734,258,43,23,BodyMuted);
             _exactFooterSync=ExactArt(frame,"footer-sync",284,732,174,45);
             // Added gameplay actions retain fixed slots inside the original panel's footer.
@@ -150,7 +198,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _refresh=Control(frame,UiText.Get(UiTextIds.UI_BATTLE_0456),1538,725,181,54,()=>{if(CanAct)RefreshRequested?.Invoke();},size:27);_refresh.name="RefreshTeam";
             _refreshLabel=_refresh.GetComponentInChildren<TMP_Text>(true);
             _exactRefresh=ExactArt(_refresh.transform,"refresh",-2,0,184,54);
-            _refresh.targetGraphic=_exactRefresh;
+            _refresh.targetGraphic=_refresh.GetComponent<Image>();
             // 组队大窗实时语音操作条：默认整块隐藏，仅当服务端开启语音且本机宿主可用时展示（零侵入既有截图与首审）。
             _voiceBar=QdaoUguiFactory.CreateRect("TeamWindowVoiceBar",frame,1260,733,268,44);
             _voiceToggle=Control(_voiceBar,TeamVoiceStrings.JoinVoice,0,0,106,44,()=>VoiceToggleRequested?.Invoke(),true,size:19);
@@ -292,25 +340,24 @@ namespace MmorpgClient.UI.Ugui.Team
             _teamIdValue.text="";
             _teamNumber.gameObject.SetActive(hasTeam);
             _leaderState.text=hasTeam?(leader?UiText.Get(UiTextIds.UI_CORELOOP_0049):UiText.Get(UiTextIds.UI_TEAM_0105)):UiText.Get(UiTextIds.UI_TEAM_0106);
-            _exactLeaderState.gameObject.SetActive(hasTeam&&leader);
-            _leaderState.color=hasTeam&&leader?Color.clear:Cream;
+            _exactLeaderState.gameObject.SetActive(false);
+            _leaderState.color=Cream;
             _footerSync.text=_state?.HasLoaded==true?UiText.Get(UiTextIds.UI_TEAM_0107):UiText.Get(UiTextIds.UI_BATTLE_0368);
-            _exactFooterSync.gameObject.SetActive(_state?.HasLoaded==true);
-            _footerSync.color=_state?.HasLoaded==true?Color.clear:BodyMuted;
+            _exactFooterSync.gameObject.SetActive(false);
+            _footerSync.color=BodyMuted;
             _memberCount.text=UiText.Format(UiTextIds.UI_TEAM_0108,Math.Max(0,capacity-members));
             _memberVacancyValue.text="";
             _applicationTitle.text = noTeam ? UiText.Get(UiTextIds.UI_TEAM_0109) : UiText.Get(UiTextIds.UI_TEAM_0098);
-            _exactApplicationTitle.gameObject.SetActive(!noTeam);
-            _applicationTitle.color = noTeam ? Cream : Color.clear;
+            _exactApplicationTitle.gameObject.SetActive(false);
+            _applicationTitle.color = Cream;
             _applicationCount.text = (noTeam ? invites : applicationTotal).ToString();
             _status.text = StatusText();
-            bool originalHint=_status.text==UiText.Get(UiTextIds.UI_TEAM_0110);
-            _exactInstruction.gameObject.SetActive(originalHint);
-            _status.color=originalHint?Color.clear:BodyMuted;
+            _exactInstruction.gameObject.SetActive(false);
+            _status.color=BodyMuted;
             _refresh.interactable = CanAct;
             _refreshLabel.text = _state?.IsLoading == true ? UiText.Get(UiTextIds.UI_TEAM_0111) : UiText.Get(UiTextIds.UI_BATTLE_0456);
-            _exactRefresh.gameObject.SetActive(_state?.IsLoading != true);
-            _refreshLabel.color = _state?.IsLoading == true ? Ink : Color.clear;
+            _exactRefresh.gameObject.SetActive(false);
+            _refreshLabel.color = Ink;
             UpdateFooter(hasTeam, leader, noTeam);
             UpdateVoiceBar();
             int memberPages = noTeam ? 1 : 1 + (Math.Max(capacity, members) - 1) / MaxMemberCards;
@@ -506,7 +553,7 @@ namespace MmorpgClient.UI.Ugui.Team
             if(list==null||list.Count==0)
             {
                 bool member=_state!=null&&_state.HasTeam&&!_state.IsLeader;
-                Row(_applications,"EmptyApplications",0,0,619,399,"application_card");
+                Row(_applications,"EmptyApplications",0,0,619,399,"application_card", new Color(1f, 1f, 1f, 0.45f));
                 string title=member?UiText.Get(UiTextIds.UI_TEAM_0125):_state?.IsBusy==true?UiText.Get(UiTextIds.UI_TEAM_0126):UiText.Get(UiTextIds.UI_TEAM_0127);
                 Label(_applications,title,25,120,569,62,33,BodyInk,TextAlignmentOptions.Center,bold:true);
                 string detail=member?UiText.Format(UiTextIds.UI_TEAM_0128,_state.Snapshot.ApplicationCount):_state?.ServiceAvailable==true
@@ -537,7 +584,7 @@ namespace MmorpgClient.UI.Ugui.Team
             var list = _state?.Invites;
             if (list == null || list.Count == 0)
             {
-                Row(_applications, "EmptyInvites", 0, 0, 619, 399, "application_card");
+                Row(_applications, "EmptyInvites", 0, 0, 619, 399, "application_card", new Color(1f, 1f, 1f, 0.45f));
                 Label(_applications, UiText.Get(UiTextIds.UI_TEAM_0131), 25, 120, 569, 62, 33, BodyInk, TextAlignmentOptions.Center, bold: true);
                 Label(_applications, UiText.Get(UiTextIds.UI_TEAM_0132), 52, 206, 515, 93, 25,
                     BodyMuted, TextAlignmentOptions.Center, wrap: true);
@@ -700,9 +747,22 @@ namespace MmorpgClient.UI.Ugui.Team
             dim.color = new Color(.03f, .10f, .08f, .74f);
             dim.raycastTarget = true;
             var frame = QdaoUguiFactory.CreateCenteredRect("TeamModalFrame", _modal, 1100, 560);
-            Art(frame, "application_card", 0, 0, 1100, 560);
-            Label(frame, title, 66, 44, 968, 72, 42, bold: true).name = "TeamModalTitle";
-            Label(frame, description, 66, 128, 968, 110, 29, BodyMuted, wrap: true).name = "TeamModalDescription";
+            var modalShell = Art(frame, "team_skin", 0, 0, 1100, 560);
+            modalShell.raycastTarget = true;
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(modalShell.rectTransform, 1100f, 560f);
+            var modalPlaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (modalPlaqueSp != null)
+            {
+                QdaoUguiFactory.CreateImage("TeamModalPlaque", frame, (1100f - 540f) * 0.5f, -52f, 540f, 100f, modalPlaqueSp, false).preserveAspect = true;
+                var mTitle = Label(frame, title, (1100f - 420f) * 0.5f, -20f, 420f, 52f, 34f, Cream, TextAlignmentOptions.Center, bold: true);
+                mTitle.name = "TeamModalTitle";
+                QdaoUguiTheme.ApplyTypography(mTitle, QdaoUiTypographyRole.Title);
+            }
+            else
+            {
+                Label(frame, title, 66, 44, 968, 72, 42, bold: true).name = "TeamModalTitle";
+            }
+            Label(frame, description, 66, 116, 968, 122, 29, BodyMuted, wrap: true).name = "TeamModalDescription";
             return frame;
         }
 
@@ -848,8 +908,20 @@ namespace MmorpgClient.UI.Ugui.Team
                 string key="preview_portrait_"+id.Substring(TeamUiArt.PreviewPortraitPrefix.Length);
                 var sample=Art(parent,key,x,y,size,size,true);sample.name="TeamPortrait_"+role.PlayerId;return;
             }
-            if (string.IsNullOrEmpty(id) && role.ClassId >= 1 && role.ClassId <= 4 && (role.Gender == 1 || role.Gender == 2))
-                id = QdaoCharacterCatalog.ResolveRole(role.ClassId, role.Gender);
+            if (string.IsNullOrEmpty(id))
+            {
+                uint cls = role.ClassId;
+                if (cls < 1 || cls > 4)
+                {
+                    string sc = School(role);
+                    if (sc == UiText.Get(UiTextIds.GAME_BATTLE_0131)) cls = 1;
+                    else if (sc == UiText.Get(UiTextIds.GAME_BATTLE_0132)) cls = 2;
+                    else if (sc == UiText.Get(UiTextIds.GAME_BATTLE_0133)) cls = 3;
+                    else if (sc == UiText.Get(UiTextIds.GAME_BATTLE_0134)) cls = 4;
+                }
+                uint gender = role.Gender == 2 ? 2u : 1u;
+                id = cls >= 1 && cls <= 4 ? QdaoCharacterCatalog.ResolveRole(cls, gender) : QdaoCharacterCatalog.DefaultId;
+            }
             var sprite = QdaoCharacterCatalog.LoadPortrait(id);
             var mask = QdaoUguiFactory.CreateImage("PortraitMask", parent, x, y, size, size,
                 QdaoUguiTheme.RequireSprite(QdaoUguiTheme.StatusDotSpritePath));
@@ -903,13 +975,6 @@ namespace MmorpgClient.UI.Ugui.Team
             var button = Button(parent, value, x, y, w, h, click, primary, enabled, key, size);
             var caption = button.GetComponentInChildren<TMP_Text>(true);
             QdaoUguiTheme.ApplyTypography(caption, primary ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
-            // Only approved fixed application actions use baked source captions. Pending labels remain native.
-            if (w >= 200 && w <= 230 && h >= 50 && h <= 60 && (value == UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE) || value == UiText.Get(UiTextIds.UI_GUILD_0268)))
-            {
-                button.image.sprite = QdaoUguiTheme.RequireSprite("UI/Ugui/TeamExact20261017/" + (value == UiText.Get(UiTextIds.BATTLE_CHALLENGE_DECLINE) ? "reject" : "approve"));
-                button.image.type = Image.Type.Simple;
-                caption.color = Color.clear;
-            }
             return button;
         }
 
@@ -921,9 +986,22 @@ namespace MmorpgClient.UI.Ugui.Team
 
         private static Image ExactArt(UnityEngine.Transform parent, string key, float x, float y, float w, float h)
         {
-            var image = QdaoUguiFactory.CreateImage("Exact_" + key, parent, x, y, w, h,
-                QdaoUguiTheme.RequireSprite("UI/Ugui/TeamExact20261017/" + key));
-            image.type = Image.Type.Simple; image.raycastTarget = false;
+            string teamKey = key switch
+            {
+                _ when key.StartsWith("member-row-", StringComparison.Ordinal) => "win_card_9slice",
+                _ when key.StartsWith("application-card-", StringComparison.Ordinal) => "win_card_9slice",
+                "summary-fallback" => "win_card_9slice",
+                "application-title-empty" => "win_section_header",
+                _ => null
+            };
+            Sprite sp = teamKey != null
+                ? QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey)
+                : null;
+            sp ??= QdaoUguiTheme.RequireSprite("UI/Ugui/TeamExact20261017/" + key);
+            var image = QdaoUguiFactory.CreateImage("Exact_" + key, parent, x, y, w, h, sp);
+            image.type = sp != null && sp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            image.pixelsPerUnitMultiplier = 1f;
+            image.raycastTarget = false;
             return image;
         }
 

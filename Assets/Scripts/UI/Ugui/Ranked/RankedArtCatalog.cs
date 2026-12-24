@@ -52,7 +52,20 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (string.IsNullOrEmpty(key)) return null;
             string cacheKey = "guild:" + key;
             if (Cache.TryGetValue(cacheKey, out var cached) && cached != null) return cached;
-            var sprite = Resources.Load<Sprite>(GuildApprovedPrefix + key);
+            string teamKey = key switch
+            {
+                "guild_empty_shell" => "win_frame_9slice",
+                "guild_row_normal" or "guild_announcement" => "win_card_9slice",
+                "guild_row_self" or "guild_table_header" => "win_card_selected_9slice",
+                "guild_button_primary" or "guild_tab_selected" => "win_btn_primary",
+                "guild_button_secondary" or "guild_tab_normal" => "win_btn_secondary",
+                "guild_close" => "win_close_btn",
+                _ => null
+            };
+            var sprite = teamKey != null
+                ? QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey)
+                : null;
+            sprite ??= Resources.Load<Sprite>(GuildApprovedPrefix + key);
             if (sprite != null) Cache[cacheKey] = sprite;
             return sprite;
         }
@@ -97,12 +110,14 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 : Image.Type.Simple;
             image.preserveAspect = preserveAspect;
             if (image.sprite == null) image.color = SeasonEconomyUiArt.BattleArenaPaper;
+            TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(btn);
             label = QdaoUguiFactory.CreateText(name + "_Label", btn.transform, 10f, 0f, w - 20f, h,
                 labelText, fontSize, labelColor, TextAlignmentOptions.Center);
-            label.fontStyle = FontStyles.Bold;
+            label.fontStyle = FontStyles.Normal;
             label.enableAutoSizing = true;
             label.fontSizeMin = Mathf.Max(14f, fontSize - 8f);
             label.fontSizeMax = fontSize;
+            QdaoUguiTheme.ApplyTypographyAuto(label);
             return btn;
         }
 
@@ -145,6 +160,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 tmp.textWrappingMode = TextWrappingModes.Normal;
                 tmp.overflowMode = TextOverflowModes.Truncate;
             }
+            QdaoUguiTheme.ApplyTypographyAuto(tmp);
             return tmp;
         }
     }

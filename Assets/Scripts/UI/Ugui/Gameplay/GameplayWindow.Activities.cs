@@ -191,6 +191,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void RenderActivities()
         {
+            // 左分类栏 + 右活动主框 + 底活跃度横栏（1:1 还原 activities-frame 原画三区块分栏）
+            NativeArt(_body, "inner-card", 156f, 90f, 340f, 670f).raycastTarget = false;
+            NativeArt(_body, "inner-card", 508f, 90f, 1276f, 576f).raycastTarget = false;
+            NativeArt(_body, "inner-card", 508f, 674f, 1276f, 86f).raycastTarget = false;
+
             // Original four large navigation plaques stay at their approved positions. The current
             // protocol has welfare rather than festival metadata; all six real filters live in Tools.
             uint[] categoryIds = { UiTextIds.UI_GAMEPLAY_0891, UiTextIds.UI_GAMEPLAY_0892, UiTextIds.UI_GAMEPLAY_0893, UiTextIds.UI_GAMEPLAY_0894 };
@@ -200,16 +205,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 int category = filters[i]; bool selected = _activityCategory == category;
                 var button = NativeButton(_body, "ActivityPrimary_" + i, "", selected ? "activity-nav-selected" : "activity-nav",
-                    166, 96 + i * 109, 319, 104, () => SetActivityFilters(category, _activityRewardFilter), category != -2);
-                NativeArt(button.transform, icons[i], 26, 15, 80, 81);
-                NativeText(button.transform, UiText.Get(categoryIds[i]), 108, 18, 175, 65, 32, selected ? Cream : Ink, TextAlignmentOptions.Center, letteringTextId: categoryIds[i]);
-                if (selected) NativeArt(button.transform, "activity-selected-circle", 258, 30, 48, 48).name = "ActivitySelectionMark";
+                    168, 102 + i * 108, 316, 100, () => SetActivityFilters(category, _activityRewardFilter), category != -2);
+                NativeArt(button.transform, icons[i], 24, 13, 76, 76);
+                NativeText(button.transform, UiText.Get(categoryIds[i]), 106, 16, 174, 65, 30, selected ? Cream : Ink, TextAlignmentOptions.Center, letteringTextId: categoryIds[i]);
+                if (selected) NativeArt(button.transform, "activity-selected-circle", 256, 28, 46, 46).name = "ActivitySelectionMark";
             }
             string heading = _activityCategory switch { 0 => UiText.Get(UiTextIds.UI_GAMEPLAY_0895), 1 => UiText.Get(UiTextIds.UI_GAMEPLAY_0892), 2 => UiText.Get(UiTextIds.UI_GAMEPLAY_0893), 3 => UiText.Get(UiTextIds.UI_GAMEPLAY_0896), 4 => UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120), 5 => UiText.Get(UiTextIds.UI_GAMEPLAY_0897), _ => UiText.Get(UiTextIds.UI_GAMEPLAY_0891) };
-            NativeText(_body, heading, 539, 91, 807, 63, 44);
-            NativeHit(_body, "RefreshActivityFooter", UiText.Get(UiTextIds.UI_BATTLE_0456), 1514, 110, 100, 38, Refresh,
-                !_activityLoading && !_missionActionBusy && !_activityRewardBusy, 24);
-            NativeHit(_body, "ActivityTools", UiText.Get(UiTextIds.UI_GAMEPLAY_0898), 1647, 110, 100, 38, () => { _activityTools = !_activityTools; Render(); }, font: 24);
+            NativeText(_body, heading, 536, 98, 807, 56, 38);
+            NativeButton(_body, "RefreshActivityFooter", UiText.Get(UiTextIds.UI_BATTLE_0456), "bag-tab-normal", 1504, 106, 118, 40, Refresh,
+                !_activityLoading && !_missionActionBusy && !_activityRewardBusy, 21);
+            NativeButton(_body, "ActivityTools", UiText.Get(UiTextIds.UI_GAMEPLAY_0898), "bag-tab-normal", 1634, 106, 128, 40, () => { _activityTools = !_activityTools; Render(); }, font: 21);
 
             var list = _activities?.Activities.Where(MatchesActivity)
                 .Where(a => _activityFilter == 0 || (_activityFilter == 1 ? (int)a.Status == 2 : (int)a.Status < 2))
@@ -260,8 +265,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string badge = (int)activity.Category == 2 ? "activity-badge-blue" : (int)activity.Category == 3 ? "activity-badge-pink" : "activity-badge-green";
             NativeArt(card, badge, 200, 80, 115, 40);
             NativeText(card, status, 200, 80, 115, 40, 22, Cream, TextAlignmentOptions.Center);
-            NativeHit(card, "ActivityDetails_" + activity.ActivityId, UiText.Get(UiTextIds.UI_BATTLE_0138), 330, 80, 64, 40,
-                () => { _activityDetails = activity.ActivityId; Render(); }, font: 22);
+            NativeButton(card, "ActivityDetails_" + activity.ActivityId, UiText.Get(UiTextIds.UI_BATTLE_0138), "bag-tab-normal", 322, 80, 74, 40,
+                () => { _activityDetails = activity.ActivityId; Render(); }, font: 19);
             var mission = ActivityMission(activity);
             bool importantReason = !string.IsNullOrWhiteSpace(_missionError) || _missionActionBusy || !string.IsNullOrWhiteSpace(activity.UnavailableReason);
             string summary = importantReason ? ActivityReason(activity, mission) : string.IsNullOrWhiteSpace(activity.Description) ? ActivityReason(activity, mission) : UiText.ResolveServerText(activity.Description);
@@ -302,7 +307,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             var panel = ActivityPanel(_body, "ActivityToolsPanel", 526, 164, 1238, 468);
             NativeText(panel, UiText.Get(UiTextIds.UI_GAMEPLAY_0914), 30, 17, 800, 53, 35);
-            NativeHit(panel, "CloseActivityTools", UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), 1040, 20, 167, 49, () => { _activityTools = false; Render(); }, font: 25);
+            NativeButton(panel, "CloseActivityTools", UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), "bag-tab-normal", 1040, 20, 167, 49, () => { _activityTools = false; Render(); }, font: 23);
             NativeText(panel, UiText.Get(UiTextIds.UI_GAMEPLAY_0915), 30, 92, 164, 44, 28);
             string[] categories = { UiText.Get(UiTextIds.UI_GAMEPLAY_0895), UiText.Get(UiTextIds.UI_GAMEPLAY_0916), UiText.Get(UiTextIds.UI_GAMEPLAY_0893), UiText.Get(UiTextIds.UI_GAMEPLAY_0896), UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0120), UiText.Get(UiTextIds.UI_GAMEPLAY_0897) };
             for (int i = 0; i < categories.Length; ++i)
@@ -332,11 +337,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (vitality != null && vitality.Available)
                 NativeText(panel, UiText.Get(UiTextIds.UI_GAMEPLAY_0921) + ActivityTime(vitality.PeriodStartsAtMs) + UiText.Get(UiTextIds.UI_GAMEPLAY_0922) + ActivityTime(vitality.PeriodEndsAtMs) +
                     UiText.Get(UiTextIds.UI_GAMEPLAY_0923) + ActivityTime(vitality.PeriodEndsAtMs) + " UTC+8", 30, 359, 1170, 28, 17, Muted);
-            NativeHit(panel, "ClearActivityFilters", UiText.Get(UiTextIds.UI_GAMEPLAY_0924), 30, 394, 155, 47,
-                () => { _activityTools = false; _activityFilter = 0; SetActivityFilters(-1, 0); }, font: 23);
-            NativeHit(panel, "ActivityStatistics", UiText.Get(UiTextIds.UI_GAMEPLAY_0925), 197, 394, 108, 47, () => { _activityTools = false; _activityUtility = 1; Render(); }, _activities != null, 23);
-            NativeHit(panel, "ActivityReminder", UiText.Get(UiTextIds.UI_GAMEPLAY_0926), 316, 394, 108, 47, null, false, 23);
-            NativeHit(panel, "ActivityNotifications", UiText.Get(UiTextIds.UI_GAMEPLAY_0927), 435, 394, 108, 47, null, false, 23);
+            NativeButton(panel, "ClearActivityFilters", UiText.Get(UiTextIds.UI_GAMEPLAY_0924), "bag-tab-normal", 30, 394, 155, 47,
+                () => { _activityTools = false; _activityFilter = 0; SetActivityFilters(-1, 0); }, font: 21);
+            NativeButton(panel, "ActivityStatistics", UiText.Get(UiTextIds.UI_GAMEPLAY_0925), "bag-tab-normal", 197, 394, 108, 47, () => { _activityTools = false; _activityUtility = 1; Render(); }, _activities != null, 21);
+            NativeButton(panel, "ActivityReminder", UiText.Get(UiTextIds.UI_GAMEPLAY_0926), "bag-tab-normal", 316, 394, 108, 47, null, false, 21);
+            NativeButton(panel, "ActivityNotifications", UiText.Get(UiTextIds.UI_GAMEPLAY_0927), "bag-tab-normal", 435, 394, 108, 47, null, false, 21);
             NativeButton(panel, "ActivityMainTab", UiText.Get(UiTextIds.UI_GAMEPLAY_0869), "bag-tab-selected", 566, 394, 157, 47, null, false, 25, true);
             NativeButton(panel, "ActivityChallengeTab", UiText.Get(UiTextIds.UI_GAMEPLAY_0928), "bag-tab-normal", 740, 394, 157, 47, () => ActivityChallengeRequested?.Invoke(), ActivityChallengeRequested != null, 25);
             NativeButton(panel, "ActivityContestTab", UiText.Get(UiTextIds.UI_GAMEPLAY_0929), "bag-tab-normal", 914, 394, 157, 47, () => ActivityContestRequested?.Invoke(), ActivityContestRequested != null, 25);
@@ -387,11 +392,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             RenderActivityEntryIcon(panel, activity, 23, 20, 91);
             NativeText(panel, ActivityName(activity), 133, 18, 745, 55, 36);
             bool favorite = _activityPreferences.Contains(activity.ActivityId, activity.DefinitionKey);
-            NativeHit(panel, "FavoriteActivity_" + activity.ActivityId, favorite ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935), 905, 22, 143, 49,
+            NativeButton(panel, "FavoriteActivity_" + activity.ActivityId, favorite ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935), favorite ? "bag-tab-selected" : "bag-tab-normal", 895, 22, 148, 49,
                 () => { _activityPreferences.Toggle(activity.ActivityId, activity.DefinitionKey, ActivityName(activity)); Render(); },
-                _activityPreferences.CanSave && !string.IsNullOrWhiteSpace(activity.DefinitionKey), 25);
-            NativeHit(panel, "CloseActivityDetails_" + activity.ActivityId, UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), 1050, 22, 163, 49,
-                () => { _activityDetails = 0; Render(); }, font: 25);
+                _activityPreferences.CanSave && !string.IsNullOrWhiteSpace(activity.DefinitionKey), 22, jade: favorite);
+            NativeButton(panel, "CloseActivityDetails_" + activity.ActivityId, UiText.Get(UiTextIds.UI_FESTIVALBEAST_0013), "bag-tab-normal", 1050, 22, 163, 49,
+                () => { _activityDetails = 0; Render(); }, font: 23);
             string description = string.IsNullOrWhiteSpace(activity.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0936) : UiText.ResolveServerText(activity.Description);
             string period = string.IsNullOrWhiteSpace(activity.CompletionPeriod) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0937) : UiText.ResolveServerText(activity.CompletionPeriod);
             string details = ActivitySchedule(activity) + "\n" + ActivityCounts(activity) + " · " + period + "\n" +

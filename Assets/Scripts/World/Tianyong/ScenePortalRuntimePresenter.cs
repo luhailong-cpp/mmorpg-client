@@ -29,11 +29,17 @@ namespace MmorpgClient.World.Tianyong
     {
         private sealed class PendingLandingContext
         {
+            public uint SourceSceneId;
             public uint TargetSceneId;
             public uint PairPortalId;
+            public WorldPortalEdge ForwardPortal;
+            public AdjacentMapStitchPlacement StitchPlacement;
+            public CurrentMapDefinition PreviousMapDefinition;
+            public Vector3 PlayerFeetAtCrossing;
+            public Vector3 CameraFocusAtCrossing;
+            public float CameraZoomAtCrossing;
             public Vector3 LandingFeet;
             public Vector3 EntryStepDirection;
-            public DouyinTransitionStyle TransitionStyle;
             public string TargetDisplayName;
             public double ExpiresAtSeconds;
         }
@@ -46,6 +52,8 @@ namespace MmorpgClient.World.Tianyong
 
         private TianyongMapRuntime _runtime;
         private SeamlessSceneTransitionOverlay _overlay;
+        private WorldMapEdgeStitchRuntime _edgeStitch;
+        private CurrentMapDefinition _activeMapDefinition;
         private PendingLandingContext _pendingLanding;
         private uint _activeSceneId;
         private int _sessionGeneration;
@@ -80,6 +88,8 @@ namespace MmorpgClient.World.Tianyong
             _overlay = GetComponent<SeamlessSceneTransitionOverlay>();
             if (_overlay == null) _overlay = gameObject.AddComponent<SeamlessSceneTransitionOverlay>();
             _overlay.Initialize(() => CancelCrossMapNavigation(CrossMapNavEndReason.ManualOverride));
+            _edgeStitch = GetComponent<WorldMapEdgeStitchRuntime>();
+            if (_edgeStitch == null) _edgeStitch = gameObject.AddComponent<WorldMapEdgeStitchRuntime>();
 
             _navigator.WalkDestinationRequested -= HandleWalkDestinationRequested;
             _navigator.PortalTransitionRequested -= HandleNavigatorPortalTransition;
@@ -97,20 +107,32 @@ namespace MmorpgClient.World.Tianyong
             _sessionGeneration++;
             _boundPlayerId = playerId;
             _pendingLanding = null;
+            _activeMapDefinition = null;
             _transitionInFlight = false;
             _lastNavigatorDestination = null;
             _hasSampledFeet = false;
             _triggerModel.Reset();
             _navigator.Cancel(CrossMapNavEndReason.Disconnected);
+            _edgeStitch?.ClearAll();
+            _runtime?.CameraRig?.ClearEdgeCrossingPan();
             _overlay?.CancelVeilImmediate();
             _overlay?.SetCrossMapNavigationBanner(false);
             ClearPortalVisuals();
         }
 
-        /// <summary>供 <see cref="TianyongMapRuntime"/> 在世界地图直传切图前截取旧场景画面，避免任何跨图闪切。</summary>
-        public void CaptureBeforeDirectSceneSwap(Camera worldCamera)
+        /// <summary>
+        /// 仅在世界地图远距直传（非边沿步行过界）前抓取清晰淡出帧；
+        /// 正在走世界空间双图边沿无缝过界时绝不触发全屏遮罩，保持双图实景连续。
+        /// </summary>
+        public void CaptureBeforeDirectSceneSwap(Camera worldCamera, uint targetSceneConfigId = 0u)
         {
             if (_overlay == null || _overlay.IsVeilActive || worldCamera == null) return;
+            if (_pendingLanding != null &&
+                (targetSceneConfigId == 0u || _pendingLanding.TargetSceneId == targetSceneConfigId) &&
+                Time.realtimeSinceStartupAsDouble <= _pendingLanding.ExpiresAtSeconds)
+            {
+                return;
+            }
             _overlay.BeginAlgorithmicTransition(worldCamera, "North", DouyinTransitionStyle.RadialZoomThrough);
         }
 
@@ -119,68 +141,104 @@ namespace MmorpgClient.World.Tianyong
         {
             _boundPlayerId = playerId;
             _activeSceneId = sceneConfigId;
+            _activeMapDefinition = definition;
             _transitionInFlight = false;
             _lastNavigatorDestination = null;
+            _edgeStitch?.ClearAll();
+            _runtime?.CameraRig?.ClearEdgeCrossingPan();
 
             double now = Time.realtimeSinceStartupAsDouble;
             uint? arrivedPairPortalId = null;
             string arrivalBannerSubtitle = null;
             Vector3 landedFeet = controller != null ? controller.FeetPosition : (definition?.Spawn ?? Vector3.zero);
+            var graph = WorldPortalCatalog.Graph;
+            var outgoing = graph != null ? graph.GetOutgoingPortals(sceneConfigId) : Array.Empty<WorldPortalEdge>();
 
-            // 若本次切图由出口传送触发且目标图匹配，应用对称入口安全落点、镜头同向惯性滑入与入图延续步
+            // 仅在真正触发过门切图时启动 3D 双图边沿平滑过渡（平时在图内逛地图绝不提前显示另一张图）：
+            // 1. 首帧同步把刚离开的旧地图摆在新地图对应边沿外侧，SeamReveal=0（100% 旧图零跳变）；
+            // 2. 镜头从旧图重基准位置平滑跨过 13m 清晰双边羽化带滑入新图正常范围（~0.62s–0.88s）；
+            // 3. 到达新图正常范围后立即销毁旧图底图，恢复 100% 纯净新图。
             if (_pendingLanding != null &&
                 _pendingLanding.TargetSceneId == sceneConfigId &&
                 now <= _pendingLanding.ExpiresAtSeconds)
             {
-                arrivedPairPortalId = _pendingLanding.PairPortalId;
-                arrivalBannerSubtitle = UiText.Format(UiTextIds.WORLD_TIANYONG_0040, _pendingLanding.TargetDisplayName);
-                var landingStyle = _pendingLanding.TransitionStyle;
-                var entryDir = _pendingLanding.EntryStepDirection;
+                var ctx = _pendingLanding;
+                _pendingLanding = null;
+                arrivedPairPortalId = ctx.PairPortalId;
+                arrivalBannerSubtitle = UiText.Format(UiTextIds.WORLD_TIANYONG_0040, ctx.TargetDisplayName);
+                var entryDir = ctx.EntryStepDirection;
 
-                if (controller != null && !controller.ServerDriven &&
-                    controller.ActiveNavigation != null &&
-                    controller.ActiveNavigation.IsWalkable(_pendingLanding.LandingFeet))
+                bool trailingMounted = false;
+                if (_edgeStitch != null && definition != null && ctx.PreviousMapDefinition != null &&
+                    graph != null && ctx.PairPortalId != 0u &&
+                    graph.TryGetPortal(ctx.PairPortalId, out var returnPortal))
                 {
-                    controller.WarpTo(_pendingLanding.LandingFeet);
-                    controller.ReportPositionToServer();
-                    landedFeet = _pendingLanding.LandingFeet;
+                    trailingMounted = _edgeStitch.BeginCrossingTransition(
+                        returnPortal, ctx.ForwardPortal, definition, ctx.PreviousMapDefinition, definition.Appearance);
+                }
 
-                    // 仅在非跨图续跑状态下沿入图方向自然迈出 2.8m，延续走路动势
-                    if (!_navigator.IsActive && entryDir.sqrMagnitude > 0.01f)
+                // 优先采用精确重基准后的连续落点（防止玩家迈过边界被拉回），不可走时退回安全落点
+                Vector3 desiredLanding = ctx.LandingFeet;
+                if (controller != null && !controller.ServerDriven && controller.ActiveNavigation != null)
+                {
+                    var (rx, rz) = AdjacentMapEdgeStitchModel.RebaseWorldPosition(
+                        ctx.PlayerFeetAtCrossing.x, ctx.PlayerFeetAtCrossing.z,
+                        ctx.StitchPlacement.DeltaX, ctx.StitchPlacement.DeltaZ);
+                    var rebasedFeet = new Vector3((float)rx, 0f, (float)rz);
+                    if (controller.ActiveNavigation.IsWalkable(rebasedFeet))
                     {
-                        var glideTarget = landedFeet + entryDir * 2.8f;
-                        if (controller.ActiveNavigation.IsWalkable(glideTarget))
-                            controller.SetDestination(glideTarget);
+                        desiredLanding = rebasedFeet;
+                    }
+                    else if (controller.ActiveNavigation.TryFindNearestWalkable(rebasedFeet, out var nearest) &&
+                             (nearest - rebasedFeet).sqrMagnitude <= 36f)
+                    {
+                        desiredLanding = nearest;
+                    }
+
+                    if (controller.ActiveNavigation.IsWalkable(desiredLanding))
+                    {
+                        controller.WarpTo(desiredLanding);
+                        controller.ReportPositionToServer();
+                        landedFeet = desiredLanding;
+
+                        // 沿行进方向自然续步走进新地图（并顺势走出返程门滞回圈），像在同一个场景中直接跨过路口
+                        if (!_navigator.IsActive && entryDir.sqrMagnitude > 0.01f)
+                        {
+                            var continueTarget = landedFeet + entryDir.normalized * 5.2f;
+                            if (controller.ActiveNavigation.IsWalkable(continueTarget))
+                                controller.SetDestination(continueTarget);
+                            else if (controller.ActiveNavigation.IsWalkable(ctx.LandingFeet))
+                                controller.SetDestination(ctx.LandingFeet);
+                        }
                     }
                 }
 
-                // 同步启动新图镜头惯性滑入：与抖音式 GPU 着色器推镜完全同频（0.62s/0.72s 后归零回 1:1 线性跟镜）
-                float glideDuration = DouyinTransitionCurveModel.DefaultDurationSeconds(landingStyle);
-                float zoomBoost = landingStyle == DouyinTransitionStyle.RadialZoomThrough ? 0.075f : 0.052f;
-                Vector3 glideOffset = landingStyle == DouyinTransitionStyle.DirectionalFlow && entryDir.sqrMagnitude > 0.01f
-                    ? -entryDir.normalized * 10.5f
-                    : Vector3.zero;
-                _runtime?.CameraRig?.BeginEntryGlide(glideOffset, zoomBoost, glideDuration);
-
-                _pendingLanding = null;
+                // 仅在旧图成功挂到边沿外侧时启动跨界滑镜，平时绝不放开地图边界
+                if (trailingMounted && _runtime?.CameraRig != null)
+                {
+                    var (fx, fz) = AdjacentMapEdgeStitchModel.RebaseWorldPosition(
+                        ctx.CameraFocusAtCrossing.x, ctx.CameraFocusAtCrossing.z,
+                        ctx.StitchPlacement.DeltaX, ctx.StitchPlacement.DeltaZ);
+                    var rebasedFocus = new Vector3((float)fx, 0f, (float)fz);
+                    double glideDist = Vector3.Distance(rebasedFocus, _runtime.CameraRig.Focus);
+                    float duration = AdjacentMapEdgeStitchModel.ComputeCrossingDurationSeconds(glideDist);
+                    _runtime.CameraRig.BeginEdgeCrossingPan(rebasedFocus, ctx.CameraZoomAtCrossing, duration);
+                }
+                else if (trailingMounted)
+                {
+                    // 无相机句柄时不滞留旧图拼接
+                    _edgeStitch?.ClearAll();
+                }
             }
             else if (_pendingLanding != null && now > _pendingLanding.ExpiresAtSeconds)
             {
                 _pendingLanding = null;
-            }
-            else if (_overlay != null && _overlay.IsVeilActive)
-            {
-                // 世界地图直传切图也同步柔和推镜落定
-                _runtime?.CameraRig?.BeginEntryGlide(
-                    Vector3.zero, 0.068f, DouyinTransitionCurveModel.DefaultRadialDurationSeconds);
             }
 
             _hasSampledFeet = true;
             _lastSampledFeet = landedFeet;
             _lastSampledTimeSeconds = now;
 
-            var graph = WorldPortalCatalog.Graph;
-            var outgoing = graph != null ? graph.GetOutgoingPortals(sceneConfigId) : Array.Empty<WorldPortalEdge>();
             _triggerModel.OnSceneEntered(
                 sceneConfigId,
                 landedFeet.x,
@@ -210,6 +268,9 @@ namespace MmorpgClient.World.Tianyong
 
         public void OnMapUnloaded()
         {
+            _edgeStitch?.ClearAll();
+            _runtime?.CameraRig?.ClearEdgeCrossingPan();
+            _activeMapDefinition = null;
             ClearPortalVisuals();
             _activeSceneId = 0u;
         }
@@ -267,6 +328,17 @@ namespace MmorpgClient.World.Tianyong
         {
             _lastNavigatorDestination = null;
             _navigator.Cancel(reason);
+        }
+
+        /// <summary>在 LateUpdate 相机步进后同帧同步边沿羽化进度，零 1 帧滞后，结束瞬间立即卸载旧图。</summary>
+        public void SyncEdgeCrossingVisuals()
+        {
+            if (_edgeStitch == null || !_edgeStitch.IsTransitionActive) return;
+            var camRig = _runtime?.CameraRig;
+            float progress = (camRig != null && camRig.IsEdgeCrossingPanActive)
+                ? camRig.EdgeCrossingPanProgress
+                : 1f;
+            _edgeStitch.UpdateCrossingProgress(progress);
         }
 
         public void TickRuntime(TianyongPlayerController controller, GameClient client)
@@ -328,11 +400,12 @@ namespace MmorpgClient.World.Tianyong
             bool canAutoTrigger = !blocked && !_transitionInFlight && !GameplayInputGate.IsPointerBlocked;
             var eval = _triggerModel.Evaluate(feet.x, feet.z, now, canAutoTrigger, IsEdgeOpenForCurrentSession);
 
-            // 类抖音方向速度预测预热：结合当前行进方向提前 28m 预测玩家将走入的出口并静默预热目标邻图
             var graph = WorldPortalCatalog.Graph;
+            var outgoing = graph != null ? graph.GetOutgoingPortals(_activeSceneId) : Array.Empty<WorldPortalEdge>();
+
             uint predictedPortalId = graph != null
                 ? DouyinTransitionCurveModel.EvaluatePredictivePrewarm(
-                    feet.x, feet.z, velX, velZ, graph.GetOutgoingPortals(_activeSceneId), IsEdgeOpenForCurrentSession)
+                    feet.x, feet.z, velX, velZ, outgoing, IsEdgeOpenForCurrentSession)
                 : 0u;
             uint prefetchPortalId = predictedPortalId != 0u ? predictedPortalId : eval.PrefetchPortalId;
             if (prefetchPortalId != 0u && graph != null && graph.TryGetPortal(prefetchPortalId, out var prefetchEdge))
@@ -406,22 +479,43 @@ namespace MmorpgClient.World.Tianyong
             PrewarmTargetMapAsync(edge.ToSceneId);
 
             string targetName = WorldPortalCatalog.ResolveFriendlyName(edge.ToSceneId, targetDef.Name);
-            var style = DouyinTransitionCurveModel.ResolveStyleForPortalKind(edge.PortalKind);
+            var graph = WorldPortalCatalog.Graph;
+            WorldPortalEdge? reverseEdge = null;
+            if (graph != null && edge.PairPortalId != 0u && graph.TryGetPortal(edge.PairPortalId, out var rev))
+                reverseEdge = rev;
+            WorldRect2D? activeRect = _activeMapDefinition != null
+                ? new WorldRect2D(_activeMapDefinition.WorldRect.xMin, _activeMapDefinition.WorldRect.yMin, _activeMapDefinition.WorldRect.width, _activeMapDefinition.WorldRect.height)
+                : (WorldRect2D?)null;
+            var targetVariant = targetDef.ForAppearance(ResolvePreferredAppearance(targetDef, _runtime?.Appearance)) ?? targetDef;
+            var neighborRect = new WorldRect2D(targetVariant.WorldRect.xMin, targetVariant.WorldRect.yMin, targetVariant.WorldRect.width, targetVariant.WorldRect.height);
+            var placement = AdjacentMapEdgeStitchModel.ComputePlacement(edge, reverseEdge, activeRect, neighborRect);
+
+            var controller = _runtime?.LocalPlayerController;
+            var camRig = _runtime?.CameraRig;
+            var playerFeet = controller != null ? controller.FeetPosition : new Vector3((float)edge.FromUnityX, 0f, (float)edge.FromUnityZ);
+            var camFocus = camRig != null ? camRig.Focus : playerFeet;
+            float camZoom = camRig?.RenderCamera != null ? camRig.RenderCamera.orthographicSize : (camRig?.RequestedZoom ?? 24f);
+
             _pendingLanding = new PendingLandingContext
             {
+                SourceSceneId = _activeSceneId,
                 TargetSceneId = edge.ToSceneId,
                 PairPortalId = edge.PairPortalId,
+                ForwardPortal = edge,
+                StitchPlacement = placement,
+                PreviousMapDefinition = _activeMapDefinition,
+                PlayerFeetAtCrossing = playerFeet,
+                CameraFocusAtCrossing = camFocus,
+                CameraZoomAtCrossing = camZoom,
                 LandingFeet = new Vector3((float)edge.ToLandingUnityX, 0f, (float)edge.ToLandingUnityZ),
                 EntryStepDirection = DirectionToInwardVector(edge.EntryDirection),
-                TransitionStyle = style,
                 TargetDisplayName = targetName,
                 ExpiresAtSeconds = Time.realtimeSinceStartupAsDouble + CityTravelRequest.AcceptedHandoffBudgetSeconds,
             };
 
             _transitionInFlight = true;
             _transitionInFlightUntilSeconds = Time.realtimeSinceStartupAsDouble + 12d;
-            // 在切换场景前截取旧地图真实相机画面，启动抖音式方向/径向 GPU 流转
-            _overlay?.BeginAlgorithmicTransition(_runtime?.WorldCamera, edge.ExitDirection, style);
+            // 边沿过界走世界空间真双图无缝拼接，绝不启用全屏模糊/马赛克遮罩！
 
             // 联网态：经 CityTravelUiRoot 复用正式 EnterScene 权威切图（不弹阻塞大地图窗）
             if (client != null && client.InGame && client.IsGateReady && CityTravelUiRoot.Instance != null)

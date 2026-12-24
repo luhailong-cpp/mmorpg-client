@@ -487,10 +487,19 @@ namespace MmorpgClient.UI.Ugui
             for (int i = 0; i < 3; ++i)
             {
                 bool active = i == activeIndex;
-                var sprite = LoadControl(active ? "tab_active" : "tab_normal");
+                var teamSprite = QdaoUguiTheme.TryLoadSprite(active
+                    ? "UI/Ugui/TeamStyleCommon/win_btn_primary"
+                    : "UI/Ugui/TeamStyleCommon/win_btn_secondary");
+                var sprite = teamSprite ?? LoadControl(active ? "tab_active" : "tab_normal");
                 var button = QdaoUguiFactory.CreateArtButton("SeasonTab_" + i, parent,
                     startX + i * (tabW + gap), y, tabW, tabH, sprite, out var art);
-                if (sprite != null)
+                if (teamSprite != null)
+                {
+                    art.type = teamSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    art.color = Color.white;
+                    TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(button);
+                }
+                else if (sprite != null)
                     ApplyHorizontalSlice(art, sprite, tabH);
                 else
                     art.color = active ? QdaoUguiTheme.Html("#285D4D") : QdaoUguiTheme.Html("#F7F1E2");
@@ -498,12 +507,13 @@ namespace MmorpgClient.UI.Ugui
                 if (!active && action != null) button.onClick.AddListener(() => action());
                 var text = QdaoUguiFactory.CreateText("SeasonTabLabel_" + i, button.transform,
                     24f, 0f, tabW - 48f, tabH, labels[i], 24f,
-                    active ? QdaoUguiTheme.Html("#F7F1E2") : QdaoUguiTheme.Html("#27483C"),
+                    active ? QdaoUguiTheme.Html("#FAF4E2") : QdaoUguiTheme.Html("#1C2622"),
                     TextAlignmentOptions.Center);
-                text.fontStyle = FontStyles.Bold;
+                text.fontStyle = FontStyles.Normal;
                 text.enableAutoSizing = true;
                 text.fontSizeMin = 16f;
                 text.fontSizeMax = 24f;
+                QdaoUguiTheme.ApplyTypography(text, active ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             }
         }
 

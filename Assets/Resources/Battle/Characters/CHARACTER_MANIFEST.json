@@ -70,7 +70,7 @@
     "grid": 256,
     "importer": "Assets/Editor/QdaoCharacterSpriteImporter.cs 已覆盖 Assets/Resources/Battle/(Default 贴图 + Bilinear + 无 mip + 无压缩 + alphaIsTransparency + maxSize 4096)",
     "max_size": 4096,
-    "path": "Assets/Resources/Battle/Characters/\u003cid\u003e/\u003caction\u003e_E_strip.png(W 由客户端镜像;-char-dirs E,W 时才有 \u003caction\u003e_W_strip.png)",
+    "path": "Assets/Resources/Battle/Characters/<id>/<action>_E_strip.png(W 由客户端镜像;-char-dirs E,W 时才有 <action>_W_strip.png)",
     "pivot": [
       0.5,
       0.08
@@ -98,18 +98,10 @@
     "08_alchemy_prodigy_boy",
     "09_bamboo_archer_girl",
     "10_crimson_spear_girl",
-    "11_jade_fist_flat_top_boy",
-    "12_iron_saber_flat_top_boy",
-    "13_short_hair_wind_blade_girl",
     "14_short_hair_snow_summoner_girl",
     "15_water_dragon_scholar_boy",
-    "16_golden_bell_dancer_girl",
     "17_ghost_script_calligrapher_boy",
-    "18_desert_sun_monk_girl",
-    "19_spirit_beast_tamer_boy",
-    "20_star_formation_master_girl",
-    "21_lidazui_hair_cook_boy",
-    "22_lidazui_hair_waiter_saber_boy"
+    "20_star_formation_master_girl"
   ],
   "characters": [
     {
@@ -493,120 +485,6 @@
       "meta": "Characters/10_crimson_spear_girl/meta.json"
     },
     {
-      "character_id": "11_jade_fist_flat_top_boy",
-      "index": 11,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/11_jade_fist_flat_top_boy_v3.png",
-      "gender": "male",
-      "class_tag": "guardian",
-      "role_cn": "防御",
-      "dir": "Characters/11_jade_fist_flat_top_boy",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        137,
-        121,
-        96
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 218,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        171,
-        87,
-        678,
-        850
-      ],
-      "placed_size": [
-        140,
-        175
-      ],
-      "meta": "Characters/11_jade_fist_flat_top_boy/meta.json"
-    },
-    {
-      "character_id": "12_iron_saber_flat_top_boy",
-      "index": 12,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/12_iron_saber_flat_top_boy_v3.png",
-      "gender": "male",
-      "class_tag": "blade",
-      "role_cn": "近战",
-      "dir": "Characters/12_iron_saber_flat_top_boy",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        109,
-        93,
-        90
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 209,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        148,
-        87,
-        727,
-        850
-      ],
-      "placed_size": [
-        150,
-        175
-      ],
-      "meta": "Characters/12_iron_saber_flat_top_boy/meta.json"
-    },
-    {
-      "character_id": "13_short_hair_wind_blade_girl",
-      "index": 13,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/13_short_hair_wind_blade_girl_v3.png",
-      "gender": "female",
-      "class_tag": "blade",
-      "role_cn": "近战",
-      "dir": "Characters/13_short_hair_wind_blade_girl",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        173,
-        177,
-        160
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 193,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        100,
-        87,
-        823,
-        850
-      ],
-      "placed_size": [
-        169,
-        175
-      ],
-      "meta": "Characters/13_short_hair_wind_blade_girl/meta.json"
-    },
-    {
       "character_id": "14_short_hair_snow_summoner_girl",
       "index": 14,
       "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/14_short_hair_snow_summoner_girl_v3.png",
@@ -683,44 +561,6 @@
       "meta": "Characters/15_water_dragon_scholar_boy/meta.json"
     },
     {
-      "character_id": "16_golden_bell_dancer_girl",
-      "index": 16,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/16_golden_bell_dancer_girl_v3.png",
-      "gender": "female",
-      "class_tag": "support",
-      "role_cn": "辅助",
-      "dir": "Characters/16_golden_bell_dancer_girl",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        213,
-        161,
-        111
-      ],
-      "scale": 0.209581,
-      "height": 175,
-      "fit_height": 194,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        87,
-        94,
-        850,
-        835
-      ],
-      "placed_size": [
-        178,
-        175
-      ],
-      "meta": "Characters/16_golden_bell_dancer_girl/meta.json"
-    },
-    {
       "character_id": "17_ghost_script_calligrapher_boy",
       "index": 17,
       "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/17_ghost_script_calligrapher_boy_v3.png",
@@ -759,82 +599,6 @@
       "meta": "Characters/17_ghost_script_calligrapher_boy/meta.json"
     },
     {
-      "character_id": "18_desert_sun_monk_girl",
-      "index": 18,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/18_desert_sun_monk_girl_v3.png",
-      "gender": "female",
-      "class_tag": "guardian",
-      "role_cn": "防御",
-      "dir": "Characters/18_desert_sun_monk_girl",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        184,
-        135,
-        78
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 211,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        146,
-        87,
-        732,
-        850
-      ],
-      "placed_size": [
-        151,
-        175
-      ],
-      "meta": "Characters/18_desert_sun_monk_girl/meta.json"
-    },
-    {
-      "character_id": "19_spirit_beast_tamer_boy",
-      "index": 19,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/19_spirit_beast_tamer_boy_v3.png",
-      "gender": "male",
-      "class_tag": "summoner",
-      "role_cn": "召唤",
-      "dir": "Characters/19_spirit_beast_tamer_boy",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        143,
-        116,
-        94
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 218,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        166,
-        87,
-        691,
-        850
-      ],
-      "placed_size": [
-        142,
-        175
-      ],
-      "meta": "Characters/19_spirit_beast_tamer_boy/meta.json"
-    },
-    {
       "character_id": "20_star_formation_master_girl",
       "index": 20,
       "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/20_star_formation_master_girl_v3.png",
@@ -871,82 +635,6 @@
         175
       ],
       "meta": "Characters/20_star_formation_master_girl/meta.json"
-    },
-    {
-      "character_id": "21_lidazui_hair_cook_boy",
-      "index": 21,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/21_lidazui_hair_cook_boy_v3.png",
-      "gender": "male",
-      "class_tag": "civilian",
-      "role_cn": "杂役",
-      "dir": "Characters/21_lidazui_hair_cook_boy",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        143,
-        112,
-        79
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 216,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        160,
-        87,
-        704,
-        850
-      ],
-      "placed_size": [
-        145,
-        175
-      ],
-      "meta": "Characters/21_lidazui_hair_cook_boy/meta.json"
-    },
-    {
-      "character_id": "22_lidazui_hair_waiter_saber_boy",
-      "index": 22,
-      "source": "E:/work/mmorpg-client/Assets/Resources/UI/qdao_v3/characters/22_lidazui_hair_waiter_saber_boy_v3.png",
-      "gender": "male",
-      "class_tag": "blade",
-      "role_cn": "近战",
-      "dir": "Characters/22_lidazui_hair_waiter_saber_boy",
-      "actions": [
-        "idle",
-        "attack",
-        "cast",
-        "hit"
-      ],
-      "directions": [
-        "E"
-      ],
-      "dominant_rgb": [
-        138,
-        105,
-        83
-      ],
-      "scale": 0.205882,
-      "height": 175,
-      "fit_height": 200,
-      "idle_top_row": 60,
-      "bbox_xywh": [
-        117,
-        87,
-        790,
-        850
-      ],
-      "placed_size": [
-        163,
-        175
-      ],
-      "meta": "Characters/22_lidazui_hair_waiter_saber_boy/meta.json"
     }
   ],
   "skipped": [],
@@ -954,7 +642,7 @@
     "assertions": [
       "每张 strip 尺寸 2048×256、NRGBA 直通 alpha、切格 8 帧、每帧非全透明",
       "idle 首帧最低不透明行 == 235(脚底基线)",
-      "全部角色 idle 首帧头顶行(alpha\u003e=16)最大离差 ≤ 4px(统一身高)",
+      "全部角色 idle 首帧头顶行(alpha>=16)最大离差 ≤ 4px(统一身高)",
       "若 -char-dirs 含 W:W 与 E 逐格水平镜像逐像素一致"
     ],
     "feet_baseline_row": 235,

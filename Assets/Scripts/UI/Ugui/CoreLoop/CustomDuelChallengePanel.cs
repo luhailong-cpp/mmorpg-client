@@ -61,7 +61,6 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (_root == null || _game == null) return;
             if (_targetInput != null) _targetIdDraft = _targetInput.text;
             CoreLoopUiArt.Clear(transform);
-            if (TryRenderMaster1to1()) return;
             CoreLoopUiArt.Frame(transform, UiText.Get(UiTextIds.UI_CORELOOP_0119), _root.CloseCurrent);
 
             CoreLoopUiArt.Card(transform, "DuelCard", 430f, 236f, 1700f, 696f);

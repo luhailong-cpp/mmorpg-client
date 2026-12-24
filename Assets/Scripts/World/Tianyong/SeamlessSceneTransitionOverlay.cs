@@ -9,34 +9,22 @@ using UnityEngine.UI;
 namespace MmorpgClient.World.Tianyong
 {
     /// <summary>
-    /// 抖音式类无缝切场景 GPU 算法过渡层（URP HLSL + WebGL2 / IL2CPP 兼容，零黑屏、零白雾硬切）：
-    /// 1. 过门或切图前截取旧场景真实相机画面到复用 RenderTexture；
-    /// 2. 联网等待期间自动进入前向微推进呼吸（零僵死卡顿）；
-    /// 3. 目标新图就绪后，驱动 <c>World/SeamlessDouyinTransition</c> 着色器按出口方向（陆路/渡口）
-    ///    或中心穿越（地宫/云坛/世界地图）完成 0.62s–0.72s 变速推镜 + 7 采样动态模糊 + 有机噪声羽化融合，
-    ///    与新图实景镜头惯性滑入严格同步；
-    /// 4. 顶部轻量浮现「踏入 · 地图名」与跨图寻路条，全程不阻断移动操作。
+    /// 场景切换轻量辅助层（WebGL2 / IL2CPP 兼容）：
+    /// - 边沿步行跨图走 3D 世界空间双图边沿无缝拼接（<see cref="WorldMapEdgeStitchRuntime"/>），本层绝不弹出全屏模糊/马赛克遮罩，
+    ///   仅在顶部轻量浮现「踏入 · 地图名」与跨图寻路条（全程不阻断移动操作）；
+    /// - 世界地图远距直传（跨非相邻区域）时使用 0.28s 清晰纯 Alpha 淡出，零畸变、零马赛克。
     /// </summary>
     public sealed class SeamlessSceneTransitionOverlay : MonoBehaviour
     {
-        public const string TransitionShaderResourcePath = "World/Shaders/SeamlessDouyinTransition";
-        private const float MaxWaitingHoldSeconds = 6.0f;
+        private const float DirectTeleportFadeSeconds = 0.28f;
+        private const float MaxWaitingHoldSeconds = 4.5f;
         private const float ArrivalHoldSeconds = 1.6f;
         private const float ArrivalFadeSeconds = 0.45f;
-
-        private static readonly int PropProgress = Shader.PropertyToID("_Progress");
-        private static readonly int PropSlideAmount = Shader.PropertyToID("_SlideAmount");
-        private static readonly int PropBlurStrength = Shader.PropertyToID("_BlurStrength");
-        private static readonly int PropZoomScale = Shader.PropertyToID("_ZoomScale");
-        private static readonly int PropMoveDir = Shader.PropertyToID("_MoveDir");
-        private static readonly int PropTransitionMode = Shader.PropertyToID("_TransitionMode");
-        private static readonly int PropFeatherWidth = Shader.PropertyToID("_FeatherWidth");
 
         private enum TransitionPhase { Idle, WaitingForNextScene, MorphingToIncoming }
 
         private Canvas _canvas;
         private RawImage _transitionRawImage;
-        private Material _transitionMaterial;
         private RenderTexture _snapshotRt;
         private bool _hasLiveSnapshot;
 
@@ -48,12 +36,8 @@ namespace MmorpgClient.World.Tianyong
         private Button _navCancelButton;
 
         private TransitionPhase _phase = TransitionPhase.Idle;
-        private DouyinTransitionStyle _style = DouyinTransitionStyle.DirectionalFlow;
-        private Vector2 _moveDir = Vector2.up;
         private float _phaseElapsed;
-        private float _morphDuration = DouyinTransitionCurveModel.DefaultDirectionalDurationSeconds;
-        private float _handoffSlide;
-        private float _handoffZoom = 1f;
+        private float _morphDuration = DirectTeleportFadeSeconds;
         private float _arrivalRemaining;
         private Action _onCancelNavigation;
 
@@ -77,8 +61,8 @@ namespace MmorpgClient.World.Tianyong
             scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-            // 全屏 GPU 算法流转层（默认隐藏，过门瞬间承接旧场景实时截帧并流转消融至实时新图）
-            var rawGo = new GameObject("DouyinMorphSurface", typeof(RectTransform), typeof(RawImage));
+            // 远距直传清晰纯 Alpha 淡出层（默认隐藏；边沿步行跨图绝不启用）
+            var rawGo = new GameObject("DirectTeleportFadeSurface", typeof(RectTransform), typeof(RawImage));
             rawGo.transform.SetParent(canvasGo.transform, false);
             var rawRect = (RectTransform)rawGo.transform;
             rawRect.anchorMin = Vector2.zero;
@@ -89,8 +73,6 @@ namespace MmorpgClient.World.Tianyong
             _transitionRawImage.raycastTarget = false;
             _transitionRawImage.color = Color.white;
             _transitionRawImage.enabled = false;
-
-            EnsureTransitionMaterial();
 
             var design = QdaoUguiFactory.CreateCenteredRect("SeamlessDesignRoot", canvasGo.transform, 2560f, 1080f);
 
@@ -139,7 +121,9 @@ namespace MmorpgClient.World.Tianyong
             _navBannerRoot.gameObject.SetActive(false);
         }
 
-        /// <summary>截取当前实时场景相机画面并立即启动抖音式算法前向流转。</summary>
+        /// <summary>
+        /// 仅用于世界地图远距直传的极简无马赛克纯淡出过渡（走地图边沿衔接切图时绝不启用全屏遮罩）。
+        /// </summary>
         public void BeginAlgorithmicTransition(
             Camera sourceCamera,
             string exitDirection,
@@ -147,47 +131,32 @@ namespace MmorpgClient.World.Tianyong
         {
             if (_transitionRawImage == null) return;
 
-            _style = style;
-            var (dx, dy) = DouyinTransitionCurveModel.DirectionToScreenVector(exitDirection);
-            _moveDir = new Vector2(dx, dy);
-            _morphDuration = DouyinTransitionCurveModel.DefaultDurationSeconds(style);
+            _morphDuration = DirectTeleportFadeSeconds;
             _phaseElapsed = 0f;
-            _handoffSlide = 0f;
-            _handoffZoom = 1f;
 
             _hasLiveSnapshot = TryCaptureCameraSnapshot(sourceCamera);
-            EnsureTransitionMaterial();
-
-            if (_hasLiveSnapshot && _transitionMaterial != null)
+            // 远距直传只做清晰无模糊、无噪点、无马赛克的纯 Alpha 淡出，避免视觉失真
+            _transitionRawImage.material = null;
+            if (_hasLiveSnapshot)
             {
                 _transitionRawImage.texture = _snapshotRt;
-                _transitionRawImage.material = _transitionMaterial;
                 _transitionRawImage.color = Color.white;
-                _transitionMaterial.SetVector(PropMoveDir, new Vector4(_moveDir.x, _moveDir.y, 0f, 0f));
-                _transitionMaterial.SetFloat(PropTransitionMode, style == DouyinTransitionStyle.RadialZoomThrough ? 1f : 0f);
-                _transitionMaterial.SetFloat(PropFeatherWidth, style == DouyinTransitionStyle.RadialZoomThrough ? 0.30f : 0.36f);
-                ApplyShaderFrame(DouyinTransitionCurveModel.EvaluateWaitingDrift(0f, style));
             }
             else
             {
-                // 无相机或无头测试环境安全回退
                 _transitionRawImage.texture = Texture2D.whiteTexture;
-                _transitionRawImage.material = null;
-                _transitionRawImage.color = new Color(0.93f, 0.97f, 0.95f, 0.35f);
+                _transitionRawImage.color = new Color(0.93f, 0.97f, 0.95f, 0.30f);
             }
 
             _transitionRawImage.enabled = true;
             _phase = TransitionPhase.WaitingForNextScene;
         }
 
-        /// <summary>目标地图已安装就绪，从等待期推进状态无缝承接进入主推镜流转并散开露出实时新图。</summary>
+        /// <summary>远距直传目标图就绪后，用 0.28s 清晰纯淡出露出新图；边沿步行跨图则直接只展示顶部轻地名条。</summary>
         public void CompleteAlgorithmicTransition(string arrivedSceneName, string subtitle = null)
         {
             if (_transitionRawImage != null && _phase == TransitionPhase.WaitingForNextScene)
             {
-                var current = DouyinTransitionCurveModel.EvaluateWaitingDrift(_phaseElapsed, _style);
-                _handoffSlide = current.SlideAmount;
-                _handoffZoom = current.OutgoingZoomScale;
                 _phase = TransitionPhase.MorphingToIncoming;
                 _phaseElapsed = 0f;
             }
@@ -245,16 +214,8 @@ namespace MmorpgClient.World.Tianyong
 
             if (_phase == TransitionPhase.WaitingForNextScene)
             {
-                var waitFrame = DouyinTransitionCurveModel.EvaluateWaitingDrift(_phaseElapsed, _style);
-                if (_hasLiveSnapshot && _transitionMaterial != null)
-                {
-                    ApplyShaderFrame(waitFrame);
-                }
                 if (_phaseElapsed >= MaxWaitingHoldSeconds)
                 {
-                    // 超时兜底自动流转淡出，永不卡死屏幕
-                    _handoffSlide = waitFrame.SlideAmount;
-                    _handoffZoom = waitFrame.OutgoingZoomScale;
                     _phase = TransitionPhase.MorphingToIncoming;
                     _phaseElapsed = 0f;
                 }
@@ -263,45 +224,17 @@ namespace MmorpgClient.World.Tianyong
 
             if (_phase == TransitionPhase.MorphingToIncoming)
             {
-                float p = Mathf.Clamp01(_phaseElapsed / Mathf.Max(0.1f, _morphDuration));
-                var frame = DouyinTransitionCurveModel.EvaluateMorph(p, _style, _handoffSlide, _handoffZoom);
-
-                if (_hasLiveSnapshot && _transitionMaterial != null)
-                {
-                    ApplyShaderFrame(frame);
-                }
-                else
-                {
-                    var c = _transitionRawImage.color;
-                    c.a = (1f - p) * 0.35f;
-                    _transitionRawImage.color = c;
-                }
+                float p = Mathf.Clamp01(_phaseElapsed / Mathf.Max(0.08f, _morphDuration));
+                float alpha = (1f - p * p * (3f - 2f * p)) * (_hasLiveSnapshot ? 1f : 0.30f);
+                var c = _transitionRawImage.color;
+                c.a = alpha;
+                _transitionRawImage.color = c;
 
                 if (p >= 1f)
                 {
                     _phase = TransitionPhase.Idle;
                     _transitionRawImage.enabled = false;
                 }
-            }
-        }
-
-        private void ApplyShaderFrame(DouyinTransitionFrame frame)
-        {
-            if (_transitionMaterial == null) return;
-            _transitionMaterial.SetFloat(PropProgress, frame.Progress);
-            _transitionMaterial.SetFloat(PropSlideAmount, frame.SlideAmount);
-            _transitionMaterial.SetFloat(PropBlurStrength, frame.MotionBlurStrength);
-            _transitionMaterial.SetFloat(PropZoomScale, frame.OutgoingZoomScale);
-        }
-
-        private void EnsureTransitionMaterial()
-        {
-            if (_transitionMaterial != null) return;
-            var shader = Resources.Load<Shader>(TransitionShaderResourcePath)
-                ?? Shader.Find("World/SeamlessDouyinTransition");
-            if (shader != null)
-            {
-                _transitionMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
             }
         }
 
@@ -374,12 +307,6 @@ namespace MmorpgClient.World.Tianyong
         private void OnDestroy()
         {
             ReleaseSnapshotRt();
-            if (_transitionMaterial != null)
-            {
-                if (Application.isPlaying) Destroy(_transitionMaterial);
-                else DestroyImmediate(_transitionMaterial);
-                _transitionMaterial = null;
-            }
         }
     }
 }

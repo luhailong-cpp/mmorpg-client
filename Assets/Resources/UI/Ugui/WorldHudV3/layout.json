@@ -27,93 +27,98 @@
   "slices": {
     "location_plate": {
       "kind": "chrome",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
       "sourceRect": [
-        19,
-        31,
-        339,
-        99
+        46,
+        65,
+        665,
+        152
       ],
-      "width": 343,
-      "height": 101,
+      "width": 486,
+      "height": 100,
       "spriteBorder": {
-        "left": 92,
-        "bottom": 26,
-        "right": 48,
-        "top": 26
+        "left": 74,
+        "bottom": 34,
+        "right": 52,
+        "top": 20
       },
-      "sha256": "f4eccdc9d092c1af169dedbf812bc34d1dd01ae58f0934d5cf40c8e53d4c97b6"
+      "sha256": "3eba3025d96addbe6cdad8c4c0d1a991b98f17a7e7971d311e88a0a17912bb0b"
     },
     "merchant_pill": {
       "kind": "chrome",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/03-team-style-merchant-and-cards-master.png",
       "sourceRect": [
-        475,
-        12,
-        552,
-        179
+        300,
+        136,
+        1080,
+        289
       ],
-      "width": 556,
-      "height": 183,
+      "width": 560,
+      "height": 150,
       "spriteBorder": {
         "left": 0,
         "bottom": 0,
         "right": 0,
         "top": 0
       },
-      "sha256": "ceda8078834e49184b6e1242ffe450d3988c4ef35a006ce1b9adb9fcaf3675e0"
+      "sha256": "5250e84fcde11efc67a8dbcd36a29b6949e8731242acb1d4ed30274a63b1b663"
     },
     "tab_normal": {
-      "kind": "chrome",
+      "kind": "tab",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
       "sourceRect": [
-        1289,
-        34,
-        113,
-        91
+        154,
+        389,
+        380,
+        192
       ],
-      "width": 117,
-      "height": 95,
-      "spriteBorder": {
-        "left": 22,
-        "bottom": 22,
-        "right": 22,
-        "top": 22
-      },
-      "sha256": "7aa653935ae1f08264f49a1d75e14a5d047bb0fc871bc03b4125839a632ca4db"
-    },
-    "action_card": {
-      "kind": "chrome",
-      "sourceRect": [
-        1258,
-        348,
-        256,
-        90
-      ],
-      "width": 261,
-      "height": 96,
-      "spriteBorder": {
-        "left": 28,
-        "bottom": 22,
-        "right": 28,
-        "top": 22
-      },
-      "sha256": "9b6d97404f999f97e9a729a69725ae6229d0405ec4904797c3148bf9bf27ec5d"
-    },
-    "bag_plaque": {
-      "kind": "chrome",
-      "sourceRect": [
-        1272,
-        925,
-        210,
-        62
-      ],
-      "width": 215,
-      "height": 66,
+      "width": 164,
+      "height": 82,
       "spriteBorder": {
         "left": 26,
         "bottom": 16,
         "right": 26,
         "top": 16
       },
-      "sha256": "983fd1dee2ec2e2855384a445649a29d066045de55ac89966b6d93b6abc00cc8"
+      "sha256": "0750e6d17f5d43130691617a82ae156e5dc5afea749ba0312c90079b5f662398"
+    },
+    "action_card": {
+      "kind": "button_card",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
+      "sourceRect": [
+        894,
+        109,
+        600,
+        172
+      ],
+      "width": 266,
+      "height": 76,
+      "spriteBorder": {
+        "left": 58,
+        "bottom": 16,
+        "right": 58,
+        "top": 16
+      },
+      "sha256": "bce8c0885e92c5d5ca7550d919875b536c1e64131e7bee7f51baa61a3282322d"
+    },
+    "bag_plaque": {
+      "kind": "plaque",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
+      "sourceRect": [
+        1030,
+        690,
+        520,
+        144
+      ],
+      "width": 172,
+      "height": 48,
+      "spriteBorder": {
+        "left": 44,
+        "bottom": 10,
+        "right": 44,
+        "top": 10
+      },
+      "sha256": "07832e420304119983213d21e6b6f09f91d3162c1bbf8a1a21b52ea7841c9eff"
     },
     "gold_dot_badge": {
       "kind": "badge",
@@ -135,129 +140,136 @@
     },
     "exp_strip": {
       "kind": "chrome",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
       "sourceRect": [
-        23,
-        131,
-        446,
-        65
+        300,
+        520,
+        1080,
+        124
       ],
-      "width": 450,
-      "height": 68,
+      "width": 540,
+      "height": 62,
       "spriteBorder": {
-        "left": 54,
-        "bottom": 16,
-        "right": 54,
-        "top": 16
+        "left": 62,
+        "bottom": 12,
+        "right": 62,
+        "top": 12
       },
-      "sha256": "df88c6eb2dae5ea6024f894bdb5bf988cd8974e45db743eea347759659096602"
+      "sha256": "9d73eae45f6f09ca424f6061592e355de607ec14bfe4841a705abe790dfcce45"
     },
     "pill_btn_jade": {
-      "kind": "button",
+      "kind": "button_pill",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
       "sourceRect": [
-        485,
-        937,
-        109,
-        51
+        1130,
+        407,
+        396,
+        156
       ],
-      "width": 109,
-      "height": 51,
+      "width": 128,
+      "height": 50,
       "spriteBorder": {
-        "left": 24,
-        "bottom": 14,
-        "right": 24,
-        "top": 14
+        "left": 28,
+        "bottom": 12,
+        "right": 28,
+        "top": 12
       },
-      "sha256": "60bac180e574963f65fbaa88868af3a9ee202b3e3abbc26561fac5ad98f83e66"
+      "sha256": "24c85a4a3804aed1e55086096e5c28d1363194eff78c5749e0d07de8bd00028c"
     },
     "progress_pill": {
       "kind": "chrome",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
       "sourceRect": [
-        15,
-        929,
-        617,
-        69
+        300,
+        520,
+        1080,
+        124
       ],
-      "width": 621,
-      "height": 74,
+      "width": 540,
+      "height": 62,
       "spriteBorder": {
-        "left": 54,
-        "bottom": 16,
-        "right": 54,
-        "top": 16
-      },
-      "sha256": "26987261d9fc2b73f346bdb888a613ed00c1db8b94b4aa7f9f6481e65929988e"
-    },
-    "tab_selected": {
-      "kind": "chrome",
-      "sourceRect": [
-        59,
-        244,
-        112,
-        47
-      ],
-      "width": 112,
-      "height": 47,
-      "spriteBorder": {
-        "left": 18,
-        "bottom": 14,
-        "right": 18,
-        "top": 14
-      },
-      "sha256": "10d79f0a58185e4c5df843853cb48938d782b245810c1a08fc40f7f12bdd641a"
-    },
-    "side_tab_normal": {
-      "kind": "chrome",
-      "sourceRect": [
-        171,
-        244,
-        94,
-        46
-      ],
-      "width": 93,
-      "height": 44,
-      "spriteBorder": {
-        "left": 16,
+        "left": 62,
         "bottom": 12,
-        "right": 16,
+        "right": 62,
         "top": 12
       },
-      "sha256": "3f7946e72871f83b1d3537248618083dac72010bb5e1172a2f4ad4d7b8b30f91"
+      "sha256": "9d73eae45f6f09ca424f6061592e355de607ec14bfe4841a705abe790dfcce45"
+    },
+    "tab_selected": {
+      "kind": "tab",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
+      "sourceRect": [
+        642,
+        389,
+        379,
+        192
+      ],
+      "width": 164,
+      "height": 82,
+      "spriteBorder": {
+        "left": 26,
+        "bottom": 16,
+        "right": 26,
+        "top": 16
+      },
+      "sha256": "ff25ba27c0878e7ab0645a2ec1c54e63e6369f0f2376eb978d9cb4330d14206b"
+    },
+    "side_tab_normal": {
+      "kind": "tab",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
+      "sourceRect": [
+        130,
+        689,
+        380,
+        146
+      ],
+      "width": 136,
+      "height": 52,
+      "spriteBorder": {
+        "left": 26,
+        "bottom": 12,
+        "right": 26,
+        "top": 12
+      },
+      "sha256": "ba52cfb3dc7be56e7eadcdc213a8886f68af53733450a16587e6cb331fdc9f77"
     },
     "side_collapse_btn": {
-      "kind": "button",
+      "kind": "button_secondary",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
       "sourceRect": [
-        277,
-        245,
-        88,
-        44
+        618,
+        690,
+        304,
+        144
       ],
-      "width": 87,
-      "height": 41,
+      "width": 106,
+      "height": 50,
       "spriteBorder": {
-        "left": 14,
-        "bottom": 10,
-        "right": 14,
-        "top": 10
+        "left": 22,
+        "bottom": 12,
+        "right": 22,
+        "top": 12
       },
-      "sha256": "f7ada3e59a3accec5674e275f9e4dc28bb43efa0d6cb27171bbb66b233987a1f"
+      "sha256": "b596066ed4e10ed0e425c42c0214ea88b2ebc1ad3a40b9ff7402d1bef69473d7"
     },
     "side_frame": {
       "kind": "chrome",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
       "sourceRect": [
-        19,
-        215,
-        354,
-        305
+        1224,
+        86,
+        410,
+        332
       ],
-      "width": 359,
-      "height": 309,
+      "width": 410,
+      "height": 332,
       "spriteBorder": {
-        "left": 54,
-        "bottom": 72,
-        "right": 34,
-        "top": 46
+        "left": 104,
+        "bottom": 134,
+        "right": 92,
+        "top": 138
       },
-      "sha256": "d38f8fae9dab6053566628290b1db4f1e9193f1320f796fac0802757577163b6"
+      "sha256": "ffbb2d24c354f82b25fdb968fd72ea3ab79323306ebefdf01230a4d35f632c12"
     },
     "core_hub_shell": {
       "kind": "modal_shell",
@@ -441,21 +453,22 @@
     },
     "icon_core_hub": {
       "kind": "icon",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/03-team-style-merchant-and-cards-master.png",
       "sourceRect": [
-        1269,
-        444,
-        110,
-        98
+        1393,
+        585,
+        222,
+        210
       ],
-      "width": 103,
-      "height": 90,
+      "width": 108,
+      "height": 102,
       "spriteBorder": {
         "left": 0,
         "bottom": 0,
         "right": 0,
         "top": 0
       },
-      "sha256": "6eed86d0fa1dcef051f69ff8661487a441936a6af54e8faafd68c4116a03b5e8"
+      "sha256": "8cac43e9049ebc179a5131a21bd098dc1a7a07d8269c056e703f5a802f46b7c7"
     },
     "icon_city_npc": {
       "kind": "icon",
@@ -510,6 +523,316 @@
         "top": 0
       },
       "sha256": "c9f8df3b000dd4f6bcaf64276406a4702b0c21ea123653be81f6693e31577c19"
+    },
+    "action_card_primary": {
+      "kind": "button_primary",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
+      "sourceRect": [
+        186,
+        110,
+        600,
+        171
+      ],
+      "width": 266,
+      "height": 76,
+      "spriteBorder": {
+        "left": 58,
+        "bottom": 16,
+        "right": 58,
+        "top": 16
+      },
+      "sha256": "dafc7a50d93e9e30a06c961e99c5df9ce49cf2f1069062790d9aa2ccbcb14ea1"
+    },
+    "player_plaque": {
+      "kind": "chrome",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
+      "sourceRect": [
+        55,
+        292,
+        648,
+        165
+      ],
+      "width": 440,
+      "height": 112,
+      "spriteBorder": {
+        "left": 44,
+        "bottom": 22,
+        "right": 44,
+        "top": 22
+      },
+      "sha256": "f5b3c74cd046cbad0a47808c2c38351d44cf9b30146b17f424389260e5a7fd63"
+    },
+    "bar_track": {
+      "kind": "meter",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
+      "sourceRect": [
+        768,
+        151,
+        400,
+        30
+      ],
+      "width": 200,
+      "height": 15,
+      "spriteBorder": {
+        "left": 8,
+        "bottom": 3,
+        "right": 8,
+        "top": 3
+      },
+      "sha256": "65350b986456e930c3e1b9fc8f046b9163ac471779cc9bba7b32ca1c9ac16f91"
+    },
+    "bar_fill_hp": {
+      "kind": "meter",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
+      "sourceRect": [
+        768,
+        243,
+        400,
+        30
+      ],
+      "width": 200,
+      "height": 15,
+      "spriteBorder": {
+        "left": 8,
+        "bottom": 3,
+        "right": 8,
+        "top": 3
+      },
+      "sha256": "cd44f3d59fa6fc5975331541492dcd7539457c35ec1cc4f423c1ded0b134ad1d"
+    },
+    "bar_fill_mp": {
+      "kind": "meter",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
+      "sourceRect": [
+        768,
+        335,
+        400,
+        30
+      ],
+      "width": 200,
+      "height": 15,
+      "spriteBorder": {
+        "left": 8,
+        "bottom": 3,
+        "right": 8,
+        "top": 3
+      },
+      "sha256": "8b8e0f6858e618e15cf34e41fead9d5c450d23bd7374bc6389127f84f41a1d80"
+    },
+    "bar_fill_exp": {
+      "kind": "meter",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
+      "sourceRect": [
+        768,
+        427,
+        400,
+        30
+      ],
+      "width": 200,
+      "height": 15,
+      "spriteBorder": {
+        "left": 8,
+        "bottom": 3,
+        "right": 8,
+        "top": 3
+      },
+      "sha256": "2b9c554e45d07f69b5b92437158d952e48c010cda20b424a5fde2b4749caff59"
+    },
+    "quest_card_normal": {
+      "kind": "card",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/03-team-style-merchant-and-cards-master.png",
+      "sourceRect": [
+        65,
+        585,
+        580,
+        210
+      ],
+      "width": 408,
+      "height": 148,
+      "spriteBorder": {
+        "left": 38,
+        "bottom": 34,
+        "right": 38,
+        "top": 34
+      },
+      "sha256": "70ee0f240772d28739dcc421957cabb32646cb74caaef2e531d4ae60ea768095"
+    },
+    "quest_card_tracked": {
+      "kind": "card",
+      "sourceMaster": "designs/main-city-hud-team-style-v5-20261224/masters/03-team-style-merchant-and-cards-master.png",
+      "sourceRect": [
+        729,
+        585,
+        580,
+        210
+      ],
+      "width": 408,
+      "height": 148,
+      "spriteBorder": {
+        "left": 38,
+        "bottom": 34,
+        "right": 38,
+        "top": 34
+      },
+      "sha256": "302ace2fae1bcce6e709545d3bc6a2b1a48295525719596bdb29c32d4837f2d7"
+    },
+    "battle_orb_bg": {
+      "kind": "button_orb",
+      "sourceMaster": "designs/main-city-hud-v4-compact-team-style-20261224/masters/01-v4-compact-dock-widgets-team-style.png",
+      "sourceRect": [
+        69,
+        75,
+        401,
+        383
+      ],
+      "width": 192,
+      "height": 192,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "8b8a3540e56f1aa091309d9d3166bd9c0e9a102113d405d6fff53e094917d650",
+      "guid": "6a3ae1dc80b28e06be1fb8aad6b294d5"
+    },
+    "quick_tile_bg": {
+      "kind": "button_tile",
+      "sourceMaster": "designs/main-city-hud-v4-compact-team-style-20261224/masters/01-v4-compact-dock-widgets-team-style.png",
+      "sourceRect": [
+        601,
+        82,
+        387,
+        364
+      ],
+      "width": 156,
+      "height": 148,
+      "spriteBorder": {
+        "left": 28,
+        "bottom": 28,
+        "right": 28,
+        "top": 28
+      },
+      "sha256": "3f0fb46bd42d10b713c8e6ceb94a74fe75c8bd0fbab9646673fa4735c074474b",
+      "guid": "7f55e0b54e57fd53a1bfcc6af1c1ba34"
+    },
+    "settings_btn_bg": {
+      "kind": "button_icon",
+      "sourceMaster": "designs/main-city-hud-v4-compact-team-style-20261224/masters/01-v4-compact-dock-widgets-team-style.png",
+      "sourceRect": [
+        1181,
+        136,
+        325,
+        272
+      ],
+      "width": 120,
+      "height": 100,
+      "spriteBorder": {
+        "left": 22,
+        "bottom": 22,
+        "right": 22,
+        "top": 22
+      },
+      "sha256": "96a526aa45230a7eda2b52e862a970dc39af754a5a6fc89d59bd5b930c15b5ed",
+      "guid": "25a11183ad31f8e8f997f194ec63f4d1"
+    },
+    "icon_settings": {
+      "kind": "icon",
+      "sourceMaster": "designs/main-city-hud-v4-compact-team-style-20261224/masters/01-v4-compact-dock-widgets-team-style.png",
+      "sourceRect": [
+        79,
+        600,
+        269,
+        269
+      ],
+      "width": 96,
+      "height": 96,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "3a262a402163a5f177db4bb9ecb48c8ae6899f2e3b6c8c21b1c2f5257e667064",
+      "guid": "2579ee53e2eebb46c8b4d3a37d3f8239"
+    },
+    "icon_cat_arena": {
+      "kind": "icon",
+      "sourceMaster": "designs/main-city-hud-v4-compact-team-style-20261224/masters/01-v4-compact-dock-widgets-team-style.png",
+      "sourceRect": [
+        467,
+        585,
+        348,
+        283
+      ],
+      "width": 96,
+      "height": 96,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "87d72edc988403d77c6aa36a9f0eb30362100a03f4c2f957636444d3239351b9",
+      "guid": "2156c9175e2cd500fc104cadd02e7f3a"
+    },
+    "merchant_banner_compact": {
+      "kind": "banner",
+      "sourceMaster": "designs/main-city-hud-v4-compact-team-style-20261224/masters/01-v4-compact-dock-widgets-team-style.png",
+      "sourceRect": [
+        910,
+        634,
+        700,
+        153
+      ],
+      "width": 380,
+      "height": 83,
+      "spriteBorder": {
+        "left": 0,
+        "bottom": 0,
+        "right": 0,
+        "top": 0
+      },
+      "sha256": "eb8a508e50a8bfb977f6ac9a0b08a3e27275dce9740269bb24d4aed784406dc2",
+      "guid": "15e72fb87acc4584070cef6084ac1e86"
     }
-  }
+  },
+  "v4UpgradedFrom": "designs/main-city-hud-v4-20261223/layout.json",
+  "v4Masters": {
+    "buttonsAndTabs": {
+      "path": "designs/main-city-hud-v4-20261223/masters/01-hud-buttons-and-tabs-master.png",
+      "width": 1680,
+      "height": 944,
+      "sha256": "9c36751513be6073f81d8c8a74b1c1b33e13bc93090027d9dcb77a7edc7b2039"
+    },
+    "barsAndDock": {
+      "path": "designs/main-city-hud-v4-20261223/masters/02-hud-bars-and-dock-master.png",
+      "width": 1680,
+      "height": 944,
+      "sha256": "e3a30331e061f4cb27092353fcdbb89da05c3dcb80e150cb03169bd6bd2771f6"
+    }
+  },
+  "v5TeamStyleUpgradedFrom": "designs/main-city-hud-team-style-v5-20261224/layout.json",
+  "v5StyleAnchor": "designs/team-ui-v2/team-ui-v2.png",
+  "v5Masters": {
+    "buttonsAndTabs": {
+      "path": "designs/main-city-hud-team-style-v5-20261224/masters/01-team-style-buttons-and-tabs-master.png",
+      "width": 1680,
+      "height": 944,
+      "sha256": "c03535c7ac96f50c35d0dde8e5d2dea0879e2cc375639f8b16e2ab9fda93fda2"
+    },
+    "panelsAndBars": {
+      "path": "designs/main-city-hud-team-style-v5-20261224/masters/02-team-style-panels-and-bars-master.png",
+      "width": 1680,
+      "height": 944,
+      "sha256": "84ad6138ef89e742d5f5b4553bcff0a212f9f5ff3cd0a48d56719fba79f8e334"
+    },
+    "merchantAndCards": {
+      "path": "designs/main-city-hud-team-style-v5-20261224/masters/03-team-style-merchant-and-cards-master.png",
+      "width": 1680,
+      "height": 944,
+      "sha256": "8901654b20eee71290990dcbd16054f8697397087f2d7d2cc9446ae23940a322"
+    }
+  },
+  "v4CompactWidgetsFrom": "designs/main-city-hud-v4-compact-team-style-20261224/layout.json"
 }

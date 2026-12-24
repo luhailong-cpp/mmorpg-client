@@ -738,5 +738,44 @@ namespace MmorpgClient.Tests.EditMode.Skills
                 Assert.That(meta, Does.Contain("spriteBorder: " + spec.Border), $"{key} meta border mismatch");
             }
         }
+
+        [Test]
+        public void SkillCraftWindow_ScrollsAndProxyStalls_RenderWithoutErrorLogs()
+        {
+            var errors = new List<string>();
+            void OnLog(string condition, string stackTrace, UnityEngine.LogType type)
+            {
+                if (type == UnityEngine.LogType.Error || type == UnityEngine.LogType.Exception || type == UnityEngine.LogType.Assert)
+                    errors.Add(condition);
+            }
+
+            var host = new UnityEngine.GameObject("SkillCraftWindowErrorRegressionHost", typeof(UnityEngine.RectTransform));
+            var window = new SkillCraftWindow(host.transform);
+            UnityEngine.Application.logMessageReceived += OnLog;
+            try
+            {
+                var state = MakeState();
+                // 10002 / 10003 / 14003 走 CharacterPet 原型画芯，不应触发 UI/Skills/{id} 缺图报错。
+                state.Scrolls[0].SkillTableIds.Add(10002);
+                state.Scrolls[0].SkillTableIds.Add(10003);
+                state.Scrolls[0].SkillTableIds.Add(14003);
+                LoadState(state);
+
+                window.Bind(_client);
+                window.Show(SkillCraftPage.Scrolls);
+                window.Show(SkillCraftPage.ProxyStalls);
+
+                var paper = host.transform.Find("SkillCraftWindow/SkillCraftComposition/SkillCraftSurface/SkillCraftContent/MyProxyStallPaper") as UnityEngine.RectTransform;
+                Assert.That(paper, Is.Not.Null);
+                Assert.That(paper.rect.height, Is.GreaterThan(315f));
+                Assert.That(errors, Is.Empty, string.Join("\n", errors));
+            }
+            finally
+            {
+                UnityEngine.Application.logMessageReceived -= OnLog;
+                window.Dispose();
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
     }
 }

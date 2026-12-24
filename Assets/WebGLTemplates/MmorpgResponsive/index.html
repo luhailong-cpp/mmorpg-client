@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}} · WebGL</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141c1a;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    #unity-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #141c1a;
+    }
+    #mmorpg-loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #1b2a25 0%, #101917 100%);
+      color: #f3e6c8;
+      z-index: 10;
+    }
+    #mmorpg-title { margin: 0 0 12px; font-size: 20px; letter-spacing: 1px; }
+    #mmorpg-bar-wrap {
+      width: min(360px, 76vw);
+      height: 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(214, 173, 96, 0.45);
+    }
+    #mmorpg-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #c64b34, #e3b254);
+      transition: width 0.12s ease;
+    }
+    #mmorpg-status { margin-top: 10px; font-size: 13px; color: #d8ccb0; }
+  </style>
+</head>
+<body>
+  <div id="mmorpg-loading">
+    <h2 id="mmorpg-title">问道 MMORPG · WebGL 客户端</h2>
+    <div id="mmorpg-bar-wrap"><div id="mmorpg-bar"></div></div>
+    <div id="mmorpg-status">正在载入资源… 0%</div>
+  </div>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var account = params.get("account");
+      var slot = params.get("slot");
+      if (account || slot) {
+        var label = (slot ? ("P" + slot + " · ") : "") + (account || "");
+        document.title = label + " · 5v5 WebGL";
+        document.getElementById("mmorpg-title").textContent = "问道 MMORPG · " + label;
+      }
+      var bar = document.getElementById("mmorpg-bar");
+      var statusEl = document.getElementById("mmorpg-status");
+      var overlay = document.getElementById("mmorpg-loading");
+      var canvas = document.querySelector("#unity-canvas");
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.25)
+      }, function (progress) {
+        var pct = Math.round(progress * 100);
+        bar.style.width = pct + "%";
+        statusEl.textContent = "正在载入资源… " + pct + "%";
+      }).then(function () {
+        overlay.style.display = "none";
+      }).catch(function (message) {
+        statusEl.textContent = "加载失败：" + message;
+        statusEl.style.color = "#ff857a";
+      });
+    })();
+  </script>
+</body>
+</html>

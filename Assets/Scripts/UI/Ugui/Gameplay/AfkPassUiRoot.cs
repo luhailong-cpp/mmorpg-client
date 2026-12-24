@@ -119,19 +119,33 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _window.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("AfkPassFrame", _window, FrameWidth, FrameHeight);
             QdaoMaster1to1.AttachSafeFit(frame, FrameWidth, FrameHeight);
-            bool hasCustomBg = GameplayUiArt.TryLoadAfkTeamArt("afk_pass_panel_bg") != null;
-            GameplayUiArt.ApplyOptionalAfkTeamSprite(GameplayUiArt.Art(frame, "main_frame", 0, 0, FrameWidth, FrameHeight), "afk_pass_panel_bg");
-            var infoCardSprite = GameplayUiArt.TryLoadAfkTeamArt("afk_pass_info_card");
+            var mainArt = GameplayUiArt.Art(frame, "main_frame", 0, 0, FrameWidth, FrameHeight);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(mainArt.rectTransform, FrameWidth, FrameHeight);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", frame, (FrameWidth - 620f) * 0.5f, -54f, 620f, 115f, plaqueSp, false).preserveAspect = true;
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("AfkPassCloseTassel", frame, FrameWidth - 18f, 32f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            var closeBtnSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeBtnSp != null)
+            {
+                var topClose = QdaoUguiFactory.CreateArtButton("AfkPassTopClose", frame, FrameWidth - 74f, -52f, 108f, 112f, closeBtnSp, out var topCloseImg);
+                topCloseImg.preserveAspect = true;
+                topClose.onClick.AddListener(HidePanel);
+                TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(topClose);
+            }
+            var infoCardSprite = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice") ?? GameplayUiArt.TryLoadAfkTeamArt("afk_pass_info_card");
             if (infoCardSprite != null)
             {
                 var infoCard = QdaoUguiFactory.CreateImage("AfkPassInfoCard", frame, 80, 114, 920, 268, infoCardSprite);
                 infoCard.type = infoCardSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
                 infoCard.raycastTarget = false;
             }
-            var titleLabel = hasCustomBg
-                ? GameplayUiArt.Text(frame, EntryText, 310, 30, 460, 52, 36, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center)
+            var titleLabel = plaqueSp != null
+                ? GameplayUiArt.Text(frame, EntryText, (FrameWidth - 460f) * 0.5f, -14f, 460f, 52f, 34f, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center)
                 : GameplayUiArt.Text(frame, EntryText, 80, 38, 600, 60, 40);
-            titleLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(titleLabel, QdaoUiTypographyRole.Title);
             float infoX = infoCardSprite != null ? 112f : 80f;
             float infoW = infoCardSprite != null ? 856f : 920f;
             _state = GameplayUiArt.Text(frame, "", infoX, 126, infoW, 52, 34);
@@ -210,11 +224,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var frame = QdaoUguiFactory.CreateCenteredRect("HostedRecapFrame", _recapWindow, RecapWidth, RecapHeight);
             QdaoMaster1to1.AttachSafeFit(frame, RecapWidth, RecapHeight);
             bool hasCustomRecapBg = GameplayUiArt.TryLoadAfkTeamArt("hosted_recap_bg") != null;
-            GameplayUiArt.ApplyOptionalAfkTeamSprite(GameplayUiArt.Art(frame, "main_frame", 0, 0, RecapWidth, RecapHeight), "hosted_recap_bg");
+            var recapBgImg = GameplayUiArt.Art(frame, "main_frame", 0, 0, RecapWidth, RecapHeight);
+            GameplayUiArt.ApplyOptionalAfkTeamSprite(recapBgImg, "hosted_recap_bg");
+            var recapPlaqueSp = !hasCustomRecapBg ? QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque") : null;
+            if (!hasCustomRecapBg)
+            {
+                Attribute.CharacterAttributeVisuals.DecorateTeamWindow(recapBgImg.rectTransform, RecapWidth, RecapHeight);
+                if (recapPlaqueSp != null)
+                    QdaoUguiFactory.CreateImage("RecapTitlePlaque", frame, (RecapWidth - 540f) * 0.5f, -50f, 540f, 100f, recapPlaqueSp, false).preserveAspect = true;
+            }
             var recapTitle = hasCustomRecapBg
                 ? GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0011), 224, 32, 470, 55, 34, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center)
-                : GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0011), 70, 40, 780, 60, 40, alignment: TextAlignmentOptions.Center);
-            recapTitle.fontStyle = FontStyles.Bold;
+                : recapPlaqueSp != null
+                    ? GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0011), (RecapWidth - 420f) * 0.5f, -18f, 420f, 48f, 32, GameplayUiArt.Cream, alignment: TextAlignmentOptions.Center)
+                    : GameplayUiArt.Text(frame, UiText.Get(UiTextIds.UI_GAMEPLAY_0011), 70, 40, 780, 60, 40, alignment: TextAlignmentOptions.Center);
+            QdaoUguiTheme.ApplyTypography(recapTitle, QdaoUiTypographyRole.Title);
             _recapSubtitle = GameplayUiArt.Text(frame, "", 96, 112, 728, 56, 23, GameplayUiArt.Muted,
                 alignment: TextAlignmentOptions.Center, wrap: true);
             _recapBattles = BuildRecapRow(frame, 198, "icon_recap_battle", null);

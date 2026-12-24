@@ -5,6 +5,7 @@ using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.Team;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Team;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -292,196 +293,209 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         };
 
         /// <summary>
-        /// 1:1 同源母图还原（01-season-boss-trials.png 1920×1080 原像素装配，静态区 0 差，
-        /// 完整保留左侧三页签、每周词缀、试炼志入口、全首领/双卫第5首领、普通/困难切换、队伍状态、战前换装条与开战回调）。
+        /// 按 02-boss-trials-preview.png 的 1491×813 1:1 构图，100% 由公共 QdaoTeamWindowShell V2 图集模块拼装：
+        /// 彻底淘汰 boss_trials_shell_empty 粗黄云死图，保留左侧三页签+试炼志、周词缀、2×2 首领精绘圆徽卡（及第 5 双卫首领）、
+        /// 右侧青玉云纹匾、普通/困难切换、反制提示卡、4 槽掉落预览卡、战前换装条与开战回调。
         /// </summary>
         private bool TryRenderMaster1to1(IReadOnlyList<BossTrialCardView> cards)
         {
-            var frame = QdaoMaster1to1.MountMasterFrame(
-                transform, "BossTrialMasterRoot", MasterRoot, "boss_trials_shell_empty", MasterW, MasterH, out _);
-            if (frame == null) return false;
+            const float bodyW = 1491f;
+            const float bodyH = 813f;
+            const string iconsRoot = "UI/Ugui/TeamStyleCommon/Icons/";
 
-            // 1. 顶部居中玉匾主副标题 + 右上关闭钮热区
-            QdaoMaster1to1.CreateStyledText(frame, "TitleMain", UiText.Get(UiTextIds.UI_CORELOOP_0071),
-                804f, 68f, 312f, 64f, 44f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Title,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 24f);
-            QdaoMaster1to1.CreateStyledText(frame, "TitleSub", UiText.Get(UiTextIds.UI_CORELOOP_0030),
-                876f, 138f, 168f, 32f, 20f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 13f);
-            var closeBtn = QdaoUguiFactory.CreateHitButton("CloseBossTrials", frame, 1764f, 64f, 96f, 96f);
-            closeBtn.onClick.AddListener(_root.OpenHub);
+            var win = QdaoTeamWindowShell.CreateWindow(
+                transform, "BossTrials", bodyW, bodyH,
+                UiText.Get(UiTextIds.UI_CORELOOP_0030), _root.OpenHub);
+            var content = win.ContentRoot;
 
-            // 2. 左侧同源三页签（图标与玉质页签底板锁定在母壳上，点击热区与本地化标题原位叠加）
-            var tab0 = QdaoUguiFactory.CreateHitButton("SeasonTab_0", frame, 80f, 200f, 256f, 100f);
-            tab0.onClick.AddListener(_root.OpenBossTrials);
-            QdaoMaster1to1.CreateStyledText(tab0.transform, "SeasonTabLabel_0", UiText.Get(UiTextIds.UI_CORELOOP_0078),
-                102f, 24f, 144f, 52f, 28f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Primary,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 16f);
+            // 1. 左侧导航列（x=28, w=224）：三页签 + 第 5 首领（如有）+ 左下五行试炼志
+            DrawLobbySideTab(content, "SeasonTab_0", 28f, 66f, 224f, 84f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0078), QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_tab_boss_v5"),
+                active: true, _root.OpenBossTrials);
+            DrawLobbySideTab(content, "SeasonTab_1", 28f, 164f, 224f, 82f,
+                UiText.Get(UiTextIds.UI_SEASONECONOMYUIART_0001), QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_tab_dice_v5"),
+                active: false, _root.OpenRotations);
+            DrawLobbySideTab(content, "SeasonTab_2", 28f, 260f, 224f, 82f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0081), QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_tab_swords_v5"),
+                active: false, _root.OpenFormalPvp);
 
-            var tab1 = QdaoUguiFactory.CreateHitButton("SeasonTab_1", frame, 92f, 322f, 238f, 92f);
-            tab1.onClick.AddListener(_root.OpenRotations);
-            QdaoMaster1to1.CreateStyledText(tab1.transform, "SeasonTabLabel_1", UiText.Get(UiTextIds.UI_SEASONECONOMYUIART_0001),
-                88f, 22f, 140f, 48f, 26f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 15f);
-
-            var tab2 = QdaoUguiFactory.CreateHitButton("SeasonTab_2", frame, 92f, 444f, 238f, 92f);
-            tab2.onClick.AddListener(_root.OpenFormalPvp);
-            QdaoMaster1to1.CreateStyledText(tab2.transform, "SeasonTabLabel_2", UiText.Get(UiTextIds.UI_CORELOOP_0081),
-                88f, 22f, 140f, 48f, 26f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 15f);
-
-            // 3. 中部标题 + 试炼志按钮 + 每周词缀/说明行
-            QdaoMaster1to1.CreateStyledText(frame, "CenterHeading", UiText.Get(UiTextIds.UI_CORELOOP_0030),
-                384f, 166f, 440f, 52f, 36f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 22f);
-
-            int claimable = _game?.TrialJournal?.ClaimableMilestoneCount ?? 0;
-            string journalLabel = claimable > 0 ? UiText.Format(UiTextIds.UI_CORELOOP_0036, claimable) : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0078);
-            CoreLoopUiArt.Button("OpenTrialJournal", frame, 868f, 170f, 280f, 46f,
-                journalLabel, _root.OpenTrialJournal, true, claimable > 0, 20f);
-
-            var weeklyAffix = _core.BuildCurrentBossTrialWeeklyAffix();
-            if (weeklyAffix != null)
-            {
-                string resetSuffix = string.IsNullOrEmpty(weeklyAffix.ResetCountdownText)
-                    ? UiText.Get(UiTextIds.UI_CORELOOP_0031)
-                    : UiText.Format(UiTextIds.UI_CORELOOP_0032, weeklyAffix.ResetCountdownText);
-                string affixLine = UiText.Format(UiTextIds.UI_CORELOOP_0033, weeklyAffix.Title, resetSuffix)
-                    + " · " + UiText.Format(UiTextIds.UI_CORELOOP_0034, weeklyAffix.BoonText, weeklyAffix.ChallengeText, weeklyAffix.RecommendedLoadoutHint);
-                QdaoMaster1to1.CreateStyledText(frame, "WeeklyAffixLine", affixLine,
-                    384f, 222f, 764f, 58f, 17f, CoreLoopUiArt.Ink, QdaoUiTypographyRole.Body,
-                    TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 12f);
-            }
-            else
-            {
-                QdaoMaster1to1.CreateStyledText(frame, "Intro", UiText.Get(UiTextIds.UI_CORELOOP_0035),
-                    384f, 226f, 764f, 44f, 21f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Body,
-                    TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 14f);
-            }
-
-            // 4. 中部 2×2 同源首领大卡（完整支持前 4 位首领 1:1 卡图 + 第 5 位双卫特殊首领入口）
-            Rect[] cardRects =
-            {
-                new Rect(352f, 294f, 396f, 344f),
-                new Rect(758f, 294f, 396f, 344f),
-                new Rect(352f, 650f, 396f, 344f),
-                new Rect(758f, 650f, 396f, 344f),
-            };
-            var selectedOverlaySprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "boss_card_selected_overlay");
-            int gridCount = System.Math.Min(cards.Count, 4);
-            for (int i = 0; i < gridCount; ++i)
-            {
-                var card = cards[i];
-                if (card == null) continue;
-                var cr = cardRects[i];
-                int artIdx = BossMasterArtIndex(card.BossTrialKind, i);
-                var cardSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "boss_card_" + artIdx);
-                int capturedIndex = i;
-                var cardBtn = QdaoUguiFactory.CreateArtButton("BossCard" + i, frame, cr.x, cr.y, cr.width, cr.height, cardSprite, out var cardImg);
-                cardImg.type = Image.Type.Simple;
-                cardImg.color = Color.white;
-                cardBtn.onClick.AddListener(() => Select(capturedIndex, card.IsHardOnly || (_selectedHard && card.HardUnlocked)));
-
-                if (i == _selectedIndex && selectedOverlaySprite != null)
-                {
-                    var ring = QdaoUguiFactory.CreateImage("BossCardSelectedRing" + i, cardBtn.transform,
-                        0f, 0f, cr.width, cr.height, selectedOverlaySprite, false);
-                    ring.type = Image.Type.Simple;
-                    ring.color = Color.white;
-                }
-
-                QdaoMaster1to1.CreateStyledText(cardBtn.transform, "BossName" + i, card.BossName,
-                    92f, 224f, 212f, 36f, 26f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Heading,
-                    TextAlignmentOptions.Center, autoSize: true, minFontSize: 16f);
-                QdaoMaster1to1.CreateStyledText(cardBtn.transform, "Mechanic" + i, card.CoreMechanicSummary,
-                    20f, 272f, 356f, 54f, 18f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
-                    TextAlignmentOptions.Center, wrap: true, autoSize: true, minFontSize: 12f);
-            }
-
-            // 第 5 位及以上特殊首领（如双卫仅困难首领）：放于左侧栏下方净宣纸处，零挤压 2×2 原图构图
             for (int i = 4; i < cards.Count; ++i)
             {
                 var extraCard = cards[i];
                 if (extraCard == null) continue;
                 int capturedIndex = i;
                 bool extraSelected = _selectedIndex == i;
-                float ey = 564f + (i - 4) * 96f;
-                CoreLoopUiArt.Button("BossCard" + i, frame, 94f, ey, 234f, 82f,
-                    extraCard.BossName, () => Select(capturedIndex, true), true, extraSelected, 20f);
+                float ey = 366f + (i - 4) * 68f;
+                QdaoTeamWindowShell.CreateButton(content, "BossCard" + i, 32f, ey, 216f, 56f,
+                    extraCard.BossName, () => Select(capturedIndex, true),
+                    primary: extraSelected, compact: true, fontSize: 19f);
+            }
+
+            int claimable = _game?.TrialJournal?.ClaimableMilestoneCount ?? 0;
+            string journalLabel = claimable > 0
+                ? UiText.Format(UiTextIds.UI_CORELOOP_0036, claimable)
+                : UiText.Get(UiTextIds.GAME_TRIALJOURNAL_0078);
+            QdaoTeamWindowShell.CreateButton(content, "OpenTrialJournal", 36f, 718f, 208f, 50f,
+                journalLabel, _root.OpenTrialJournal, primary: claimable > 0, compact: true, fontSize: 19f);
+
+            // 左右细金分隔竖线
+            var divLeft = QdaoUguiFactory.CreateImage("LeftColRule", content, 268f, 58f, 1.5f, 712f, null, false);
+            divLeft.color = QdaoTeamWindowShell.HairlineGold;
+            var divRight = QdaoUguiFactory.CreateImage("RightColRule", content, 998f, 58f, 1.5f, 712f, null, false);
+            divRight.color = QdaoTeamWindowShell.HairlineGold;
+
+            // 2. 中栏顶部：本周五行词缀卡（x=286, y=56, w=694, h=62）
+            QdaoTeamWindowShell.CreateCard(content, "WeeklyAffixCard", 286f, 56f, 694f, 62f);
+            var weeklyAffix = _core.BuildCurrentBossTrialWeeklyAffix();
+            string affixText;
+            if (weeklyAffix != null)
+            {
+                string resetSuffix = string.IsNullOrEmpty(weeklyAffix.ResetCountdownText)
+                    ? UiText.Get(UiTextIds.UI_CORELOOP_0031)
+                    : UiText.Format(UiTextIds.UI_CORELOOP_0032, weeklyAffix.ResetCountdownText);
+                affixText = UiText.Format(UiTextIds.UI_CORELOOP_0033, weeklyAffix.Title, resetSuffix)
+                    + "  " + UiText.Format(UiTextIds.UI_CORELOOP_0034, weeklyAffix.BoonText, weeklyAffix.ChallengeText, weeklyAffix.RecommendedLoadoutHint);
+            }
+            else
+            {
+                affixText = UiText.Get(UiTextIds.UI_CORELOOP_0035);
+            }
+            var affixLbl = QdaoTeamWindowShell.CreateInkText(content, "WeeklyAffixLine", 306f, 62f, 654f, 50f,
+                affixText, 16f, QdaoTeamWindowShell.Ink, wrap: true, alignment: TextAlignmentOptions.Center);
+            affixLbl.enableAutoSizing = true;
+            affixLbl.fontSizeMin = 12f;
+            affixLbl.fontSizeMax = 17f;
+
+            // 3. 中栏主体：2×2 首领精绘大卡（340×286，使用无字圆徽立绘 boss_showcase_0..3 + 双线切角金卡）
+            Rect[] cardRects =
+            {
+                new Rect(286f, 130f, 340f, 286f),
+                new Rect(640f, 130f, 340f, 286f),
+                new Rect(286f, 428f, 340f, 286f),
+                new Rect(640f, 428f, 340f, 286f),
+            };
+            int gridCount = System.Math.Min(cards.Count, 4);
+            for (int i = 0; i < gridCount; ++i)
+            {
+                var card = cards[i];
+                if (card == null) continue;
+                var cr = cardRects[i];
+                bool isSel = i == _selectedIndex;
+                int capturedIndex = i;
+
+                var cardImg = QdaoTeamWindowShell.CreateCard(content, "BossCardBg" + i, cr.x, cr.y, cr.width, cr.height, highlighted: isSel);
+                if (isSel)
+                {
+                    var outline = cardImg.gameObject.AddComponent<Outline>();
+                    outline.effectColor = QdaoUguiTheme.Html("#2E7D5B");
+                    outline.effectDistance = new Vector2(2f, -2f);
+                }
+
+                var hitBtn = QdaoUguiFactory.CreateHitButton("BossCard" + i, content, cr.x, cr.y, cr.width, cr.height);
+                hitBtn.onClick.AddListener(() => Select(capturedIndex, card.IsHardOnly || (_selectedHard && card.HardUnlocked)));
+
+                int artIdx = BossMasterArtIndex(card.BossTrialKind, i);
+                var portraitSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "boss_showcase_" + artIdx)
+                    ?? SeasonEconomyUiArt.LoadIcon(SeasonEconomyUiArt.BossAvatarIconKey(card.BossTrialKind));
+                if (portraitSprite != null)
+                {
+                    var pImg = QdaoUguiFactory.CreateImage("BossPortrait" + i, hitBtn.transform,
+                        (cr.width - 236f) * 0.5f, 12f, 236f, 162f, portraitSprite, false);
+                    pImg.preserveAspect = true;
+                }
+
+                var nameLbl = QdaoTeamWindowShell.CreateInkText(hitBtn.transform, "BossName" + i,
+                    18f, 180f, cr.width - 36f, 36f, card.BossName, 25f,
+                    QdaoTeamWindowShell.Ink, wrap: false, alignment: TextAlignmentOptions.Center,
+                    role: QdaoUiTypographyRole.Heading);
+                nameLbl.enableAutoSizing = true;
+                nameLbl.fontSizeMin = 17f;
+                nameLbl.fontSizeMax = 25f;
+
+                var divider = QdaoUguiFactory.CreateImage("CardRule" + i, hitBtn.transform, 32f, 220f, cr.width - 64f, 1f, null, false);
+                divider.color = QdaoTeamWindowShell.HairlineGold;
+
+                var mechLbl = QdaoTeamWindowShell.CreateInkText(hitBtn.transform, "Mechanic" + i,
+                    18f, 226f, cr.width - 36f, 50f, card.CoreMechanicSummary, 15f,
+                    QdaoTeamWindowShell.MutedInk, wrap: true, alignment: TextAlignmentOptions.Center);
+                mechLbl.enableAutoSizing = true;
+                mechLbl.fontSizeMin = 12f;
+                mechLbl.fontSizeMax = 15f;
             }
 
             if (cards.Count == 0) return true;
             var selectedCard = cards[_selectedIndex];
-            bool isDualGuard = selectedCard.BossTrialKind == CoreGameplayLoopModels.BossTrialKindDualGuard;
 
-            // 5. 右侧详情栏：顶部选中首领名牌 + 圆形精绘立绘 + 机制与克制说明
-            QdaoMaster1to1.CreateStyledText(frame, "SelectedBossTitle", selectedCard.BossName,
-                1264f, 170f, 272f, 54f, 29f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 17f);
+            // 中栏底部：战前快捷换装条（x=286, y=726, w=694, h=44）
+            PreBattleLoadoutQuickBar.RenderForFeatures(
+                content, "BossTrialLoadoutQuickBar", 286f, 726f, 694f, 44f,
+                _game?.Features, _game?.Battle?.Phase ?? BattlePhase.None, _root.ShowToast);
 
-            Sprite showcaseSprite = isDualGuard
-                ? (SeasonEconomyUiArt.LoadCanonicalBossAvatar("boss_avatar_dual_guard") ?? CoreLoopUiArt.LoadV2("boss_dual_guard_avatar"))
-                : QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "boss_showcase_" + BossMasterArtIndex(selectedCard.BossTrialKind, _selectedIndex));
-            if (showcaseSprite != null)
+            // 4. 右侧详情栏（x=1016..1460, w=444）：青玉卷云匾 + 普通/困难双钮 + 反制提示卡 + 通关掉落预览卡 + 开战大钮
+            QdaoTeamWindowShell.CreateSectionHeader(content, "SelectedBossHeader",
+                1016f, 54f, 442f, 64f, selectedCard.BossName);
+
+            bool normalSelected = !_selectedHard && !selectedCard.IsHardOnly;
+            bool hardSelected = _selectedHard || selectedCard.IsHardOnly;
+            string normalBtnText = selectedCard.IsHardOnly
+                ? UiText.Get(UiTextIds.UI_CORELOOP_0053)
+                : $"{UiText.Get(UiTextIds.GAME_JIANGHU_0046)} +{selectedCard.NormalRewardUnits}";
+            string hardBtnText = selectedCard.HardUnlocked
+                ? $"{UiText.Get(UiTextIds.UI_TRIALJOURNAL_0061)} +{selectedCard.HardRewardUnits}"
+                : $"{UiText.Get(UiTextIds.UI_TRIALJOURNAL_0061)} +{selectedCard.HardRewardUnits}{UiText.Get(UiTextIds.UI_CORELOOP_0042)}";
+
+            var normalBtn = QdaoTeamWindowShell.CreateButton(content, "Normal" + _selectedIndex,
+                1016f, 130f, 214f, 50f, normalBtnText, () => Select(_selectedIndex, false),
+                primary: normalSelected, compact: true, fontSize: 19f);
+            normalBtn.interactable = !selectedCard.IsHardOnly;
+
+            QdaoTeamWindowShell.CreateButton(content, "Hard" + _selectedIndex,
+                1244f, 130f, 214f, 50f, hardBtnText, () => Select(_selectedIndex, true),
+                primary: hardSelected, compact: true, fontSize: 19f);
+
+            // 反制提示卡
+            QdaoTeamWindowShell.CreateCard(content, "CounterCard", 1016f, 198f, 442f, 224f);
+            DrawCardPillHeader(content, "CounterHeaderPill", 1142f, 184f, 190f, 38f, UiText.Get(UiTextIds.UI_CORELOOP_0037));
+            string detailBody = $"· {selectedCard.GuardTag}\n· {selectedCard.CoreMechanicSummary}\n· {selectedCard.CounterHint}";
+            var detailTxt = QdaoTeamWindowShell.CreateInkText(content, "RightMechBody",
+                1040f, 232f, 394f, 174f, detailBody, 16f, QdaoTeamWindowShell.Ink,
+                wrap: true, alignment: TextAlignmentOptions.TopLeft);
+            detailTxt.enableAutoSizing = true;
+            detailTxt.fontSizeMin = 12f;
+            detailTxt.fontSizeMax = 17f;
+
+            // 通关掉落预览卡
+            QdaoTeamWindowShell.CreateCard(content, "DropPreviewCard", 1016f, 444f, 442f, 196f);
+            DrawCardPillHeader(content, "DropHeaderPill", 1132f, 430f, 210f, 38f, UiText.Get(UiTextIds.UI_GAMEPLAY_0094));
+            string rewardRule = selectedCard.IsHardOnly
+                ? UiText.Get(UiTextIds.UI_CORELOOP_0053)
+                : _selectedHard ? UiText.Get(UiTextIds.UI_CORELOOP_0054) : UiText.Get(UiTextIds.UI_CORELOOP_0055);
+            var ruleTxt = QdaoTeamWindowShell.CreateInkText(content, "RewardRule",
+                1036f, 472f, 402f, 34f, rewardRule, 15f, QdaoTeamWindowShell.MutedInk,
+                wrap: false, alignment: TextAlignmentOptions.Center);
+            ruleTxt.enableAutoSizing = true;
+            ruleTxt.fontSizeMin = 12f;
+            ruleTxt.fontSizeMax = 15f;
+
+            Sprite[] dropIcons =
             {
-                var scImg = QdaoUguiFactory.CreateImage("SelectedBossShowcase", frame, 1188f, 230f, 256f, 174f, showcaseSprite, false);
-                scImg.type = Image.Type.Simple;
-                scImg.preserveAspect = isDualGuard;
-                scImg.color = Color.white;
+                SeasonEconomyUiArt.LoadBindGoldIcon() ?? QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_drop_coin_v5"),
+                SeasonEconomyUiArt.LoadIcon("mat_tier1_ore") ?? QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_drop_crystal_v5"),
+                QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_hub_rotation_v5"),
+                QdaoUguiTheme.TryLoadSprite(iconsRoot + "icon_hub_seal_v5"),
+            };
+            for (int s = 0; s < 4; ++s)
+            {
+                float sx = 1044f + s * 99f;
+                var slotImg = QdaoTeamWindowShell.CreateSlot(content, "DropSlot" + s, sx, 516f, 88f);
+                if (dropIcons[s] != null)
+                {
+                    var dImg = QdaoUguiFactory.CreateImage("DropIcon" + s, slotImg.rectTransform, 12f, 12f, 64f, 64f, dropIcons[s], false);
+                    dImg.preserveAspect = true;
+                }
             }
 
-            QdaoMaster1to1.CreateStyledText(frame, "RightMechHeader", UiText.Get(UiTextIds.UI_CORELOOP_0037),
-                1474f, 248f, 144f, 36f, 22f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
-            string detailBody = $"◇ {selectedCard.GuardTag}\n◇ {selectedCard.CoreMechanicSummary}\n◇ {selectedCard.CounterHint}";
-            QdaoMaster1to1.CreateStyledText(frame, "RightMechBody", detailBody,
-                1462f, 290f, 346f, 114f, 17f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
-                TextAlignmentOptions.TopLeft, wrap: true, autoSize: true, minFontSize: 12f);
-
-            // 6. 右侧难度选择（普通 / 困难同源双态行卡，选中态自带翠玉边+对勾）
-            QdaoMaster1to1.CreateStyledText(frame, "DiffHeading", UiText.Get(UiTextIds.COMMON_SWITCH_DIFFICULTY_MODE),
-                1222f, 410f, 320f, 38f, 24f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
-
-            var rowSelSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "diff_row_selected");
-            var rowNrmSprite = QdaoMaster1to1.LoadOptionalSprite(MasterRoot, "diff_row_normal");
-
-            // 普通行（若为仅困难首领则置灰不可选）
-            bool normalSelected = !_selectedHard && !selectedCard.IsHardOnly;
-            var normalBtn = QdaoUguiFactory.CreateArtButton("Normal" + _selectedIndex, frame, 1192f, 456f, 616f, 94f,
-                normalSelected ? rowSelSprite : rowNrmSprite, out var normalImg);
-            normalImg.type = Image.Type.Simple;
-            normalImg.color = selectedCard.IsHardOnly ? new Color(0.82f, 0.82f, 0.80f, 0.65f) : Color.white;
-            normalBtn.interactable = !selectedCard.IsHardOnly;
-            normalBtn.onClick.AddListener(() => Select(_selectedIndex, false));
-            QdaoMaster1to1.CreateStyledText(normalBtn.transform, "NormalTag", UiText.Get(UiTextIds.GAME_JIANGHU_0046),
-                96f, 26f, 84f, 42f, 24f, normalSelected ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk,
-                QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
-            string normalDesc = selectedCard.IsHardOnly
-                ? UiText.Get(UiTextIds.UI_CORELOOP_0053)
-                : $"{UiText.Get(UiTextIds.UI_CORELOOP_0040)}{selectedCard.NormalRewardUnits} · {UiText.Get(UiTextIds.UI_CORELOOP_0055)}";
-            QdaoMaster1to1.CreateStyledText(normalBtn.transform, "NormalDesc", normalDesc,
-                238f, 14f, 314f, 66f, 18f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
-                TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 12f);
-
-            // 困难行（未解锁时点按弹出 HardLockHint 提示）
-            bool hardSelected = _selectedHard || selectedCard.IsHardOnly;
-            var hardBtn = QdaoUguiFactory.CreateArtButton("Hard" + _selectedIndex, frame, 1192f, 558f, 616f, 94f,
-                hardSelected ? rowSelSprite : rowNrmSprite, out var hardImg);
-            hardImg.type = Image.Type.Simple;
-            hardImg.color = selectedCard.HardUnlocked ? Color.white : new Color(0.88f, 0.86f, 0.82f, 0.85f);
-            hardBtn.onClick.AddListener(() => Select(_selectedIndex, true));
-            QdaoMaster1to1.CreateStyledText(hardBtn.transform, "HardTag", UiText.Get(UiTextIds.UI_TRIALJOURNAL_0061),
-                96f, 26f, 84f, 42f, 24f, hardSelected ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk,
-                QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
-            string hardDesc = selectedCard.HardUnlocked
-                ? UiText.Format(UiTextIds.UI_CORELOOP_0038, selectedCard.HardRewardUnits) + " · " + UiText.Get(UiTextIds.UI_CORELOOP_0054)
-                : UiText.Format(UiTextIds.UI_CORELOOP_0039, selectedCard.HardRewardUnits);
-            QdaoMaster1to1.CreateStyledText(hardBtn.transform, "HardDesc", hardDesc,
-                238f, 14f, 314f, 66f, 18f, selectedCard.HardUnlocked ? QdaoUguiTheme.GuildRichInk : CoreLoopUiArt.Warning,
-                QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 12f);
-
-            // 7. 队伍状态 + 掉落奖励说明 + 战前快速换装条 + 底部雕花主按钮
+            // 队伍状态 + 开战主按钮
             uint selectedDungeon = _selectedHard ? selectedCard.HardDungeonId : selectedCard.NormalDungeonId;
             bool difficultyUnlocked = !_selectedHard || selectedCard.HardUnlocked;
             var team = CurrentTeam();
@@ -499,24 +513,69 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 : hasTeam ? UiText.Format(UiTextIds.UI_CORELOOP_0051, partySize, team.Snapshot.Capacity, (team.IsLeader ? UiText.Get(UiTextIds.UI_CORELOOP_0049) : UiText.Get(UiTextIds.UI_CORELOOP_0050)))
                 : UiText.Get(UiTextIds.UI_CORELOOP_0052);
 
-            QdaoMaster1to1.CreateStyledText(frame, "PartyStatus", teamHint,
-                1310f, 666f, 496f, 58f, 19f, teamReady && difficultyUnlocked ? QdaoUguiTheme.GuildRichInk : CoreLoopUiArt.Warning,
-                QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 13f);
+            var partyTxt = QdaoTeamWindowShell.CreateInkText(content, "PartyStatus",
+                1016f, 648f, 442f, 28f, teamHint, 15f,
+                teamReady && difficultyUnlocked ? QdaoTeamWindowShell.MutedInk : CoreLoopUiArt.Warning,
+                wrap: false, alignment: TextAlignmentOptions.Center);
+            partyTxt.enableAutoSizing = true;
+            partyTxt.fontSizeMin = 12f;
+            partyTxt.fontSizeMax = 15f;
 
-            string rewardRule = selectedCard.IsHardOnly ? UiText.Get(UiTextIds.UI_CORELOOP_0053)
-                : _selectedHard ? UiText.Get(UiTextIds.UI_CORELOOP_0054) : UiText.Get(UiTextIds.UI_CORELOOP_0055);
-            QdaoMaster1to1.CreateStyledText(frame, "RewardRule", rewardRule,
-                1264f, 738f, 542f, 40f, 18f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
-                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
-
-            QdaoMaster1to1.CreateMasterButton(frame, "EnterTrial", enterLabel,
-                1274f, 890f, 442f, 112f, MasterRoot, "btn_primary_ornate",
-                () => _core.EnterBossTrial(selectedDungeon), primary: true, fontSize: 38f, enabled: canLead);
-
-            PreBattleLoadoutQuickBar.RenderForFeatures(
-                frame, "BossTrialLoadoutQuickBar", 352f, 998f, 800f, 44f,
-                _game?.Features, _game?.Battle?.Phase ?? BattlePhase.None, _root.ShowToast);
+            var enterBtn = QdaoTeamWindowShell.CreateButton(content, "EnterTrial",
+                1022f, 684f, 430f, 66f, enterLabel, () => _core.EnterBossTrial(selectedDungeon),
+                primary: true, compact: false, fontSize: 25f);
+            enterBtn.interactable = canLead;
             return true;
+        }
+
+        private static void DrawLobbySideTab(
+            UnityEngine.Transform parent,
+            string name,
+            float x,
+            float y,
+            float w,
+            float h,
+            string label,
+            Sprite icon,
+            bool active,
+            System.Action onClick)
+        {
+            var bgSprite = QdaoTeamWindowShell.LoadCommon(active ? "win_btn_primary" : "win_card_9slice");
+            var btn = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, bgSprite, out var art);
+            art.type = bgSprite != null && bgSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            art.color = Color.white;
+            QdaoTeamWindowShell.ConfigureButtonFeedback(btn);
+            if (!active && onClick != null) btn.onClick.AddListener(() => onClick());
+
+            float textX = 20f;
+            if (icon != null)
+            {
+                var ic = QdaoUguiFactory.CreateImage(name + "Icon", btn.transform, 18f, (h - 48f) * 0.5f, 48f, 48f, icon, false);
+                ic.preserveAspect = true;
+                textX = 74f;
+            }
+            var txt = QdaoTeamWindowShell.CreateInkText(btn.transform, name + "Label",
+                textX, 0f, w - textX - 16f, h, label, 24f,
+                active ? QdaoTeamWindowShell.Ivory : QdaoTeamWindowShell.Ink,
+                wrap: false, alignment: TextAlignmentOptions.MidlineLeft,
+                role: active ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
+            txt.enableAutoSizing = true;
+            txt.fontSizeMin = 16f;
+            txt.fontSizeMax = 24f;
+        }
+
+        private static void DrawCardPillHeader(UnityEngine.Transform parent, string name, float x, float y, float w, float h, string title)
+        {
+            var sprite = QdaoTeamWindowShell.LoadCommon("win_btn_secondary");
+            var img = QdaoUguiFactory.CreateImage(name, parent, x, y, w, h, sprite, false);
+            img.type = sprite != null && sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            img.color = Color.white;
+            var lbl = QdaoTeamWindowShell.CreateInkText(img.rectTransform, "Label", 14f, 0f, w - 28f, h,
+                title, 19f, QdaoTeamWindowShell.Ink, wrap: false, alignment: TextAlignmentOptions.Center,
+                role: QdaoUiTypographyRole.Heading);
+            lbl.enableAutoSizing = true;
+            lbl.fontSizeMin = 13f;
+            lbl.fontSizeMax = 19f;
         }
     }
 }

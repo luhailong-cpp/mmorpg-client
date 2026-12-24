@@ -1,33 +1,31 @@
 using System.Collections.Generic;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Localization;
+using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
 using UnityEngine;
-using MmorpgClient.Localization;
+using UnityEngine.UI;
 
 namespace MmorpgClient.UI.Ugui.Battle
 {
     /// <summary>
-    /// 观战入口面板(场景内悬浮,构建/交互惯例照 BattleQueuePanel):
-    ///   - 「随机观战」= SpectateClient.WatchRandom()(battle_id=0,由 match 挑场);
-    ///   - 个人观战交流开关:控制自己参战时是否允许局外人观战交流(关闭仅禁交流,绝不禁止观战;下次进战斗生效);
-    ///   - 战斗列表:RefreshList 拉 BattleWatchSummary,条目点击进指定观战,并标注[可交流]/[静默观战];
-    ///   - 列表条目只在 ApplyList 时重建(摘要是开局时刻快照,无实时刷新语义);
-    ///   - 进入观战成功后由 BattleUiRoot 收面板(Watching 相位),这里不管关屏。
+    /// 观战入口面板（统一对齐 team-ui-v2 居中宣纸金玉窗壳，横竖屏自适应）：
+    ///   - 「随机观战」= SpectateClient.WatchRandom()；
+    ///   - 个人观战交流开关：开启为翠玉胶囊、关闭为宣纸胶囊（杜绝旧版深绿叠色黑字糊底）；
+    ///   - 正在进行的战斗列表：每条独立宣纸金线卡片展示模式、交流状态、开局时长与对战双方名单。
     /// </summary>
     public sealed class SpectatePanel
     {
-        private const float PanelX = 60f;
-        private const float PanelY = 100f;
-        private const float PanelW = 640f;
-        private const float PanelH = 900f;
+        private const float PanelW = 1040f;
+        private const float PanelH = 780f;
 
-        // 列表区几何(条目高度 x 条数决定面板下沿,改条数需同步 PanelH)
         private const int MaxEntries = 6;
-        private const float ListTop = 248f;
-        private const float EntryH = 84f;
+        private const float ListTop = 224f;
+        private const float EntryH = 74f;
         private const float EntryGap = 8f;
 
         private readonly BattleUiRoot _owner;
+        private readonly RectTransform _backdrop;
         private readonly RectTransform _root;
         private readonly UiTextButton _randomButton;
         private readonly UiTextButton _refreshButton;
@@ -39,55 +37,71 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly List<UiTextButton> _entries = new();
         private BattleSpectateChatClient _boundChatClient;
 
-        public bool IsVisible => _root != null && _root.gameObject.activeSelf;
+        public bool IsVisible => _backdrop != null && _backdrop.gameObject.activeSelf;
 
         public SpectatePanel(BattleUiRoot owner, UnityEngine.Transform parent)
         {
             _owner = owner;
 
-            var bg = BattleUiWidgets.CreatePanel("SpectatePanel", parent,
-                PanelX, PanelY, PanelW, PanelH, BattleUiStyle.PanelBg);
-            _root = (RectTransform)bg.transform;
+            _backdrop = QdaoMaster1to1.CreateDimBackdrop(parent, "SpectatePanelBackdrop", new Color(0.03f, 0.07f, 0.06f, 0.62f));
+            var dismiss = _backdrop.gameObject.AddComponent<Button>();
+            dismiss.transition = Selectable.Transition.None;
+            dismiss.onClick.AddListener(Hide);
 
-            QdaoUguiFactory.CreateText("Title", _root, 24f, 16f, 320f, 42f,
-                UiText.Get(UiTextIds.GAME_BATTLE_0179), 28f, QdaoUguiTheme.Cream);
-            _closeButton = BattleUiWidgets.CreateTextButton("Close", _root, PanelW - 64f, 12f, 48f, 48f,
-                "×", 28f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+            _root = QdaoUguiFactory.CreateCenteredRect("SpectatePanel", _backdrop, PanelW, PanelH);
+            var bg = _root.gameObject.AddComponent<Image>();
+            bg.raycastTarget = true;
+            QdaoMaster1to1.AttachSafeFit(_root, PanelW + 112f, PanelH + 120f);
+
+            QdaoUguiFactory.CreateText("Title", _root, 0f, 16f, 360f, 44f,
+                UiText.Get(UiTextIds.GAME_BATTLE_0179), 32f, BattleFidelityArt.Ivory, TextAlignmentOptions.Center);
+            _closeButton = BattleUiWidgets.CreateTextButton("Close", _root, PanelW - 68f, -48f, 96f, 100f,
+                "×", 28f, Color.white, BattleFidelityArt.Ivory);
             _closeButton.Button.onClick.AddListener(Hide);
 
-            _randomButton = BattleUiWidgets.CreateTextButton("WatchRandom", _root, 30f, 76f, 380f, 68f,
-                UiText.Get(UiTextIds.UI_BATTLE_0455), 24f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
+            QdaoTeamWindowShell.CreateCard(_root, "SpectateHeaderCard", 36f, 64f, PanelW - 72f, 144f);
+
+            _randomButton = BattleUiWidgets.CreateTextButton("WatchRandom", _root, 56f, 80f, 360f, 64f,
+                UiText.Get(UiTextIds.UI_BATTLE_0455), 24f, Color.white, BattleFidelityArt.Ivory);
             _randomButton.Button.onClick.AddListener(OnRandomClicked);
 
-            _refreshButton = BattleUiWidgets.CreateTextButton("Refresh", _root, 430f, 76f, 180f, 68f,
-                UiText.Get(UiTextIds.UI_BATTLE_0456), 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+            _refreshButton = BattleUiWidgets.CreateTextButton("Refresh", _root, 432f, 80f, 184f, 64f,
+                UiText.Get(UiTextIds.UI_BATTLE_0456), 23f, Color.white, BattleFidelityArt.Ink);
             _refreshButton.Button.onClick.AddListener(RefreshList);
 
             _spectateChatToggleButton = BattleUiWidgets.CreateTextButton("SpectateChatToggle", _root,
-                30f, 154f, PanelW - 60f, 50f,
-                UiText.Get(UiTextIds.UI_BATTLE_0457), 20f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                632f, 80f, 352f, 64f,
+                UiText.Get(UiTextIds.UI_BATTLE_0457), 20f, Color.white, BattleFidelityArt.Ink);
             _spectateChatToggleButton.Button.onClick.AddListener(OnSpectateChatToggleClicked);
 
             _spectateChatHintText = QdaoUguiFactory.CreateText("SpectateChatHint", _root,
-                30f, 208f, PanelW - 60f, 30f,
+                56f, 156f, PanelW - 112f, 36f,
                 UiText.Get(UiTextIds.UI_BATTLE_0458),
-                16f, QdaoUguiTheme.StatusCream);
+                18f, BattleFidelityArt.Muted, TextAlignmentOptions.MidlineLeft);
 
-            _emptyText = QdaoUguiFactory.CreateText("Empty", _root, 30f, ListTop, PanelW - 60f, 60f,
-                UiText.Get(UiTextIds.UI_BATTLE_0459), 22f, QdaoUguiTheme.MutedBrown);
+            QdaoTeamWindowShell.CreateCard(_root, "SpectateListCard", 36f, 214f, PanelW - 72f, 516f);
+
+            _emptyText = QdaoUguiFactory.CreateText("Empty", _root, 56f, 420f, PanelW - 112f, 60f,
+                UiText.Get(UiTextIds.UI_BATTLE_0459), 24f, BattleFidelityArt.Muted, TextAlignmentOptions.Center);
 
             _statusText = BattleUiWidgets.CreateWrappedText("Status", _root,
-                30f, ListTop + MaxEntries * (EntryH + EntryGap) + 12f, PanelW - 60f, 72f,
-                string.Empty, 18f, QdaoUguiTheme.StatusCream);
+                56f, PanelH - 46f, PanelW - 112f, 34f,
+                string.Empty, 18f, BattleFidelityArt.Muted, TextAlignmentOptions.MidlineLeft);
 
             BattleFidelityArt.ApplyPanel(_root);
+            BattleFidelityArt.SetButtonSelected(_randomButton, true);
+            BattleFidelityArt.SetButtonSelected(_refreshButton, false);
             RefreshSpectateChatSettingUi();
             Hide();
         }
 
         public void Show()
         {
-            if (_root != null) _root.gameObject.SetActive(true);
+            if (_backdrop != null)
+            {
+                _backdrop.gameObject.SetActive(true);
+                _backdrop.SetAsLastSibling();
+            }
             BindSettingClient();
             _boundChatClient?.RefreshSetting();
             RefreshSpectateChatSettingUi();
@@ -96,7 +110,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void Hide()
         {
             UnbindSettingClient();
-            if (_root != null) _root.gameObject.SetActive(false);
+            if (_backdrop != null) _backdrop.gameObject.SetActive(false);
         }
 
         public void Toggle()
@@ -141,31 +155,32 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
             }
             _emptyText.gameObject.SetActive(count == 0);
-            SetStatus(count == 0 ? string.Empty : UiText.Format(UiTextIds.UI_BATTLE_0462,count));
+            SetStatus(count == 0 ? string.Empty : UiText.Format(UiTextIds.UI_BATTLE_0462, count));
         }
-
-        // ── 内部 ─────────────────────────────────────────────
 
         private void BuildEntry(Match.BattleWatchSummary summary, int index)
         {
             float y = ListTop + index * (EntryH + EntryGap);
+            float rowW = PanelW - 112f;
             var entry = BattleUiWidgets.CreateTextButton($"Watch_{summary.BattleId}", _root,
-                30f, y, PanelW - 60f, EntryH, string.Empty, 20f,
-                BattleUiStyle.PanelBgLight, BattleUiStyle.ButtonText);
+                56f, y, rowW, EntryH, string.Empty, 20f, Color.white, BattleFidelityArt.Ink);
+            BattleFidelityArt.SkinCard(entry.Plate, selected: summary.Featured);
+            QdaoTeamWindowShell.ConfigureButtonFeedback(entry.Button);
 
-            // 条目双行:上行 模式 + 交流状态标记 + 开局相对时间(赛事局置顶标记),下行 玩家名单(超长省略号截断)
             string featuredTag = summary.Featured ? UiText.Get(UiTextIds.UI_BATTLE_0463) : string.Empty;
             string chatTag = summary.SpectateChatEnabled ? UiText.Get(UiTextIds.UI_BATTLE_0464) : UiText.Get(UiTextIds.UI_BATTLE_0465);
-            QdaoUguiFactory.CreateText("Head", entry.Rect, 16f, 8f, PanelW - 92f, 32f,
+            var head = QdaoUguiFactory.CreateText("Head", entry.Rect, 22f, 8f, rowW - 44f, 30f,
                 $"{featuredTag}{chatTag}{ModeName(summary.Mode)} · {DescribeElapsed(summary.CreatedAtMs)}",
-                20f, QdaoUguiTheme.Cream);
-            QdaoUguiFactory.CreateText("Players", entry.Rect, 16f, 44f, PanelW - 92f, 30f,
-                FormatPlayers(summary), 17f, QdaoUguiTheme.StatusCream);
+                21f, BattleFidelityArt.Ink);
+            QdaoUguiTheme.ApplyTypography(head, QdaoUiTypographyRole.Heading);
+
+            var players = QdaoUguiFactory.CreateText("Players", entry.Rect, 22f, 40f, rowW - 44f, 26f,
+                FormatPlayers(summary), 18f, BattleFidelityArt.Muted);
+            QdaoUguiTheme.ApplyTypography(players, QdaoUiTypographyRole.Body);
 
             ulong battleId = summary.BattleId;
             entry.Button.onClick.AddListener(() => OnEntryClicked(battleId));
             _entries.Add(entry);
-            BattleFidelityArt.ApplyPanel(_root);
         }
 
         private void BindSettingClient()
@@ -220,12 +235,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 ? UiText.Get(UiTextIds.UI_BATTLE_0466)
                 : UiText.Get(UiTextIds.UI_BATTLE_0467));
             _spectateChatToggleButton.SetInteractable(!saving);
-            if (_spectateChatToggleButton.Plate != null)
-            {
-                _spectateChatToggleButton.Plate.color = allow
-                    ? BattleUiStyle.ButtonPlateAccent
-                    : BattleUiStyle.ButtonPlate;
-            }
+            BattleFidelityArt.SetButtonSelected(_spectateChatToggleButton, allow);
             if (_spectateChatHintText != null)
             {
                 _spectateChatHintText.text = allow
@@ -261,7 +271,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 case Match.MatchMode.GuildWarSiege: return UiText.Get(UiTextIds.GAME_BATTLE_0125);
                 case Match.MatchMode.PvpChallenge: return UiText.Get(UiTextIds.GAME_BATTLE_0127);
                 case Match.MatchMode.JianghuDuel: return UiText.Get(UiTextIds.UI_BATTLE_0470);
-                default: return UiText.Format(UiTextIds.GAME_BATTLE_0130,(int)mode);
+                default: return UiText.Format(UiTextIds.GAME_BATTLE_0130, (int)mode);
             }
         }
 
@@ -269,7 +279,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             long elapsedMs = BattleUiWidgets.NowUnixMs() - (long)createdAtMs;
             if (createdAtMs == 0 || elapsedMs < 0) return UiText.Get(UiTextIds.UI_BATTLE_0471);
-            return elapsedMs < 60_000 ? UiText.Get(UiTextIds.UI_BATTLE_0471) : UiText.Format(UiTextIds.UI_BATTLE_0472,elapsedMs / 60_000);
+            return elapsedMs < 60_000 ? UiText.Get(UiTextIds.UI_BATTLE_0471) : UiText.Format(UiTextIds.UI_BATTLE_0472, elapsedMs / 60_000);
         }
 
         private static string FormatPlayers(Match.BattleWatchSummary summary)

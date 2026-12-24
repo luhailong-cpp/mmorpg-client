@@ -465,7 +465,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             return null;
         }
 
-        private static Sprite WorldMapSprite(string name) => QdaoUguiTheme.RequireSprite(WorldMapResourceRoot + name);
+        private static Sprite WorldMapSprite(string name)
+        {
+            string teamKey = name switch
+            {
+                "world_map_paper_panel" or "drawer_panel" or "card_normal" => "win_card_9slice",
+                "drawer_tab_active" or "tide_banner_active" or "btn_travel_primary" => "win_btn_primary",
+                "drawer_tab_idle" or "tide_banner_resting" or "btn_travel_secondary" => "win_btn_secondary",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/" + teamKey);
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.RequireSprite(WorldMapResourceRoot + name);
+        }
 
         private static Image WorldMapImage(string name, UnityEngine.Transform parent, float x, float y,
             float width, float height, string asset)

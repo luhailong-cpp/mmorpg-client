@@ -37,6 +37,12 @@ namespace MmorpgClient.World.Tianyong
         private float _entryGlideZoomBoost;
         private float _entryGlideElapsed;
         private float _entryGlideDuration;
+        // 真正触发边沿跨图切换时的 3D 双图跨界平滑滑镜（平时绝不放开当前地图边界）。
+        private bool _edgeCrossingActive;
+        private Vector3 _edgeCrossingStartFocus;
+        private float _edgeCrossingStartZoom;
+        private float _edgeCrossingElapsed;
+        private float _edgeCrossingDuration;
 
         public TianyongCameraController(Camera camera)
             : this(camera, 24f, 55f, 24f)
@@ -63,6 +69,45 @@ namespace MmorpgClient.World.Tianyong
             ValidateWorldBounds(bounds);
             _bounds = bounds;
             Snap();
+        }
+
+        public bool IsEdgeCrossingPanActive => _edgeCrossingActive;
+        public float EdgeCrossingPanProgress => !_edgeCrossingActive
+            ? 1f
+            : Mathf.Clamp01(_edgeCrossingElapsed / Mathf.Max(0.05f, _edgeCrossingDuration));
+
+        /// <summary>
+        /// 仅在真正切图落地瞬间启动：首帧锁定在旧图重基准视角（0 像素跳变），
+        /// 随后在 <paramref name="durationSeconds"/> 内平滑跨越双图拼接边沿落入新图正常边界。
+        /// </summary>
+        public void BeginEdgeCrossingPan(Vector3 startFocusXZ, float startZoom, float durationSeconds)
+        {
+            ClearEntryGlide();
+            if (_camera == null || durationSeconds <= 0.05f)
+            {
+                ClearEdgeCrossingPan();
+                Snap();
+                return;
+            }
+
+            _orthographicSize = Mathf.Clamp(startZoom, MinimumZoom, MaximumZoom);
+            _edgeCrossingActive = true;
+            _edgeCrossingStartFocus = new Vector3(startFocusXZ.x, 0f, startFocusXZ.z);
+            _edgeCrossingStartZoom = Mathf.Max(1f, startZoom);
+            _edgeCrossingElapsed = 0f;
+            _edgeCrossingDuration = durationSeconds;
+
+            // 首帧严格停在旧图重基准位置与原缩放，避免 OnMapReady 与首帧 Tick 之间的单帧闪切
+            _camera.orthographicSize = _edgeCrossingStartZoom;
+            _focus = _edgeCrossingStartFocus;
+            PositionCamera();
+        }
+
+        public void ClearEdgeCrossingPan()
+        {
+            _edgeCrossingActive = false;
+            _edgeCrossingElapsed = 0f;
+            _edgeCrossingDuration = 0f;
         }
 
         internal static void ValidateWorldBounds(Rect bounds)
@@ -171,6 +216,7 @@ namespace MmorpgClient.World.Tianyong
                 : TransparencySortMode.Default;
             _camera.transparencySortAxis = Vector3.forward;
 
+            ClearEdgeCrossingPan();
             Snap();
         }
 
@@ -231,6 +277,33 @@ namespace MmorpgClient.World.Tianyong
                     if (prevDist > 1f && currDist > 1f && Mathf.Abs(currDist - prevDist) > 0.5f)
                         SetZoom(_orthographicSize * (prevDist / currDist));
                 }
+            }
+
+            if (_edgeCrossingActive)
+            {
+                _edgeCrossingElapsed += Mathf.Max(0f, deltaTime);
+                float p = Mathf.Clamp01(_edgeCrossingElapsed / Mathf.Max(0.05f, _edgeCrossingDuration));
+                float s = p * p * (3f - 2f * p);
+
+                float endZoom = FitZoomToPainting(_orthographicSize);
+                float liveZoom = Mathf.Lerp(_edgeCrossingStartZoom, endZoom, s);
+                _camera.orthographicSize = liveZoom;
+
+                Vector3 endFocus = _target != null ? TargetFocus(endZoom) : _focus;
+                endFocus = ClampFocus(endFocus, endZoom);
+                endFocus = KeepCloseUpFrameVisible(endFocus, endZoom);
+
+                _focus = Vector3.Lerp(_edgeCrossingStartFocus, endFocus, s);
+                PositionCamera();
+
+                if (p >= 1f)
+                {
+                    ClearEdgeCrossingPan();
+                    _camera.orthographicSize = endZoom;
+                    _focus = endFocus;
+                    PositionCamera();
+                }
+                return;
             }
 
             float glideRemaining = 0f;

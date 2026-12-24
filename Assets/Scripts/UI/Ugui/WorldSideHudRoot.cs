@@ -72,8 +72,8 @@ namespace MmorpgClient.UI.Ugui
             Panel = QdaoUguiFactory.CreateRect("WorldSideHudPanel", _design, 24, 188, Width, Height);
             var sideSprite = Resources.Load<Sprite>("UI/Ugui/WorldHudV3/side_frame")
                 ?? QdaoUguiTheme.RequireSprite("UI/Ugui/WorldHud20261022/chrome/frame");
-            // 卷轴底壳向左留出 20px 外挂红结与流苏，使右侧宣纸内腔与任务/组队正文 100% 居中不擦边框。
-            var surface = QdaoUguiFactory.CreateImage("SideHudPaper", Panel, -20, -4, Width + 28, Height + 8, sideSprite, true);
+            // 卷轴底壳向左留出 16px 外挂红结与流苏，使右侧宣纸内腔与任务/组队正文 100% 居中不擦边框。
+            var surface = QdaoUguiFactory.CreateImage("SideHudPaper", Panel, -16, -4, Width + 24, Height + 8, sideSprite, true);
             surface.type = Image.Type.Sliced;
             _surface = surface.gameObject;
             _quests = Tab(UiText.Get(UiTextIds.UI_GAMEPLAY_0868), 24, WorldSideHudPage.Quests);
@@ -156,7 +156,7 @@ namespace MmorpgClient.UI.Ugui
             var panelSize = new Vector2(Width, IsCollapsed ? 66 : _expandedHeight);
             if (Panel.sizeDelta != panelSize) Panel.sizeDelta = panelSize;
             var surface = (RectTransform)_surface.transform;
-            var surfaceSize = new Vector2(Width + 28, _expandedHeight + 8);
+            var surfaceSize = new Vector2(Width + 24, _expandedHeight + 8);
             if (surface.sizeDelta != surfaceSize) surface.sizeDelta = surfaceSize;
         }
 

@@ -102,7 +102,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ?? Resources.Load<Sprite>(WorldMapResourceRoot + "world_map_52_regions")
                 ?? QdaoUguiTheme.RequireSprite(FidelityResourceRoot + "world_skin");
             QdaoUguiFactory.CreateImage("ApprovedWorldMap",frame,0,0,2560,1080,worldMapSprite);
-            var close=QdaoUguiFactory.CreateHitButton("CloseCityTravel",frame,2435,12,93,93);close.onClick.AddListener(Hide);
+            var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeSp != null)
+            {
+                var close = QdaoUguiFactory.CreateArtButton("CloseCityTravel", frame, 2430, 12, 104, 108, closeSp, out var cImg);
+                cImg.preserveAspect = true;
+                close.onClick.AddListener(Hide);
+            }
+            else
+            {
+                var close=QdaoUguiFactory.CreateHitButton("CloseCityTravel",frame,2435,12,93,93);close.onClick.AddListener(Hide);
+            }
             _current=Text(frame,"",116,984,344,40,26,Ink);_current.name="CityTravelCurrent";
             var travelEntry=QdaoUguiFactory.CreateHitButton("OpenCityTravelOptions",frame,60,970,420,76);
             travelEntry.onClick.AddListener(()=>OpenOptions());

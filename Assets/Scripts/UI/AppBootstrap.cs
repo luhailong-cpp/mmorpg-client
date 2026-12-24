@@ -33,6 +33,7 @@ namespace MmorpgClient.UI
             => FindAnyObjectByType<TianyongSandboxBootstrap>() != null
                || FindAnyObjectByType<Qdao2DRigShowcaseDriver>() != null
                || FindAnyObjectByType<Qdao2DMountShowcaseDriver>() != null
+               || FindAnyObjectByType<ZhaoYun3DCompareDriver>() != null
 #if UNITY_EDITOR
                || FindAnyObjectByType<NpcArtShowroom>() != null
 #endif

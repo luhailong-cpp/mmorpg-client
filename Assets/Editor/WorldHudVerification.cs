@@ -56,9 +56,9 @@ public static class WorldHudVerification
 
     private static readonly Dictionary<WorldHudCategory, WorldHudEntry[]> Members = new()
     {
-        { WorldHudCategory.Cultivation, new[] { WorldHudEntry.Role, WorldHudEntry.Pet } },
-        { WorldHudCategory.Adventure, new[] { WorldHudEntry.Missions, WorldHudEntry.Activities,
-            WorldHudEntry.Battle, WorldHudEntry.Spectate, WorldHudEntry.Rank } },
+        { WorldHudCategory.Cultivation, new[] { WorldHudEntry.Pet } },
+        { WorldHudCategory.Adventure, new[] { WorldHudEntry.Missions, WorldHudEntry.Activities } },
+        { WorldHudCategory.Arena, new[] { WorldHudEntry.Rank } },
         { WorldHudCategory.Social, new[] { WorldHudEntry.Team, WorldHudEntry.Guild,
             WorldHudEntry.Social, WorldHudEntry.Mail } },
         { WorldHudCategory.Trade, new[] { WorldHudEntry.Trade } }
@@ -66,8 +66,9 @@ public static class WorldHudVerification
 
     private static readonly Dictionary<WorldHudCategory, string> CategoryLabels = new()
     {
-        { WorldHudCategory.Cultivation, "修行" }, { WorldHudCategory.Adventure, "历练" },
-        { WorldHudCategory.Social, "仙友" }, { WorldHudCategory.Trade, "交易" }
+        { WorldHudCategory.Cultivation, "修行" }, { WorldHudCategory.Adventure, "游历" },
+        { WorldHudCategory.Arena, "论剑" }, { WorldHudCategory.Social, "仙友" },
+        { WorldHudCategory.Trade, "交易" }
     };
 
     [MenuItem("MMORPG/UI/Capture categorized world HUD")]
@@ -497,7 +498,7 @@ public static class WorldHudVerification
     private static bool IsShortcut(WorldHudEntry id) => id == WorldHudEntry.Bag || id == WorldHudEntry.Map || id == WorldHudEntry.Channel ||
         id == WorldHudEntry.Battle || id == WorldHudEntry.Spectate || id == WorldHudEntry.Role ||
         id == WorldHudEntry.MysteryMerchant || id == WorldHudEntry.TeamFollow ||
-        id == WorldHudEntry.CoreHub || id == WorldHudEntry.CityNpc;
+        id == WorldHudEntry.CoreHub || id == WorldHudEntry.CityNpc || id == WorldHudEntry.CitySettings;
 
     private static RectTransform BuildSampleExpStrip(RectTransform parent)
     {

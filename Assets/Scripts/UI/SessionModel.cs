@@ -95,6 +95,15 @@ namespace MmorpgClient.UI
             // dev_ 前缀对齐 login 的 DevPasswordAuth.AllowedAccountPrefixes;
             // 密码填 LOGIN_DEV_PASSWORD_SHARED_SECRET 环境变量的值。
             Account = string.IsNullOrEmpty(ClientSettings.LastAccount) ? "dev_demo" : ClientSettings.LastAccount;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (Debug.isDebugBuild)
+            {
+                if (!string.IsNullOrEmpty(ClientLaunchArguments.WebAccountOverride))
+                    Account = ClientLaunchArguments.WebAccountOverride;
+                if (!string.IsNullOrEmpty(ClientLaunchArguments.WebPasswordOverride))
+                    Password = ClientLaunchArguments.WebPasswordOverride;
+            }
+#endif
             foreach (var z in ClientSettings.ParseRecentZones())
                 RecentZoneIds.Add(z);
         }

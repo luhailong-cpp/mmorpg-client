@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "used_openai_api_key": false,
+  "used_local_codex": true,
+  "route": "local_codex_cli",
+  "codex_exe": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.5643.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+  "codex_login": "Logged in using ChatGPT",
+  "codex_model": "gpt-6.3-astra",
+  "codex_reasoning_effort": "ultra",
+  "model_requested": "gpt-image-2.6-sunburst",
+  "quality_requested": "max",
+  "size_requested": "1024x1024",
+  "background_requested": "transparent",
+  "references": [
+    "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Resources\\UI\\qdao_v3\\characters\\01_ice_sword_girl_v3.png",
+    "F:\\work\\xuanming-ai-workspace\\mmorpg-client\\Assets\\Art\\Characters\\2DRig\\03_lotus_healer_girl\\Parts\\head_normal.png"
+  ],
+  "output_path": "C:\\Users\\luyua\\.gemini\\antigravity\\brain\\442029a2-caff-4395-adcf-cdcd5c059d9b\\scratch\\regen\\head_normal_raw.png",
+  "sha256": "784884632fddfb216b94201d339c0191a3c4a4aa19f1b6a3125a1c7f48ad7eae",
+  "bytes": 1700690,
+  "created_utc": "2026-12-23T13:55:14Z",
+  "api_attempts": [
+    {
+      "source": "dpapi_slot_1",
+      "slot": 1,
+      "label": "account-1",
+      "masked": "sk-proj-...crkA",
+      "http_status": 429,
+      "error_snippet": "{\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "source": "dpapi_slot_2",
+      "slot": 2,
+      "label": "account-2",
+      "masked": "sk-proj-...pQEA",
+      "http_status": 0,
+      "error_snippet": "调用“GetResult”并传入“0”个参数时发生异常：“An error occurred while sending the request.”"
+    },
+    {
+      "source": "dpapi_slot_3",
+      "slot": 3,
+      "label": "account-3",
+      "masked": "sk-proj-...O_MA",
+      "http_status": 429,
+      "error_snippet": "{\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    }
+  ],
+  "codex_summary": "Saved and verified `C:\\Users\\luyua\\.gemini\\antigravity\\brain\\442029a2-caff-4395-adcf-cdcd5c059d9b\\scratch\\regen\\head_normal_raw.png` — PNG-32, 1254×1254, built-in ImageGen (model and max quality unverified)."
+}

@@ -617,14 +617,23 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
             }
 
-            // 排队/战报/结算/挑战弹窗与 Toast 层在竖屏下按安全区等比适配，横屏维持 1.0 原生尺寸
-            ApplyModalRootFit(_windowRoot, snapshot);
+            // 排队/观战/战报/结算/挑战弹窗直接铺满当前方向逻辑视口（横屏 2560×1080 / 竖屏 1080×1920），
+            // 由各居中弹窗自身的 QdaoMaster1to1Fit 按真实窗口宽度安全缩放（竖屏约 0.80x~1.00x 清晰满宽，杜绝旧版统一压至 0.52x 邮票字）。
+            ApplyAdaptiveWindowRoot(_windowRoot, w, h);
+            ApplyAdaptiveWindowRoot(_modalResultRoot, w, h);
+            ApplyAdaptiveWindowRoot(_modalPopupRoot, w, h);
             ApplyModalRootFit(_bannerRoot, snapshot);
-            ApplyModalRootFit(_modalResultRoot, snapshot);
-            ApplyModalRootFit(_modalPopupRoot, snapshot);
             ApplyModalRootFit(_toastRoot, snapshot);
 
             _battleScreen?.ApplyOrientationLayout(snapshot);
+        }
+
+        private static void ApplyAdaptiveWindowRoot(RectTransform root, float designW, float designH)
+        {
+            if (root == null) return;
+            root.sizeDelta = new Vector2(designW, designH);
+            root.localScale = UnityEngine.Vector3.one;
+            root.anchoredPosition = Vector2.zero;
         }
 
         private static void ApplyModalRootFit(RectTransform root, Viewport.ViewportSnapshot snapshot)

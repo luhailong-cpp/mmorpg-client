@@ -45,10 +45,11 @@ namespace MmorpgClient.Core
         /// -passport-client-id / -passport-redirect-uri)与本机设置只在编辑器和开发包里生效(服务端 docs/design/official-passport-registration.md §3.8),
         /// 免得带参数的快捷方式或改过的本机设置把正版客户端带到钓鱼站。
         /// </summary>
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR
         public static readonly bool EndpointOverridesAllowed = true;
 #else
-        public static readonly bool EndpointOverridesAllowed = false;
+        // Unity 7000 已移除 DEVELOPMENT_BUILD 编译宏，正式包与开发包通过 Debug.isDebugBuild 区分。
+        public static bool EndpointOverridesAllowed => Debug.isDebugBuild;
 #endif
 
         /// <summary>官方通行证的公开 ClientId(与服务端 AuthProviders.Passport.ClientId、通行证初始化数据一致)。只存公开值,不存任何密钥。</summary>

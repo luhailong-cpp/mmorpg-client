@@ -38,6 +38,7 @@ namespace MmorpgClient.UI.Ugui.Skills
         private SkillBookViewState _state;
         private ISkillLoadoutSource _source;
         private ScrollRect _poolScroll;
+        private VirtualDynamicList _poolVirtualList;
         private UiTextButton _resetBtn;
         private TMP_Text _subHeaderText;
         private bool _battleLocked;
@@ -146,6 +147,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         private void Rebuild(bool resetScroll = false)
         {
             float poolOffset = !resetScroll && _poolScroll != null ? _poolScroll.content.anchoredPosition.y : 0f;
+            _poolVirtualList?.Dispose();
+            _poolVirtualList = null;
             _resetBtn = null;
             _subHeaderText = null;
             for (int i = _contentRoot.childCount - 1; i >= 0; --i)
@@ -483,15 +486,15 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
             else
             {
-                poolContent.sizeDelta = new Vector2(TableWidth, Mathf.Max(ListHeight, candidates.Count * RowHeight));
-                for (int i = 0; i < candidates.Count; i++)
+                _poolVirtualList = new VirtualDynamicList(scroll, poolContent);
+                _poolVirtualList.SetFixed(candidates.Count, RowHeight, 0f, 0f, 0f, TableWidth, ListHeight, (rowRoot, i) =>
                 {
                     var entry = candidates[i];
                     var def = entry.Definition;
                     uint slotKind = def.abilityKind;
                     bool inDraft = _draft.Contains(entry.Id);
                     uint conflictId = inDraft ? 0u : _draft.GetConflict(snapshot, entry);
-                    var plate = CreateGuildImage("LoadoutPool_" + entry.Id, poolContent, 0f, i * RowHeight,
+                    var plate = CreateGuildImage("LoadoutPool_" + entry.Id, rowRoot, 0f, 0f,
                         TableWidth, RowHeight, inDraft ? "guild_row_self" : "guild_row_normal",
                         QdaoUguiTheme.Html(inDraft ? "#DDE5D4" : "#F0E8DB"));
                     var foreground = inDraft ? JadeInk : Ink;
@@ -506,7 +509,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                     string kindTag = SlotKindLabel(slotKind);
                     string exTag = def.exclusiveGroup > 0 ? UiText.Get(UiTextIds.UI_SKILLS_0302) : string.Empty;
                     string targetTag = string.IsNullOrEmpty(def.SecondaryTargetLabel) ? string.Empty : " · " + def.SecondaryTargetLabel;
-                    CreateText("Title", plate.transform, 114f, 0f, 344f, RowHeight, UiText.Format(UiTextIds.UI_SKILLS_0303,def.name,entry.Rank), 23f, foreground, bold: true);
+                    CreateText("Title", plate.transform, 114f, 0f, 344f, RowHeight, UiText.Format(UiTextIds.UI_SKILLS_0303, def.name, entry.Rank), 23f, foreground, bold: true);
                     CreateText("Meta", plate.transform, 500f, 0f, 384f, RowHeight,
                         $"{kindTag}{targetTag}{exTag}", 20f, conflictId != 0 ? Warn : foreground);
 
@@ -516,9 +519,10 @@ namespace MmorpgClient.UI.Ugui.Skills
                         CreateText("Equipped", plate.transform, 928f, 0f, 152f, RowHeight, UiText.Get(UiTextIds.UI_SKILLS_0307), 20f, JadeInk);
                     CreateText("Action", plate.transform, 1090f, 0f, 204f, RowHeight, actionText, 20f,
                         conflictId != 0 ? Warn : foreground, TextAlignmentOptions.MidlineRight);
-                }
+                });
             }
             poolContent.anchoredPosition = new Vector2(0f, Mathf.Clamp(poolOffset, 0f, Mathf.Max(0f, poolContent.sizeDelta.y - ListHeight)));
+            _poolVirtualList?.SyncNow();
         }
 
         private void BuildFooterRow(SkillLoadoutView loadout, bool canWrite)

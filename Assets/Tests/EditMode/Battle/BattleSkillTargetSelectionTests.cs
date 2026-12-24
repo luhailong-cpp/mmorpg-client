@@ -473,6 +473,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void UnknownSkillMetadataKeepsLivingUnitsSelectable()
         {
             Pick(UnknownSkill);
+            var detailCard = _canvas.transform.Find("BattleScreen/Hud/BattleSkillDetailCard").gameObject;
+            Assert.That(detailCard.activeSelf, Is.False, "敌我双侧皆可选的未知目标技能不弹详情大卡压阵");
             AssertHighlight(SlotHighlight.Targetable, MyId, AllyId, PetId, EnemyId);
             AssertHighlight(SlotHighlight.None, DeadId, FledId);
             ClickUnit(AllyId);
@@ -491,6 +493,91 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(IsVisible("ConfirmAction"), Is.False);
             Assert.That(IsVisible("CancelAction"), Is.False);
             Assert.That(_transport.CallsOf(MessageIds.SubmitBattleAction), Is.Empty);
+        }
+
+        [Test]
+        public void CancelDuringSkillCastReturnsToSkillPanelAndShowsSkillDetailCard()
+        {
+            Click("Cmd_Spell");
+            Click("Skill_" + EnemySkill);
+
+            var skillPanel = _canvas.transform.Find("BattleScreen/Hud/SkillPanel").gameObject;
+            var detailCard = _canvas.transform.Find("BattleScreen/Hud/BattleSkillDetailCard").gameObject;
+            var detailRect = (RectTransform)detailCard.transform;
+            Assert.That(skillPanel.activeSelf, Is.False);
+            Assert.That(detailCard.activeSelf, Is.True, "点击可施放技能进入选目标时应同步展示技能详情卡");
+            Assert.That(detailRect.anchoredPosition.x, Is.EqualTo(BattleSkillDetailCard.LandscapeEnemyTargetRect.x).Within(0.1f),
+                "敌方技能选目标时详情卡必须停靠右中非敌方侧，避免遮挡敌方单位点击区");
+            Assert.That(detailCard.transform.Find("SkillDetailBackBtn").gameObject.activeSelf, Is.True);
+            Assert.That(detailCard.transform.Find("SkillDetailDescViewport/SkillDetailDescContent/SkillDetailDescText")
+                .GetComponent<TMPro.TMP_Text>().text, Is.Not.Empty);
+
+            Click("CancelAction");
+
+            AssertHighlight(SlotHighlight.None, MyId, AllyId, PetId, EnemyId);
+            Assert.That(IsVisible("ConfirmAction"), Is.False);
+            Assert.That(IsVisible("CancelAction"), Is.False);
+            Assert.That(skillPanel.activeSelf, Is.True, "取消施法应返回上一层选技能列表");
+            Assert.That(detailCard.activeSelf, Is.True, "返回技能列表时详情卡停靠在旁继续展示刚才查看的技能");
+            Assert.That(detailRect.anchoredPosition.x, Is.EqualTo(BattleSkillDetailCard.LandscapePanelDockRect.x).Within(0.1f));
+            Assert.That(detailCard.transform.Find("SkillDetailBackBtn").gameObject.activeSelf, Is.False);
+            Assert.That(detailCard.transform.Find("SkillDetailCastBtn").gameObject.activeSelf, Is.True);
+
+            // 切选友方技能时详情卡自动切到左侧非友方区，保证全部友方单位无遮挡可点击
+            Pick(AllySkill);
+            Assert.That(detailCard.activeSelf, Is.True);
+            Assert.That(detailRect.anchoredPosition.x, Is.EqualTo(BattleSkillDetailCard.LandscapeAllyTargetRect.x).Within(0.1f),
+                "友方技能选目标时详情卡必须停靠左中非友方侧，避免遮挡友方单位点击区");
+            Click("CancelAction");
+
+            // 从技能列表关闭按钮退出时，技能详情卡同步收起
+            Click("SkillClose");
+            Assert.That(skillPanel.activeSelf, Is.False);
+            Assert.That(detailCard.activeSelf, Is.False);
+        }
+
+        [Test]
+        public void CancelDuringBasicAttackReturnsToCommandRingWithoutOpeningSkillPanel()
+        {
+            Click("Cmd_Attack");
+            AssertHighlight(SlotHighlight.Targetable, EnemyId);
+            Click("CancelAction");
+
+            var skillPanel = _canvas.transform.Find("BattleScreen/Hud/SkillPanel").gameObject;
+            var detailCard = _canvas.transform.Find("BattleScreen/Hud/BattleSkillDetailCard").gameObject;
+            AssertHighlight(SlotHighlight.None, MyId, AllyId, PetId, EnemyId);
+            Assert.That(skillPanel.activeSelf, Is.False);
+            Assert.That(detailCard.activeSelf, Is.False);
+        }
+
+        [Test]
+        public void ClickingBlockedOrPassiveSkillInListShowsDetailCardWithoutEnteringTargetMode()
+        {
+            var me = _state.Actors.Single(a => a.ActorId == MyId);
+            me.SkillBlockReasons[EnemySkill] = eBattleSkillBlockReason.BattleSkillBlockCooldown;
+            me.SkillCooldownRounds[EnemySkill] = 2u;
+            me.RuntimeSkills.Add(13005u);
+            _screen.ApplyState(_state);
+
+            Click("Cmd_Spell");
+            Click("Skill_" + EnemySkill);
+
+            var skillPanel = _canvas.transform.Find("BattleScreen/Hud/SkillPanel").gameObject;
+            var detailCard = _canvas.transform.Find("BattleScreen/Hud/BattleSkillDetailCard").gameObject;
+            Assert.That(skillPanel.activeSelf, Is.True, "点击冷却/禁用技能不应关闭技能列表");
+            Assert.That(detailCard.activeSelf, Is.True, "点击冷却/禁用技能应弹出技能详情卡");
+            Assert.That(IsVisible("CancelAction"), Is.False);
+            Assert.That(detailCard.transform.Find("SkillDetailCastBtn").gameObject.activeSelf, Is.False);
+            Assert.That(detailCard.transform.Find("SkillDetailStatusPill/SkillDetailStatusText")
+                .GetComponent<TMPro.TMP_Text>().text, Does.Contain("2"));
+
+            // 点击被动技能行同样展示详情卡
+            var passiveRow = _canvas.transform.Find("BattleScreen/Hud/SkillPanel/SkillViewport/SkillContent/Passive_13005");
+            Assert.That(passiveRow, Is.Not.Null);
+            passiveRow.GetComponent<Button>().onClick.Invoke();
+            Assert.That(skillPanel.activeSelf, Is.True);
+            Assert.That(detailCard.activeSelf, Is.True);
+            Assert.That(detailCard.transform.Find("SkillDetailCastBtn").gameObject.activeSelf, Is.False);
         }
 
         [Test]

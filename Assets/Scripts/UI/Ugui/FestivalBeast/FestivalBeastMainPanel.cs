@@ -62,8 +62,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             if (vm == null) return;
             FestivalBeastUiArt.Clear(transform);
 
-            if (TryRenderMaster1to1(vm)) return;
-
+            // 统一走 QdaoWindowShellV3 (TeamStyleCommon V2.1 模块化母壳)，停用旧暗褐 Master1to1 shell_empty
             var frame = QdaoUguiFactory.CreateCenteredRect("MainFrameRoot", transform, FrameW, FrameH);
             QdaoMaster1to1.AttachSafeFit(frame, 2143f, 1030f);
             string titleText = vm.IsDemoPreview ? vm.ActivityTitle + UiText.Get(UiTextIds.UI_FESTIVALBEAST_0004) : vm.ActivityTitle;

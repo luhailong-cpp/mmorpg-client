@@ -7,11 +7,33 @@ namespace MmorpgClient.UI.Ugui
     public static class QdaoRefreshArt
     {
         public const string Root = "UI/Ugui/RefreshV8/";
-        public static readonly Color Jade = QdaoUguiTheme.Html("#176C5F");
-        public static readonly Color Ink = QdaoUguiTheme.Html("#344D43");
-        public static readonly Color Ivory = QdaoUguiTheme.Html("#FFF7DE");
+        private const string TeamRoot = "UI/Ugui/TeamStyleCommon/";
+        public static readonly Color Jade = QdaoUguiTheme.Html("#2E6650");
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622");
+        public static readonly Color Ivory = QdaoUguiTheme.Html("#FAF3E3");
 
-        public static Sprite Load(string name) => QdaoUguiTheme.RequireSprite(Root + name);
+        private static string ResolveTeamKey(string name) => name switch
+        {
+            "main_frame" or "account_history_panel_bg" or "server_modal_bg" or "login_card_bg" => "win_frame_9slice",
+            "content_panel" or "list_row_normal" => "win_card_9slice",
+            "list_row_selected" => "win_card_selected_9slice",
+            "primary_button_normal" or "primary_button_selected" or "primary_button_hover" or "tab_selected" => "win_btn_primary",
+            "tab_normal" or "secondary_button_normal" or "secondary_button_hover" => "win_btn_secondary",
+            "search_normal" => "win_input_field",
+            "close_normal" or "close_hover" => "win_close_btn",
+            _ => null
+        };
+
+        public static Sprite Load(string name)
+        {
+            string teamKey = ResolveTeamKey(name);
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamRoot + teamKey);
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.RequireSprite(Root + name);
+        }
 
         public static void Skin(Image image, string asset)
         {
@@ -21,6 +43,11 @@ namespace MmorpgClient.UI.Ugui
             image.color = Color.white;
             image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             image.preserveAspect = image.type == Image.Type.Simple;
+            if (ResolveTeamKey(asset) != null)
+            {
+                image.pixelsPerUnitMultiplier = 1f;
+                return;
+            }
             // Keep the authored borders proportional when a control is displayed
             // smaller than its source canvas; only its center stretches.
             float minimum = asset == "main_frame" || asset == "content_panel" ? 1f : 0.01f;

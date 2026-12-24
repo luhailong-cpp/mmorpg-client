@@ -40,17 +40,23 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private sealed class RowView
         {
+            public int PoolIndex;
             public string AppearanceId;
             public GameObject Root;
+            public RectTransform Rect;
             public Button Button;
             public Image CardBackground;
             public Image AvatarImage;
             public TMP_Text AvatarMissingText;
+            public RectTransform NameRect;
+            public RectTransform SubRect;
+            public RectTransform BadgeRect;
             public TMP_Text NameText;
             public TMP_Text SubText;
             public Image BadgeBackground;
             public TMP_Text BadgeLabel;
             public string LoadedAvatarId;
+            public QdaoCharacterCatalog.CreationPortraitLease AvatarLease;
         }
 
         private GameClient _game;
@@ -59,9 +65,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private Func<string, Sprite> _portraitLoaderOverride;
 
         private readonly AppearancePanelState _state = new();
-        private readonly List<RowView> _rows = new();
+        private VirtualFixedList<RowView> _listVirtual;
+        private PlayerAppearanceInfo _boundListInfo;
+        private readonly List<CharacterAppearanceEntry> _boundListEntries = new();
+        private readonly Dictionary<string, QdaoCharacterCatalog.CreationPortraitLease> _neighborPortraitLeases = new(StringComparer.Ordinal);
+        private readonly HashSet<string> _neighborPortraitPrefetching = new(StringComparer.Ordinal);
+        private readonly List<string> _neighborKeepBuffer = new();
+        private readonly List<string> _neighborEvictBuffer = new();
         private readonly List<string> _validIdsBuffer = new();
         private string _listSignature = "";
+        private int _portraitGeneration;
 
         private Canvas _canvas;
         private RectTransform _hud;
@@ -347,6 +360,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _listScroll.movementType = ScrollRect.MovementType.Clamped;
             _listScroll.scrollSensitivity = 48f;
             AppearanceUiArt.AddVerticalScrollbar(_listScroll, mainRoot, "AppearanceListScrollbar", 668f, 210f, 12f, 660f);
+            _listVirtual = new VirtualFixedList<RowView>(
+                _listScroll, _listContent,
+                itemHeight: 98f, spacing: 10f, topPadding: 6f, bottomPadding: 12f,
+                rowX: 6f, contentWidth: 594f, minViewportHeight: 660f,
+                createSlot: CreateAppearanceRowSlot,
+                bindSlot: BindAppearanceRowSlot,
+                recycleSlot: RecycleAppearanceRowSlot,
+                getSlotRect: row => row.Rect);
+            _listVirtual.VisibleRangeChanged += HandleAppearanceVisibleRangeChanged;
 
             // 中栏：独立立绘展示台（fixed_size_only 640×720 等比）+ 实时角色立绘 + 试用倒计时条
             AppearanceUiArt.FixedArt(mainRoot, "AppearancePreviewPedestal",
@@ -747,6 +769,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private void OnDestroy()
         {
             CityPanelRegistry.Unregister(this);
+            ReleaseReadingPortraits();
+            _listVirtual?.Dispose();
+            _cosmeticListVirtual?.Dispose();
             Unbind();
             if (Instance == this) Instance = null;
         }
@@ -1361,167 +1386,252 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void SyncListRows(PlayerAppearanceInfo info, IReadOnlyList<CharacterAppearanceEntry> visibleEntries)
         {
-            if (_listContent == null) return;
+            if (_listContent == null || _listVirtual == null) return;
             if (info == null || visibleEntries == null || visibleEntries.Count == 0)
             {
                 ClearRows();
                 return;
             }
 
+            _boundListInfo = info;
+            _boundListEntries.Clear();
+            for (int i = 0; i < visibleEntries.Count; i++)
+                _boundListEntries.Add(visibleEntries[i]);
+
             string signature = BuildListSignature(visibleEntries);
-            if (signature != _listSignature)
+            bool listChanged = signature != _listSignature;
+            float savedScroll = 1f;
+            if (listChanged)
             {
-                float savedScroll = _listScroll != null && _listScroll.gameObject.activeInHierarchy
+                savedScroll = _listScroll != null && _listScroll.gameObject.activeInHierarchy
                     ? _listScroll.verticalNormalizedPosition : _state.SavedListScrollNormalized;
-                RebuildRowObjects(visibleEntries);
                 _listSignature = signature;
-                if (_listScroll != null)
-                {
-                    _listScroll.velocity = Vector2.zero;
-                    _listScroll.verticalNormalizedPosition = Mathf.Clamp01(savedScroll);
-                }
             }
 
-            for (int i = 0; i < _rows.Count && i < visibleEntries.Count; i++)
-            {
-                var row = _rows[i];
-                var entry = visibleEntries[i];
-                bool selected = entry.AppearanceId == _state.SelectedAppearanceId;
-                bool isPermanent = entry.AppearanceId == info.PermanentAppearanceId;
-                bool isTrial = _client != null && _client.HasActiveTrial && entry.AppearanceId == info.TrialAppearanceId;
-
-                if (row.CardBackground != null)
-                {
-                    AppearanceUiArt.ApplyRowSelection(row.CardBackground, selected);
-                }
-
-                row.NameText.text = entry.Name;
-                row.NameText.color = AppearanceUiArt.JadeInk;
-
-                if (AppearanceBiographyCatalog.TryGetByRawAppearanceId(entry.AppearanceId, out var bio))
-                {
-                    row.SubText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0177,bio.ArchiveName);
-                    row.SubText.color = AppearanceUiArt.TrialGreen;
-                }
-                else
-                {
-                    var series = AppearanceSeriesModels.FindSeries(info, entry.SeriesId);
-                    row.SubText.text = series != null ? UiText.Format(UiTextIds.UI_GAMEPLAY_0178,series.Name) : UiText.Get(UiTextIds.UI_GAMEPLAY_0155);
-                    row.SubText.color = AppearanceUiArt.MutedInk;
-                }
-
-                if (row.LoadedAvatarId != entry.AppearanceId)
-                {
-                    row.LoadedAvatarId = entry.AppearanceId;
-                    var sprite = LoadExactAppearancePortrait(entry.AppearanceId);
-                    row.AvatarImage.sprite = sprite;
-                    row.AvatarImage.enabled = sprite != null;
-                    row.AvatarMissingText.gameObject.SetActive(sprite == null);
-                }
-                row.AvatarMissingText.color = AppearanceUiArt.MutedInk;
-
-                bool isOwned = isPermanent || entry.Owned;
-                AppearanceBadgeKind badgeKind = isTrial ? AppearanceBadgeKind.Trialing
-                    : isPermanent ? AppearanceBadgeKind.CurrentPermanent
-                    : isOwned ? AppearanceBadgeKind.Owned
-                    : !entry.CardUnlockable ? AppearanceBadgeKind.ExclusiveLocked
-                    : entry.TrialUsed ? AppearanceBadgeKind.TrialUsed
-                    : AppearanceBadgeKind.TrialFree;
-                AppearanceUiArt.ApplyBadge(row.BadgeBackground, row.BadgeLabel, badgeKind, BadgeHeight);
-            }
+            _listVirtual.Refresh(_boundListEntries.Count, rebindVisible: true);
+            if (listChanged && _listScroll != null)
+                _listVirtual.SetVerticalNormalizedPosition(savedScroll);
         }
 
-        private void RebuildRowObjects(IReadOnlyList<CharacterAppearanceEntry> entries)
+        private RowView CreateAppearanceRowSlot(RectTransform parent, int poolIndex)
         {
-            ClearRows();
-            const float rowWidth = 580f;
-            const float rowHeight = 98f;
-            const float rowGap = 10f;
-            float y = 6f;
-
             var normalCard = AppearanceUiArt.LoadGameplay("pet_card_normal");
             var avatarFrameSprite = AppearanceUiArt.LoadGameplay("portrait_frame");
 
-            for (int i = 0; i < entries.Count; i++)
+            var row = new RowView { PoolIndex = poolIndex };
+            var btn = QdaoUguiFactory.CreateArtButton("AppearanceOption_Pool_" + poolIndex, parent,
+                6f, 0f, 580f, 98f, normalCard, out var cardBg);
+            if (normalCard != null && normalCard.border.sqrMagnitude > 0f)
             {
-                var entry = entries[i];
-                string id = entry.AppearanceId;
-
-                var btn = QdaoUguiFactory.CreateArtButton("AppearanceOption_" + id, _listContent,
-                    6f, y, rowWidth, rowHeight, normalCard, out var cardBg);
-                if (normalCard != null && normalCard.border.sqrMagnitude > 0f)
-                {
-                    cardBg.type = Image.Type.Sliced;
-                    cardBg.pixelsPerUnitMultiplier = 1f;
-                }
-                btn.navigation = new Navigation { mode = Navigation.Mode.Automatic };
-                btn.onClick.AddListener(() =>
-                {
-                    if (_state.HasOverlay) return;
-                    float scrollPos = _listScroll != null ? _listScroll.verticalNormalizedPosition : 1f;
-                    _state.SelectAppearance(id, scrollPos);
-                    _compactDetail = true;
-                    Render();
-                });
-
-                var avatarFrame = AppearanceUiArt.FixedArt(btn.transform, "AvatarFrame", avatarFrameSprite,
-                    14f, 10f, 78f, 78f, AppearanceUiArt.PortraitPlaceholderBg, preserveAspect: true);
-                var avatarImg = QdaoUguiFactory.CreateImage("Avatar", avatarFrame.transform, 6f, 6f, 66f, 66f, null);
-                avatarImg.preserveAspect = true;
-                avatarImg.enabled = false;
-                var avatarMiss = QdaoUguiFactory.CreateText("AvatarMissing", avatarFrame.transform, 4f, 22f, 70f, 34f,
-                    UiText.Get(UiTextIds.UI_GAMEPLAY_0117), 18f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
-                avatarMiss.richText = false;
-
-                var nameLabel = QdaoUguiFactory.CreateText("Name", btn.transform,
-                    104f, 14f, 248f, 38f, entry.Name, 27f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
-                nameLabel.richText = false;
-                nameLabel.fontStyle = FontStyles.Bold;
-
-                var subLabel = QdaoUguiFactory.CreateText("Sub", btn.transform,
-                    104f, 54f, 248f, 28f, "", 19f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
-                subLabel.richText = false;
-
-                var badgeBg = AppearanceUiArt.HorizontalBar(btn.transform, "Badge", null,
-                    362f, 23f, 206f, BadgeHeight, AppearanceUiArt.ParchmentCard);
-                var badgeLabel = QdaoUguiFactory.CreateText("BadgeLabel", badgeBg.transform,
-                    10f, 0f, 186f, BadgeHeight, "", 20f, AppearanceUiArt.JadeInk, TextAlignmentOptions.Center);
-                badgeLabel.richText = false;
-                badgeLabel.fontStyle = FontStyles.Bold;
-
-                _rows.Add(new RowView
-                {
-                    AppearanceId = id,
-                    Root = btn.gameObject,
-                    Button = btn,
-                    CardBackground = cardBg,
-                    AvatarImage = avatarImg,
-                    AvatarMissingText = avatarMiss,
-                    NameText = nameLabel,
-                    SubText = subLabel,
-                    BadgeBackground = badgeBg,
-                    BadgeLabel = badgeLabel,
-                });
-
-                y += rowHeight + rowGap;
+                cardBg.type = Image.Type.Sliced;
+                cardBg.pixelsPerUnitMultiplier = 1f;
             }
-            _listContent.sizeDelta = new Vector2(594f, Mathf.Max(660f, y + 12f));
+            btn.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+            btn.onClick.AddListener(() =>
+            {
+                if (_state.HasOverlay || string.IsNullOrEmpty(row.AppearanceId)) return;
+                float scrollPos = _listScroll != null ? _listScroll.verticalNormalizedPosition : 1f;
+                _state.SelectAppearance(row.AppearanceId, scrollPos);
+                _compactDetail = true;
+                Render();
+            });
+
+            var avatarFrame = AppearanceUiArt.FixedArt(btn.transform, "AvatarFrame", avatarFrameSprite,
+                14f, 10f, 78f, 78f, AppearanceUiArt.PortraitPlaceholderBg, preserveAspect: true);
+            var avatarImg = QdaoUguiFactory.CreateImage("Avatar", avatarFrame.transform, 6f, 6f, 66f, 66f, null);
+            avatarImg.preserveAspect = true;
+            avatarImg.enabled = false;
+            var avatarMiss = QdaoUguiFactory.CreateText("AvatarMissing", avatarFrame.transform, 4f, 22f, 70f, 34f,
+                UiText.Get(UiTextIds.UI_GAMEPLAY_0117), 18f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
+            avatarMiss.richText = false;
+
+            var nameLabel = QdaoUguiFactory.CreateText("Name", btn.transform,
+                104f, 14f, 248f, 38f, "", 27f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
+            nameLabel.richText = false;
+            nameLabel.fontStyle = FontStyles.Bold;
+
+            var subLabel = QdaoUguiFactory.CreateText("Sub", btn.transform,
+                104f, 54f, 248f, 28f, "", 19f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
+            subLabel.richText = false;
+
+            var badgeBg = AppearanceUiArt.HorizontalBar(btn.transform, "Badge", null,
+                362f, 23f, 206f, BadgeHeight, AppearanceUiArt.ParchmentCard);
+            var badgeLabel = QdaoUguiFactory.CreateText("BadgeLabel", badgeBg.transform,
+                10f, 0f, 186f, BadgeHeight, "", 20f, AppearanceUiArt.JadeInk, TextAlignmentOptions.Center);
+            badgeLabel.richText = false;
+            badgeLabel.fontStyle = FontStyles.Bold;
+
+            row.Root = btn.gameObject;
+            row.Rect = (RectTransform)btn.transform;
+            row.Button = btn;
+            row.CardBackground = cardBg;
+            row.AvatarImage = avatarImg;
+            row.AvatarMissingText = avatarMiss;
+            row.NameRect = nameLabel.rectTransform;
+            row.SubRect = subLabel.rectTransform;
+            row.BadgeRect = badgeBg.rectTransform;
+            row.NameText = nameLabel;
+            row.SubText = subLabel;
+            row.BadgeBackground = badgeBg;
+            row.BadgeLabel = badgeLabel;
+            ApplySingleAppearanceRowLayout(row, _compactLayout);
+            return row;
+        }
+
+        private void BindAppearanceRowSlot(RowView row, int index)
+        {
+            if (row == null || _boundListInfo == null || index < 0 || index >= _boundListEntries.Count) return;
+            var info = _boundListInfo;
+            var entry = _boundListEntries[index];
+            row.AppearanceId = entry.AppearanceId;
+            row.Root.name = "AppearanceOption_" + entry.AppearanceId;
+
+            bool selected = entry.AppearanceId == _state.SelectedAppearanceId;
+            bool isPermanent = entry.AppearanceId == info.PermanentAppearanceId;
+            bool isTrial = _client != null && _client.HasActiveTrial && entry.AppearanceId == info.TrialAppearanceId;
+
+            if (row.CardBackground != null)
+                AppearanceUiArt.ApplyRowSelection(row.CardBackground, selected);
+
+            row.NameText.text = entry.Name;
+            row.NameText.color = AppearanceUiArt.JadeInk;
+
+            if (AppearanceBiographyCatalog.TryGetByRawAppearanceId(entry.AppearanceId, out var bio))
+            {
+                row.SubText.text = UiText.Format(UiTextIds.UI_GAMEPLAY_0177, bio.ArchiveName);
+                row.SubText.color = AppearanceUiArt.TrialGreen;
+            }
+            else
+            {
+                var series = AppearanceSeriesModels.FindSeries(info, entry.SeriesId);
+                row.SubText.text = series != null ? UiText.Format(UiTextIds.UI_GAMEPLAY_0178, series.Name) : UiText.Get(UiTextIds.UI_GAMEPLAY_0155);
+                row.SubText.color = AppearanceUiArt.MutedInk;
+            }
+
+            if (row.LoadedAvatarId != entry.AppearanceId)
+            {
+                var nextLease = AcquirePortraitLease(entry.AppearanceId);
+                row.AvatarLease?.Dispose();
+                row.AvatarLease = nextLease;
+                row.LoadedAvatarId = entry.AppearanceId;
+                var sprite = nextLease?.Sprite;
+                row.AvatarImage.sprite = sprite;
+                row.AvatarImage.enabled = sprite != null;
+                row.AvatarMissingText.gameObject.SetActive(sprite == null);
+            }
+            row.AvatarMissingText.color = AppearanceUiArt.MutedInk;
+
+            bool isOwned = isPermanent || entry.Owned;
+            AppearanceBadgeKind badgeKind = isTrial ? AppearanceBadgeKind.Trialing
+                : isPermanent ? AppearanceBadgeKind.CurrentPermanent
+                : isOwned ? AppearanceBadgeKind.Owned
+                : !entry.CardUnlockable ? AppearanceBadgeKind.ExclusiveLocked
+                : entry.TrialUsed ? AppearanceBadgeKind.TrialUsed
+                : AppearanceBadgeKind.TrialFree;
+            AppearanceUiArt.ApplyBadge(row.BadgeBackground, row.BadgeLabel, badgeKind, BadgeHeight);
+        }
+
+        private static void RecycleAppearanceRowSlot(RowView row)
+        {
+            if (row == null) return;
+            row.AppearanceId = null;
+            row.LoadedAvatarId = "";
+            row.AvatarLease?.Dispose();
+            row.AvatarLease = null;
+            if (row.AvatarImage != null)
+            {
+                row.AvatarImage.sprite = null;
+                row.AvatarImage.enabled = false;
+            }
+            if (row.Root != null)
+            {
+                row.Root.name = "AppearanceOption_Pool_" + row.PoolIndex;
+                row.Root.SetActive(false);
+            }
+        }
+
+        private void HandleAppearanceVisibleRangeChanged(int first, int last)
+        {
+            if (_portraitLoaderOverride != null || !IsPanelVisible ||
+                _boundListEntries.Count <= VirtualScrollRange.DefaultDirectThreshold || last < first)
+            {
+                ReleaseNeighborPortraitLeases();
+                return;
+            }
+
+            // 仅对可见窗上下各 2 行异步预取头像纹理并短时保活，滑出窗口立即释放显存。
+            const int prefetchRadius = 2;
+            int minKeep = Mathf.Max(0, first - prefetchRadius);
+            int maxKeep = Mathf.Min(_boundListEntries.Count - 1, last + prefetchRadius);
+            _neighborKeepBuffer.Clear();
+            for (int i = minKeep; i < first; i++)
+                _neighborKeepBuffer.Add(_boundListEntries[i].AppearanceId);
+            for (int i = last + 1; i <= maxKeep; i++)
+                _neighborKeepBuffer.Add(_boundListEntries[i].AppearanceId);
+
+            _neighborEvictBuffer.Clear();
+            foreach (var id in _neighborPortraitLeases.Keys)
+            {
+                if (!_neighborKeepBuffer.Contains(id))
+                    _neighborEvictBuffer.Add(id);
+            }
+            for (int i = 0; i < _neighborEvictBuffer.Count; i++)
+            {
+                string id = _neighborEvictBuffer[i];
+                _neighborPortraitLeases[id]?.Dispose();
+                _neighborPortraitLeases.Remove(id);
+            }
+
+            int gen = _portraitGeneration;
+            for (int i = 0; i < _neighborKeepBuffer.Count; i++)
+            {
+                string rawId = _neighborKeepBuffer[i];
+                if (string.IsNullOrEmpty(rawId) || _neighborPortraitLeases.ContainsKey(rawId) ||
+                    !_neighborPortraitPrefetching.Add(rawId))
+                    continue;
+                string visualId = QdaoCharacterCatalog.ResolveVisualId(rawId);
+                QdaoCharacterCatalog.PrefetchCreationPortraitTexture(visualId, () =>
+                {
+                    _neighborPortraitPrefetching.Remove(rawId);
+                    if (this == null || !IsPanelVisible || gen != _portraitGeneration) return;
+                    if (_listVirtual == null || _boundListEntries.Count <= VirtualScrollRange.DefaultDirectThreshold) return;
+                    int lo = Mathf.Max(0, _listVirtual.FirstVisibleIndex - prefetchRadius);
+                    int hi = Mathf.Min(_boundListEntries.Count - 1, _listVirtual.LastVisibleIndex + prefetchRadius);
+                    bool stillNear = false;
+                    for (int k = lo; k <= hi; k++)
+                    {
+                        if (_boundListEntries[k].AppearanceId == rawId) { stillNear = true; break; }
+                    }
+                    if (!stillNear || _neighborPortraitLeases.ContainsKey(rawId)) return;
+                    var lease = AcquirePortraitLease(rawId);
+                    if (lease != null) _neighborPortraitLeases[rawId] = lease;
+                });
+            }
+        }
+
+        private void ReleaseNeighborPortraitLeases()
+        {
+            foreach (var lease in _neighborPortraitLeases.Values) lease?.Dispose();
+            _neighborPortraitLeases.Clear();
+            _neighborPortraitPrefetching.Clear();
         }
 
         private void ClearRows()
         {
-            for (int i = 0; i < _rows.Count; i++)
-            {
-                if (_rows[i].Root == null) continue;
-                if (Application.isPlaying) Destroy(_rows[i].Root);
-                else DestroyImmediate(_rows[i].Root);
-            }
-            _rows.Clear();
+            _boundListInfo = null;
+            _boundListEntries.Clear();
+            _listVirtual?.Refresh(0, rebindVisible: false);
+            ReleaseNeighborPortraitLeases();
             _listSignature = "";
         }
 
         private void RestoreListScrollPosition()
         {
+            if (_listVirtual != null)
+            {
+                _listVirtual.SetVerticalNormalizedPosition(_state.SavedListScrollNormalized);
+                return;
+            }
             if (_listScroll == null) return;
             _listScroll.velocity = Vector2.zero;
             _listScroll.verticalNormalizedPosition = _state.SavedListScrollNormalized;
@@ -1537,11 +1647,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void UpdatePreviewPortrait(string rawAppearanceId)
         {
-            // 同人物立绘缓存复用，阅读故事与刷新倒计时绝不重复加载角色立绘/动作。
+            // 同人物立绘缓存复用，阅读故事与刷新倒计时绝不重复加载角色立绘/动作；切人时释放旧预览租约防显存堆积。
             if (_loadedPreviewPortraitId != rawAppearanceId)
             {
+                var nextLease = AcquirePortraitLease(rawAppearanceId);
+                _previewPortraitLease?.Dispose();
+                _previewPortraitLease = nextLease;
                 _loadedPreviewPortraitId = rawAppearanceId;
-                _loadedPreviewPortraitSprite = LoadExactAppearancePortrait(rawAppearanceId);
+                _loadedPreviewPortraitSprite = nextLease?.Sprite;
             }
             _previewPortrait.sprite = _loadedPreviewPortraitSprite;
             _previewPortrait.enabled = _loadedPreviewPortraitSprite != null;
@@ -1557,6 +1670,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             _loadedPreviewPortraitId = "";
             _loadedPreviewPortraitSprite = null;
+            _previewPortraitLease?.Dispose();
+            _previewPortraitLease = null;
             if (_previewPortrait != null)
             {
                 _previewPortrait.sprite = null;
@@ -1572,20 +1687,22 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             missing.SetActive(sprite == null);
         }
 
+        private QdaoCharacterCatalog.CreationPortraitLease AcquirePortraitLease(string rawAppearanceId)
+        {
+            if (string.IsNullOrEmpty(rawAppearanceId)) return null;
+            if (_portraitLoaderOverride != null)
+                return QdaoCharacterCatalog.CreationPortraitLease.Borrow(_portraitLoaderOverride(rawAppearanceId));
+            if (QdaoCharacterCatalog.Find(rawAppearanceId) == null) return null;
+            // 仅图像允许使用正式资源替代；档案与选中身份始终保留原始 ID。
+            string visualId = QdaoCharacterCatalog.ResolveVisualId(rawAppearanceId);
+            return QdaoCharacterCatalog.AcquireCreationPortrait(visualId);
+        }
+
         private Sprite LoadExactAppearancePortrait(string rawAppearanceId)
         {
             if (string.IsNullOrEmpty(rawAppearanceId)) return null;
             if (_portraitLeases.TryGetValue(rawAppearanceId, out var cached)) return cached?.Sprite;
-            if (_portraitLoaderOverride != null)
-            {
-                var borrowed = QdaoCharacterCatalog.CreationPortraitLease.Borrow(_portraitLoaderOverride(rawAppearanceId));
-                _portraitLeases[rawAppearanceId] = borrowed;
-                return borrowed?.Sprite;
-            }
-            if (QdaoCharacterCatalog.Find(rawAppearanceId) == null) return null;
-            // 仅图像允许使用正式资源替代；档案与选中身份始终保留原始 ID。
-            string visualId = QdaoCharacterCatalog.ResolveVisualId(rawAppearanceId);
-            var lease = QdaoCharacterCatalog.AcquireCreationPortrait(visualId);
+            var lease = AcquirePortraitLease(rawAppearanceId);
             _portraitLeases[rawAppearanceId] = lease;
             return lease?.Sprite;
         }

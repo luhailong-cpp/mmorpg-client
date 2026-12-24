@@ -10,15 +10,32 @@ namespace MmorpgClient.UI.Ugui.Team
     {
         public const string Root = "UI/Ugui/TeamV2/";
         public const string FidelityRoot = Root + "Fidelity20261016/";
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
         public const string PreviewPortraitPrefix = "preview-team-";
-        public static readonly Color Ink = QdaoUguiTheme.Html("#304736");
-        public static readonly Color Cream = QdaoUguiTheme.Html("#FFF3D6");
+        public static readonly Color Ink = QdaoUguiTheme.Html("#1C2622");
+        public static readonly Color Cream = QdaoUguiTheme.Html("#FAF3E3");
 
         public static Sprite Load(string key)
         {
-            // These two existing decorations are shared; all team panels and controls use TeamV2.
-            string root = key == "team_skin" || key.StartsWith("preview_portrait_",StringComparison.Ordinal) ? FidelityRoot
-                : key == "lantern" || key == "close_tassel" ? Gameplay.GameplayUiArt.Root : Root;
+            string teamKey = key switch
+            {
+                "team_skin" or "main_frame" => "win_frame_9slice",
+                "application_card" or "member_card" or "content_panel" => "win_card_9slice",
+                "button_primary" => "win_btn_primary",
+                "button_secondary" => "win_btn_secondary",
+                "section_header" => "win_section_header",
+                "title_plate" => "win_title_plaque",
+                "close" => "win_close_btn",
+                "close_tassel" => "win_close_tassel",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamCommonRoot + teamKey);
+                if (ts != null) return ts;
+            }
+            string root = key.StartsWith("preview_portrait_", StringComparison.Ordinal) ? FidelityRoot
+                : key == "lantern" ? Gameplay.GameplayUiArt.Root : Root;
             return QdaoUguiTheme.RequireSprite(root + key);
         }
 

@@ -159,6 +159,7 @@ namespace MmorpgClient.Game.Battle
 
         // 战斗直连(turn-based §22 D74)
         private bool _autoResendPending;     // 自动战斗意愿待直连就绪后补发(值取 AutoBattleLatched)
+        private bool _pullStateAfterTurn;    // 取消挂机成功时正在播回合:播完回到 WaitingAction 再补拉(拿服务端重装的手动截止)
         // 本局按单位记忆最近一次成功施放的技能 ID（用于「记忆上回合技能」，战局结束/换局/断线清空）
         private readonly System.Collections.Generic.Dictionary<ulong, uint> _lastUsedSkillByActor = new();
         private bool _channelFailed;         // 本局直连已判定连不上(Unreachable),等就绪 / 手动重连 / 收尾
@@ -1141,6 +1142,11 @@ namespace MmorpgClient.Game.Battle
                 return;
             }
             SetPhase(BattlePhase.WaitingAction);
+            if (_pullStateAfterTurn)
+            {
+                _pullStateAfterTurn = false;
+                if (IsBattleChannelReady) PullState();
+            }
         }
 
         /// <summary>
@@ -1829,7 +1835,7 @@ namespace MmorpgClient.Game.Battle
                         OnError?.Invoke(DescribeBattleTip(UiText.Get(UiTextIds.GAME_BATTLE_0043), resp.ErrorMessage));
                         RevertLatchIfNeeded(revertLatchOnFailure);
                     }
-                    // 成功不改本地态:权威 is_auto 随下一帧 BattleStateS2C 回来
+                    else if (battleId != 0 && _battleId == battleId) ApplyConfirmedAuto(enabled, resp);
                 },
                 err =>
                 {
@@ -1853,6 +1859,42 @@ namespace MmorpgClient.Game.Battle
         {
             if (revertLatchOnFailure && _battleId != 0)
                 AutoBattleLatched = IsMyActorAuto;
+        }
+
+        /// <summary>
+        /// SetAutoBattle 成功回执即生效:服务端已落 is_auto(本人 + 带技能的灵宠,同 TurnBattleEngine::SetActorAuto),
+        /// 直接同步本地权威副本(含待行动名单与新回填的指令起算/截止时刻)让 UI 立刻切换并刷新倒计时。
+        /// 响应未携带截止(兼容旧服)时,取消自动仍补拉一次(播放中则播完再拉)。
+        /// </summary>
+        private void ApplyConfirmedAuto(bool enabled, SetAutoBattleResponse resp)
+        {
+            if (State != null)
+            {
+                foreach (var actor in State.Actors)
+                {
+                    bool mine = actor.ActorId == MyPlayerId
+                        || actor.ActorType == eBattleActorType.BattleActorTypePet && actor.OwnerPlayerId == MyPlayerId && actor.SkillRanks.Count > 0;
+                    if (!mine) continue;
+                    actor.IsAuto = enabled;
+                    if (enabled)
+                    {
+                        State.PendingActorIds.Remove(actor.ActorId);
+                    }
+                    else if (!actor.IsDead && !actor.Fled && !State.PendingActorIds.Contains(actor.ActorId))
+                    {
+                        State.PendingActorIds.Add(actor.ActorId);
+                    }
+                }
+                if (resp != null && resp.ActionDeadlineMs != 0UL)
+                {
+                    State.ActionWindowStartMs = resp.ActionWindowStartMs;
+                    State.ActionDeadlineMs = resp.ActionDeadlineMs;
+                }
+            }
+            RefreshMyAutoState();
+            if (enabled || (resp != null && resp.ActionDeadlineMs != 0UL)) return;
+            if (Phase != BattlePhase.WaitingAction) _pullStateAfterTurn = true;
+            else if (IsBattleChannelReady) PullState();
         }
 
         /// <summary>
@@ -1888,6 +1930,7 @@ namespace MmorpgClient.Game.Battle
             _queueTicket = string.Empty;
             _preparingDeadline = 0;
             _autoResendPending = false;
+            _pullStateAfterTurn = false;
             _channelFailed = false;
             _statePullBattleId = 0;
             _settleDeadline = 0;

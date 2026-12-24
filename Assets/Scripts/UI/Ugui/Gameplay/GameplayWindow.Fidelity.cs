@@ -24,9 +24,44 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private static readonly float[] ExactBagY = { 174, 320, 464, 608 };
         private static readonly float[] ExactBagH = { 138, 136, 135, 80 };
 
-        private static Sprite NativeSprite(string key) => QdaoUguiTheme.RequireSprite(NativeRoot + key);
+        private const string TeamCommonRoot = "UI/Ugui/TeamStyleCommon/";
+        private static Sprite NativeSprite(string key)
+        {
+            string teamKey = key switch
+            {
+                "inventory-frame" or "quests-frame" or "activities-frame" => "win_frame_9slice",
+                "bag-slot" => "win_slot_normal",
+                "bag-slot-selected" => "win_slot_selected",
+                "bag-tab-selected" or "bag-button-primary" or "mission-tab-selected" or "mission-button-primary"
+                    or "activity-tab-selected" or "activity-button-primary" or "activity-nav-selected" or "activity-button" => "win_btn_primary",
+                "bag-tab-normal" or "bag-button-normal" or "bag-sort" or "mission-tab" or "mission-button-normal"
+                    or "activity-tab" or "activity-button-normal" or "activity-calendar-button" or "activity-nav" => "win_btn_secondary",
+                "mission-row-selected" or "activity-card-selected" => "win_card_selected_9slice",
+                "mission-row" or "mission-row-normal" or "activity-card" or "inner-card" => "win_card_9slice",
+                "bag-item-badge" or "mission-badge" => "win_section_header",
+                "input-field" => "win_input_field",
+                "close-button" => "win_close_btn",
+                _ => null
+            };
+            if (teamKey != null)
+            {
+                var ts = QdaoUguiTheme.LoadSprite(TeamCommonRoot + teamKey);
+                if (ts != null) return ts;
+            }
+            return QdaoUguiTheme.RequireSprite(NativeRoot + key);
+        }
+
         private static Image NativeArt(UnityEngine.Transform parent, string key, float x, float y, float w, float h)
-            => QdaoUguiFactory.CreateImage(key, parent, x, y, w, h, NativeSprite(key));
+        {
+            var sp = NativeSprite(key);
+            var img = QdaoUguiFactory.CreateImage(key, parent, x, y, w, h, sp);
+            if (sp != null && sp.border.sqrMagnitude > 0f)
+            {
+                img.type = Image.Type.Sliced;
+                img.pixelsPerUnitMultiplier = 1f;
+            }
+            return img;
+        }
 
         private static TextMeshProUGUI NativeText(UnityEngine.Transform parent, string value,
             float x, float y, float w, float h, float size = 28, Color? color = null,
@@ -54,7 +89,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             float x, float y, float w, float h, Action click, bool enabled = true, float font = 29, bool jade = false,
             uint letteringTextId = UiTextIds.None)
         {
-            var b = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, NativeSprite(skin), out var image);
+            var sp = NativeSprite(skin);
+            var b = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, sp, out var image);
+            if (sp != null && sp.border.sqrMagnitude > 0f)
+            {
+                image.type = Image.Type.Sliced;
+                image.pixelsPerUnitMultiplier = 1f;
+            }
             if (skin == "bag-slot-selected") InventorySelectedLightControl.Apply(image);
             b.navigation = new Navigation { mode = Navigation.Mode.Automatic }; b.interactable = enabled;
             var c = b.colors; c.selectedColor = Color.white; c.highlightedColor = new Color(1, .97f, .90f); c.disabledColor = Color.white; b.colors = c;
@@ -104,35 +145,48 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void RenderBag()
         {
+            // 左右双栏金线宣纸内框 + 中轴金丝竖线 + 底部货币胶囊槽（1:1 还原 inventory-frame 内层结构）
+            NativeArt(_body, "inner-card", 164f, 166f, 1010f, 594f).raycastTarget = false;
+            NativeArt(_body, "inner-card", 1216f, 92f, 566f, 668f).raycastTarget = false;
+            QdaoUguiFactory.CreateImage("BagColumnRule", _body, 1195f, 96f, 1.5f, 660f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+
             // Keep approved primary categories. Protocol has no potion/material taxonomy.
             uint[] filterIds = { UiTextIds.UI_BATTLE_0091, UiTextIds.UI_ATTRIBUTE_0064, UiTextIds.UI_GAMEPLAY_0971, UiTextIds.UI_GAMEPLAY_0972 };
             for (int i = 0; i < filterIds.Length; ++i)
             {
                 int f = i; bool selected = i < 2 && _bagFilter == i;
                 NativeButton(_body, "BagCategory_" + i, UiText.Get(filterIds[i]), selected ? "bag-tab-selected" : "bag-tab-normal",
-                    new float[]{190,444,684,924}[i], 93, new float[]{254,240,240,237}[i], 67,
-                    () => { _bagFilter = f; _bagPage = 0; _bagScroll = 1; Render(); }, i < 2, 34, selected, letteringTextId: filterIds[i]);
+                    new float[]{190,444,684,924}[i], 93, new float[]{254,240,240,237}[i], 65,
+                    () => { _bagFilter = f; _bagPage = 0; _bagScroll = 1; Render(); }, i < 2, 32, selected, letteringTextId: filterIds[i]);
             }
+            NativeArt(_body, "input-field", 196f, 706f, 212f, 44f).raycastTarget = false;
+            var coinSp = QdaoUguiTheme.TryLoadSprite("UI/Ugui/TeamStyleCommon/Icons/icon_drop_coin_v5");
+            if (coinSp != null) QdaoUguiFactory.CreateImage("BagSilverCoinIcon", _body, 206f, 712f, 32f, 32f, coinSp, false).preserveAspect = true;
+            NativeArt(_body, "input-field", 498f, 706f, 168f, 44f).raycastTarget = false;
+            var jadeSp = QdaoUguiTheme.TryLoadSprite("UI/Ugui/TeamStyleCommon/Icons/icon_drop_crystal_v5");
+            if (jadeSp != null) QdaoUguiFactory.CreateImage("BagJadeCoinIcon", _body, 508f, 712f, 32f, 32f, jadeSp, false).preserveAspect = true;
             for (int i = 0; i < 2; ++i)
             {
                 string amount = _bag?.Currency != null && i < _bag.Currency.Values.Count ? _bag.Currency.Values[i].ToString("N0") : "—";
-                NativeText(_body, amount, i == 0 ? 261 : 562, 708, i == 0 ? 132 : 85, 43, 28);
+                NativeText(_body, amount, i == 0 ? 248 : 548, 706, i == 0 ? 148 : 108, 44, 25);
             }
             if (_bag?.Currency != null && _bag.Currency.Values.Count > PlayerFeaturesClient.BindGoldCurrencyIndex)
             {
+                NativeArt(_body, "input-field", 684f, 706f, 142f, 44f).raycastTarget = false;
                 var bindGoldSprite = SeasonEconomyUiArt.LoadBindGoldIcon();
                 if (bindGoldSprite != null)
                 {
-                    var bindIcon = QdaoUguiFactory.CreateImage("BagBindGoldIcon", _body, 698, 714, 30, 30, bindGoldSprite, false);
+                    var bindIcon = QdaoUguiFactory.CreateImage("BagBindGoldIcon", _body, 694, 713, 30, 30, bindGoldSprite, false);
                     bindIcon.preserveAspect = true;
                 }
                 string bindAmount = _bag.Currency.Values[PlayerFeaturesClient.BindGoldCurrencyIndex].ToString("N0");
-                var bindLabel = NativeText(_body, bindAmount, 732, 708, 96, 43, 24);
+                var bindLabel = NativeText(_body, bindAmount, 728, 706, 92, 44, 23);
                 bindLabel.name = "BagBindGoldAmount";
                 bindLabel.enableAutoSizing = true;
                 bindLabel.fontSizeMin = 16;
-                bindLabel.fontSizeMax = 24;
+                bindLabel.fontSizeMax = 23;
             }
+            NativeArt(_body, "inner-card", 832f, 706f, 166f, 44f).raycastTarget = false;
             NativeButton(_body, "SortBag", _sorting ? UiText.Get(UiTextIds.UI_GAMEPLAY_0973) : UiText.Get(UiTextIds.UI_GAMEPLAY_0974), "bag-sort", 1005, 700, 158, 54,
                 () => SortRequested?.Invoke(), !_bagLoading && !_sorting && !_equipBusy && _bag?.Layout != null && _bag.Layout.CanSort && _bag.Layout.BagType == 0, 30,
                 letteringTextId: _sorting ? UiTextIds.None : UiTextIds.UI_GAMEPLAY_0974);
@@ -197,7 +251,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ItemIcon(button.transform, item.IconKey, (190 - icon) / 2, 4, icon);
                 NativeText(button.transform, item.Count > 1 ? item.Count.ToString() : "", 108, h - 37, 66, 34, 25, Ink, TextAlignmentOptions.MidlineRight);
             }
-            NativeText(_body, _bagFilter == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0978) + wornVisible.Count(v => v.Item != null) : UiText.Format(UiTextIds.UI_GAMEPLAY_0979,slots.Count,_bag?.Layout?.Capacity.ToString() ?? "—"), 832, 706, 166, 44, 26, Ink);
+            NativeText(_body, _bagFilter == 3 ? UiText.Get(UiTextIds.UI_GAMEPLAY_0978) + wornVisible.Count(v => v.Item != null) : UiText.Format(UiTextIds.UI_GAMEPLAY_0979,slots.Count,_bag?.Layout?.Capacity.ToString() ?? "—"), 836, 706, 158, 44, 23, Ink, TextAlignmentOptions.Center);
             string state = !string.IsNullOrEmpty(_bagError) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0961) : _bagLoading ? UiText.Get(UiTextIds.UI_GAMEPLAY_0980) :
                 !string.IsNullOrEmpty(_equipError) ? _equipError : _equipBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0351) : _equipmentNotice;
             if (string.IsNullOrEmpty(state))
@@ -220,46 +274,57 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void RenderExactBagTools(int count)
         {
-            NativeHit(_body, "BagTools", UiText.Get(UiTextIds.UI_GAMEPLAY_0985), 1694, 208, 66, 34, () => { _bagTools = !_bagTools; Render(); }, font: 22);
+            NativeButton(_body, "BagTools", UiText.Get(UiTextIds.UI_GAMEPLAY_0985), "bag-tab-normal", 1682, 206, 82, 36, () => { _bagTools = !_bagTools; Render(); }, font: 20);
             int pages = Math.Max(1, (count + ExactBagPageSize - 1) / ExactBagPageSize);
             if (pages > 1)
             {
-                NativeHit(_body, "BagPreviousPage", "‹", 742, 711, 31, 35, () => { --_bagPage; Render(); }, _bagPage > 0, 28);
-                NativeText(_body, $"{_bagPage + 1}/{pages}", 773, 711, 55, 35, 20, Muted, TextAlignmentOptions.Center);
-                NativeHit(_body, "BagNextPage", "›", 1159, 711, 31, 35, () => { ++_bagPage; Render(); }, _bagPage + 1 < pages, 28);
+                NativeButton(_body, "BagPreviousPage", "‹", "bag-tab-normal", 740, 710, 34, 36, () => { --_bagPage; Render(); }, _bagPage > 0, 24);
+                NativeText(_body, $"{_bagPage + 1}/{pages}", 774, 710, 56, 36, 19, Muted, TextAlignmentOptions.Center);
+                NativeButton(_body, "BagNextPage", "›", "bag-tab-normal", 968, 710, 34, 36, () => { ++_bagPage; Render(); }, _bagPage + 1 < pages, 24);
             }
             _search.gameObject.SetActive(_bagTools);
             if (!_bagTools) return;
             Art(_body, "content_panel", 1238, 208, 451, 363);
             NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0986), 1260, 218, 405, 36, 28);
-            NativeHit(_body, "RefreshBag", UiText.Get(UiTextIds.UI_BATTLE_0456), 1260, 302, 187, 47, Refresh, !_bagLoading && !_sorting && !_equipBusy, 26);
-            NativeHit(_body, "WornEquipment", UiText.Get(UiTextIds.UI_GAMEPLAY_0337), 1460, 302, 187, 47, () => { _bagFilter = 3; _bagPage = 0; _bagTools = false; Render(); }, font: 26);
-            NativeHit(_body, "OtherItems", UiText.Get(UiTextIds.UI_GAMEPLAY_0987), 1260, 355, 187, 47, () => { _bagFilter = 2; _bagPage = 0; _bagTools = false; Render(); }, font: 26);
+            NativeButton(_body, "RefreshBag", UiText.Get(UiTextIds.UI_BATTLE_0456), "bag-tab-normal", 1260, 302, 187, 47, Refresh, !_bagLoading && !_sorting && !_equipBusy, 23);
+            NativeButton(_body, "WornEquipment", UiText.Get(UiTextIds.UI_GAMEPLAY_0337), "bag-tab-normal", 1460, 302, 187, 47, () => { _bagFilter = 3; _bagPage = 0; _bagTools = false; Render(); }, font: 23);
+            NativeButton(_body, "OtherItems", UiText.Get(UiTextIds.UI_GAMEPLAY_0987), "bag-tab-normal", 1260, 355, 187, 47, () => { _bagFilter = 2; _bagPage = 0; _bagTools = false; Render(); }, font: 23);
             // 临时格入口(原图没有这一格,沿用工具栏的按钮皮肤,视觉验收另算):标题带占用,打开面板逐件或全部取回。
-            NativeHit(_body, "TemporaryBag", TemporaryBagModel.OccupancyText(_temporary), 1460, 355, 187, 47,
-                () => { _bagTools = false; Render(); OpenTemporaryBag(); }, font: 22);
+            NativeButton(_body, "TemporaryBag", TemporaryBagModel.OccupancyText(_temporary), "bag-tab-normal", 1460, 355, 187, 47,
+                () => { _bagTools = false; Render(); OpenTemporaryBag(); }, font: 19);
             NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0988), 1260, 416, 405, 38, 21, Muted);
-            NativeHit(_body, "CloseBagTools", UiText.Get(UiTextIds.UI_BATTLE_0139), 1460, 480, 187, 47, () => { _bagTools = false; Render(); }, font: 26);
-            NativeHit(_body, "OpenEquipmentOverview", UiText.Get(UiTextIds.UI_GAMEPLAY_0989), 1260, 480, 187, 47,
-                () => EquipmentOverviewRequested?.Invoke(), font: 26);
+            NativeButton(_body, "CloseBagTools", UiText.Get(UiTextIds.UI_BATTLE_0139), "bag-tab-normal", 1460, 480, 187, 47, () => { _bagTools = false; Render(); }, font: 23);
+            NativeButton(_body, "OpenEquipmentOverview", UiText.Get(UiTextIds.UI_GAMEPLAY_0989), "bag-tab-selected", 1260, 480, 187, 47,
+                () => EquipmentOverviewRequested?.Invoke(), font: 23, jade: true);
         }
 
         private void RenderNativeItem(BagItemInfo item, bool worn)
         {
             if (item == null)
             {
-                NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0990), 1260, 495, 480, 65, 28, Muted, TextAlignmentOptions.Center);
-                NativeButton(_body, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
-                NativeButton(_body, "EquipActionEmpty", UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81, null, false, 37, true, letteringTextId: UiTextIds.UI_ATTRIBUTE_0064);
+                TeamStyle.QdaoTeamWindowShell.CreateSlot(_body, "BagEmptyPreviewSlot", 1399f, 224f, 200f);
+                var taijiWatermark = QdaoUguiTheme.TryLoadSprite("UI/Ugui/TeamStyleCommon/Icons/icon_hub_wuxing_v5");
+                if (taijiWatermark != null)
+                {
+                    var wm = QdaoUguiFactory.CreateImage("BagEmptyTaijiWatermark", _body, 1435f, 260f, 128f, 128f, taijiWatermark, false);
+                    wm.preserveAspect = true;
+                    wm.color = new Color(1f, 1f, 1f, 0.35f);
+                }
+                QdaoUguiFactory.CreateImage("BagEmptyRule1", _body, 1260f, 456f, 478f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+                NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_0990), 1260, 495, 480, 65, 26, Muted, TextAlignmentOptions.Center);
+                NativeButton(_body, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 30, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
+                NativeButton(_body, "EquipActionEmpty", UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81, null, false, 34, true, letteringTextId: UiTextIds.UI_ATTRIBUTE_0064);
                 return;
             }
             bool equipment = worn || item.EquipKind != 0;
             var panel = QdaoUguiFactory.CreateRect(equipment ? "GameplayEquipmentDetails" : "GameplayItemDetails", _body, 0, 0, NativeWidth, NativeHeight);
-            var itemName = NativeText(panel, EquipDisplay.NameWithEnhance(ItemName(item), item.EnhanceLevel), 1256, 90, 508, 64, 43, Ink, TextAlignmentOptions.Center);
-            itemName.name = "TooltipName"; itemName.enableAutoSizing = true; itemName.fontSizeMin = 28; itemName.fontSizeMax = 43;
+            var itemName = NativeText(panel, EquipDisplay.NameWithEnhance(ItemName(item), item.EnhanceLevel), 1256, 98, 508, 58, 38, Ink, TextAlignmentOptions.Center);
+            itemName.name = "TooltipName"; itemName.enableAutoSizing = true; itemName.fontSizeMin = 24; itemName.fontSizeMax = 38;
             NativeArt(panel, "bag-item-badge", 1423, 160, 159, 40);
-            NativeText(panel, equipment ? worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0992) : UiText.Get(UiTextIds.UI_GAMEPLAY_0993), 1423, 160, 159, 40, 27, Cream, TextAlignmentOptions.Center).name = "TooltipState";
-            ItemIcon(panel, item.IconKey, 1380, 216, 250);
+            NativeText(panel, equipment ? worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0337) : UiText.Get(UiTextIds.UI_GAMEPLAY_0992) : UiText.Get(UiTextIds.UI_GAMEPLAY_0993), 1423, 160, 159, 40, 24, Cream, TextAlignmentOptions.Center).name = "TooltipState";
+            TeamStyle.QdaoTeamWindowShell.CreateSlot(panel, "BagItemPreviewSlot", 1378f, 214f, 254f, selected: true);
+            ItemIcon(panel, item.IconKey, 1390, 226, 230);
+            QdaoUguiFactory.CreateImage("BagDetailTopRule", panel, 1260f, 474f, 478f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
             var lines = new List<EquipDetailLine>();
             if (equipment)
             {
@@ -308,12 +373,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (equipment)
             {
                 ulong id = item.ItemId;
-                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 32, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
-                NativeHit(panel, "EquipMore", UiText.Get(UiTextIds.UI_ATTRIBUTE_0002), 1694, 248, 66, 34, () => OpenEquipmentActions(id), font: 22);
+                NativeButton(panel, "SellItem", UiText.Get(UiTextIds.UI_GAMEPLAY_0991), "bag-button-normal", 1235, 678, 210, 68, null, false, 30, letteringTextId: UiTextIds.UI_GAMEPLAY_0991);
+                NativeButton(panel, "EquipMore", UiText.Get(UiTextIds.UI_ATTRIBUTE_0002), "bag-tab-normal", 1682, 248, 82, 36, () => OpenEquipmentActions(id), font: 20);
                 NativeButton(panel, "EquipAction", worn ? UiText.Get(UiTextIds.UI_GAMEPLAY_0714) : UiText.Get(UiTextIds.UI_ATTRIBUTE_0064), "bag-button-primary", 1459, 673, 308, 81,
-                    () => { _equipmentNotice = null; if (worn) UnequipRequested?.Invoke(id); else EquipRequested?.Invoke(id); }, !_equipBusy && !_sorting, 37, true,
+                    () => { _equipmentNotice = null; if (worn) UnequipRequested?.Invoke(id); else EquipRequested?.Invoke(id); }, !_equipBusy && !_sorting, 34, true,
                     letteringTextId: worn ? UiTextIds.None : UiTextIds.UI_ATTRIBUTE_0064);
-                NativeHit(panel, "EquipShare", UiText.Get(UiTextIds.UI_GAMEPLAY_0317), 1666, 166, 80, 35, () => { var current = FindEquipment(id); if (current != null) EquipmentShareRequested?.Invoke(current.Clone()); }, font: 24);
+                NativeButton(panel, "EquipShare", UiText.Get(UiTextIds.UI_GAMEPLAY_0317), "bag-tab-normal", 1682, 162, 82, 36, () => { var current = FindEquipment(id); if (current != null) EquipmentShareRequested?.Invoke(current.Clone()); }, font: 20);
             }
             else
             {
@@ -349,12 +414,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void RenderMissions()
         {
+            // 左右双栏金线宣纸内框 + 任务章节分隔金线（还原 quests-frame 原画分栏层次）
+            NativeArt(_body, "inner-card", 156f, 164f, 624f, 592f).raycastTarget = false;
+            NativeArt(_body, "inner-card", 802f, 98f, 980f, 662f).raycastTarget = false;
+            QdaoUguiFactory.CreateImage("MissionColumnRule", _body, 790f, 100f, 1.5f, 656f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+
             bool available = _missionFilter == 3;
-            NativeButton(_body, "AcceptedMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0998), available ? "mission-tab" : "mission-tab-selected", 191, 93, 267, 68,
-                () => { _missionFilter = 0; _missionScroll = 1; Render(); }, font: 34, jade: !available, letteringTextId: UiTextIds.UI_GAMEPLAY_0998);
-            NativeButton(_body, "AvailableMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0999), available ? "mission-tab-selected" : "mission-tab", 457, 93, 264, 68,
-                () => { _missionFilter = 3; _missionScroll = 1; Render(); }, font: 34, jade: available, letteringTextId: UiTextIds.UI_GAMEPLAY_0999);
-            NativeHit(_body, "RefreshMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_1000), 1608, 113, 132, 36, Refresh, !_missionLoading && !_missionActionBusy, 22);
+            NativeButton(_body, "AcceptedMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0998), available ? "mission-tab" : "mission-tab-selected", 191, 93, 267, 65,
+                () => { _missionFilter = 0; _missionScroll = 1; Render(); }, font: 32, jade: !available, letteringTextId: UiTextIds.UI_GAMEPLAY_0998);
+            NativeButton(_body, "AvailableMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_0999), available ? "mission-tab-selected" : "mission-tab", 464, 93, 264, 65,
+                () => { _missionFilter = 3; _missionScroll = 1; Render(); }, font: 32, jade: available, letteringTextId: UiTextIds.UI_GAMEPLAY_0999);
+            NativeButton(_body, "RefreshMissions", UiText.Get(UiTextIds.UI_GAMEPLAY_1000), "mission-tab", 1608, 113, 136, 38, Refresh, !_missionLoading && !_missionActionBusy, 20);
             var list = _missions?.Missions.Where(m => (_missionFilter == 0 && (int)m.Status != 0) || (_missionFilter == 1 && (int)m.Status == 1) ||
                 (_missionFilter == 2 && ((int)m.Status == 2 || (int)m.Status == 3)) || (_missionFilter == 3 && (int)m.Status == 0)).OrderBy(m => m.MissionId).ToList() ?? new List<PlayerMissionInfo>();
             if (!list.Any(m => MissionKey(m) == _selectedMission)) _selectedMission = list.Count == 0 ? 0 : MissionKey(list[0]);
@@ -365,11 +435,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var row = NativeButton(rows, "Mission_" + m.Scope + "_" + m.MissionId, "", selected ? "mission-row-selected" : "mission-row", 0, i * 101, 603, 94,
                     () => { _selectedMission = MissionKey(m); _missionObjectiveScroll = 1; Render(); });
                 NativeText(row.transform, UiText.Get(UiTextIds.UI_GAMEPLAY_0868), 23, 23, 103, 49, 29, Ink, TextAlignmentOptions.Center);
-                NativeText(row.transform, MissionName(m), 149, 14, 283, 61, 33, selected ? Cream : Ink);
-                NativeText(row.transform, _missionTracking.IsTracked(MissionKey(m)) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1001) : MissionStatus(m.Status), 422, 26, selected ? 91 : 157, 41, 26, selected ? Cream : Ink, TextAlignmentOptions.MidlineRight);
+                NativeText(row.transform, MissionName(m), 149, 14, 283, 61, 33, Ink);
+                NativeText(row.transform, _missionTracking.IsTracked(MissionKey(m)) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1001) : MissionStatus(m.Status), 422, 26, selected ? 91 : 157, 41, 26, Muted, TextAlignmentOptions.MidlineRight);
                 if (selected) NativeArt(row.transform, "mission-selected-circle", 521, 18, 64, 62).name = "MissionSelectionMark";
             }
-            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1002) + list.Count, 207, 688, 233, 51, 28);
+            NativeArt(_body, "mission-row-selected", 184f, 688f, 276f, 50f).raycastTarget = false;
+            NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1002) + list.Count, 198, 688, 248, 50, 25, Ink, TextAlignmentOptions.Center);
             string[] statuses = { UiText.Get(UiTextIds.UI_GAMEPLAY_1003), UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121), UiText.Get(UiTextIds.UI_GAMEPLAY_1004), UiText.Get(UiTextIds.UI_GAMEPLAY_0866) };
             NativeButton(_body, "MissionFilterMenu", UiText.Get(UiTextIds.UI_GAMEPLAY_1005) + statuses[_missionFilter], "mission-tab", 1467, 113, 133, 36,
                 () => { _missionFilterMenu = !_missionFilterMenu; Render(); }, font: 20);
@@ -386,10 +457,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var missionName = NativeText(_body, MissionName(detail), 841, 111, 740, 76, 46);
             missionName.enableAutoSizing = true; missionName.fontSizeMin = 30; missionName.fontSizeMax = 46;
             float badgeX = Math.Max(1106, Math.Min(1618, 841 + missionName.GetPreferredValues(MissionName(detail)).x + 24));
-            NativeArt(_body, "mission-badge", badgeX, 127, 126, 52);
-            var badgeText = NativeText(_body, MissionStatus(detail.Status), badgeX + 15, 131, 96, 45, 20, Ink, TextAlignmentOptions.Center);
-            badgeText.enableAutoSizing = true; badgeText.fontSizeMin = 16; badgeText.fontSizeMax = 20;
-            NativeParagraph(_body, string.IsNullOrWhiteSpace(detail.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1009) : UiText.ResolveServerText(detail.Description), 852, 202, 872, 85, 28, Ink);
+            NativeArt(_body, "mission-badge", badgeX, 127, 132, 48);
+            var badgeText = NativeText(_body, MissionStatus(detail.Status), badgeX + 14, 129, 104, 44, 19, Cream, TextAlignmentOptions.Center);
+            badgeText.enableAutoSizing = true; badgeText.fontSizeMin = 14; badgeText.fontSizeMax = 19;
+            QdaoUguiFactory.CreateImage("MissionDescTopRule", _body, 842f, 192f, 896f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            NativeParagraph(_body, string.IsNullOrWhiteSpace(detail.Description) ? UiText.Get(UiTextIds.UI_GAMEPLAY_1009) : UiText.ResolveServerText(detail.Description), 852, 202, 872, 85, 27, Ink);
+            QdaoUguiFactory.CreateImage("MissionObjTopRule", _body, 842f, 329f, 896f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
+            QdaoUguiFactory.CreateImage("MissionRewardTopRule", _body, 842f, 503f, 896f, 1.5f, null, false).color = TeamStyle.QdaoTeamWindowShell.HairlineGold;
             NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1010), 861, 286, 301, 45, 33, letteringTextId: UiTextIds.UI_GAMEPLAY_1010);
             var objectives = NativeScroll(_body, "MissionObjectivesScroll", 854, 337, 872, 108, 108, _missionObjectiveScroll, p => _missionObjectiveScroll = p);
             float goalY = 0;

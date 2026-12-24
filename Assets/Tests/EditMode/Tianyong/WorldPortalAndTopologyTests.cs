@@ -312,6 +312,103 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
+        public void AdjacentMapEdgeStitch_AllRealPortals_AntisymmetryZeroHardEdgeAndAlphaComplementarity()
+        {
+            var graph = WorldPortalCatalog.Graph;
+            Assert.That(graph, Is.Not.Null);
+            int checkedPairs = 0;
+
+            foreach (uint sceneId in graph.AllSceneIds)
+            {
+                var mapA = CurrentMapCatalog.Find(sceneId);
+                Assert.That(mapA, Is.Not.Null);
+                var rectA = new WorldRect2D(mapA.WorldRect.xMin, mapA.WorldRect.yMin, mapA.WorldRect.width, mapA.WorldRect.height);
+
+                foreach (var forward in graph.GetOutgoingPortals(sceneId))
+                {
+                    Assert.That(graph.TryGetPortal(forward.PairPortalId, out var reverse), Is.True,
+                        "缺少成对返程门：" + forward.PortalId);
+                    var mapB = CurrentMapCatalog.Find(forward.ToSceneId);
+                    Assert.That(mapB, Is.Not.Null);
+                    var rectB = new WorldRect2D(mapB.WorldRect.xMin, mapB.WorldRect.yMin, mapB.WorldRect.width, mapB.WorldRect.height);
+
+                    var pAB = AdjacentMapEdgeStitchModel.ComputePlacement(forward, reverse, rectA, rectB);
+                    var pBA = AdjacentMapEdgeStitchModel.ComputePlacement(reverse, forward, rectB, rectA);
+
+                    // 1. 严格反对称：主/邻互换后世界偏移、交界法线、波形符号均互为相反数
+                    Assert.That(pAB.DeltaX + pBA.DeltaX, Is.EqualTo(0d).Within(1e-9), "DeltaX 不反对称：" + forward.PortalId);
+                    Assert.That(pAB.DeltaZ + pBA.DeltaZ, Is.EqualTo(0d).Within(1e-9), "DeltaZ 不反对称：" + forward.PortalId);
+                    Assert.That(pAB.SeamNormalX + pBA.SeamNormalX, Is.EqualTo(0d).Within(1e-9));
+                    Assert.That(pAB.SeamNormalZ + pBA.SeamNormalZ, Is.EqualTo(0d).Within(1e-9));
+                    Assert.That(pAB.ContourSign + pBA.ContourSign, Is.EqualTo(0f).Within(1e-6f));
+
+                    // 2. 零硬边/零露黑缝：A 图在 +N 侧、B 图在 -N 侧都完整覆盖羽化半宽 + 地形起伏振幅
+                    double minSupport = pAB.SeamHalfWidthMeters + pAB.ContourAmplitudeMeters;
+                    double marginA = AdjacentMapEdgeStitchModel.ComputeRayMarginToRect(
+                        pAB.SeamCenterX, pAB.SeamCenterZ, pAB.SeamNormalX, pAB.SeamNormalZ, rectA);
+                    double marginB = AdjacentMapEdgeStitchModel.ComputeRayMarginToRect(
+                        pBA.SeamCenterX, pBA.SeamCenterZ, pBA.SeamNormalX, pBA.SeamNormalZ, rectB);
+                    Assert.That(marginA, Is.GreaterThanOrEqualTo(minSupport - 1e-6),
+                        $"主图 A 边沿余量不足（会露黑缝）：portal={forward.PortalId}, marginA={marginA:F2}");
+                    Assert.That(marginB, Is.GreaterThanOrEqualTo(minSupport - 1e-6),
+                        $"邻图 B 边沿余量不足（会出现硬切线）：portal={forward.PortalId}, marginB={marginB:F2}");
+
+                    // 3. 逐像素互补恒等：alpha(A->B, wA) + alpha(B->A, wA - delta) == 1.0（过界瞬间 0 像素跳变）
+                    double tanX = -pAB.SeamNormalZ;
+                    double tanZ = pAB.SeamNormalX;
+                    for (int di = -8; di <= 8; di += 2)
+                    {
+                        for (int ti = -12; ti <= 12; ti += 6)
+                        {
+                            double wAx = pAB.SeamCenterX + pAB.SeamNormalX * di + tanX * ti;
+                            double wAz = pAB.SeamCenterZ + pAB.SeamNormalZ * di + tanZ * ti;
+                            var (wBx, wBz) = AdjacentMapEdgeStitchModel.RebaseWorldPosition(wAx, wAz, pAB.DeltaX, pAB.DeltaZ);
+                            double aAB = AdjacentMapEdgeStitchModel.EvaluateSeamAlpha(pAB, wAx, wAz);
+                            double aBA = AdjacentMapEdgeStitchModel.EvaluateSeamAlpha(pBA, wBx, wBz);
+                            Assert.That(aAB + aBA, Is.EqualTo(1.0d).Within(1e-6),
+                                $"交界带像素互补不成立：portal={forward.PortalId} offset=({di},{ti})");
+
+                            // 浮点原点重基准往返精确还原
+                            var (backX, backZ) = AdjacentMapEdgeStitchModel.RebaseWorldPosition(wBx, wBz, pBA.DeltaX, pBA.DeltaZ);
+                            Assert.That(backX, Is.EqualTo(wAx).Within(1e-9));
+                            Assert.That(backZ, Is.EqualTo(wAz).Within(1e-9));
+                        }
+                    }
+
+                    // 4. 镜头联合安全边界：远离时保持原边界，接近时仅沿出口法线侧向邻图内柔和放开
+                    var noRelax = AdjacentMapEdgeStitchModel.ComputeExpandedCameraBounds(rectA, rectB, pAB, 0f);
+                    Assert.That(noRelax.XMin, Is.EqualTo(rectA.XMin).Within(1e-9));
+                    Assert.That(noRelax.XMax, Is.EqualTo(rectA.XMax).Within(1e-9));
+                    Assert.That(noRelax.ZMin, Is.EqualTo(rectA.ZMin).Within(1e-9));
+                    Assert.That(noRelax.ZMax, Is.EqualTo(rectA.ZMax).Within(1e-9));
+
+                    var fullRelax = AdjacentMapEdgeStitchModel.ComputeExpandedCameraBounds(rectA, rectB, pAB, 1f);
+                    Assert.That(fullRelax.Width, Is.GreaterThanOrEqualTo(rectA.Width - 1e-6));
+                    Assert.That(fullRelax.Height, Is.GreaterThanOrEqualTo(rectA.Height - 1e-6));
+                    checkedPairs++;
+                }
+            }
+
+            Assert.That(checkedPairs, Is.GreaterThanOrEqualTo(24));
+
+            // 5. 真正切图才过渡的包络检查：首帧 100% 旧图零跳变，中段完全展开双边融合，收尾归零卸载零弹出
+            var env0 = AdjacentMapEdgeStitchModel.EvaluateCrossingSeam(0f);
+            var envMid = AdjacentMapEdgeStitchModel.EvaluateCrossingSeam(0.5f);
+            var env1 = AdjacentMapEdgeStitchModel.EvaluateCrossingSeam(1f);
+            Assert.That(env0.SeamReveal, Is.EqualTo(0f).Within(1e-6f));
+            Assert.That(env0.TrailingOpacity, Is.EqualTo(1f).Within(1e-6f));
+            Assert.That(env0.CameraPanAlpha, Is.EqualTo(0f).Within(1e-6f));
+            Assert.That(envMid.SeamReveal, Is.EqualTo(1f).Within(1e-6f));
+            Assert.That(envMid.TrailingOpacity, Is.EqualTo(1f).Within(1e-6f));
+            Assert.That(env1.TrailingOpacity, Is.EqualTo(0f).Within(1e-6f));
+            Assert.That(env1.CameraPanAlpha, Is.EqualTo(1f).Within(1e-6f));
+            Assert.That(AdjacentMapEdgeStitchModel.ComputeCrossingDurationSeconds(10d),
+                Is.InRange(AdjacentMapEdgeStitchModel.MinCrossingPanDurationSeconds, AdjacentMapEdgeStitchModel.MaxCrossingPanDurationSeconds));
+            Assert.That(AdjacentMapEdgeStitchModel.ComputeCrossingDurationSeconds(60d),
+                Is.InRange(AdjacentMapEdgeStitchModel.MinCrossingPanDurationSeconds, AdjacentMapEdgeStitchModel.MaxCrossingPanDurationSeconds));
+        }
+
+        [Test]
         public void EveryMapAndRegionInTheTopologyHasATranslatedName()
         {
             string enPack = System.IO.Path.Combine(Application.dataPath, "StreamingAssets", "Localization",

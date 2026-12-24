@@ -58,11 +58,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             _onConfirm = onConfirm;
             _onWatchReplay = onWatchReplay;
             _onOpenTrialJournal = onOpenTrialJournal;
-            float x = (QdaoUguiTheme.DesignWidth - PanelW) * 0.5f;
-            float y = (QdaoUguiTheme.DesignHeight - PanelH) * 0.5f;
-            var bg = BattleUiWidgets.CreatePanel("BattleResultPanel", parent, x, y, PanelW, PanelH, BattleUiStyle.PanelBgLight);
-            BattleRoundCounter.ApplyNineSlice(bg, "panel_9slice");
-            _root = (RectTransform)bg.transform;
+            _root = QdaoUguiFactory.CreateCenteredRect("BattleResultPanel", parent, PanelW, PanelH);
+            var bg = _root.gameObject.AddComponent<Image>();
+            bg.raycastTarget = true;
+            QdaoMaster1to1.AttachSafeFit(_root, PanelW + 112f, PanelH + 112f);
             _group = _root.gameObject.AddComponent<CanvasGroup>();
 
             _titleText = QdaoUguiFactory.CreateText("Title", _root, 0f, 36f, PanelW, 110f,

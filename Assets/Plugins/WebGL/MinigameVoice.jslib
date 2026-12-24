@@ -18,6 +18,7 @@ mergeInto(LibraryManager.library, {
     inRoom: false
   },
 
+  $MinigameVoiceReply__deps: ['$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   $MinigameVoiceReply: function (callback, requestId, text) {
     if (!callback) return;
     var msg = text ? String(text) : '';
@@ -28,7 +29,7 @@ mergeInto(LibraryManager.library, {
     _free(buffer);
   },
 
-  $MinigameVoiceEmitEvent__deps: ['$MinigameVoiceState'],
+  $MinigameVoiceEmitEvent__deps: ['$MinigameVoiceState', '$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   $MinigameVoiceEmitEvent: function (eventKind, detail) {
     var cb = MinigameVoiceState.eventCallback;
     if (!cb) return;
@@ -40,7 +41,7 @@ mergeInto(LibraryManager.library, {
     _free(buffer);
   },
 
-  $MinigameVoiceEmitSpeakers__deps: ['$MinigameVoiceState'],
+  $MinigameVoiceEmitSpeakers__deps: ['$MinigameVoiceState', '$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
   $MinigameVoiceEmitSpeakers: function (csv) {
     var cb = MinigameVoiceState.speakersCallback;
     if (!cb) return;
@@ -88,7 +89,7 @@ mergeInto(LibraryManager.library, {
     }
   },
 
-  MinigameVoiceWechatJoin__deps: ['$MinigameVoiceState', '$MinigameVoiceReply', '$MinigameVoiceEmitEvent', '$MinigameVoiceEmitSpeakers'],
+  MinigameVoiceWechatJoin__deps: ['$MinigameVoiceState', '$MinigameVoiceReply', '$MinigameVoiceEmitEvent', '$MinigameVoiceEmitSpeakers', '$UTF8ToString'],
   MinigameVoiceWechatJoin: function (requestId, groupIdPtr, nonceStrPtr, timeStampSec, signaturePtr, muteMic, muteEar, callback) {
     var replied = false;
     var finish = function (errText) {
@@ -173,7 +174,7 @@ mergeInto(LibraryManager.library, {
   },
 
   // 抖音小游戏：tt.getRtcEngine(appId)（火山引擎 RTC 原生组件）。
-  MinigameVoiceDouyinJoin__deps: ['$MinigameVoiceState', '$MinigameVoiceReply', '$MinigameVoiceEmitEvent', '$MinigameVoiceEmitSpeakers'],
+  MinigameVoiceDouyinJoin__deps: ['$MinigameVoiceState', '$MinigameVoiceReply', '$MinigameVoiceEmitEvent', '$MinigameVoiceEmitSpeakers', '$UTF8ToString'],
   MinigameVoiceDouyinJoin: function (requestId, appIdPtr, channelIdPtr, uidPtr, tokenPtr, muteMic, muteEar, callback) {
     var replied = false;
     var finish = function (errText) {

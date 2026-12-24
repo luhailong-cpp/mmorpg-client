@@ -97,11 +97,6 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     => UiText.Format(UiTextIds.UI_CORELOOP_0217,snapshot.SeasonName),
                 _ => UiText.Get(UiTextIds.UI_CORELOOP_0218),
             };
-            if (_activeTab == 0 && snapshot != null && snapshot.Available &&
-                TryRenderMaster1to1Tab0(season, snapshot, frameTitle))
-            {
-                return;
-            }
             ConfigureSurfaceMode(masterMode: false);
             CoreLoopUiArt.Frame(transform, frameTitle, _root.CloseCurrent);
 
@@ -197,35 +192,32 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             const float y = 314f;
             const float h = 128f;
 
-            // 左侧：单槽赛季印徽章 + 进度条（6 / 12 + 战斗/追赶拆分）
-            CoreLoopUiArt.Image("ProgressPlate", transform, 295f, y, 560f, h,
-                "hud-strip", CoreLoopUiArt.DeepJade);
-            var progressBg = QdaoUguiFactory.CreateImage("ProgressJadeTint", transform, 299f, y + 4f, 552f, h - 8f, null);
-            progressBg.color = new Color(0.11f, 0.35f, 0.27f, 0.94f);
-            progressBg.raycastTarget = false;
+            // 左侧：单槽赛季印徽章 + 进度条（统一采用 TeamStyleCommon 宣纸金边高亮卡 + WorldHudV3 进度槽，淘汰纯色深绿矩形块）
+            TeamStyle.QdaoTeamWindowShell.CreateCard(transform, "ProgressPlate", 295f, y, 560f, h, highlighted: true);
 
             var equipped = SeasonModels.FindEquippedSeal(snapshot);
-            SeasonV1UiArt.CreateFixedIcon(transform, "EquippedSlotFrame", 316f, y + 14f, 100f, 100f,
-                SeasonV1UiArt.LoadControl("season_seal_slot_frame"), CoreLoopUiArt.Gold);
+            TeamStyle.QdaoTeamWindowShell.CreateSlot(transform, "EquippedSlotFrame", 316f, y + 14f, 100f, selected: true);
             SeasonV1UiArt.CreateFixedIcon(transform, "EquippedSlotIcon", 328f, y + 26f, 76f, 76f,
                 SeasonV1UiArt.LoadSealIcon(equipped?.SealId ?? snapshot.EquippedSealId, equipped?.IconKey),
                 CoreLoopUiArt.Ivory);
 
             CoreLoopUiArt.Text("ProgressFraction", transform, 434f, y + 10f, 396f, 44f,
-                $"{snapshot.ProgressPoints} / {snapshot.MaxPoints}", 34f, SeasonV1UiArt.BadgeIvoryText,
+                $"{snapshot.ProgressPoints} / {snapshot.MaxPoints}", 34f, CoreLoopUiArt.DeepJade,
                 true, false, TextAlignmentOptions.Center);
 
             float ratio = SeasonEconomyUiArt.ComputeProgressRatio(snapshot.ProgressPoints, snapshot.MaxPoints);
-            var track = QdaoUguiFactory.CreateImage("ProgressTrack", transform, 442f, y + 60f, 380f, 22f, null);
-            track.color = new Color(0.08f, 0.20f, 0.16f, 0.92f);
-            track.raycastTarget = false;
+            var trackSp = TeamStyle.QdaoTeamWindowShell.LoadHud("bar_track");
+            var fillSp = TeamStyle.QdaoTeamWindowShell.LoadHud("bar_fill_hp");
+            var track = QdaoUguiFactory.CreateImage("ProgressTrack", transform, 442f, y + 60f, 380f, 22f, trackSp, false);
+            track.type = trackSp != null && trackSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            track.color = trackSp != null ? Color.white : new Color(0.24f, 0.22f, 0.18f, 0.85f);
             var fill = QdaoUguiFactory.CreateImage("ProgressFill", transform, 445f, y + 63f,
-                Mathf.Max(0f, 374f * ratio), 16f, null);
-            fill.color = new Color(0.30f, 0.80f, 0.56f, 1f);
-            fill.raycastTarget = false;
+                Mathf.Max(0f, 374f * ratio), 16f, fillSp, false);
+            fill.type = fillSp != null && fillSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            fill.color = fillSp != null ? Color.white : new Color(0.22f, 0.62f, 0.44f, 1f);
 
             CoreLoopUiArt.Text("ProgressBreakdown", transform, 434f, y + 88f, 396f, 30f,
-                SeasonModels.DescribeProgressBreakdown(snapshot), 20f, SeasonV1UiArt.BadgeIvoryText,
+                SeasonModels.DescribeProgressBreakdown(snapshot), 20f, CoreLoopUiArt.Muted,
                 false, false, TextAlignmentOptions.Center);
 
             // 右侧：轻属性区（只展示气血与防御，明文注明不含速度与控制）
@@ -863,7 +855,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
                 rt.anchoredPosition = Vector2.zero;
                 rt.sizeDelta = new Vector2(2560f, 1080f);
-                var safeFit = QdaoMaster1to1.AttachSafeFit(rt, 2560f, 1080f);
+                var safeFit = QdaoMaster1to1.AttachSafeFit(rt, 2560f, 1080f, visibleW: 2160f, visibleH: 1020f);
                 if (safeFit != null) safeFit.enabled = true;
                 if (reveal != null) reveal.enabled = true;
             }

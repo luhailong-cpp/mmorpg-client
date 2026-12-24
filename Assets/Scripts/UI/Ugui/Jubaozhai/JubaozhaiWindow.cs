@@ -59,8 +59,37 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _frame = QdaoUguiFactory.CreateCenteredRect("JubaozhaiFrame", _root, 1932, 814);
             _frame.gameObject.AddComponent<Gameplay.GameplayDesignFit>();
             _frameInput = _frame.gameObject.AddComponent<CanvasGroup>();
-            NativeArt(_frame, "native-frame", 0, 0, 1932, 814);
-            NativeHit(_frame, "JubaoClose", "", 1735, 60, 65, 62, Hide);
+            var jubaoShell = NativeArt(_frame, "native-frame", 149, 85, 1673, 708);
+            Attribute.CharacterAttributeVisuals.DecorateTeamWindow(jubaoShell.rectTransform, 1673f, 708f);
+            var plaqueSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_title_plaque");
+            if (plaqueSp != null)
+            {
+                QdaoUguiFactory.CreateImage("TeamTitlePlaque", _frame, (1932f - 640f) * 0.5f, 4f, 640f, 118f, plaqueSp, false).preserveAspect = true;
+                var jTitle = Text(_frame, UiText.Get(UiTextIds.GAME_CORELOOP_0264), (1932f - 440f) * 0.5f, 43f, 440f, 50f, 38f, Cream, alignment: TextAlignmentOptions.Center);
+                QdaoUguiTheme.ApplyTypography(jTitle, QdaoUiTypographyRole.Title);
+            }
+            var innerCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
+            if (innerCardSp != null)
+            {
+                var leftCatCard = QdaoUguiFactory.CreateImage("JubaoLeftCategoryCard", _frame, 186f, 188f, 290f, 558f, innerCardSp, false);
+                leftCatCard.type = Image.Type.Sliced;
+                var rightMarketCard = QdaoUguiFactory.CreateImage("JubaoRightMarketCard", _frame, 490f, 192f, 1244f, 514f, innerCardSp, false);
+                rightMarketCard.type = Image.Type.Sliced;
+            }
+            var closeTasselSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_tassel");
+            if (closeTasselSp != null)
+                QdaoUguiFactory.CreateImage("CloseTassel", _frame, 1812f, 114f, 62f, 142f, closeTasselSp, false).preserveAspect = true;
+            var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
+            if (closeSp != null)
+            {
+                var cBtn = QdaoUguiFactory.CreateArtButton("JubaoClose", _frame, 1766, 26, 108, 112, closeSp, out var cImg);
+                cImg.preserveAspect = true;
+                cBtn.onClick.AddListener(Hide);
+            }
+            else
+            {
+                NativeHit(_frame, "JubaoClose", "", 1735, 60, 65, 62, Hide);
+            }
             _topTabs[0] = Button(_frame, "JubaoTab_Consignment", UiText.Get(UiTextIds.UI_JUBAOZHAI_0272), 507, 136, 253, 56,
                 () => State.SetTab(JubaozhaiTab.Consignment), key: "tab_normal", fontSize: 30);
             _topTabs[1] = Button(_frame, "JubaoTab_PublicNotice", UiText.Get(UiTextIds.UI_JUBAOZHAI_0273), 763, 136, 245, 56,
@@ -81,10 +110,10 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _categoryScroll = NativeCategoryScroll(_frame, "JubaoCategories", 200, 304, 263, 431, out _categoryContent);
             NativeArt(_frame, "table-header", 500, 198, 1226, 51);
             _sort = NativeHit(_frame, "JubaoSort", UiText.Get(UiTextIds.UI_JUBAOZHAI_0280), 580, 204, 424, 39, CycleSort, 25);
-            Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0281), 1097, 204, 191, 39, 27, Color.clear, alignment: TextAlignmentOptions.Center);
-            ExactArt(_frame,"column-info",1161,209,60,31).color=Ink;
-            Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0282), 1517, 204, 169, 39, 27, Color.clear, alignment: TextAlignmentOptions.Center);
-            ExactArt(_frame,"column-remaining",1528,209,131,31).color=Ink;
+            Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0281), 1097, 204, 191, 39, 25, Ink, alignment: TextAlignmentOptions.Center);
+            ExactArt(_frame,"column-info",1161,209,60,31).color=Color.clear;
+            Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0282), 1517, 204, 169, 39, 25, Ink, alignment: TextAlignmentOptions.Center);
+            ExactArt(_frame,"column-remaining",1528,209,131,31).color=Color.clear;
             _rowScroll = NativeCategoryScroll(_frame, "JubaoRowsViewport", 501, 247, 1224, 451, out _rows);
             string[] sectionLabels = { UiText.Get(UiTextIds.UI_JUBAOZHAI_0283), UiText.Get(UiTextIds.UI_JUBAOZHAI_0284), UiText.Get(UiTextIds.UI_JUBAOZHAI_0285) };
             float[] sectionY = { 188, 351, 512 }, sectionHeight = { 159, 160, 147 };
@@ -115,23 +144,38 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             State.Changed += StateChanged; Render();
         }
 
-        private static bool UseChineseExactLettering =>
-            string.Equals(UiText.CurrentLanguage, UiLanguageCatalog.ZhCn, StringComparison.OrdinalIgnoreCase);
+        private static bool UseChineseExactLettering => false;
 
         private static Image ExactArt(UnityEngine.Transform parent, string key, float x, float y, float w, float h)
         {
             var image=QdaoUguiFactory.CreateImage("Exact_"+key,parent,x,y,w,h,
                 QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/"+key));
-            image.type=Image.Type.Simple; image.raycastTarget=false; return image;
+            image.type=Image.Type.Simple; image.raycastTarget=false;
+            image.color = Color.clear;
+            return image;
         }
         private static Button ExactButton(UnityEngine.Transform parent,string name,string label,string key,
             float x,float y,float w,float h,Action action,float fontSize=27)
         {
-            var button=Button(parent,name,label,x,y,w,h,action,fontSize:fontSize);
-            button.image.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/"+key);
-            button.image.type=Image.Type.Simple;
-            var exactColors=button.colors;exactColors.disabledColor=Color.white;button.colors=exactColors;
-            button.GetComponentInChildren<TMP_Text>().color=Color.clear;
+            bool primary = key == "footer-view";
+            var button = Button(parent, name, label, x, y, w, h, action, primary: primary, fontSize: fontSize);
+            var sp = QdaoUguiTheme.LoadSprite(primary
+                ? "UI/Ugui/TeamStyleCommon/win_btn_primary"
+                : "UI/Ugui/TeamStyleCommon/win_btn_secondary");
+            if (sp != null)
+            {
+                button.image.sprite = sp;
+                button.image.type = sp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                button.image.color = Color.white;
+            }
+            var txt = button.GetComponentInChildren<TMP_Text>();
+            if (txt != null)
+            {
+                txt.color = primary ? Cream : Ink;
+                txt.enableAutoSizing = true;
+                txt.fontSizeMin = Mathf.Max(14f, fontSize - 8f);
+                txt.fontSizeMax = fontSize;
+            }
             return button;
         }
 
@@ -190,25 +234,27 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             for (int i = 0; i < _topTabs.Length; i++)
             {
                 bool active = (int)State.Tab == i; Select(_topTabs[i], active);
-                _topTabs[i].GetComponentInChildren<TMP_Text>().color=Color.clear;
-                _exactTopCaptions[i].color=active?Cream:Ink;
+                _topTabs[i].GetComponentInChildren<TMP_Text>().color = active ? Cream : Ink;
+                _exactTopCaptions[i].color = Color.clear;
             }
             for (int i = 0; i < _sections.Length; i++)
             {
                 bool active=(int)State.Section==i;
                 NativeSelect(_sections[i],active,i==2?"section-normal-short":"section-normal",i==2?"section-selected-short":"section-selected");
-                _sections[i].GetComponentInChildren<TMP_Text>().color=Color.clear;
-                _exactSectionCaptions[i].color=active?Cream:Ink;
+                _sections[i].GetComponentInChildren<TMP_Text>().color = active ? Cream : Ink;
+                _exactSectionCaptions[i].color = Color.clear;
             }
             foreach (var pair in _categoryButtons)
             {
                 bool active = State.Category == pair.Key;
                 Select(pair.Value, active);
                 SetButtonLabel(pair.Value, JubaozhaiCatalog.CategoryName(pair.Key));
-                pair.Value.GetComponentInChildren<TMP_Text>().color=Color.clear;
-                if(_exactCategoryCaptions.TryGetValue(pair.Key,out var originalCaption))originalCaption.color=active?Cream:Ink;
+                pair.Value.GetComponentInChildren<TMP_Text>().color = active ? Cream : Ink;
+                if(_exactCategoryCaptions.TryGetValue(pair.Key,out var originalCaption))originalCaption.color = Color.clear;
                 if(_exactCategoryIcons.TryGetValue(pair.Key,out var originalIcon))
                 {
+                    originalIcon.color = Color.white;
+                    originalIcon.preserveAspect = true;
                     string suffix=active&&pair.Key!=JubaozhaiCategory.Treasure&&pair.Key!=JubaozhaiCategory.Jewelry?"-selected":"-normal";
                     originalIcon.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/category-icon-"+pair.Key.ToString().ToLowerInvariant()+suffix);
                 }
@@ -255,11 +301,18 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             SetButtonLabel(_favoritesOnly, UiText.Get(UiTextIds.UI_GAMEPLAY_0935));
             var favoriteMarker = _favoritesOnly.transform.Find("FavoriteMarker")?.GetComponent<TMP_Text>();
             if (favoriteMarker != null) { favoriteMarker.text = State.FavoritesOnly ? "✓" : "›"; favoriteMarker.color = State.FavoritesOnly ? Cream : Gold; }
-            _favoritesOnly.image.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/"+(State.FavoritesOnly?"favorites-selected":"favorites-normal"));
-            _favoritesOnly.image.type=Image.Type.Simple;
-            _favoritesOnly.image.rectTransform.anchoredPosition=new Vector2(199,State.FavoritesOnly?-248:-249);
-            _favoritesOnly.image.rectTransform.sizeDelta=new Vector2(264,State.FavoritesOnly?51:50);
-            _favoritesOnly.GetComponentInChildren<TMP_Text>().color=Color.clear;
+            var favSp = QdaoUguiTheme.LoadSprite(State.FavoritesOnly
+                ? "UI/Ugui/TeamStyleCommon/win_btn_primary"
+                : "UI/Ugui/TeamStyleCommon/win_btn_secondary");
+            if (favSp != null)
+            {
+                _favoritesOnly.image.sprite = favSp;
+                _favoritesOnly.image.type = favSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                _favoritesOnly.image.color = Color.white;
+            }
+            _favoritesOnly.image.rectTransform.anchoredPosition = new Vector2(199, -249);
+            _favoritesOnly.image.rectTransform.sizeDelta = new Vector2(264, 50);
+            _favoritesOnly.GetComponentInChildren<TMP_Text>().color = State.FavoritesOnly ? Cream : Ink;
             SetButtonLabel(_sort, NativeSortLabel(State.Sort));
             UpdateSelection();
             if (refreshDetails) ShowSelectedDetails();
@@ -373,12 +426,20 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _view.interactable = listing != null;
             SetButtonLabel(_favorite, listing != null && State.IsFavorite(listing.Id) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935));
             bool isFavorite=listing!=null&&State.IsFavorite(listing.Id);
-            _favorite.image.sprite=QdaoUguiTheme.RequireSprite("UI/Ugui/JubaozhaiExact20261017/"+(isFavorite?"footer-cancel":"footer-favorite"));
+            var footerFavSp = QdaoUguiTheme.LoadSprite(isFavorite
+                ? "UI/Ugui/TeamStyleCommon/win_btn_primary"
+                : "UI/Ugui/TeamStyleCommon/win_btn_secondary");
+            if (footerFavSp != null)
+            {
+                _favorite.image.sprite = footerFavSp;
+                _favorite.image.type = footerFavSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                _favorite.image.color = Color.white;
+            }
             var favoriteText=_favorite.GetComponentInChildren<TMP_Text>();
-            favoriteText.color=isFavorite?Ink:Color.clear;
-            favoriteText.rectTransform.anchoredPosition=new Vector2(67,0);
-            favoriteText.rectTransform.sizeDelta=new Vector2(96,64);
-            favoriteText.fontSize=isFavorite?23:29;
+            favoriteText.color = isFavorite ? Cream : Ink;
+            favoriteText.rectTransform.anchoredPosition = new Vector2(16, 0);
+            favoriteText.rectTransform.sizeDelta = new Vector2(139, 64);
+            favoriteText.fontSize = isFavorite ? 23 : 27;
 
             if (_modalFavorite != null) SetButtonLabel(_modalFavorite, listing != null && State.IsFavorite(listing.Id) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0934) : UiText.Get(UiTextIds.UI_GAMEPLAY_0935));
             if (_modalStatusText != null) _modalStatusText.text = ModalStatusText();

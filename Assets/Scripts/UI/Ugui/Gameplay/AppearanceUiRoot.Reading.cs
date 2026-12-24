@@ -26,6 +26,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private string _lastBioText;
         private float _lastBioScrollW = -1f, _lastBioScrollH = -1f, _lastBioFontSize = -1f;
         private readonly Dictionary<string, QdaoCharacterCatalog.CreationPortraitLease> _portraitLeases = new(StringComparer.Ordinal);
+        private QdaoCharacterCatalog.CreationPortraitLease _previewPortraitLease;
         private object _readingConnection;
         private ulong _readingPlayerId;
 
@@ -218,15 +219,13 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void ReleaseReadingPortraits()
         {
+            _portraitGeneration++;
             ClearPreviewPortrait();
             if (_portraitPageImage != null) { _portraitPageImage.sprite = null; _portraitPageImage.enabled = false; }
             if (_confirmOldPortrait != null) _confirmOldPortrait.sprite = null;
             if (_confirmNewPortrait != null) _confirmNewPortrait.sprite = null;
-            foreach (var row in _rows)
-            {
-                row.LoadedAvatarId = "";
-                if (row.AvatarImage != null) { row.AvatarImage.sprite = null; row.AvatarImage.enabled = false; }
-            }
+            _listVirtual?.RecycleAll();
+            ReleaseNeighborPortraitLeases();
             foreach (var lease in _portraitLeases.Values) lease?.Dispose();
             _portraitLeases.Clear();
         }
