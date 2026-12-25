@@ -439,5 +439,33 @@ namespace MmorpgClient.Net.Generated
         public static void PullBattleSpectateChat(IRpcChannel channel, global::Match.PullBattleSpectateChatRequest request,
             RpcDone<global::Match.PullBattleSpectateChatResponse> done)
             => channel.CallMethod(PullBattleSpectateChatMessageId, request, global::Match.PullBattleSpectateChatResponse.Parser, done);
+
+        public const uint ListTrialUnderdogSolutionsMessageId = 611;
+        /// <summary>
+        /// ---- 以弱胜强 V1 &amp; 小游戏分享直达（docs/design/growth-underdog-deeplink-and-coldstart-v1.md）----
+        /// </summary>
+        public static void ListTrialUnderdogSolutions(IRpcChannel channel, global::Match.ListTrialUnderdogSolutionsRequest request,
+            RpcDone<global::Match.ListTrialUnderdogSolutionsResponse> done)
+            => channel.CallMethod(ListTrialUnderdogSolutionsMessageId, request, global::Match.ListTrialUnderdogSolutionsResponse.Parser, done);
+
+        public const uint CreateBattleShareCardMessageId = 612;
+        public static void CreateBattleShareCard(IRpcChannel channel, global::Match.CreateBattleShareCardRequest request,
+            RpcDone<global::Match.CreateBattleShareCardResponse> done)
+            => channel.CallMethod(CreateBattleShareCardMessageId, request, global::Match.CreateBattleShareCardResponse.Parser, done);
+
+        public const uint GetBattleShareCardMessageId = 613;
+        public static void GetBattleShareCard(IRpcChannel channel, global::Match.GetBattleShareCardRequest request,
+            RpcDone<global::Match.GetBattleShareCardResponse> done)
+            => channel.CallMethod(GetBattleShareCardMessageId, request, global::Match.GetBattleShareCardResponse.Parser, done);
+
+        public const uint GetSharedBattleReplayMessageId = 614;
+        public static void GetSharedBattleReplay(IRpcChannel channel, global::Match.GetSharedBattleReplayRequest request,
+            RpcDone<global::Match.GetSharedBattleReplayResponse> done)
+            => channel.CallMethod(GetSharedBattleReplayMessageId, request, global::Match.GetSharedBattleReplayResponse.Parser, done);
+
+        public const uint GetOpenChallengeInviteMessageId = 615;
+        public static void GetOpenChallengeInvite(IRpcChannel channel, global::Match.GetOpenChallengeInviteRequest request,
+            RpcDone<global::Match.GetOpenChallengeInviteResponse> done)
+            => channel.CallMethod(GetOpenChallengeInviteMessageId, request, global::Match.GetOpenChallengeInviteResponse.Parser, done);
     }
 }

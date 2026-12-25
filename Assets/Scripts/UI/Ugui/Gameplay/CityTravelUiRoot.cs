@@ -67,7 +67,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private uint _pendingZoneId;
         private object _gateAtRequest;
         private string _pendingAppearance = "normal";
+        // 在途的这次请求是踩门切图：不弹地图窗，没成时要通知出口那边收场（见 ReportFailedTravel）。只在请求在途时为真。
         private bool _seamlessPortalTravelSilent;
+        // 试炼志卷四野外明雷首领：跨图传送期间暂存所选誓约与束修档位，抵图后点击顶栏明雷首领按钮自动带入。
+        private uint _pendingWildBossSceneId;
+        private uint _pendingWildBossVowMask;
+        private uint _pendingWildBossRestraintTier;
+        private uint _retainedWildBossSceneId;
+        private uint _retainedWildBossVowMask;
+        private uint _retainedWildBossRestraintTier;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoSpawn()
@@ -159,6 +167,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _pendingZoneId = 0;
                 _gateAtRequest = null;
                 _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1107);
+                ReportFailedTravel();
                 Refresh();
             }
             // 跨区请求已被受理，但底层已经不再等待（在它的等待预算内既没等到换服通知，也没等到失败提示），
@@ -174,6 +183,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _pendingZoneId = 0;
                 _gateAtRequest = null;
                 _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1108);
+                ReportFailedTravel();
                 Refresh();
             }
             if (!available)
@@ -402,10 +412,33 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ShowWildHabitatNotice(UiText.Get(UiTextIds.UI_GAMEPLAY_1111));
                 return;
             }
-            if (!entry.StartBossTrial(dungeonId) && !string.IsNullOrEmpty(entry.Status))
+            uint vowMask = CurrentScene == _retainedWildBossSceneId ? _retainedWildBossVowMask : 0u;
+            uint restraintTier = CurrentScene == _retainedWildBossSceneId ? _retainedWildBossRestraintTier : 0u;
+            if (!entry.StartBossTrial(dungeonId, 0u, 0u, vowMask, restraintTier) && !string.IsNullOrEmpty(entry.Status))
             {
                 ShowWildHabitatNotice(entry.Status);
             }
+        }
+
+        public void SetPendingWildBossJump(uint targetSceneConfigId, uint vowMask, uint restraintTier)
+        {
+            _pendingWildBossSceneId = targetSceneConfigId;
+            _pendingWildBossVowMask = vowMask;
+            _pendingWildBossRestraintTier = restraintTier;
+            if (targetSceneConfigId != 0u && CurrentScene == targetSceneConfigId)
+            {
+                _retainedWildBossSceneId = targetSceneConfigId;
+                _retainedWildBossVowMask = vowMask;
+                _retainedWildBossRestraintTier = restraintTier;
+                ClearPendingWildBossJump();
+            }
+        }
+
+        public void ClearPendingWildBossJump()
+        {
+            _pendingWildBossSceneId = 0u;
+            _pendingWildBossVowMask = 0u;
+            _pendingWildBossRestraintTier = 0u;
         }
 
         private void ShowWildHabitatNotice(string message)
@@ -470,7 +503,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             return true;
         }
 
-        /// <summary>跨图直达指定大世界地图与分线（复用正式传送状态机与跨节点交接超时保护）。</summary>
+        /// <summary>
+        /// 跨图直达指定大世界地图与分线（复用正式传送状态机与跨节点交接超时保护）。
+        /// 返回 true = 请求已发出、正在等结论，之后没成由本类告诉玩家（见 <see cref="ReportFailedTravel"/>）；
+        /// 返回 false = 没有请求在途，<paramref name="error"/> 是原因。
+        /// </summary>
         public bool RequestTravelToScene(uint sceneConfigId, ulong sceneId, out string error)
         {
             if (!CanAcceptDirectSceneTravel(sceneConfigId, out error)) return false;
@@ -478,7 +515,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string appearance = destination.Appearance ?? "normal";
             if (destination.ForAppearance(appearance) == null) appearance = "normal";
             BeginTravel(sceneConfigId, appearance, sceneId);
-            return true;
+            if (_request.IsPending) return true;
+            error = _status;
+            return false;
         }
 
         public void RequestTravel(uint sceneConfigId, bool festival)
@@ -493,7 +532,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             BeginTravel(sceneConfigId, appearance);
         }
 
-        /// <summary>大世界出口踩踏无缝切图入口：复用权威 EnterScene 与 75 秒交接预算，但不弹阻塞地图窗。</summary>
+        /// <summary>
+        /// 大世界出口踩踏无缝切图入口：复用权威 EnterScene 与 75 秒交接预算，但不弹阻塞地图窗。
+        /// 返回 true = 请求已发出、正在等结论，之后没成会通知 <see cref="ScenePortalRuntimePresenter.OnPortalTravelFailed"/>；
+        /// 返回 false = 这次没有请求在途，<paramref name="error"/> 是原因（空串 = 没有要说的，或刚才已经通知过）。
+        /// </summary>
         public bool RequestSeamlessPortalTravel(uint sceneConfigId, string appearance, out string error)
         {
             if (!CanAcceptDirectSceneTravel(sceneConfigId, out error)) return false;
@@ -502,8 +545,27 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? appearance : (destination.Appearance ?? "spring");
             _seamlessPortalTravelSilent = true;
             BeginTravel(sceneConfigId, resolved);
-            return true;
+            // 本来就在那张图，或请求当场就没发出去：没有留下在途请求。
+            _seamlessPortalTravelSilent = _request.IsPending;
+            return _seamlessPortalTravelSilent;
         }
+
+        /// <summary>
+        /// 传送没成，把 <see cref="_status"/> 里的原因交到看得见的地方。地图窗开着时窗里已经显示；
+        /// 关着时（神秘商人、试炼手记的直达，或玩家途中按 Esc 收了窗）改为飘字。
+        /// 踩门切图交给出口那边：除了飘字，它还要解除在途、结束跨图寻路，否则会一直等到交接预算（75 秒）到期。
+        /// </summary>
+        private void ReportFailedTravel()
+        {
+            if (_seamlessPortalTravelSilent)
+            {
+                _seamlessPortalTravelSilent = false;
+                _app?.WorldMap?.PortalPresenter?.OnPortalTravelFailed(_status);
+            }
+            else if (!IsWindowVisible) UiDomainEvents.PublishToast(_status, isError: true);
+        }
+
+        private bool IsWindowVisible => _window != null && _window.IsVisible;
 
         private void HandleCrossMapAutoNavigateRequested(uint targetSceneConfigId)
         {
@@ -568,9 +630,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 error =>
                 {
                     if (!_request.Fail(generation)) return;
-                    _seamlessPortalTravelSilent = false;
                     Debug.LogWarning("[CityTravel] Travel request failed: " + error);
                     _status = UiText.Get(UiTextIds.UI_GAMEPLAY_1120);
+                    ReportFailedTravel();
                     Refresh();
                 }));
         }
@@ -611,6 +673,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Debug.LogWarning($"[CityTravel] Cross-zone travel request failed zone={zoneId} scene={sceneConfigId}: {_game.LastFlowFailure}");
                     // 错误文本由底层按提示码给出（认不出的码退回带编号的兜底文本），直接给玩家看，方便反馈问题。
                     _status = UiText.Format(UiTextIds.UI_GAMEPLAY_1122, error);
+                    ReportFailedTravel();
                     Refresh();
                 }));
         }
@@ -669,6 +732,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _game.OnServerTip -= HandleServerTip;
             }
             _request.Reset();
+            _seamlessPortalTravelSilent = false;
             _pendingZoneId = 0;
             _gateAtRequest = null;
             _dismissedTideRoundId = 0UL;
@@ -676,6 +740,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _nextHudOverviewRefreshSeconds = 0d;
             _wildHabitatNotice = "";
             _wildHabitatNoticeUntilSeconds = 0d;
+            ClearPendingWildBossJump();
+            _retainedWildBossSceneId = 0u;
+            _retainedWildBossVowMask = 0u;
+            _retainedWildBossRestraintTier = 0u;
             _status = "";
             HidePanel();
             _game = game;
@@ -692,14 +760,35 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 入场通知到了，这趟行程（不论同区还是跨区）到此有了结论；人在哪个区由连接层给出，这里不记。
             _pendingZoneId = 0;
             _gateAtRequest = null;
-            _seamlessPortalTravelSilent = false;
-            if (_request.ReceiveScene(scene?.SceneConfigId ?? 0, out bool festival))
+            uint arrivedSceneId = scene?.SceneConfigId ?? 0u;
+            if (_request.ReceiveScene(arrivedSceneId, out bool festival))
             {
+                _seamlessPortalTravelSilent = false;
                 bool applied = _app.WorldMap != null && _app.WorldMap.TrySetAppearance(_pendingAppearance);
                 _status = applied ? UiText.Get(UiTextIds.UI_GAMEPLAY_1124) : UiText.Get(UiTextIds.UI_GAMEPLAY_1125);
                 HidePanel();
+                if (_pendingWildBossSceneId != 0u && arrivedSceneId == _pendingWildBossSceneId)
+                {
+                    _retainedWildBossSceneId = arrivedSceneId;
+                    _retainedWildBossVowMask = _pendingWildBossVowMask;
+                    _retainedWildBossRestraintTier = _pendingWildBossRestraintTier;
+                    ClearPendingWildBossJump();
+                    ShowWildHabitatNotice(UiText.Format(UiTextIds.GAME_WILD_BOSS_ARRIVED_FMT, TrialJournalModels.WildSceneName(arrivedSceneId)));
+                }
             }
-            else _status = "";
+            else
+            {
+                _status = "";
+                ClearPendingWildBossJump();
+                // 踩门途中落到了别的图（断线重连回原图、被拉进副本）：那次过界作废，不能留到下次去那张图时才套用。
+                ReportFailedTravel();
+            }
+            if (_retainedWildBossSceneId != 0u && arrivedSceneId != _retainedWildBossSceneId)
+            {
+                _retainedWildBossSceneId = 0u;
+                _retainedWildBossVowMask = 0u;
+                _retainedWildBossRestraintTier = 0u;
+            }
             Refresh();
         }
 
@@ -709,8 +798,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// 服务端只能补推一条提示；不接它，窗口就只能干等到超时。
         /// 跨区在途时按码收窄，判据与底层同一份（GameClient.IsTravelFailureTip）：两边脱节的话，一条无关提示
         /// 会让窗口先报失败，而底层仍在途，随后玩家又被换服通知搬走，或在等待预算内再点被“正在传送中”挡回。
-        /// 同区换图维持宽判：请求在途时窗口挡着输入，几乎不会有别的提示；它不换连接，
+        /// 同区换图在窗口开着时维持宽判：窗口挡着输入，几乎不会有别的提示；它不换连接，
         /// 即使误判，后果也只是遮罩提前收起，随后到达的入场通知照常生效。
+        /// 窗口关着时（踩门切图、神秘商人与试炼手记的直达）玩家还能继续操作，途中会有别的提示到达：
+        /// 只认换图受理后服务端会补推的码，判据与切线同一份（SceneChannelClient.IsSwitchFailureTip）。
         /// </summary>
         private void HandleServerTip(TipInfoMessage tip)
         {
@@ -720,17 +811,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             uint tipId = tip?.Id ?? 0;
             // 跨区在途：不是传送失败码就放过去，由底层与本窗口各自的等待预算兜底。
             if (_pendingZoneId != 0 && !GameClient.IsTravelFailureTip(tipId)) return;
+            if (_pendingZoneId == 0 && !IsWindowVisible && !SceneChannelClient.IsSwitchFailureTip(tipId)) return;
             _request.Reset();
             _pendingZoneId = 0;
             _gateAtRequest = null;
             // 文案按码取；认不出的码会退回带编号的兜底文本，方便玩家反馈。
             _status = GameClient.DescribeTravelTip(tipId);
+            ReportFailedTravel();
             Refresh();
         }
 
         private void HandleDisconnected()
         {
             _request.Reset();
+            _seamlessPortalTravelSilent = false;
             _pendingZoneId = 0;
             _gateAtRequest = null;
             _dismissedTideRoundId = 0UL;
@@ -738,6 +832,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _nextHudOverviewRefreshSeconds = 0d;
             _wildHabitatNotice = "";
             _wildHabitatNoticeUntilSeconds = 0d;
+            ClearPendingWildBossJump();
+            _retainedWildBossSceneId = 0u;
+            _retainedWildBossVowMask = 0u;
+            _retainedWildBossRestraintTier = 0u;
             _status = "";
             HidePanel();
             Refresh();

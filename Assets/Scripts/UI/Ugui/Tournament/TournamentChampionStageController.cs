@@ -1,148 +1,159 @@
+using Match;
+using MmorpgClient.Game.CityNpc;
 using MmorpgClient.Game.Tournament;
-using MmorpgClient.World.Tianyong;
+using MmorpgClient.Localization;
+using MmorpgClient.World;
+using MmorpgClient.World.CurrentMaps;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
-using MmorpgClient.Localization;
 
 namespace MmorpgClient.UI.Ugui.Tournament
 {
+    using Transform = UnityEngine.Transform;
+    using Vector3 = UnityEngine.Vector3;
+
     /// <summary>
-    /// 《群仙问道赛》V2 模块 B · 天墉城冠军玉座锚点（纯荣誉展示）：
-    /// - 严格遵循 UNITY-HANDOFF：不改绘天墉城地图，按现有场景锚点动态挂载独立玉座（champion-pedestal）与牌匾（champion-plaque）；
-    /// - 仅当当前位于天墉城主城且服务端下发已诞生总冠军时展示；无冠军、进战斗或离城时自动隐藏清理。
+    /// 《群仙问道赛》V2 模块 B · 归元城冠军玉座（纯荣誉展示，没有点击与领取）：
+    /// - 不改城里的地图，在出生点旁的广场上摆玉座（champion-pedestal）、冠军队长的形象、牌匾（champion-plaque）和名牌；
+    /// - 只在归元城、且服务端下发过已诞生的总冠军时显示；开着赛事界面、进战斗、去别的地图时收起；
+    /// - 冠军名单里没有可用的外观（没存快照、形象已下架）时不立人像，只摆玉座、牌匾和名牌，不拿别的形象顶替。
     /// </summary>
     internal sealed class TournamentChampionStageController
     {
         private const string StageRootName = "[TournamentChampionPedestal]";
-        // 位于天墉城中庭开阔广场（PaintingWorldRect 内）
-        private static readonly UnityEngine.Vector3 AnchorOffsetFromSpawn = new UnityEngine.Vector3(7.5f, 0f, 5.2f);
+        // 出生点旁的开阔广场（PaintingWorldRect 内）
+        private static readonly Vector3 AnchorOffsetFromSpawn = new Vector3(7.5f, 0f, 5.2f);
+        // 城里是正俯视相机，屏幕向上就是世界 +Z：玉座台面中心，也就是人像的落脚点
+        private static readonly Vector3 PedestalTop = new Vector3(0f, 0f, 2.12f);
+        private const float PlaqueHeight = 3.2f;
+        private const float PlaqueHeightAboveFigure = 6.8f;
 
         private GameObject _worldRoot;
-        private UnityEngine.Transform _boundMapRoot;
+        private Transform _boundMapRoot;
+        private Transform _billboard;
+        private SpriteRenderer _pedestal;
+        private SpriteRenderer _plaque;
         private TextMeshPro _plaqueText;
-        private uint _boundSeasonId;
-        private ulong _boundChampionSquadId;
+        private TMP_Text _nameplate;
+        private GameObject _figure;
+        private string _figureCharacterId;
+        private TournamentSeasonView _boundSeason;
+        private int _boundTextVersion;
 
         public void Tick(TournamentOverviewSnapshot overview, bool cityHudAvailable)
         {
-            var champSeason = overview?.FindLatestChampionSeason();
-            if (!cityHudAvailable || champSeason == null || champSeason.ChampionSquadId == 0UL)
+            var season = overview?.FindLatestChampionSeason();
+            var worldMap = AppBootstrap.Instance != null ? AppBootstrap.Instance.WorldMap : null;
+            var mapObject = worldMap != null && worldMap.Map != null ? worldMap.Map.Root : null;
+            var camera = worldMap != null ? worldMap.WorldCamera : null;
+            if (!cityHudAvailable || season == null || season.ChampionSquadId == 0UL
+                || mapObject == null || !mapObject.activeInHierarchy || camera == null
+                || worldMap.ActiveSceneConfigId != CityNpcCatalog.GuiyuanCitySceneConfigId)
             {
-                SetVisible(false);
+                if (_worldRoot != null) _worldRoot.SetActive(false);
                 return;
             }
 
-            var mapRuntime = UnityEngine.Object.FindFirstObjectByType<TianyongMapRuntime>();
-            if (mapRuntime == null || mapRuntime.Map?.Root == null || !mapRuntime.Map.Root.activeInHierarchy)
+            if (_worldRoot == null || _boundMapRoot != mapObject.transform)
             {
-                SetVisible(false);
-                return;
+                Dispose();
+                Build(mapObject.transform, worldMap.CurrentSpawn + AnchorOffsetFromSpawn,
+                    MapVisualScalePolicy.ResolveActorVisualScale(worldMap.ActiveSceneConfigId));
+            }
+            _worldRoot.SetActive(true);
+
+            if (!ReferenceEquals(_boundSeason, season) || _boundTextVersion != UiText.SnapshotVersion)
+            {
+                _boundSeason = season;
+                _boundTextVersion = UiText.SnapshotVersion;
+                _plaqueText.text = UiText.Get(UiTextIds.GAME_TOURNAMENT_0098);
+                _nameplate.text = TournamentFormatting.FormatChampionNameplate(season);
+                ShowFigure(TournamentArtCatalog.ResolveMemberCharacterId(TournamentFormatting.FindChampionCaptain(season)));
             }
 
-            var mapRoot = mapRuntime.Map.Root.transform;
-            if (_worldRoot == null || _boundMapRoot != mapRoot)
-            {
-                DestroyWorldProps();
-                BuildWorldProps(mapRoot, mapRuntime.CurrentSpawn + AnchorOffsetFromSpawn);
-                _boundMapRoot = mapRoot;
-            }
-
-            if (_boundSeasonId != champSeason.SeasonId || _boundChampionSquadId != champSeason.ChampionSquadId)
-            {
-                _boundSeasonId = champSeason.SeasonId;
-                _boundChampionSquadId = champSeason.ChampionSquadId;
-                if (_plaqueText != null)
-                {
-                    string sqName = !string.IsNullOrEmpty(champSeason.ChampionSquadName)
-                        ? champSeason.ChampionSquadName : UiText.Format(UiTextIds.UI_TOURNAMENT_0006,champSeason.ChampionSquadId);
-                    string embName = TournamentFormatting.GetEmblemInfo(champSeason.ChampionEmblemId).Name;
-                    string mvpSuffix = champSeason.FinalMvpPlayerId != 0UL && !string.IsNullOrEmpty(champSeason.FinalMvpPlayerName)
-                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0007,champSeason.FinalMvpPlayerName)
-                        : string.Empty;
-                    _plaqueText.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0008,champSeason.SeasonId,embName,sqName,mvpSuffix);
-                }
-            }
-
-            if (_worldRoot != null && !_worldRoot.activeSelf)
-                _worldRoot.SetActive(true);
-
-            UpdateBillboard(mapRuntime.WorldCamera ?? Camera.main);
+            _billboard.rotation = camera.transform.rotation;
+            // 前后关系跟城里的人用同一套：走到玉座前面的人挡住它，站到后面的人被它挡住
+            int figureOrder = QdaoBoySpriteAnimator.WorldSortingOrder(_worldRoot.transform.position + PedestalTop, camera);
+            _pedestal.sortingOrder = figureOrder + QdaoBoySpriteAnimator.ShadowSortingOffset - 1;
+            _plaque.sortingOrder = figureOrder + 1;
+            _plaqueText.sortingOrder = figureOrder + 2;
         }
 
         public void Dispose()
         {
-            DestroyWorldProps();
+            if (_worldRoot != null) UnityEngine.Object.Destroy(_worldRoot);
+            _worldRoot = null;
+            _boundMapRoot = null;
+            _boundSeason = null;
+            _figureCharacterId = null;
         }
 
-        private void BuildWorldProps(UnityEngine.Transform mapRoot, UnityEngine.Vector3 worldPos)
+        private void Build(Transform mapRoot, Vector3 worldPos, float actorScale)
         {
+            _boundMapRoot = mapRoot;
             _worldRoot = new GameObject(StageRootName);
             _worldRoot.transform.SetParent(mapRoot, false);
             _worldRoot.transform.position = worldPos;
 
-            var pedSprite = TournamentArtCatalog.Load("v2-b-champion-pedestal");
-            if (pedSprite != null)
-            {
-                var pedGo = new GameObject("ChampionPedestal");
-                pedGo.transform.SetParent(_worldRoot.transform, false);
-                pedGo.transform.localPosition = new UnityEngine.Vector3(0f, 1.35f, 0f);
-                pedGo.transform.localScale = new UnityEngine.Vector3(1.1f, 1.1f, 1.1f);
-                var sr = pedGo.AddComponent<SpriteRenderer>();
-                sr.sprite = pedSprite;
-                sr.shadowCastingMode = ShadowCastingMode.Off;
-                sr.receiveShadows = false;
-                sr.sortingOrder = 10;
-            }
+            _billboard = CreateNode("Billboard", _worldRoot.transform);
+            _pedestal = CreateSprite("ChampionPedestal", "v2-b-champion-pedestal", 1.35f, 1.1f);
+            _plaque = CreateSprite("ChampionPlaque", "v2-b-champion-plaque", PlaqueHeight, 1.5f);
 
-            var plaqueSprite = TournamentArtCatalog.Load("v2-b-champion-plaque");
-            var plaqueGo = new GameObject("ChampionPlaque");
-            plaqueGo.transform.SetParent(_worldRoot.transform, false);
-            plaqueGo.transform.localPosition = new UnityEngine.Vector3(0f, 3.15f, 0f);
-            if (plaqueSprite != null)
-            {
-                plaqueGo.transform.localScale = new UnityEngine.Vector3(0.95f, 0.95f, 0.95f);
-                var sr = plaqueGo.AddComponent<SpriteRenderer>();
-                sr.sprite = plaqueSprite;
-                sr.shadowCastingMode = ShadowCastingMode.Off;
-                sr.receiveShadows = false;
-                sr.sortingOrder = 11;
-            }
-
-            var txtGo = new GameObject("PlaqueText");
-            txtGo.transform.SetParent(plaqueGo.transform, false);
-            txtGo.transform.localPosition = new UnityEngine.Vector3(0f, 0f, -0.05f);
-            _plaqueText = txtGo.AddComponent<TextMeshPro>();
-            _plaqueText.fontSize = 2.6f;
+            // 牌匾的玉面只有整张图的一半宽、三分之一高，写不下整行队名：匾上只写「全服总冠军」，是哪一队由下面的名牌说
+            _plaqueText = CreateNode("PlaqueText", _plaque.transform).gameObject.AddComponent<TextMeshPro>();
+            _plaqueText.rectTransform.sizeDelta = new Vector2(2.3f, 0.38f);
+            _plaqueText.transform.localPosition = new Vector3(0f, -0.03f, -0.05f);
+            _plaqueText.enableAutoSizing = true;
+            _plaqueText.fontSizeMin = 1f;
+            _plaqueText.fontSizeMax = 4f;
+            _plaqueText.textWrappingMode = TextWrappingModes.NoWrap;
             _plaqueText.alignment = TextAlignmentOptions.Center;
-            _plaqueText.color = TournamentArtCatalog.Ink;
-            _plaqueText.sortingOrder = 12;
-            QdaoUguiTheme.ApplyTypography(_plaqueText, QdaoUiTypographyRole.Heading);
+            _plaqueText.color = TournamentArtCatalog.PrimaryBtnText;
+            QdaoUguiTheme.ApplyTypography(_plaqueText, QdaoUiTypographyRole.Primary);
+
+            // 名牌用城里角色通用的那一套，大小、描边、压在人物上面都和别人的名字一样
+            var nameplateAnchor = CreateNode("NameplateAnchor", _worldRoot.transform);
+            nameplateAnchor.localScale = Vector3.one * actorScale;
+            _nameplate = WorldNameplate.Create(nameplateAnchor, string.Empty, WorldNameplate.NpcColor);
+            WorldLabelBillboard.Attach(_nameplate.gameObject);
+
+            // 人像自己会正对相机，不能再套一层旋转，所以不放在 Billboard 下面
+            var figure = CreateNode("ChampionFigure", _worldRoot.transform);
+            figure.localPosition = PedestalTop;
+            figure.localScale = Vector3.one * actorScale;
+            _figure = figure.gameObject;
+            _figure.SetActive(false);
         }
 
-        private void UpdateBillboard(Camera cam)
+        /// <summary>characterId 为 null，或者形象资源加载不出来时不立人像，牌匾落回玉座上方。</summary>
+        private void ShowFigure(string characterId)
         {
-            if (cam == null || _worldRoot == null) return;
-            _worldRoot.transform.rotation = cam.transform.rotation;
+            if (_figureCharacterId == characterId) return;
+            _figureCharacterId = characterId;
+            _figure.SetActive(characterId != null);
+            bool shown = characterId != null && QdaoBoySpriteAnimator.TryAttach(_figure, characterId);
+            _figure.SetActive(shown);
+            _plaque.transform.localPosition = new Vector3(0f, shown ? PlaqueHeightAboveFigure : PlaqueHeight, 0f);
         }
 
-        private void SetVisible(bool visible)
+        private static Transform CreateNode(string name, Transform parent)
         {
-            if (_worldRoot != null && _worldRoot.activeSelf != visible)
-                _worldRoot.SetActive(visible);
+            var node = new GameObject(name).transform;
+            node.SetParent(parent, false);
+            return node;
         }
 
-        private void DestroyWorldProps()
+        private SpriteRenderer CreateSprite(string name, string spriteKey, float height, float scale)
         {
-            if (_worldRoot != null)
-            {
-                UnityEngine.Object.Destroy(_worldRoot);
-                _worldRoot = null;
-            }
-            _boundMapRoot = null;
-            _plaqueText = null;
-            _boundSeasonId = 0u;
-            _boundChampionSquadId = 0UL;
+            var node = CreateNode(name, _billboard);
+            node.localPosition = new Vector3(0f, height, 0f);
+            node.localScale = Vector3.one * scale;
+            var renderer = node.gameObject.AddComponent<SpriteRenderer>();
+            renderer.sprite = TournamentArtCatalog.Load(spriteKey);
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            return renderer;
         }
     }
 }

@@ -64,11 +64,14 @@ namespace MmorpgClient.UI.EditorTools
                 SkillIconsAtlasPath,
                 includeInBuild: true);
 
-            // Pack equipment, weapon, battle medicine & season item icons into one shared ASTC/DXT5 SpriteAtlas V2.
+            // Pack equipment, weapon, craft, battle medicine & season item icons into one shared ASTC/DXT5 SpriteAtlas V2.
             GenerateAtlasFromFolders(
                 new[]
                 {
+                    "Assets/Resources/UI/Icons",
+                    "Assets/Resources/UI/Ugui/CraftQualitySkill/Icons",
                     "Assets/Resources/UI/Ugui/Equipment20261117/Icons",
+                    "Assets/Resources/UI/Ugui/SeasonEconomy/Icons",
                     "Assets/Resources/UI/Ugui/SeasonEconomyV1/Icons",
                     "Assets/Resources/UI/qdao_v3/icons_weapon",
                     "Assets/Resources/UI/Ugui/Battle/ItemBag/Icons"

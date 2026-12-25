@@ -115,6 +115,8 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             _window.JumpRequested += HandleJumpRequested;
             _window.WatchReplayRequested += HandleWatchReplay;
             _window.ShareChallengeRequested += HandleShareChallenge;
+            _window.UnderdogSolutionsRequested += HandleUnderdogSolutionsRequested;
+            _window.ApplyUnderdogSolutionRequested += HandleApplyUnderdogSolution;
             _window.ClaimMilestoneRequested += HandleClaimMilestone;
             _window.RedeemVoucherRequested += HandleRedeemVoucher;
             _window.ViewChanged += RenderNow;
@@ -253,7 +255,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             _dirty = true;
         }
 
-        private void HandleJumpRequested(global::TrialJournalEntryView entry, uint vowMask)
+        private void HandleJumpRequested(global::TrialJournalEntryView entry, uint vowMask, uint restraintTier)
         {
             if (entry == null || !entry.CanEnter) return;
             if (!TrialJournalModels.TryParseJumpTarget(entry.JumpTarget, out var target))
@@ -268,7 +270,11 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 else CoreGameplayUiRoot.Instance?.OpenFormalPvp();
                 return;
             }
-            // 卷四三境明雷须先抵达对应野外地图（未到图时自动走正式换图状态机）。
+            uint appliedVow = entry.VowSupported ? (vowMask & TrialJournalModels.VowMaskAll) : 0u;
+            uint appliedRestraint = entry.VowSupported && TrialJournalModels.IsValidRestraintTier(restraintTier)
+                ? restraintTier
+                : 0u;
+            // 卷四三境明雷须先抵达对应野外地图（未到图时自动走正式换图状态机，并保留本次已勾选的誓约与束修档位）。
             if (target.RequiredSceneConfigId != 0u)
             {
                 var travel = CityTravelUiRoot.Instance;
@@ -279,6 +285,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 }
                 if (travel.CurrentScene != target.RequiredSceneConfigId)
                 {
+                    travel.SetPendingWildBossJump(target.RequiredSceneConfigId, appliedVow, appliedRestraint);
                     if (travel.RequestTravelToScene(target.RequiredSceneConfigId, 0ul, out string travelErr))
                     {
                         Hide();
@@ -287,6 +294,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     }
                     else if (!string.IsNullOrEmpty(travelErr))
                     {
+                        travel.ClearPendingWildBossJump();
                         CoreGameplayUiRoot.Instance?.ShowToast(travelErr);
                     }
                     return;
@@ -298,8 +306,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_0217));
                 return;
             }
-            uint appliedVow = entry.VowSupported ? (vowMask & TrialJournalModels.VowMaskAll) : 0u;
-            if (matchEntry.StartFromTrialJump(target, appliedVow))
+            if (matchEntry.StartFromTrialJump(target, appliedVow, appliedRestraint))
             {
                 Hide();
                 if (!string.IsNullOrEmpty(matchEntry.Status))
@@ -342,11 +349,20 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             reports.CreateTrialChallengeCard(battleId,
                 card =>
                 {
+                    string title = MmorpgClient.Game.Share.MiniGameDeepLinkModels.FormatTrialCardShareTitle(
+                        entry?.DisplayName, card.TotalRounds);
+                    string query = MmorpgClient.Game.Share.MiniGameDeepLinkModels.BuildQueryString(
+                        MmorpgClient.Game.Share.DeepLinkShareKind.TrialChallengeCard, card.CardId);
                     string draft = TrialJournalModels.FormatChallengeCardChatDraft(card, _client?.Snapshot);
+                    bool sharedViaHost = MmorpgClient.Net.MiniGameShareBridge.ShareOrCopy(title, query, draft, out string shareToast);
                     Hide();
-                    if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTrialChallengeCard(draft))
+                    if (sharedViaHost)
                     {
-                        CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0012));
+                        CoreGameplayUiRoot.Instance?.ShowToast(shareToast);
+                    }
+                    else if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTrialChallengeCard(draft))
+                    {
+                        CoreGameplayUiRoot.Instance?.ShowToast(shareToast);
                     }
                 },
                 err =>
@@ -354,6 +370,96 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     if (!string.IsNullOrEmpty(err))
                         CoreGameplayUiRoot.Instance?.ShowToast(err);
                 });
+        }
+
+        private void HandleUnderdogSolutionsRequested(uint entryId)
+        {
+            if (entryId == 0u || _window == null) return;
+            var reports = BattleReportClient.Instance;
+            uint viewerPower = _game?.Battle?.LastBattleEnd?.Settlement?.EntryPowerScore ?? 0u;
+            if (reports == null)
+            {
+                _window.SetUnderdogSolutions(entryId, Array.Empty<Match.TrialUnderdogSolutionView>(), loading: false, viewerPower);
+                return;
+            }
+            if (reports.TryGetCachedUnderdogSolutions(entryId, out var cached))
+            {
+                _window.SetUnderdogSolutions(entryId, cached, loading: false, viewerPower);
+                return;
+            }
+            _window.SetUnderdogSolutions(entryId, Array.Empty<Match.TrialUnderdogSolutionView>(), loading: true, viewerPower);
+            reports.ListTrialUnderdogSolutions(entryId,
+                list =>
+                {
+                    _window?.SetUnderdogSolutions(entryId, list, loading: false, viewerPower);
+                    _dirty = true;
+                },
+                _ =>
+                {
+                    _window?.SetUnderdogSolutions(entryId, Array.Empty<Match.TrialUnderdogSolutionView>(), loading: false, viewerPower);
+                    _dirty = true;
+                });
+        }
+
+        private void HandleApplyUnderdogSolution(Match.TrialUnderdogSolutionView sol)
+        {
+            if (sol == null || _game == null) return;
+            var season = _game.Season;
+            var pets = _game.Pets;
+            if (season != null && season.Snapshot == null) season.RequestState();
+            if (pets != null && !pets.HasList) pets.RequestList();
+
+            var applied = new System.Collections.Generic.List<string>(3);
+            if (sol.FormationId != 0u && season != null)
+            {
+                if (season.EquippedFormationId == sol.FormationId || season.EquipFormation(sol.FormationId))
+                {
+                    applied.Add(MmorpgClient.Game.CoreLoop.WuxingExpansionModels.FormationName(sol.FormationId));
+                }
+            }
+            if (sol.SeasonSealId != 0u && season?.Snapshot?.Seals != null)
+            {
+                for (int i = 0; i < season.Snapshot.Seals.Count; i++)
+                {
+                    var opt = season.Snapshot.Seals[i];
+                    if (opt != null && opt.SealId == sol.SeasonSealId)
+                    {
+                        if (season.Snapshot.EquippedSealId == sol.SeasonSealId || season.EquipSeal(sol.SeasonSealId))
+                            applied.Add(!string.IsNullOrEmpty(opt.Name) ? opt.Name : ("#" + sol.SeasonSealId));
+                        break;
+                    }
+                }
+            }
+            if (sol.PetTableId != 0u && pets?.Pets?.Pets != null)
+            {
+                global::PetInfo bestPet = null;
+                for (int i = 0; i < pets.Pets.Pets.Count; i++)
+                {
+                    var p = pets.Pets.Pets[i];
+                    if (p == null || p.PetId == 0ul || p.PetTableId != sol.PetTableId) continue;
+                    if (bestPet == null || p.PetId == pets.Pets.ActivePetId || p.Level > bestPet.Level)
+                        bestPet = p;
+                }
+                if (bestPet != null)
+                {
+                    if (bestPet.PetId != pets.Pets.ActivePetId && !pets.Busy)
+                        pets.Summon(bestPet.PetId);
+                    string pLabel = !string.IsNullOrEmpty(bestPet.Name)
+                        ? bestPet.Name
+                        : (MmorpgClient.Table.PetTableManager.Instance?.FindById(sol.PetTableId)?.Name ?? ("#" + sol.PetTableId));
+                    applied.Add(pLabel);
+                }
+            }
+
+            if (applied.Count > 0)
+            {
+                CoreGameplayUiRoot.Instance?.ShowToast(
+                    UiText.Format(UiTextIds.GAME_UNDERDOG_APPLY_DONE_FMT, string.Join(" / ", applied)));
+            }
+            else
+            {
+                CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.GAME_UNDERDOG_APPLY_NONE));
+            }
         }
 
         private void HandleClaimMilestone(uint milestoneId)

@@ -773,11 +773,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _client.Refresh(); _net.Reply(new GetPlayerGuildResponse { Guild = leveled });
             Assert.That(_client.DonationsNeedReload(0), Is.True); Assert.That(_client.ShopNeedsReload(0), Is.True);
         }
-        /// <summary>客户端开着跨过服务端给的日切点(商店另有周切点):"今日 2/2" 之类的用量已不可信。</summary>
+        /// <summary>客户端开着跨过服务端给的切点(捐献按周,商店日、周都有):"本周 2/2" 之类的用量已不可信。</summary>
         [Test] public void EconomySnapshotsExpireAtServerResetTimes()
         {
             Load();
-            var donations = DonateFixture(); donations.NextDailyResetMs = 1000;
+            var donations = DonateFixture(); donations.NextWeeklyResetMs = 1000;
             _client.RefreshDonations(); _net.Reply(donations);
             Assert.That(_client.DonationsNeedReload(999), Is.False);
             Assert.That(_client.DonationsNeedReload(1000), Is.True);
@@ -1775,16 +1775,16 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
         private void Empty() { _client.Refresh(); _net.Reply(new GetPlayerGuildResponse { ErrorMessage = new TipInfoMessage { Id = (uint)guild_error.KGuildNotInGuild } }); }
         private void Load() { _client.Refresh(); _net.Reply(new GetPlayerGuildResponse { Guild = Fixture() }); }
-        /// <summary>与 GuildDonate 默认三行同形;大捐今日已用满,供“次数用尽不可点”断言。</summary>
+        /// <summary>三档捐献样例(两档银两、一档灵石);大捐本周已用满,供“次数用尽不可点”断言。</summary>
         public static GetGuildDonateOptionsResponse DonateFixture()
         {
             var response = new GetGuildDonateOptionsResponse { ContributionTotal = 440, ContributionBalance = 440 };
             response.Options.Add(new GuildDonateOptionView { DonateId = 1, CurrencyType = 0, CostAmount = 10000,
-                ContributionGain = 10, FundsGain = 1000, DailyLimit = 5, UsedToday = 0, MinGuildLevel = 1, Unlocked = true });
+                ContributionGain = 10, FundsGain = 1000, WeeklyLimit = 5, UsedThisWeek = 0, MinGuildLevel = 1, Unlocked = true });
             response.Options.Add(new GuildDonateOptionView { DonateId = 2, CurrencyType = 0, CostAmount = 100000,
-                ContributionGain = 120, FundsGain = 12000, DailyLimit = 2, UsedToday = 2, MinGuildLevel = 1, Unlocked = true });
+                ContributionGain = 120, FundsGain = 12000, WeeklyLimit = 2, UsedThisWeek = 2, MinGuildLevel = 1, Unlocked = true });
             response.Options.Add(new GuildDonateOptionView { DonateId = 3, CurrencyType = 1, CostAmount = 100,
-                ContributionGain = 200, FundsGain = 20000, DailyLimit = 1, UsedToday = 0, MinGuildLevel = 1, Unlocked = true });
+                ContributionGain = 200, FundsGain = 20000, WeeklyLimit = 1, UsedThisWeek = 0, MinGuildLevel = 1, Unlocked = true });
             return response;
         }
         /// <summary>与 GuildShop 默认 11 行同形(帮会 Lv.2:103 已解锁,104 未解锁);301 今日已兑满。</summary>
@@ -2160,7 +2160,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(buttons.Any(b => b.name == "GuildDonate_1"), Is.True);
             Assert.That(buttons.Any(b => b.name == "GuildDonate_3"), Is.True);
             Assert.That(buttons.Single(b => b.name == "GuildUnavailable_Donate_2").interactable, Is.False);
-            // 大捐今日 2/2:次数用尽的那一档点不动。
+            // 大捐本周 2/2:次数用尽的那一档点不动。
             Assert.That(buttons.Single(b => b.name == "GuildDonate_2").interactable, Is.False);
             // 两档并排时标签用配置表里的全名。
             Assert.That(Label("GuildDonate_1"), Is.EqualTo("银两小捐"));
@@ -2300,18 +2300,18 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _client.DrainQueued(false);
             Assert.That(_net.Calls.Last(), Is.EqualTo(MessageIds.GetGuildShop));
         }
-        /// <summary>客户端一直开着跨过 05:00:快照非空,但"今日 2/2"已不可信,再进捐献页要重拉一次。</summary>
-        [Test] public void DonatePageReloadsSnapshotPastDailyReset()
+        /// <summary>客户端一直开着跨过周一 05:00:快照非空,但"本周 2/2"已不可信,再进捐献页要重拉一次。</summary>
+        [Test] public void DonatePageReloadsSnapshotPastWeeklyReset()
         {
             int requests = 0; _window.DonationsRequested += () => requests++;
-            var today = GuildClientTests.DonateFixture();
-            today.NextDailyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(12).ToUnixTimeMilliseconds();
-            _client.RefreshDonations(); _net.Reply(today);
+            var thisWeek = GuildClientTests.DonateFixture();
+            thisWeek.NextWeeklyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(12).ToUnixTimeMilliseconds();
+            _client.RefreshDonations(); _net.Reply(thisWeek);
             _window.SetClient(_client); _window.Show(GuildPage.Donate);
             Assert.That(requests, Is.Zero);
-            var yesterday = GuildClientTests.DonateFixture();
-            yesterday.NextDailyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeMilliseconds();
-            _client.RefreshDonations(); _net.Reply(yesterday);
+            var lastWeek = GuildClientTests.DonateFixture();
+            lastWeek.NextWeeklyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeMilliseconds();
+            _client.RefreshDonations(); _net.Reply(lastWeek);
             _window.Show(GuildPage.Overview); _window.Show(GuildPage.Donate);
             Assert.That(requests, Is.EqualTo(1));
             // 每次进入最多一次:拉回来的仍"过时"(本地时钟比服务端快)也不连发,之后交给刷新键。
@@ -2319,22 +2319,22 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(requests, Is.EqualTo(1));
         }
         /// <summary>
-        /// 停在捐献页跨过 05:00:服务端不推送、也没有回包,Render 不会发生。GuildUiRoot 每帧调的 Tick 发现快照
-        /// 过了日切点,自动拉一次;拉回来前 / 仍过时都不连发;离开经济页后 Tick 什么也不做。
+        /// 停在捐献页跨过周一 05:00:服务端不推送、也没有回包,Render 不会发生。GuildUiRoot 每帧调的 Tick 发现快照
+        /// 过了周切点,自动拉一次;拉回来前 / 仍过时都不连发;离开经济页后 Tick 什么也不做。
         /// </summary>
-        [Test] public void DonatePageReloadsWhileStayingPastDailyReset()
+        [Test] public void DonatePageReloadsWhileStayingPastWeeklyReset()
         {
             int requests = 0; _window.DonationsRequested += () => requests++;
-            var today = GuildClientTests.DonateFixture();
-            today.NextDailyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(12).ToUnixTimeMilliseconds();
-            _client.RefreshDonations(); _net.Reply(today);
+            var thisWeek = GuildClientTests.DonateFixture();
+            thisWeek.NextWeeklyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(12).ToUnixTimeMilliseconds();
+            _client.RefreshDonations(); _net.Reply(thisWeek);
             _window.SetClient(_client); _window.Show(GuildPage.Donate);
             _window.Tick();
             Assert.That(requests, Is.Zero);
-            // 本用例没把 Changed 接到窗口:换上"已过日切点"的快照后窗口不重建,相当于停在本页、时钟走过了 05:00。
-            var yesterday = GuildClientTests.DonateFixture();
-            yesterday.NextDailyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeMilliseconds();
-            _client.RefreshDonations(); _net.Reply(yesterday);
+            // 本用例没把 Changed 接到窗口:换上"已过周切点"的快照后窗口不重建,相当于停在本页、时钟走过了周一 05:00。
+            var lastWeek = GuildClientTests.DonateFixture();
+            lastWeek.NextWeeklyResetMs = (ulong)DateTimeOffset.UtcNow.AddHours(-1).ToUnixTimeMilliseconds();
+            _client.RefreshDonations(); _net.Reply(lastWeek);
             _window.Tick();
             Assert.That(requests, Is.EqualTo(1));
             _window.Tick();

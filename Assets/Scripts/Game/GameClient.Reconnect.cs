@@ -63,41 +63,32 @@ namespace MmorpgClient.Game
             ulong spectateBattleId = 0, string spectateRequestId = null)
         {
             if (gen != _pipelineGen) yield break;
-            // 长时间挂起后令牌可能已到期。只用已有 refresh token，不保存或重放密码。
-            if (_accessTokenExpire != 0 && _accessTokenExpire <= DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 30 &&
-                !string.IsNullOrEmpty(RefreshToken))
-            {
-                GatewayRefreshTokenResult refreshed = null;
-                string refreshError = null;
-                yield return _http.RefreshToken(RefreshToken, r => refreshed = r, e => refreshError = e);
-                if (gen != _pipelineGen) yield break;
-                if (refreshError != null || refreshed == null || refreshed.code != 0 || string.IsNullOrEmpty(refreshed.access_token))
-                {
-                    if (refreshError == null && refreshed != null && refreshed.code == GatewayLoginResult.CodeAuthRejected)
-                    {
-                        SetTokens(null, null, 0);
-                        OnSessionInvalidated?.Invoke();
-                    }
-                    FailReconnect(gen, $"refresh failed: {refreshError ?? $"code={refreshed?.code} msg={refreshed?.message}"}");
-                    yield break;
-                }
-                SetTokens(refreshed.access_token, refreshed.refresh_token, refreshed.access_token_expire);
-            }
-
             double backoff = ReconnectInitialBackoffSeconds;
             for (int attempt = 1; ; ++attempt)
             {
-                // 每次都重新分配并领新票据；旧 gate 的短期票据不能复用，gate 重启后也可能换地址。
                 AssignGateResult assigned = null;
                 string error = null;
+                // 长时间挂起后令牌可能已到期。只用已有 refresh token，不保存或重放密码。只有被拒才算登录失效；
+                // 暂时换不成与分配不到 gate 一样按下面的退避重来，不因为网络刚恢复时的一次抖动就把玩家踢回选服。
+                if (_accessTokenExpire != 0 && _accessTokenExpire <= DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 30 &&
+                    !string.IsNullOrEmpty(RefreshToken))
+                {
+                    var refresh = new TokenRefreshResult();
+                    yield return RefreshTokens(RefreshToken, refresh);
+                    if (gen != _pipelineGen) yield break;
+                    if (refresh.Rejected) { FailReconnect(gen, $"refresh token rejected: {refresh.Diagnostic}"); yield break; }
+                    if (!refresh.Refreshed) error = $"token refresh failed: {refresh.Diagnostic}";
+                }
+                // 每次都重新分配并领新票据；旧 gate 的短期票据不能复用，gate 重启后也可能换地址。
                 // 401(令牌被吊销)不在 IsTransientAssignGateCode 里:重试只会一直被拒,按失败结束,交玩家重新登录。
-                yield return _http.AssignGate(BuildAssignGateRequest(zoneId, AccessToken, _deviceId), r => assigned = r, e => error = e);
+                if (error == null)
+                    yield return _http.AssignGate(BuildAssignGateRequest(zoneId, AccessToken, _deviceId), r => assigned = r, e => error = e);
                 if (gen != _pipelineGen) yield break;
 
                 bool retryable;
                 if (error != null || assigned == null)
                 {
-                    retryable = true; // 网关暂时连不上
+                    retryable = true; // 网关暂时连不上,或令牌暂时换不成
                     error ??= "assign gate: empty response";
                 }
                 else if (assigned.code != AssignGateResult.CodeOk)

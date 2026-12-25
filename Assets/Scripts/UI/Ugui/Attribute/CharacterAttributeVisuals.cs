@@ -71,6 +71,12 @@ namespace MmorpgClient.UI.Ugui.Attribute
             {
                 // TeamStyleCommon V2 均为 1:1 真实线宽精切，锁定 PPU 倍率使边框保持纤细原画比例
                 image.pixelsPerUnitMultiplier = Mathf.Max(0.25f, ppuScale);
+                bool jadeShadow = name == "window_frame" || name == "title_plate" || name == "close_button" ||
+                    name == "button_primary" || name == "tab_horizontal" || name == "tab_vertical_selected" ||
+                    name == "section_header" || name == "card_selected" || name == "slot_selected";
+                float offsetY = name == "window_frame" ? -6f : -2.5f;
+                float alpha = name == "window_frame" ? 0.24f : (jadeShadow ? 0.20f : 0.14f);
+                QdaoTeamWindowShell.AttachContactShadow(image, offsetY, alpha, jadeShadow);
             }
             else
             {
@@ -93,19 +99,29 @@ namespace MmorpgClient.UI.Ugui.Attribute
             if (root == null || w <= 60f || h <= 60f) return;
 
             var grainSprite = QdaoTeamWindowShell.LoadCommon("win_paper_grain_tile");
+            int nextIndex = 0;
             if (grainSprite != null)
             {
                 var grain = EnsureDecorImage(root, "TeamPaperGrain", 18f * scale, 18f * scale, w - 36f * scale, h - 36f * scale, grainSprite);
                 grain.type = Image.Type.Tiled;
-                grain.transform.SetAsFirstSibling();
+                grain.transform.SetSiblingIndex(nextIndex++);
+            }
+
+            var wellSprite = QdaoTeamWindowShell.LoadCommon("win_card_9slice");
+            if (wellSprite != null && w > 180f * scale && h > 140f * scale)
+            {
+                var well = EnsureDecorImage(root, "TeamInnerWell", 24f * scale, 36f * scale, w - 48f * scale, h - 60f * scale, wellSprite);
+                well.type = wellSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                well.color = new Color(0.945f, 0.914f, 0.848f, 0.56f);
+                well.transform.SetSiblingIndex(nextIndex++);
             }
 
             var mtnSprite = QdaoTeamWindowShell.LoadCommon("win_mountain_strip");
             if (mtnSprite != null)
             {
                 var mtn = EnsureDecorImage(root, "TeamBottomMountain", 24f * scale, h - 74f * scale, w - 48f * scale, 64f * scale, mtnSprite);
-                mtn.color = new Color(1f, 1f, 1f, 0.45f);
-                mtn.transform.SetSiblingIndex(grainSprite != null ? 1 : 0);
+                mtn.color = new Color(1f, 1f, 1f, 0.62f);
+                mtn.transform.SetSiblingIndex(nextIndex);
             }
 
             var tlSprite = QdaoTeamWindowShell.LoadCommon("win_corner_tl_tassel");

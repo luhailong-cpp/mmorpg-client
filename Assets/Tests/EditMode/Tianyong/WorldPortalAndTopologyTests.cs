@@ -28,7 +28,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void RealCatalog_48Maps_PassAllGraphWalkmaskAndTarjanSccChecks()
+        public void RealCatalog_AllInstalledMaps_PassGraphWalkmaskAndTarjanSccChecks()
         {
             var graph = WorldPortalCatalog.Graph;
             Assert.That(graph, Is.Not.Null);

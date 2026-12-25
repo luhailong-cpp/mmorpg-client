@@ -60,6 +60,10 @@ namespace MmorpgClient.Game.Battle
             new List<(ulong, BattleReplay)>();
         private readonly Dictionary<ulong, Match.TrialChallengeCardView> _challengeCardCache =
             new Dictionary<ulong, Match.TrialChallengeCardView>();
+        private readonly Dictionary<ulong, Match.BattleShareCardView> _battleShareCardCache =
+            new Dictionary<ulong, Match.BattleShareCardView>();
+        private readonly Dictionary<uint, IReadOnlyList<Match.TrialUnderdogSolutionView>> _underdogSolutionsCache =
+            new Dictionary<uint, IReadOnlyList<Match.TrialUnderdogSolutionView>>();
         private bool _cardActionInFlight;
 
         private object _observedConnection;
@@ -382,6 +386,226 @@ namespace MmorpgClient.Game.Battle
             return true;
         }
 
+        /// <summary>以弱胜强 V1：拉取指定试炼志关卡的《全服最低修为破关录》Top 5。</summary>
+        public bool TryGetCachedUnderdogSolutions(uint journalEntryId, out IReadOnlyList<Match.TrialUnderdogSolutionView> solutions)
+        {
+            ObserveSession();
+            return _underdogSolutionsCache.TryGetValue(journalEntryId, out solutions);
+        }
+
+        public bool ListTrialUnderdogSolutions(
+            uint journalEntryId,
+            Action<IReadOnlyList<Match.TrialUnderdogSolutionView>> onLoaded,
+            Action<string> onError = null,
+            bool forceRefresh = false)
+        {
+            if (_disposed || journalEntryId == 0u) return false;
+            ObserveSession();
+            if (!forceRefresh && _underdogSolutionsCache.TryGetValue(journalEntryId, out var cached))
+            {
+                onLoaded?.Invoke(cached);
+                return true;
+            }
+            if (!_net.IsReady || _net.PlayerId == 0)
+            {
+                onError?.Invoke(NotReadyMessage);
+                return false;
+            }
+            int generation = _generation;
+            ulong player = _observedPlayer;
+            object connection = _observedConnection;
+            _net.Call(MatchServiceRpc.ListTrialUnderdogSolutionsMessageId,
+                new Match.ListTrialUnderdogSolutionsRequest { JournalEntryId = journalEntryId },
+                Match.ListTrialUnderdogSolutionsResponse.Parser,
+                resp =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    if (HasTip(resp?.ErrorMessage))
+                    {
+                        onError?.Invoke(DescribeTip(resp.ErrorMessage.Id));
+                        return;
+                    }
+                    var list = new List<Match.TrialUnderdogSolutionView>();
+                    if (resp?.Solutions != null)
+                    {
+                        for (int i = 0; i < resp.Solutions.Count; i++)
+                        {
+                            if (resp.Solutions[i] != null) list.Add(resp.Solutions[i].Clone());
+                        }
+                    }
+                    var frozen = list.AsReadOnly();
+                    if (_underdogSolutionsCache.Count >= 32) _underdogSolutionsCache.Clear();
+                    _underdogSolutionsCache[journalEntryId] = frozen;
+                    onLoaded?.Invoke(frozen);
+                },
+                err =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    onError?.Invoke(DescribeTransportError(err));
+                });
+            return true;
+        }
+
+        /// <summary>通用 14 天战报分享卡（#BR:share_id#）：将本人参战且有录像正文的战报签发为可分享卡。</summary>
+        public bool CreateBattleShareCard(ulong battleId, Action<Match.BattleShareCardView> onCreated,
+            Action<string> onError = null)
+        {
+            if (_disposed || battleId == 0ul) return false;
+            ObserveSession();
+            if (_cardActionInFlight) return false;
+            if (!_net.IsReady || _net.PlayerId == 0)
+            {
+                string msg = NotReadyMessage;
+                onError?.Invoke(msg);
+                OnError?.Invoke(msg);
+                return false;
+            }
+
+            _cardActionInFlight = true;
+            int generation = _generation;
+            ulong player = _observedPlayer;
+            object connection = _observedConnection;
+            _net.Call(MatchServiceRpc.CreateBattleShareCardMessageId,
+                new Match.CreateBattleShareCardRequest { BattleId = battleId },
+                Match.CreateBattleShareCardResponse.Parser,
+                resp =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    _cardActionInFlight = false;
+                    if (HasTip(resp?.ErrorMessage))
+                    {
+                        string msg = DescribeTip(resp.ErrorMessage.Id);
+                        onError?.Invoke(msg);
+                        OnError?.Invoke(msg);
+                        return;
+                    }
+                    if (resp?.Card == null || resp.Card.ShareId == 0ul)
+                    {
+                        string msg = NotFoundMessage;
+                        onError?.Invoke(msg);
+                        OnError?.Invoke(msg);
+                        return;
+                    }
+                    var cloned = resp.Card.Clone();
+                    if (_battleShareCardCache.Count >= 64) _battleShareCardCache.Clear();
+                    _battleShareCardCache[cloned.ShareId] = cloned;
+                    onCreated?.Invoke(cloned);
+                },
+                err =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    _cardActionInFlight = false;
+                    string msg = DescribeTransportError(err);
+                    onError?.Invoke(msg);
+                    OnError?.Invoke(msg);
+                });
+            return true;
+        }
+
+        public bool GetBattleShareCard(ulong shareId, Action<Match.BattleShareCardView> onLoaded,
+            Action<string> onError = null)
+        {
+            if (_disposed || shareId == 0ul) return false;
+            ObserveSession();
+            if (_battleShareCardCache.TryGetValue(shareId, out var cached))
+            {
+                onLoaded?.Invoke(cached);
+                return true;
+            }
+            if (!_net.IsReady || _net.PlayerId == 0)
+            {
+                onError?.Invoke(NotReadyMessage);
+                return false;
+            }
+            int generation = _generation;
+            ulong player = _observedPlayer;
+            object connection = _observedConnection;
+            _net.Call(MatchServiceRpc.GetBattleShareCardMessageId,
+                new Match.GetBattleShareCardRequest { ShareId = shareId },
+                Match.GetBattleShareCardResponse.Parser,
+                resp =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    if (HasTip(resp?.ErrorMessage))
+                    {
+                        onError?.Invoke(resp.ErrorMessage.Id == (uint)match_error.KMatchBattleReportNotFound
+                            ? UiText.Get(UiTextIds.GAME_SHARE_REPORT_EXPIRED)
+                            : DescribeTip(resp.ErrorMessage.Id));
+                        return;
+                    }
+                    if (resp?.Card == null || resp.Card.ShareId == 0ul)
+                    {
+                        onError?.Invoke(UiText.Get(UiTextIds.GAME_SHARE_REPORT_EXPIRED));
+                        return;
+                    }
+                    var cloned = resp.Card.Clone();
+                    if (_battleShareCardCache.Count >= 64) _battleShareCardCache.Clear();
+                    _battleShareCardCache[cloned.ShareId] = cloned;
+                    onLoaded?.Invoke(cloned);
+                },
+                err =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    onError?.Invoke(DescribeTransportError(err));
+                });
+            return true;
+        }
+
+        /// <summary>凭 #BR:share_id# 或小游戏分享直达 query 拉取并播放通用受控共享回放（守住 BR-9）。</summary>
+        public bool FetchSharedBattleReplay(ulong shareId, Action<BattleReplay> onReady = null)
+        {
+            if (_disposed || shareId == 0ul) return false;
+            ObserveSession();
+            if (_fetchInFlight) return false;
+            if (!_net.IsReady || _net.PlayerId == 0)
+            {
+                OnError?.Invoke(NotReadyMessage);
+                return false;
+            }
+            _fetchInFlight = true;
+            _fetchingBattleId = 0ul;
+            int generation = _generation;
+            ulong player = _observedPlayer;
+            object connection = _observedConnection;
+            _net.Call(MatchServiceRpc.GetSharedBattleReplayMessageId,
+                new Match.GetSharedBattleReplayRequest { ShareId = shareId },
+                Match.GetSharedBattleReplayResponse.Parser,
+                resp =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    _fetchInFlight = false;
+                    if (HasTip(resp?.ErrorMessage))
+                    {
+                        OnError?.Invoke(resp.ErrorMessage.Id == (uint)match_error.KMatchBattleReportNotFound
+                            ? UiText.Get(UiTextIds.GAME_SHARE_REPORT_EXPIRED)
+                            : DescribeTip(resp.ErrorMessage.Id));
+                        return;
+                    }
+                    if (resp?.Card != null && resp.Card.ShareId != 0ul)
+                    {
+                        if (_battleShareCardCache.Count >= 64) _battleShareCardCache.Clear();
+                        _battleShareCardCache[resp.Card.ShareId] = resp.Card.Clone();
+                    }
+                    var decoded = BattleReplayDecoder.Decode(resp?.Replay);
+                    if (!decoded.Success)
+                    {
+                        _log?.Invoke($"shared battle replay decode failed share_id={shareId} error={decoded.Error}");
+                        OnError?.Invoke(decoded.Message);
+                        return;
+                    }
+                    CacheReplay(decoded.Replay.BattleId, decoded.Replay);
+                    if (onReady != null) onReady(decoded.Replay);
+                    else OnReplayLoaded?.Invoke(decoded.Replay);
+                },
+                err =>
+                {
+                    if (!IsCurrentCall(generation, player, connection)) return;
+                    _fetchInFlight = false;
+                    OnError?.Invoke(DescribeTransportError(err));
+                });
+            return true;
+        }
+
         public void ObserveSession()
         {
             if (_disposed) return;
@@ -404,6 +628,8 @@ namespace MmorpgClient.Game.Battle
             _reports.Clear();
             _replayCache.Clear();
             _challengeCardCache.Clear();
+            _battleShareCardCache.Clear();
+            _underdogSolutionsCache.Clear();
         }
 
         // ── 纯函数(UI 与 EditMode 共用) ─────────────────────
@@ -450,10 +676,21 @@ namespace MmorpgClient.Game.Battle
             Match.MatchMode.GuildWarPvp => true,
             Match.MatchMode.SeasonTournament => true,
             Match.MatchMode.SkillClone => true,
+            Match.MatchMode.JianghuDuel => true,
             _ => false,
         };
 
         public static bool IsPvpMode(uint matchMode) => IsPvpMode((Match.MatchMode)matchMode);
+
+        /// <summary>现场结算面板是否支持直看/分享本局回放(非作废的 PVP 局或带试炼志关卡格的 PVE 局)。</summary>
+        public static bool CanWatchReplayFromLive(BattleEndS2C end)
+        {
+            if (end == null || BattleClient.IsVoidEnd(end)) return false;
+            ulong battleId = end.BattleId != 0ul ? end.BattleId : (end.Settlement?.BattleId ?? 0ul);
+            if (battleId == 0ul || end.Settlement == null) return false;
+            uint entryId = end.Settlement.TrialFacts?.JournalEntryId ?? 0u;
+            return IsPvpMode(end.Settlement.MatchMode) || entryId != 0u;
+        }
 
         /// <summary>近期战斗结果面板是否提供「看回放」入口(非作废的 PVP 局或试炼志有格 PVE 局，且有有效 battle_id)。</summary>
         public static bool CanWatchReplayFromRecovered(PlayerBattleResult result)
@@ -461,6 +698,7 @@ namespace MmorpgClient.Game.Battle
                && !BattleResultRecoveryClient.IsVoid(result)
                && (IsPvpMode(result.MatchMode) || result.TrialJournalEntryId != 0u);
 
+        /// <summary>对战玩法名，战报、回放、观战列表共用这一份；各写一份时新玩法总有一处漏掉，显示成「模式N」。</summary>
         public static string ModeName(Match.MatchMode mode) => mode switch
         {
             Match.MatchMode._1V1 => "PVP 1v1",
@@ -473,6 +711,7 @@ namespace MmorpgClient.Game.Battle
             Match.MatchMode.GuildWarSiege => UiText.Get(UiTextIds.GAME_BATTLE_0125),
             Match.MatchMode.SeasonTournament => UiText.Get(UiTextIds.GAME_BATTLE_0126),
             Match.MatchMode.PvpChallenge => UiText.Get(UiTextIds.GAME_BATTLE_0127),
+            Match.MatchMode.JianghuDuel => UiText.Get(UiTextIds.UI_BATTLE_0470),
             Match.MatchMode.PveSolo => UiText.Get(UiTextIds.GAME_BATTLE_0128),
             Match.MatchMode.PveTeam => UiText.Get(UiTextIds.GAME_BATTLE_0129),
             _ => UiText.Format(UiTextIds.GAME_BATTLE_0130,(int)mode),
@@ -520,6 +759,8 @@ namespace MmorpgClient.Game.Battle
             _reports.Clear();
             _replayCache.Clear();
             _challengeCardCache.Clear();
+            _battleShareCardCache.Clear();
+            _underdogSolutionsCache.Clear();
         }
 
         private bool IsCurrentCall(int generation, ulong player, object connection)

@@ -119,6 +119,7 @@ namespace MmorpgClient.Game.Ranked
             BattleHighlightKind.BattleHighlightSaviorSupport => UiText.Get(UiTextIds.GAME_RANKED_0036),
             BattleHighlightKind.BattleHighlightIronGuard => UiText.Get(UiTextIds.GAME_RANKED_0037),
             BattleHighlightKind.BattleHighlightClutchComeback => UiText.Get(UiTextIds.GAME_RANKED_0038),
+            BattleHighlightKind.BattleHighlightUnderdogReversal => UiText.Get(UiTextIds.GAME_UNDERDOG_BADGE_TITLE),
             _ => string.Empty,
         };
 
@@ -129,8 +130,12 @@ namespace MmorpgClient.Game.Ranked
             BattleHighlightKind.BattleHighlightSaviorSupport => "highlight_support",
             BattleHighlightKind.BattleHighlightIronGuard => "highlight_guard",
             BattleHighlightKind.BattleHighlightClutchComeback => "highlight_comeback",
+            BattleHighlightKind.BattleHighlightUnderdogReversal => "highlight_comeback",
             _ => string.Empty,
         };
+
+        public static string UnderdogReversalStampText(uint deficitPct)
+            => deficitPct >= 12u ? UiText.Format(UiTextIds.GAME_UNDERDOG_STAMP_FMT, deficitPct) : string.Empty;
 
         public static string WinStreakBannerText(uint streak)
             => streak >= 3u ? UiText.Format(UiTextIds.GAME_RANKED_0039,streak) : string.Empty;
@@ -483,6 +488,7 @@ namespace MmorpgClient.Game.Ranked
         public IReadOnlyList<RankedSeasonInfo> PastSeasons { get; }
         public IReadOnlyList<RankedFeaturedBuildView> FeaturedBuilds { get; }
         public IReadOnlyList<RankedRivalrySummary> TopRivals { get; }
+        public IReadOnlyList<RankedUnderdogBattleView> UnderdogBattles { get; }
         public ulong ServerTimeMs { get; }
 
         public bool HasSeason => CurrentSeason != null && CurrentSeason.SeasonId != 0;
@@ -567,7 +573,8 @@ namespace MmorpgClient.Game.Ranked
             IReadOnlyList<RankedSeasonInfo> pastSeasons,
             ulong serverTimeMs,
             IReadOnlyList<RankedFeaturedBuildView> featuredBuilds = null,
-            IReadOnlyList<RankedRivalrySummary> topRivals = null)
+            IReadOnlyList<RankedRivalrySummary> topRivals = null,
+            IReadOnlyList<RankedUnderdogBattleView> underdogBattles = null)
         {
             CurrentSeason = currentSeason;
             CurrentProgress = currentProgress;
@@ -584,6 +591,7 @@ namespace MmorpgClient.Game.Ranked
             PastSeasons = FreezeList(pastSeasons);
             FeaturedBuilds = FreezeList(featuredBuilds);
             TopRivals = FreezeList(topRivals);
+            UnderdogBattles = FreezeList(underdogBattles);
             AllowedTeamSizes = currentSeason != null && currentSeason.AllowedTeamSizes.Count > 0
                 ? FreezeList(currentSeason.AllowedTeamSizes)
                 : s_defaultAllowedSizes;
@@ -635,6 +643,9 @@ namespace MmorpgClient.Game.Ranked
             var rivals = new List<RankedRivalrySummary>(resp.TopRivals.Count);
             foreach (var r in resp.TopRivals) if (r != null) rivals.Add(r.Clone());
 
+            var underdogs = new List<RankedUnderdogBattleView>(resp.UnderdogBattles.Count);
+            foreach (var u in resp.UnderdogBattles) if (u != null) underdogs.Add(u.Clone());
+
             return new RankedProfileSnapshot(
                 resp.CurrentSeason?.Clone(),
                 resp.CurrentProgress?.Clone(),
@@ -647,7 +658,8 @@ namespace MmorpgClient.Game.Ranked
                 past,
                 resp.ServerTimeMs,
                 featured,
-                rivals);
+                rivals,
+                underdogs);
         }
 
         public RankedProfileSnapshot WithPresets(RankedPresetSelection selection)
@@ -663,7 +675,8 @@ namespace MmorpgClient.Game.Ranked
                 PastSeasons,
                 ServerTimeMs,
                 FeaturedBuilds,
-                TopRivals);
+                TopRivals,
+                UnderdogBattles);
 
         public RankedProfileSnapshot WithCosmetic(RankedCosmeticLoadout loadout)
             => new RankedProfileSnapshot(
@@ -678,7 +691,8 @@ namespace MmorpgClient.Game.Ranked
                 PastSeasons,
                 ServerTimeMs,
                 FeaturedBuilds,
-                TopRivals);
+                TopRivals,
+                UnderdogBattles);
 
         public RankedRewardEntitlement FindEntitlement(RankedRewardKind kind)
         {
@@ -751,6 +765,21 @@ namespace MmorpgClient.Game.Ranked
         public string RevengedOpponentName { get; set; } = string.Empty;
         public uint RevengedWinsAfter { get; set; }
         public uint RevengedLossesAfter { get; set; }
+
+        // 以弱胜强方案 C：入场修为、敌方平均修为与跨修为反杀百分比
+        public uint EntryPowerScore { get; set; }
+        public uint OpponentAvgPowerScore { get; set; }
+        public uint UnderdogDeficitPct { get; set; }
+
+        public uint EffectiveUnderdogDeficitPct
+        {
+            get
+            {
+                if (IsVoid) return 0u;
+                uint fromMatch = AuthoritativeView != null ? AuthoritativeView.UnderdogDeficitPct : 0u;
+                return UnderdogDeficitPct >= fromMatch ? UnderdogDeficitPct : fromMatch;
+            }
+        }
 
         // 论剑 V7 正式 1V1 战后「不服再战」对手身份（仅现场 1V1 非作废局提供，走切磋不计排位分）
         public ulong RematchOpponentId { get; set; }

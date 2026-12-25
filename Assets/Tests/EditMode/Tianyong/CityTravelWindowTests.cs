@@ -37,16 +37,16 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void CurrentDualFestivalCity_SwitchesBetweenSpringAndMidAutumnAppearances()
         {
-            _window.Show(2, "spring");
+            _window.Show(34, "spring");
             Click("OpenCityTravelOptions");
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(2));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
             Assert.That(_window.SelectedAppearance, Is.EqualTo("spring"));
             Assert.That(_window.TravelEnabled, Is.False);
             Assert.That(FindButton("DayAppearance").gameObject.activeSelf, Is.False);
             ClickAppearance("mid-autumn");
             Assert.That(_window.SelectedAppearance, Is.EqualTo("mid-autumn"));
             Assert.That(_window.TravelEnabled, Is.True);
-            _window.SetState(2, "mid-autumn", false, "");
+            _window.SetState(34, "mid-autumn", false, "");
             Assert.That(_window.TravelEnabled, Is.False);
         }
 
@@ -58,9 +58,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.AppearanceTravelRequested += (id, value) => { scene = id; appearance = value; };
             _window.Show(1, "spring");
             Click("OpenCityTravelOptions");
-            Click("CityDestination_3");
+            Click("CityDestination_34");
             Click("TravelToSelectedCity");
-            Assert.That(scene, Is.EqualTo(3));
+            Assert.That(scene, Is.EqualTo(34));
             Assert.That(appearance, Is.EqualTo("spring"));
         }
 
@@ -69,48 +69,35 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             _window.Show(1, "spring");
             Click("OpenCityTravelOptions");
-            Click("CityDestination_3");
+            Click("CityDestination_34");
             _window.SetState(1, "spring", true, "正在传送");
             Assert.That(_window.TravelEnabled, Is.False);
-            Assert.That(FindButton("CityDestination_2").interactable, Is.False);
+            Assert.That(FindButton("CityDestination_9000").interactable, Is.False);
             Assert.That(FindButton("FestivalAppearance").interactable, Is.False);
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(3));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
         }
 
         [Test]
         public void DynamicDestinations_OnlyListRegisteredModernIdentities()
         {
+            // 期望值取自地图目录而不是手写编号：增删地图时目的地必须跟着变，这条用例不用改。
             var destinations = CityTravelUiRoot.CreateDestinations();
-            Assert.That(destinations.Length, Is.EqualTo(CurrentMapCatalog.All.Count + (CurrentMapCatalog.Find(4u) == null ? 1 : 0)));
-            Assert.That(destinations.Select(x => x.SceneConfigId).Distinct().Count(), Is.EqualTo(destinations.Length));
-            Assert.That(destinations.Any(x => x.SceneConfigId == uint.MaxValue), Is.False);
-            Assert.That(destinations.Any(x => x.SceneConfigId == 5000), Is.False);
-            foreach (uint removedId in new uint[] { 2, 5, 7, 8, 9, 13, 26, 32, 8001, 11005, 19003, 33009 })
-                Assert.That(destinations.Any(x => x.SceneConfigId == removedId), Is.False, "已删除地图不应出现：" + removedId);
-            foreach (uint id in new uint[] { 1, 3, 4, 6, 10, 11, 12, 14, 15, 16, 22, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 1000, 1007, 2000, 3000, 4000, 6000, 7000, 7001, 8000, 8100, 8200, 9000, 10100, 11000, 15000, 18000, 19000, 19002, 20000, 23000, 23007, 24000, 40140, 41081, 50001, 60000 })
+            Assert.That(destinations, Is.Not.Empty);
+            Assert.That(destinations.Select(x => x.SceneConfigId),
+                Is.EquivalentTo(CurrentMapCatalog.All.Select(x => x.SceneConfigId)));
+            foreach (var destination in destinations)
             {
-                var destination = destinations.Single(x => x.SceneConfigId == id);
-                Assert.That(destination.FestivalResourcePath, Does.StartWith(MapDeliveryContract.ResourceRoot));
-                Assert.That(destination.HasFestival, Is.True);
-                Assert.That(destination.OnlineAvailable, Is.True);
-                Assert.That(destination.DefaultAppearance, Is.EqualTo("spring"));
+                Assert.That(destination.FestivalResourcePath, Does.StartWith(MapDeliveryContract.ResourceRoot), destination.Name);
+                Assert.That(destination.HasFestival, Is.True, destination.Name);
+                Assert.That(destination.OnlineAvailable, Is.True, destination.Name);
+                Assert.That(destination.DefaultAppearance, Is.EqualTo("spring"), destination.Name);
             }
-            Assert.That(destinations.All(x => x.OnlineAvailable), Is.True);
         }
 
         [Test]
         public void OfflineOnlyReplacementDisablesOnlineTravelWithoutLegacyFallback()
         {
-            var sha = new string('a', 64);
-            CurrentMapCatalog.ApplyDeliveries(new MapDeliveryCatalog { schemaVersion = 2, maps = new[] {
-                new MapDeliveryRegistration {
-                    key = "island", name = "Offline island fixture", sceneId = 2, revision = "online-policy-test",
-                    clientOnly = true, defaultAppearance = "spring", appearances = new[] { new MapAppearanceDelivery {
-                        id = "spring", artStatus = "formal_art_delivery", layoutSha256 = sha,
-                        resourceRoot = MapDeliveryContract.ResourceRoot + "island/online-policy-test/spring/" + sha + "/"
-                    } }
-                }
-            } });
+            InstallSpringOnlyMap("island", 2, clientOnly: true);
             var destinations = CityTravelUiRoot.CreateDestinations();
             var island = destinations.Single(x => x.SceneConfigId == 2);
             Assert.That(island.OnlineAvailable, Is.False);
@@ -126,32 +113,31 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void UndeliveredFourthMap_IsUnavailableEvenForDirectButtonCallbacks()
+        public void UnavailableDestination_IgnoresEvenDirectButtonCallbacks()
         {
-            if (CurrentMapCatalog.Find(4u) != null) Assert.Ignore("地图 4 已正式注册。");
+            var destinations = CityTravelUiRoot.CreateDestinations();
+            destinations.Single(x => x.SceneConfigId == 34).Available = false;
+            _window.SetDestinations(destinations);
             _window.Show(1, false);
-            Assert.That(FindButton("CityDestination_4").interactable, Is.False);
-            Click("CityDestination_4");
+            Assert.That(FindButton("CityDestination_34").interactable, Is.False);
+            Click("CityDestination_34");
             Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(1));
             uint requested = 0;
             _window.TravelRequested += (scene, _) => requested = scene;
             Click("TravelToSelectedCity");
             Assert.That(requested, Is.Zero);
-            var destination = CityTravelUiRoot.CreateDestinations().Single(x => x.SceneConfigId == 4);
-            Assert.That(destination.Available, Is.False);
-            Assert.That(destination.Name, Does.Contain("未开放"));
         }
 
         [Test]
         public void PendingTravel_RejectsDirectAppearanceCallbacksAndDestinationChanges()
         {
             _window.Show(1, "normal");
-            Click("CityDestination_2");
+            Click("CityDestination_34");
             ClickAppearance("mid-autumn");
             _window.SetState(1, "normal", true, "正在传送");
             ClickAppearance("spring");
-            Click("CityDestination_4");
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(2));
+            Click("CityDestination_9000");
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
             Assert.That(_window.SelectedAppearance, Is.EqualTo("mid-autumn"));
             Assert.That(FindAppearanceButton("mid-autumn").interactable, Is.False);
             Assert.That(_window.TravelEnabled, Is.False);
@@ -160,8 +146,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void UndeliveredHolidayButton_CannotSelectAbsentAppearance()
         {
+            // 现有地图都交付了中秋景色，这里装一张只有春景的图来走这条路。
+            InstallSpringOnlyMap("map14-courtyard", 30, clientOnly: false);
+            _window.SetDestinations(CityTravelUiRoot.CreateDestinations());
             _window.Show(1, "normal");
-            Click("CityDestination_15000");
+            Click("CityDestination_30");
             var autumn = FindAppearanceButton("mid-autumn");
             Assert.That(autumn.gameObject.activeSelf, Is.False);
             autumn.onClick.Invoke();
@@ -234,8 +223,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(options.activeSelf, Is.False, "默认地图保持批准原稿构图");
             Click("OpenCityTravelOptions");
             Assert.That(options.activeSelf, Is.True);
-            Click("CityDestination_3");
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(3));
+            Click("CityDestination_34");
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
             Click("CloseCityTravelOptions");
             Assert.That(options.activeSelf, Is.False);
             int calls=0;_window.TravelRequested+=(id,festival)=>calls++;
@@ -280,7 +269,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void MapPins_CoverAllNineOnlineCitiesAsIrregularButtonsAndOpenMapPreview()
+        public void MapPins_CoverAllOnlineCitiesAsIrregularButtonsAndOpenMapPreview()
         {
             _window.Show(1, "spring");
             _window.SetOverview(TideOverview(true));
@@ -336,26 +325,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(true)]
         public void AncientCourtyardPin_FollowsCatalogOnlineAvailability(bool clientOnly)
         {
-            string sha = new string('b', 64);
-            CurrentMapCatalog.ApplyDeliveries(new MapDeliveryCatalog
-            {
-                schemaVersion = 2,
-                maps = new[]
-                {
-                    new MapDeliveryRegistration
-                    {
-                        key = "map14-courtyard", name = "古庙庭院", sceneId = 30, revision = "pin-policy-test",
-                        clientOnly = clientOnly, defaultAppearance = "spring", appearances = new[]
-                        {
-                            new MapAppearanceDelivery
-                            {
-                                id = "spring", artStatus = "formal_art_delivery", layoutSha256 = sha,
-                                resourceRoot = MapDeliveryContract.ResourceRoot + "map14-courtyard/pin-policy-test/spring/" + sha + "/"
-                            }
-                        }
-                    }
-                }
-            });
+            InstallSpringOnlyMap("map14-courtyard", 30, clientOnly);
             _window.SetDestinations(CityTravelUiRoot.CreateDestinations());
             _window.Show(1, "normal");
             var pin = _root.GetComponentsInChildren<Button>(false).SingleOrDefault(button => button.name == "WorldMapPin_30");
@@ -380,6 +350,31 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 AssertVisibleDestinations(online.Skip(page * CityTravelWindow.DestinationsPerPage).Take(CityTravelWindow.DestinationsPerPage).ToArray());
             }
             Assert.That(online.Any(d => d.SceneConfigId == _window.SelectedSceneConfigId), Is.True);
+        }
+
+        /// <summary>把地图目录换成只有这一张、且只交付了春景的测试图；TearDown 会装回正式目录。</summary>
+        private static void InstallSpringOnlyMap(string key, uint sceneId, bool clientOnly)
+        {
+            string sha = new string('a', 64);
+            CurrentMapCatalog.ApplyDeliveries(new MapDeliveryCatalog
+            {
+                schemaVersion = 2,
+                maps = new[]
+                {
+                    new MapDeliveryRegistration
+                    {
+                        key = key, name = "Spring only fixture", sceneId = sceneId, revision = "travel-window-test",
+                        clientOnly = clientOnly, defaultAppearance = "spring", appearances = new[]
+                        {
+                            new MapAppearanceDelivery
+                            {
+                                id = "spring", artStatus = "formal_art_delivery", layoutSha256 = sha,
+                                resourceRoot = MapDeliveryContract.ResourceRoot + key + "/travel-window-test/spring/" + sha + "/"
+                            }
+                        }
+                    }
+                }
+            });
         }
 
         private static WorldMapOverviewSnapshot TideOverview(bool? active)
@@ -417,8 +412,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             if (appearance == "normal") return FindButton("DayAppearance");
             if (appearance == "spring") return FindButton("FestivalAppearance");
+            // 只在选图抽屉里找：城市预览弹窗里另有一组同名的景色按钮。
             string label = appearance == "mid-autumn" ? "中秋" : "元宵";
-            return _root.GetComponentsInChildren<Button>(true)
+            return FindRect(_root.transform, "WorldTravelOptions").GetComponentsInChildren<Button>(true)
                 .Single(x => x.GetComponentInChildren<TMP_Text>(true)?.text == label);
         }
 

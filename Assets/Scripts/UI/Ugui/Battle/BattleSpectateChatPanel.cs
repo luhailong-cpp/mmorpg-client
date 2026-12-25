@@ -142,12 +142,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             float chipW = (PanelRect.width - 44f - chipGap * (QuickPhrases.Length - 1)) / QuickPhrases.Length;
             for (int i = 0; i < QuickPhrases.Length; i++)
             {
-                string phrase = QuickPhrases[i];
+                int index = i;
                 _quickButtons[i] = BattleUiWidgets.CreateTextButton($"Quick_{i}", _panel,
-                    22f + i * (chipW + chipGap), 318f, chipW, 34f, phrase, 16f,
+                    22f + i * (chipW + chipGap), 318f, chipW, 34f, QuickPhrases[i], 16f,
                     hasCustomDrawer ? ParchmentChipBg : BattleUiStyle.PanelBgLight,
                     hasCustomDrawer ? QdaoUguiTheme.Brown : QdaoUguiTheme.Cream);
-                _quickButtons[i].Button.onClick.AddListener(() => OnQuickPhraseClicked(phrase));
+                // 点击时再按编号取：切换语种后按钮上的字换了，发出去的要和看到的一样
+                _quickButtons[i].Button.onClick.AddListener(() => OnQuickPhraseClicked(QuickPhrases[index]));
             }
 
             _statusText = QdaoUguiFactory.CreateText("Status", _panel, 24f, 358f, PanelRect.width - 48f, 28f,

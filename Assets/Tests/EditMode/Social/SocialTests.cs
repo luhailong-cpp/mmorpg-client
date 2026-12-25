@@ -104,6 +104,8 @@ namespace MmorpgClient.Tests.EditMode.Social
         {_state.SetDraft(SocialChannel.World,"你好");_client.Send(SocialChannel.World,"你好");_net.Calls[0].Success(new SendChatResponse{ErrorMessage=new TipInfoMessage{Id=(uint)common_error.KRateLimitExceeded}});Assert.That(_state.Draft(SocialChannel.World),Is.EqualTo("你好"));Assert.That(_client.RequiresReconnect,Is.False);Assert.That(_state.Status,Does.Contain("1008"));}
         [TestCase(common_error.KInvalidParameter)][TestCase(common_error.KFeatureUnavailable)][TestCase(common_error.KRateLimitExceeded)][TestCase(common_error.KMessageSizeExceeded)]public void DefiniteOuterServerTipDoesNotRequireRelogin(common_error tip)
         {_client.Refresh(SocialChannel.World);_net.Calls[0].Error("server tip="+(uint)tip);Assert.That(_client.RequiresReconnect,Is.False);_client.Refresh(SocialChannel.World);Assert.That(_net.Calls.Count,Is.EqualTo(2));}
+        [Test] public void CircuitOpenRejectionDoesNotLockTheChatUntilReconnect()
+        {_client.Refresh(SocialChannel.World);_net.Calls[0].Error(MmorpgClient.Net.RpcGuard.CircuitOpenError);Assert.That(_client.RequiresReconnect,Is.False);_client.Refresh(SocialChannel.World);Assert.That(_net.Calls.Count,Is.EqualTo(2));}
         [Test]public void OuterServiceUnavailableDoesNotClaimRejectionOrRetryWithNewBusinessId()
         {_state.SetDraft(SocialChannel.World,"回包未知");_client.Send(SocialChannel.World,"回包未知");_net.Calls[0].Error("server tip="+(uint)common_error.KServiceUnavailable);Assert.That(_client.RequiresReconnect,Is.True);Assert.That(_state.Draft(SocialChannel.World),Is.EqualTo("回包未知"));Assert.That(_state.Messages(SocialChannel.World),Is.Empty);Assert.That(_state.Status,Does.Contain("尚未确认"));Assert.That(_client.Send(SocialChannel.World,"回包未知"),Is.False);Assert.That(_net.Calls.Count,Is.EqualTo(1));}
         [Test]public void TimeoutDoesNotClaimSuccessAndBlocksAmbiguousRetryUntilConnectionChanges()
@@ -225,7 +227,7 @@ namespace MmorpgClient.Tests.EditMode.Social
                 type.GetProperty("Friends").SetValue(root, new FriendClient(net));
                 if (built)
                 {
-                    root.FriendRequests.Bind(root.Friends);
+                    root.FriendWindow.Bind(root.Friends);
                     UnityEngine.Object.DestroyImmediate(host.transform.Find("SocialCanvas").gameObject);
                 }
                 Assert.DoesNotThrow(net.Disconnect, "销毁视图后的断线回调不能访问原生控件");
@@ -281,19 +283,13 @@ namespace MmorpgClient.Tests.EditMode.Social
         {
             var host = new UnityEngine.GameObject("SocialDestroyedSelectionTest", typeof(UnityEngine.RectTransform));
             var design = MmorpgClient.UI.Ugui.QdaoUguiFactory.CreateCenteredRect("Design", host.transform, 2560, 1080);
-            var existingEs = UnityEngine.EventSystems.EventSystem.current;
-            UnityEngine.GameObject esGo = null;
+            using var events = new RegisteredEventSystem();
             UnityEngine.GameObject ephemeral = null;
             var state = new SocialState();
             state.Reset(8);
             var window = new MmorpgClient.UI.Ugui.Social.SocialWindow(design, state);
             try
             {
-                if (existingEs == null)
-                {
-                    esGo = new UnityEngine.GameObject("TempEventSystem", typeof(UnityEngine.EventSystems.EventSystem));
-                    UnityEngine.EventSystems.EventSystem.current = esGo.GetComponent<UnityEngine.EventSystems.EventSystem>();
-                }
                 window.Show(SocialPage.World, refreshHistory: false);
 
                 ephemeral = new UnityEngine.GameObject("DestroyedFocusTarget");
@@ -310,11 +306,6 @@ namespace MmorpgClient.Tests.EditMode.Social
             {
                 if (ephemeral != null) UnityEngine.Object.DestroyImmediate(ephemeral);
                 window.Dispose();
-                if (esGo != null)
-                {
-                    UnityEngine.EventSystems.EventSystem.current = existingEs;
-                    UnityEngine.Object.DestroyImmediate(esGo);
-                }
                 UnityEngine.Object.DestroyImmediate(host);
             }
         }

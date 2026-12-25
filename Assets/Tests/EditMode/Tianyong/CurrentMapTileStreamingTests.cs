@@ -77,7 +77,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(stream.VisibleTileCount, Is.EqualTo(2));
                 Assert.That(stream.LoadedVisibleTilePaths, Is.Empty, "底图与manifest存在不能冒充运行块已加载。");
                 float deadline = Time.realtimeSinceStartup + 15f;
-                while (stream.LoadedVisibleTilePaths.Length < 2 && Time.realtimeSinceStartup < deadline)
+                // 可见的两块先到，周围预取的几块可能还在路上；等它们也落定再查 PendingTileCount。
+                while ((stream.LoadedVisibleTilePaths.Length < 2 || stream.PendingTileCount > 0) &&
+                       Time.realtimeSinceStartup < deadline)
                 {
                     Invoke(stream, "TickView", view, Time.unscaledTime);
                     yield return null;

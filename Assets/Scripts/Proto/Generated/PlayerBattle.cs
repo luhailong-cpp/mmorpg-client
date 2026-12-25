@@ -30,190 +30,199 @@ public static partial class PlayerBattleReflection {
           "AiABKAQSFQoNZXhlY3V0ZV9yb3VuZBgDIAEoDRITCgtpbnRlbnRfa2luZBgE",
           "IAEoDRIOCgZzdGF0dXMYBSABKA0SDQoFbGFiZWwYBiABKAkSFwoPdGVsZWdy",
           "YXBoX3JvdW5kGAcgASgNEhUKDXN0YXRlX3ZlcnNpb24YCCABKAQSGAoQdGFy",
-          "Z2V0X2FjdG9yX2lkcxgJIAMoBCL+DQoOQmF0dGxlU3RhdGVTMkMSEQoJYmF0",
-          "dGxlX2lkGAEgASgEEhMKC3JvdW5kX2luZGV4GAIgASgNEiEKBmFjdG9ycxgD",
-          "IAMoCzIRLkJhdHRsZUFjdG9yU3RhdGUSGgoSYWN0aW9uX2RlYWRsaW5lX21z",
-          "GAQgASgEEiAKB291dGNvbWUYBSABKA4yDy5lQmF0dGxlT3V0Y29tZRIZChFw",
-          "ZW5kaW5nX2FjdG9yX2lkcxgGIAMoBBIkCgpzZWxmX2l0ZW1zGAcgAygLMhAu",
-          "QmF0dGxlSXRlbUVudHJ5EikKCnRlbGVncmFwaHMYCCADKAsyFS5CYXR0bGVU",
-          "ZWxlZ3JhcGhFbnRyeRIXCg9hY3RpdmVfcG9sYXJpdHkYCSABKA0SIgoabmV4",
-          "dF9wb2xhcml0eV9zd2l0Y2hfcm91bmQYCiABKA0SIAoYcHJvdGVjdGVkX2d1",
-          "YXJkX2FjdG9yX2lkGAsgASgEEjcKGGxhc3RfcmVzb2x2ZWRfdGVsZWdyYXBo",
-          "cxgMIAMoCzIVLkJhdHRsZVRlbGVncmFwaEVudHJ5EhIKCmJvc3NfcGhhc2UY",
-          "DSABKA0SHAoUYm9zc19tb21lbnR1bV9zdGFja3MYDiABKA0SGAoQYm9zc19z",
-          "dGFuY2VfdHlwZRgPIAEoDRIhChlib3NzX3N0YW5jZV9yZW1haW5fcm91bmRz",
-          "GBAgASgNEhgKEGJvc3NfZXhwb3NlZF9wY3QYESABKA0SIAoYYm9zc19leHBv",
-          "c2VkX3VudGlsX3JvdW5kGBIgASgNEhcKD2Jvc3NfdHJpYWxfa2luZBgTIAEo",
-          "DRIZChFiYXR0bGVfZGlmZmljdWx0eRgUIAEoDRITCgtyb3VuZF9saW1pdBgV",
-          "IAEoDRIZChFlc2NhbGF0aW9uX3N0YWNrcxgWIAEoDRIeChZlc2NhbGF0aW9u",
-          "X3N0YXJ0X3JvdW5kGBcgASgNEh4KFnN1cnJlbmRlcl91bmxvY2tfcm91bmQY",
-          "GCABKA0SMQoOc3VycmVuZGVyX3ZvdGUYGSABKAsyGS5CYXR0bGVTdXJyZW5k",
-          "ZXJWb3RlU3RhdGUSJAoKcHJlcF9zdGF0ZRgaIAEoCzIQLkJhdHRsZVByZXBT",
-          "dGF0ZRI0ChJ0b3VybmFtZW50X2NvbnRleHQYGyABKAsyGC5Ub3VybmFtZW50",
-          "QmF0dGxlQ29udGV4dBIbChN0ZWFtX2FfZm9ybWF0aW9uX2lkGBwgASgNEhsK",
-          "E3RlYW1fYl9mb3JtYXRpb25faWQYHSABKA0SMAoNdG93ZXJfY29udGV4dBge",
-          "IAEoCzIZLld1eGluZ1Rvd2VyQmF0dGxlQ29udGV4dBIrChFjdXN0b21fZHVl",
-          "bF9ydWxlcxgfIAEoCzIQLkN1c3RvbUR1ZWxSdWxlcxIoCiB3dXhpbmdfc3lu",
-          "ZXJneV9hY3RpdmVfdGhpc19yb3VuZBggIAEoCBIeChZzZWFzb25fd2Vla2x5",
-          "X2FmZml4X2lkGCEgASgNEhwKFGJvc3Nfd2Vla2x5X2FmZml4X2lkGCIgASgN",
-          "EicKCnRlYW1fcGluZ3MYIyADKAsyEy5CYXR0bGVUYWN0aWNhbFBpbmcSLwoR",
-          "c2VsZl9zdGFuZGJ5X3BldHMYJCADKAsyFC5CYXR0bGVQcmVwUGV0T3B0aW9u",
-          "EiEKGXNlbGZfc3VtbW9uX3BldF9yZW1haW5pbmcYJSABKA0SHwoXc3VtbW9u",
-          "X3BldF91bmxvY2tfcm91bmQYJiABKA0SGAoQYmFubmVkX3NraWxsX2lkcxgn",
-          "IAMoDRIfChd0ZWFtX2FfYmFubmVkX3NraWxsX2lkcxgoIAMoDRIfChd0ZWFt",
-          "X2JfYmFubmVkX3NraWxsX2lkcxgpIAMoDRIWCg50cmlhbF92b3dfbWFzaxgq",
-          "IAEoDRI9Chd0YWN0aWNhbF9wdXp6bGVfY29udGV4dBgrIAEoCzIcLlRhY3Rp",
-          "Y2FsUHV6emxlQmF0dGxlQ29udGV4dBIhChl0ZWFtX2FfcHJvdGVjdGVkX3Nr",
-          "aWxsX2lkGCwgASgNEiEKGXRlYW1fYl9wcm90ZWN0ZWRfc2tpbGxfaWQYLSAB",
-          "KA0SHwoXY291bnRlcmVkX2Jhbl9za2lsbF9pZHMYLiADKA0SHQoVc3BlY3Rh",
-          "dGVfY2hhdF9lbmFibGVkGC8gASgIEi0KEHNraWxsX2Nsb25lX3J1bGUYMCAB",
-          "KA4yEy5Ta2lsbENsb25lUnVsZUtpbmQSGAoQY2xvbmVkX3NraWxsX2lkcxgx",
-          "IAMoDRIfChd0ZWFtX2FfY2xvbmVkX3NraWxsX2lkcxgyIAMoDRIfChd0ZWFt",
-          "X2JfY2xvbmVkX3NraWxsX2lkcxgzIAMoDRIeChZhY3Rpb25fd2luZG93X3N0",
-          "YXJ0X21zGDQgASgEIkMKDkJhdHRsZVN0YXJ0UzJDEhEKCWJhdHRsZV9pZBgB",
-          "IAEoBBIeCgVzdGF0ZRgCIAEoCzIPLkJhdHRsZVN0YXRlUzJDIsMBCg1UdXJu",
-          "UmVzdWx0UzJDEhEKCWJhdHRsZV9pZBgBIAEoBBITCgtyb3VuZF9pbmRleBgC",
-          "IAEoDRIgCgZldmVudHMYAyADKAsyEC5CYXR0bGVFdmVudEl0ZW0SHgoFc3Rh",
-          "dGUYBCABKAsyDy5CYXR0bGVTdGF0ZVMyQxIUCgxhY3Rpb25fb3JkZXIYBSAD",
-          "KAQSMgoTcmVzb2x2ZWRfdGVsZWdyYXBocxgGIAMoCzIVLkJhdHRsZVRlbGVn",
-          "cmFwaEVudHJ5IscCCh5GZXN0aXZhbEJlYXN0U2V0dGxlbWVudFN1bW1hcnkS",
-          "HAoUYWN0aXZpdHlfaW5zdGFuY2VfaWQYASABKA0SFwoPcmV3YXJkX2lkZW50",
-          "aXR5GAIgASgJEhMKC3dpbnNfYmVmb3JlGAMgASgNEhIKCndpbnNfYWZ0ZXIY",
-          "BCABKA0SFQoNcmVxdWlyZWRfd2lucxgFIAEoDRIWCg5uZXdseV9lbGlnaWJs",
-          "ZRgGIAEoCBIcChRtYXRlcmlhbF91bml0c19hZGRlZBgHIAEoDRIlCh1tYXRl",
-          "cmlhbF90cmFkYWJsZV91bml0c19hZGRlZBgIIAEoDRImCh5tYXRlcmlhbF9h",
-          "dmFpbGFibGVfdW5pdHNfYWZ0ZXIYCSABKAQSKQohbWF0ZXJpYWxfZWFybmFi",
-          "bGVfcmVtYWluaW5nX2FmdGVyGAogASgNIqwGCgxCYXR0bGVFbmRTMkMSEQoJ",
-          "YmF0dGxlX2lkGAEgASgEEiAKB291dGNvbWUYAiABKA4yDy5lQmF0dGxlT3V0",
-          "Y29tZRIpCgpzZXR0bGVtZW50GAMgASgLMhUuQmF0dGxlU2V0dGxlbWVudERh",
-          "dGESFAoMaXRlbXNfbWFpbGVkGAQgASgIEiMKG21hdGVyaWFsX2NyZWRpdF91",
-          "bml0c19hZGRlZBgFIAEoDRIRCglzZWFzb25faWQYBiABKA0SJQodbWF0ZXJp",
-          "YWxfdHJhZGFibGVfdW5pdHNfYWRkZWQYByABKA0SJAocbWF0ZXJpYWxfcHZw",
-          "X2xvc3NfaW5lbGlnaWJsZRgIIAEoCBJCChlmZXN0aXZhbF9iZWFzdF9zZXR0",
-          "bGVtZW50GAkgASgLMh8uRmVzdGl2YWxCZWFzdFNldHRsZW1lbnRTdW1tYXJ5",
-          "EiAKGHNlYXNvbl9zZWFsX3BvaW50c19hZGRlZBgKIAEoDRIiChpzZWFzb25f",
-          "c2VhbF9wcm9ncmVzc19hZnRlchgLIAEoDRIeChZzZWFzb25fc2VhbF9tYXhf",
-          "cG9pbnRzGAwgASgNEiMKG3NlYXNvbl9ob25vcl9uZXdseV91bmxvY2tlZBgN",
-          "IAEoCBIUCgxsZXZlbF9iZWZvcmUYDiABKA0SEwoLbGV2ZWxfYWZ0ZXIYDyAB",
-          "KA0SEAoIZXhwX2dhaW4YECABKAQSEwoLc2lsdmVyX2dhaW4YESABKAQSFwoP",
-          "dG90YWxfZXhwX2FmdGVyGBIgASgEEhwKFG5leHRfbGV2ZWxfdG90YWxfZXhw",
-          "GBMgASgEEiAKGGJhdHRsZV9zaWx2ZXJfZGltaW5pc2hlZBgUIAEoCBIdChVy",
-          "ZXRyb19ob25vcl9zZWFzb25faWQYFSABKA0SIAoYcmV0cm9faG9ub3JfcG9p",
-          "bnRzX2FkZGVkGBYgASgNEiIKGnJldHJvX2hvbm9yX3Byb2dyZXNzX2FmdGVy",
-          "GBcgASgNEh4KFnJldHJvX2hvbm9yX21heF9wb2ludHMYGCABKA0SIgoacmV0",
-          "cm9faG9ub3JfbmV3bHlfdW5sb2NrZWQYGSABKAgiJwoSQmF0dGxlUmVjb25u",
-          "ZWN0UzJDEhEKCWJhdHRsZV9pZBgBIAEoBCJKChBTcGVjdGF0ZVN0YXRlUzJD",
-          "Eh4KBXN0YXRlGAEgASgLMg8uQmF0dGxlU3RhdGVTMkMSFgoOb2JzZXJ2ZXJf",
-          "Y291bnQYAiABKA0iagoOU3BlY3RhdGVFbmRTMkMSEQoJYmF0dGxlX2lkGAEg",
-          "ASgEEiAKB291dGNvbWUYAiABKA4yDy5lQmF0dGxlT3V0Y29tZRIjCgZyZWFz",
-          "b24YAyABKA4yEy5lU3BlY3RhdGVFbmRSZWFzb24idAoZU3VibWl0QmF0dGxl",
-          "QWN0aW9uUmVxdWVzdBIRCgliYXR0bGVfaWQYASABKAQSHQoGYWN0aW9uGAIg",
-          "ASgLMg0uQmF0dGxlQWN0aW9uEhAKCGFjdG9yX2lkGAMgASgEEhMKC3JvdW5k",
-          "X2luZGV4GAQgASgNIkQKGlN1Ym1pdEJhdHRsZUFjdGlvblJlc3BvbnNlEiYK",
-          "DWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZSIqChVHZXRC",
-          "YXR0bGVTdGF0ZVJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgEIisKFlN0b3BX",
-          "YXRjaEJhdHRsZVJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgEIkEKF1N0b3BX",
-          "YXRjaEJhdHRsZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5U",
-          "aXBJbmZvTWVzc2FnZSI6ChRTZXRBdXRvQmF0dGxlUmVxdWVzdBIRCgliYXR0",
-          "bGVfaWQYASABKAQSDwoHZW5hYmxlZBgCIAEoCCJ7ChVTZXRBdXRvQmF0dGxl",
-          "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
-          "YWdlEhoKEmFjdGlvbl9kZWFkbGluZV9tcxgCIAEoBBIeChZhY3Rpb25fd2lu",
-          "ZG93X3N0YXJ0X21zGAMgASgEIjoKFlN1cnJlbmRlckJhdHRsZVJlcXVlc3QS",
-          "EQoJYmF0dGxlX2lkGAEgASgEEg0KBWFncmVlGAIgASgIInAKF1N1cnJlbmRl",
-          "ckJhdHRsZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
-          "bmZvTWVzc2FnZRItCgp2b3RlX3N0YXRlGAIgASgLMhkuQmF0dGxlU3VycmVu",
-          "ZGVyVm90ZVN0YXRlIlQKEFN1cnJlbmRlclZvdGVTMkMSEQoJYmF0dGxlX2lk",
-          "GAEgASgEEi0KCnZvdGVfc3RhdGUYAiABKAsyGS5CYXR0bGVTdXJyZW5kZXJW",
-          "b3RlU3RhdGUimgIKF1VwZGF0ZUJhdHRsZVByZXBSZXF1ZXN0EhEKCWJhdHRs",
-          "ZV9pZBgBIAEoBBIYChBzZWxlY3RlZF9zZWFsX2lkGAIgASgNEhcKD3NlbGVj",
-          "dGVkX3BldF9pZBgDIAEoBBINCgVyZWFkeRgEIAEoCBIcChR1cGRhdGVfYmFu",
-          "bmVkX3NraWxscxgFIAEoCBIYChBiYW5uZWRfc2tpbGxfaWRzGAYgAygNEh4K",
-          "FnVwZGF0ZV9wcm90ZWN0ZWRfc2tpbGwYByABKAgSGgoScHJvdGVjdGVkX3Nr",
-          "aWxsX2lkGAggASgNEhwKFHVwZGF0ZV9jbG9uZWRfc2tpbGxzGAkgASgIEhgK",
-          "EGNsb25lZF9za2lsbF9pZHMYCiADKA0iaAoYVXBkYXRlQmF0dGxlUHJlcFJl",
-          "c3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2Fn",
-          "ZRIkCgpwcmVwX3N0YXRlGAIgASgLMhAuQmF0dGxlUHJlcFN0YXRlIk4KE0Jh",
-          "dHRsZVByZXBVcGRhdGVTMkMSEQoJYmF0dGxlX2lkGAEgASgEEiQKCnByZXBf",
-          "c3RhdGUYAiABKAsyEC5CYXR0bGVQcmVwU3RhdGUiYgoVU2VuZEJhdHRsZVBp",
-          "bmdSZXF1ZXN0EhEKCWJhdHRsZV9pZBgBIAEoBBIXCg90YXJnZXRfYWN0b3Jf",
-          "aWQYAiABKAQSHQoEa2luZBgDIAEoDjIPLkJhdHRsZVBpbmdLaW5kImMKFlNl",
-          "bmRCYXR0bGVQaW5nUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIP",
-          "LlRpcEluZm9NZXNzYWdlEiEKBHBpbmcYAiABKAsyEy5CYXR0bGVUYWN0aWNh",
-          "bFBpbmciRQoNQmF0dGxlUGluZ1MyQxIRCgliYXR0bGVfaWQYASABKAQSIQoE",
-          "cGluZxgCIAEoCzITLkJhdHRsZVRhY3RpY2FsUGluZyLHAQoTQmF0dGxlVGlj",
-          "a2V0UGF5bG9hZBIRCgliYXR0bGVfaWQYASABKAQSEQoJcGxheWVyX2lkGAIg",
-          "ASgEEhYKDmJhdHRsZV9ub2RlX2lkGAMgASgNEhoKEmJhdHRsZV9pbnN0YW5j",
-          "ZV9pZBgEIAEoCRIUCgxleHBpcmVfYXRfbXMYBSABKAQSIAoEcm9sZRgGIAEo",
-          "DjISLmVCYXR0bGVUaWNrZXRSb2xlEh4KFnNwZWN0YXRvcl9vcGVyYXRpb25f",
-          "aWQYByABKAkiPgoYQmF0dGxlVG9rZW5WZXJpZnlSZXF1ZXN0Eg8KB3BheWxv",
-          "YWQYASABKAwSEQoJc2lnbmF0dXJlGAIgASgMIosBChlCYXR0bGVUb2tlblZl",
-          "cmlmeVJlc3BvbnNlEg8KB3N1Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkS",
-          "EQoJYmF0dGxlX2lkGAMgASgEEh0KFWhlYXJ0YmVhdF9pbnRlcnZhbF9tcxgE",
-          "IAEoDRIcChRoZWFydGJlYXRfdGltZW91dF9tcxgFIAEoDSK6AQoRQmF0dGxl",
-          "QXNzaWduZWRTMkMSEQoJYmF0dGxlX2lkGAEgASgEEgwKBGhvc3QYAiABKAkS",
-          "DAoEcG9ydBgDIAEoDRIVCg10b2tlbl9wYXlsb2FkGAQgASgMEhcKD3Rva2Vu",
-          "X3NpZ25hdHVyZRgFIAEoDBIUCgxleHBpcmVfYXRfbXMYBiABKAQSIAoEcm9s",
-          "ZRgHIAEoDjISLmVCYXR0bGVUaWNrZXRSb2xlEg4KBndzX3VybBgIIAEoCSIv",
-          "ChpSZXF1ZXN0QmF0dGxlVGlja2V0UmVxdWVzdBIRCgliYXR0bGVfaWQYASAB",
-          "KAQibQobUmVxdWVzdEJhdHRsZVRpY2tldFJlc3BvbnNlEiYKDWVycm9yX21l",
-          "c3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRImCgphc3NpZ25tZW50GAIg",
-          "ASgLMhIuQmF0dGxlQXNzaWduZWRTMkMirQMKDEJhdHRsZVJlcGxheRIRCgli",
-          "YXR0bGVfaWQYASABKAQSEgoKbWF0Y2hfbW9kZRgCIAEoDRIYChBiYXR0bGVf",
-          "Y29uZmlnX2lkGAMgASgNEhUKDXN0YXJ0ZWRfYXRfbXMYBCABKAQSFgoOZmlu",
-          "aXNoZWRfYXRfbXMYBSABKAQSIAoHb3V0Y29tZRgGIAEoDjIPLmVCYXR0bGVP",
-          "dXRjb21lEisKCmVuZF9yZWFzb24YByABKA4yFy5lQmF0dGxlUmVwbGF5RW5k",
-          "UmVhc29uEhQKDHRvdGFsX3JvdW5kcxgIIAEoDRIZChF0YWJsZV9maW5nZXJw",
-          "cmludBgJIAEoCRIkCgtzdGFydF9zdGF0ZRgKIAEoCzIPLkJhdHRsZVN0YXRl",
-          "UzJDEh4KBnJvdW5kcxgLIAMoCzIOLlR1cm5SZXN1bHRTMkMSJAoLZmluYWxf",
-          "c3RhdGUYDCABKAsyDy5CYXR0bGVTdGF0ZVMyQxIRCgl0cnVuY2F0ZWQYDSAB",
-          "KAgSLgoMYWN0b3JfYnVpbGRzGA4gAygLMhguQmF0dGxlQWN0b3JCdWlsZFN1",
-          "bW1hcnkidgoUQmF0dGxlUmVwbGF5RW52ZWxvcGUSFgoOZm9ybWF0X3ZlcnNp",
-          "b24YASABKA0SIgoFY29kZWMYAiABKA4yEy5lQmF0dGxlUmVwbGF5Q29kZWMS",
-          "EQoJcmF3X2J5dGVzGAMgASgNEg8KB3BheWxvYWQYBCABKAwqpgEKEmVTcGVj",
-          "dGF0ZUVuZFJlYXNvbhIVChFTUEVDVEFURV9FTkRfTk9ORRAAEiAKHFNQRUNU",
-          "QVRFX0VORF9CQVRUTEVfRklOSVNIRUQQARIfChtTUEVDVEFURV9FTkRfQkFU",
-          "VExFX0FCT1JURUQQAhIYChRTUEVDVEFURV9FTkRfUkVNT1ZFRBADEhwKGFNQ",
-          "RUNUQVRFX0VORF9TT1VSQ0VfTE9TVBAEKnUKEWVCYXR0bGVUaWNrZXRSb2xl",
-          "EhsKF0JBVFRMRV9USUNLRVRfUk9MRV9OT05FEAASIgoeQkFUVExFX1RJQ0tF",
-          "VF9ST0xFX1BBUlRJQ0lQQU5UEAESHwobQkFUVExFX1RJQ0tFVF9ST0xFX09C",
-          "U0VSVkVSEAIqUAoSZUJhdHRsZVJlcGxheUNvZGVjEhwKGEJBVFRMRV9SRVBM",
-          "QVlfQ09ERUNfTk9ORRAAEhwKGEJBVFRMRV9SRVBMQVlfQ09ERUNfR1pJUBAB",
-          "KoABChZlQmF0dGxlUmVwbGF5RW5kUmVhc29uEiEKHUJBVFRMRV9SRVBMQVlf",
-          "RU5EX1VOU1BFQ0lGSUVEEAASHgoaQkFUVExFX1JFUExBWV9FTkRfRklOSVNI",
-          "RUQQARIjCh9CQVRUTEVfUkVQTEFZX0VORF9ERUFETElORV9EUkFXEAIy4ggK",
-          "EkJhdHRsZUNsaWVudFBsYXllchJNChJTdWJtaXRCYXR0bGVBY3Rpb24SGi5T",
-          "dWJtaXRCYXR0bGVBY3Rpb25SZXF1ZXN0GhsuU3VibWl0QmF0dGxlQWN0aW9u",
-          "UmVzcG9uc2USOQoOR2V0QmF0dGxlU3RhdGUSFi5HZXRCYXR0bGVTdGF0ZVJl",
-          "cXVlc3QaDy5CYXR0bGVTdGF0ZVMyQxIzChFOb3RpZnlCYXR0bGVTdGFydBIP",
-          "LkJhdHRsZVN0YXJ0UzJDGgYuRW1wdHkiBYiZyAECEjEKEE5vdGlmeVR1cm5S",
-          "ZXN1bHQSDi5UdXJuUmVzdWx0UzJDGgYuRW1wdHkiBYiZyAECEi8KD05vdGlm",
-          "eUJhdHRsZUVuZBINLkJhdHRsZUVuZFMyQxoGLkVtcHR5IgWImcgBAhI7ChVO",
-          "b3RpZnlCYXR0bGVSZWNvbm5lY3QSEy5CYXR0bGVSZWNvbm5lY3RTMkMaBi5F",
-          "bXB0eSIFiJnIAQISRAoPU3RvcFdhdGNoQmF0dGxlEhcuU3RvcFdhdGNoQmF0",
-          "dGxlUmVxdWVzdBoYLlN0b3BXYXRjaEJhdHRsZVJlc3BvbnNlEj4KDVNldEF1",
-          "dG9CYXR0bGUSFS5TZXRBdXRvQmF0dGxlUmVxdWVzdBoWLlNldEF1dG9CYXR0",
-          "bGVSZXNwb25zZRI3ChNOb3RpZnlTcGVjdGF0ZVN0YXRlEhEuU3BlY3RhdGVT",
-          "dGF0ZVMyQxoGLkVtcHR5IgWImcgBAhI5ChhOb3RpZnlTcGVjdGF0ZVR1cm5S",
-          "ZXN1bHQSDi5UdXJuUmVzdWx0UzJDGgYuRW1wdHkiBYiZyAECEjMKEU5vdGlm",
-          "eVNwZWN0YXRlRW5kEg8uU3BlY3RhdGVFbmRTMkMaBi5FbXB0eSIFiJnIAQIS",
-          "OQoUTm90aWZ5QmF0dGxlQXNzaWduZWQSEi5CYXR0bGVBc3NpZ25lZFMyQxoG",
-          "LkVtcHR5IgWImcgBAhJECg9TdXJyZW5kZXJCYXR0bGUSFy5TdXJyZW5kZXJC",
-          "YXR0bGVSZXF1ZXN0GhguU3VycmVuZGVyQmF0dGxlUmVzcG9uc2USNwoTTm90",
-          "aWZ5U3VycmVuZGVyVm90ZRIRLlN1cnJlbmRlclZvdGVTMkMaBi5FbXB0eSIF",
-          "iJnIAQISRwoQVXBkYXRlQmF0dGxlUHJlcBIYLlVwZGF0ZUJhdHRsZVByZXBS",
-          "ZXF1ZXN0GhkuVXBkYXRlQmF0dGxlUHJlcFJlc3BvbnNlEj0KFk5vdGlmeUJh",
-          "dHRsZVByZXBVcGRhdGUSFC5CYXR0bGVQcmVwVXBkYXRlUzJDGgYuRW1wdHki",
-          "BYiZyAECEkEKDlNlbmRCYXR0bGVQaW5nEhYuU2VuZEJhdHRsZVBpbmdSZXF1",
-          "ZXN0GhcuU2VuZEJhdHRsZVBpbmdSZXNwb25zZRIxChBOb3RpZnlCYXR0bGVQ",
-          "aW5nEg4uQmF0dGxlUGluZ1MyQxoGLkVtcHR5IgWImcgBAhoFiKjDAQFCDFoG",
-          "YmF0dGxlmNRhHmIGcHJvdG8z"));
+          "Z2V0X2FjdG9yX2lkcxgJIAMoBCJpChFCYXR0bGVBdXRvQ29tbWFuZBIlCgph",
+          "Y3Rvcl90eXBlGAEgASgOMhEuZUJhdHRsZUFjdG9yVHlwZRIOCgZwZXRfaWQY",
+          "AiABKAQSHQoGYWN0aW9uGAMgASgLMg0uQmF0dGxlQWN0aW9uIp0PCg5CYXR0",
+          "bGVTdGF0ZVMyQxIRCgliYXR0bGVfaWQYASABKAQSEwoLcm91bmRfaW5kZXgY",
+          "AiABKA0SIQoGYWN0b3JzGAMgAygLMhEuQmF0dGxlQWN0b3JTdGF0ZRIaChJh",
+          "Y3Rpb25fZGVhZGxpbmVfbXMYBCABKAQSIAoHb3V0Y29tZRgFIAEoDjIPLmVC",
+          "YXR0bGVPdXRjb21lEhkKEXBlbmRpbmdfYWN0b3JfaWRzGAYgAygEEiQKCnNl",
+          "bGZfaXRlbXMYByADKAsyEC5CYXR0bGVJdGVtRW50cnkSKQoKdGVsZWdyYXBo",
+          "cxgIIAMoCzIVLkJhdHRsZVRlbGVncmFwaEVudHJ5EhcKD2FjdGl2ZV9wb2xh",
+          "cml0eRgJIAEoDRIiChpuZXh0X3BvbGFyaXR5X3N3aXRjaF9yb3VuZBgKIAEo",
+          "DRIgChhwcm90ZWN0ZWRfZ3VhcmRfYWN0b3JfaWQYCyABKAQSNwoYbGFzdF9y",
+          "ZXNvbHZlZF90ZWxlZ3JhcGhzGAwgAygLMhUuQmF0dGxlVGVsZWdyYXBoRW50",
+          "cnkSEgoKYm9zc19waGFzZRgNIAEoDRIcChRib3NzX21vbWVudHVtX3N0YWNr",
+          "cxgOIAEoDRIYChBib3NzX3N0YW5jZV90eXBlGA8gASgNEiEKGWJvc3Nfc3Rh",
+          "bmNlX3JlbWFpbl9yb3VuZHMYECABKA0SGAoQYm9zc19leHBvc2VkX3BjdBgR",
+          "IAEoDRIgChhib3NzX2V4cG9zZWRfdW50aWxfcm91bmQYEiABKA0SFwoPYm9z",
+          "c190cmlhbF9raW5kGBMgASgNEhkKEWJhdHRsZV9kaWZmaWN1bHR5GBQgASgN",
+          "EhMKC3JvdW5kX2xpbWl0GBUgASgNEhkKEWVzY2FsYXRpb25fc3RhY2tzGBYg",
+          "ASgNEh4KFmVzY2FsYXRpb25fc3RhcnRfcm91bmQYFyABKA0SHgoWc3VycmVu",
+          "ZGVyX3VubG9ja19yb3VuZBgYIAEoDRIxCg5zdXJyZW5kZXJfdm90ZRgZIAEo",
+          "CzIZLkJhdHRsZVN1cnJlbmRlclZvdGVTdGF0ZRIkCgpwcmVwX3N0YXRlGBog",
+          "ASgLMhAuQmF0dGxlUHJlcFN0YXRlEjQKEnRvdXJuYW1lbnRfY29udGV4dBgb",
+          "IAEoCzIYLlRvdXJuYW1lbnRCYXR0bGVDb250ZXh0EhsKE3RlYW1fYV9mb3Jt",
+          "YXRpb25faWQYHCABKA0SGwoTdGVhbV9iX2Zvcm1hdGlvbl9pZBgdIAEoDRIw",
+          "Cg10b3dlcl9jb250ZXh0GB4gASgLMhkuV3V4aW5nVG93ZXJCYXR0bGVDb250",
+          "ZXh0EisKEWN1c3RvbV9kdWVsX3J1bGVzGB8gASgLMhAuQ3VzdG9tRHVlbFJ1",
+          "bGVzEigKIHd1eGluZ19zeW5lcmd5X2FjdGl2ZV90aGlzX3JvdW5kGCAgASgI",
+          "Eh4KFnNlYXNvbl93ZWVrbHlfYWZmaXhfaWQYISABKA0SHAoUYm9zc193ZWVr",
+          "bHlfYWZmaXhfaWQYIiABKA0SJwoKdGVhbV9waW5ncxgjIAMoCzITLkJhdHRs",
+          "ZVRhY3RpY2FsUGluZxIvChFzZWxmX3N0YW5kYnlfcGV0cxgkIAMoCzIULkJh",
+          "dHRsZVByZXBQZXRPcHRpb24SIQoZc2VsZl9zdW1tb25fcGV0X3JlbWFpbmlu",
+          "ZxglIAEoDRIfChdzdW1tb25fcGV0X3VubG9ja19yb3VuZBgmIAEoDRIYChBi",
+          "YW5uZWRfc2tpbGxfaWRzGCcgAygNEh8KF3RlYW1fYV9iYW5uZWRfc2tpbGxf",
+          "aWRzGCggAygNEh8KF3RlYW1fYl9iYW5uZWRfc2tpbGxfaWRzGCkgAygNEhYK",
+          "DnRyaWFsX3Zvd19tYXNrGCogASgNEj0KF3RhY3RpY2FsX3B1enpsZV9jb250",
+          "ZXh0GCsgASgLMhwuVGFjdGljYWxQdXp6bGVCYXR0bGVDb250ZXh0EiEKGXRl",
+          "YW1fYV9wcm90ZWN0ZWRfc2tpbGxfaWQYLCABKA0SIQoZdGVhbV9iX3Byb3Rl",
+          "Y3RlZF9za2lsbF9pZBgtIAEoDRIfChdjb3VudGVyZWRfYmFuX3NraWxsX2lk",
+          "cxguIAMoDRIdChVzcGVjdGF0ZV9jaGF0X2VuYWJsZWQYLyABKAgSLQoQc2tp",
+          "bGxfY2xvbmVfcnVsZRgwIAEoDjITLlNraWxsQ2xvbmVSdWxlS2luZBIYChBj",
+          "bG9uZWRfc2tpbGxfaWRzGDEgAygNEh8KF3RlYW1fYV9jbG9uZWRfc2tpbGxf",
+          "aWRzGDIgAygNEh8KF3RlYW1fYl9jbG9uZWRfc2tpbGxfaWRzGDMgAygNEh4K",
+          "FmFjdGlvbl93aW5kb3dfc3RhcnRfbXMYNCABKAQSGwoTZXNjYWxhdGlvbl9z",
+          "dGVwX3BjdBg1IAEoDRIaChJyb3VuZF9lbmRfc3RhcnRfbXMYNiABKAQSFgoO",
+          "c2VydmVyX3RpbWVfbXMYNyABKAQSLgoSc2VsZl9hdXRvX2NvbW1hbmRzGDgg",
+          "AygLMhIuQmF0dGxlQXV0b0NvbW1hbmQSHAoUdHJpYWxfcmVzdHJhaW50X3Rp",
+          "ZXIYOSABKA0iQwoOQmF0dGxlU3RhcnRTMkMSEQoJYmF0dGxlX2lkGAEgASgE",
+          "Eh4KBXN0YXRlGAIgASgLMg8uQmF0dGxlU3RhdGVTMkMi4gEKDVR1cm5SZXN1",
+          "bHRTMkMSEQoJYmF0dGxlX2lkGAEgASgEEhMKC3JvdW5kX2luZGV4GAIgASgN",
+          "EiAKBmV2ZW50cxgDIAMoCzIQLkJhdHRsZUV2ZW50SXRlbRIeCgVzdGF0ZRgE",
+          "IAEoCzIPLkJhdHRsZVN0YXRlUzJDEhQKDGFjdGlvbl9vcmRlchgFIAMoBBIy",
+          "ChNyZXNvbHZlZF90ZWxlZ3JhcGhzGAYgAygLMhUuQmF0dGxlVGVsZWdyYXBo",
+          "RW50cnkSHQoVcm91bmRfZW5kX2V2ZW50X2JlZ2luGAcgASgNIscCCh5GZXN0",
+          "aXZhbEJlYXN0U2V0dGxlbWVudFN1bW1hcnkSHAoUYWN0aXZpdHlfaW5zdGFu",
+          "Y2VfaWQYASABKA0SFwoPcmV3YXJkX2lkZW50aXR5GAIgASgJEhMKC3dpbnNf",
+          "YmVmb3JlGAMgASgNEhIKCndpbnNfYWZ0ZXIYBCABKA0SFQoNcmVxdWlyZWRf",
+          "d2lucxgFIAEoDRIWCg5uZXdseV9lbGlnaWJsZRgGIAEoCBIcChRtYXRlcmlh",
+          "bF91bml0c19hZGRlZBgHIAEoDRIlCh1tYXRlcmlhbF90cmFkYWJsZV91bml0",
+          "c19hZGRlZBgIIAEoDRImCh5tYXRlcmlhbF9hdmFpbGFibGVfdW5pdHNfYWZ0",
+          "ZXIYCSABKAQSKQohbWF0ZXJpYWxfZWFybmFibGVfcmVtYWluaW5nX2FmdGVy",
+          "GAogASgNIqwGCgxCYXR0bGVFbmRTMkMSEQoJYmF0dGxlX2lkGAEgASgEEiAK",
+          "B291dGNvbWUYAiABKA4yDy5lQmF0dGxlT3V0Y29tZRIpCgpzZXR0bGVtZW50",
+          "GAMgASgLMhUuQmF0dGxlU2V0dGxlbWVudERhdGESFAoMaXRlbXNfbWFpbGVk",
+          "GAQgASgIEiMKG21hdGVyaWFsX2NyZWRpdF91bml0c19hZGRlZBgFIAEoDRIR",
+          "CglzZWFzb25faWQYBiABKA0SJQodbWF0ZXJpYWxfdHJhZGFibGVfdW5pdHNf",
+          "YWRkZWQYByABKA0SJAocbWF0ZXJpYWxfcHZwX2xvc3NfaW5lbGlnaWJsZRgI",
+          "IAEoCBJCChlmZXN0aXZhbF9iZWFzdF9zZXR0bGVtZW50GAkgASgLMh8uRmVz",
+          "dGl2YWxCZWFzdFNldHRsZW1lbnRTdW1tYXJ5EiAKGHNlYXNvbl9zZWFsX3Bv",
+          "aW50c19hZGRlZBgKIAEoDRIiChpzZWFzb25fc2VhbF9wcm9ncmVzc19hZnRl",
+          "chgLIAEoDRIeChZzZWFzb25fc2VhbF9tYXhfcG9pbnRzGAwgASgNEiMKG3Nl",
+          "YXNvbl9ob25vcl9uZXdseV91bmxvY2tlZBgNIAEoCBIUCgxsZXZlbF9iZWZv",
+          "cmUYDiABKA0SEwoLbGV2ZWxfYWZ0ZXIYDyABKA0SEAoIZXhwX2dhaW4YECAB",
+          "KAQSEwoLc2lsdmVyX2dhaW4YESABKAQSFwoPdG90YWxfZXhwX2FmdGVyGBIg",
+          "ASgEEhwKFG5leHRfbGV2ZWxfdG90YWxfZXhwGBMgASgEEiAKGGJhdHRsZV9z",
+          "aWx2ZXJfZGltaW5pc2hlZBgUIAEoCBIdChVyZXRyb19ob25vcl9zZWFzb25f",
+          "aWQYFSABKA0SIAoYcmV0cm9faG9ub3JfcG9pbnRzX2FkZGVkGBYgASgNEiIK",
+          "GnJldHJvX2hvbm9yX3Byb2dyZXNzX2FmdGVyGBcgASgNEh4KFnJldHJvX2hv",
+          "bm9yX21heF9wb2ludHMYGCABKA0SIgoacmV0cm9faG9ub3JfbmV3bHlfdW5s",
+          "b2NrZWQYGSABKAgiJwoSQmF0dGxlUmVjb25uZWN0UzJDEhEKCWJhdHRsZV9p",
+          "ZBgBIAEoBCJKChBTcGVjdGF0ZVN0YXRlUzJDEh4KBXN0YXRlGAEgASgLMg8u",
+          "QmF0dGxlU3RhdGVTMkMSFgoOb2JzZXJ2ZXJfY291bnQYAiABKA0iagoOU3Bl",
+          "Y3RhdGVFbmRTMkMSEQoJYmF0dGxlX2lkGAEgASgEEiAKB291dGNvbWUYAiAB",
+          "KA4yDy5lQmF0dGxlT3V0Y29tZRIjCgZyZWFzb24YAyABKA4yEy5lU3BlY3Rh",
+          "dGVFbmRSZWFzb24idAoZU3VibWl0QmF0dGxlQWN0aW9uUmVxdWVzdBIRCgli",
+          "YXR0bGVfaWQYASABKAQSHQoGYWN0aW9uGAIgASgLMg0uQmF0dGxlQWN0aW9u",
+          "EhAKCGFjdG9yX2lkGAMgASgEEhMKC3JvdW5kX2luZGV4GAQgASgNIkQKGlN1",
+          "Ym1pdEJhdHRsZUFjdGlvblJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASAB",
+          "KAsyDy5UaXBJbmZvTWVzc2FnZSIqChVHZXRCYXR0bGVTdGF0ZVJlcXVlc3QS",
+          "EQoJYmF0dGxlX2lkGAEgASgEIisKFlN0b3BXYXRjaEJhdHRsZVJlcXVlc3QS",
+          "EQoJYmF0dGxlX2lkGAEgASgEIkEKF1N0b3BXYXRjaEJhdHRsZVJlc3BvbnNl",
+          "EiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZSJoChRT",
+          "ZXRBdXRvQmF0dGxlUmVxdWVzdBIRCgliYXR0bGVfaWQYASABKAQSDwoHZW5h",
+          "YmxlZBgCIAEoCBIsChBjYXJyaWVkX2NvbW1hbmRzGAMgAygLMhIuQmF0dGxl",
+          "QXV0b0NvbW1hbmQipgEKFVNldEF1dG9CYXR0bGVSZXNwb25zZRImCg1lcnJv",
+          "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USGgoSYWN0aW9uX2Rl",
+          "YWRsaW5lX21zGAIgASgEEh4KFmFjdGlvbl93aW5kb3dfc3RhcnRfbXMYAyAB",
+          "KAQSKQoNYXV0b19jb21tYW5kcxgEIAMoCzISLkJhdHRsZUF1dG9Db21tYW5k",
+          "IjoKFlN1cnJlbmRlckJhdHRsZVJlcXVlc3QSEQoJYmF0dGxlX2lkGAEgASgE",
+          "Eg0KBWFncmVlGAIgASgIInAKF1N1cnJlbmRlckJhdHRsZVJlc3BvbnNlEiYK",
+          "DWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRItCgp2b3Rl",
+          "X3N0YXRlGAIgASgLMhkuQmF0dGxlU3VycmVuZGVyVm90ZVN0YXRlIlQKEFN1",
+          "cnJlbmRlclZvdGVTMkMSEQoJYmF0dGxlX2lkGAEgASgEEi0KCnZvdGVfc3Rh",
+          "dGUYAiABKAsyGS5CYXR0bGVTdXJyZW5kZXJWb3RlU3RhdGUimgIKF1VwZGF0",
+          "ZUJhdHRsZVByZXBSZXF1ZXN0EhEKCWJhdHRsZV9pZBgBIAEoBBIYChBzZWxl",
+          "Y3RlZF9zZWFsX2lkGAIgASgNEhcKD3NlbGVjdGVkX3BldF9pZBgDIAEoBBIN",
+          "CgVyZWFkeRgEIAEoCBIcChR1cGRhdGVfYmFubmVkX3NraWxscxgFIAEoCBIY",
+          "ChBiYW5uZWRfc2tpbGxfaWRzGAYgAygNEh4KFnVwZGF0ZV9wcm90ZWN0ZWRf",
+          "c2tpbGwYByABKAgSGgoScHJvdGVjdGVkX3NraWxsX2lkGAggASgNEhwKFHVw",
+          "ZGF0ZV9jbG9uZWRfc2tpbGxzGAkgASgIEhgKEGNsb25lZF9za2lsbF9pZHMY",
+          "CiADKA0iaAoYVXBkYXRlQmF0dGxlUHJlcFJlc3BvbnNlEiYKDWVycm9yX21l",
+          "c3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIkCgpwcmVwX3N0YXRlGAIg",
+          "ASgLMhAuQmF0dGxlUHJlcFN0YXRlIk4KE0JhdHRsZVByZXBVcGRhdGVTMkMS",
+          "EQoJYmF0dGxlX2lkGAEgASgEEiQKCnByZXBfc3RhdGUYAiABKAsyEC5CYXR0",
+          "bGVQcmVwU3RhdGUiYgoVU2VuZEJhdHRsZVBpbmdSZXF1ZXN0EhEKCWJhdHRs",
+          "ZV9pZBgBIAEoBBIXCg90YXJnZXRfYWN0b3JfaWQYAiABKAQSHQoEa2luZBgD",
+          "IAEoDjIPLkJhdHRsZVBpbmdLaW5kImMKFlNlbmRCYXR0bGVQaW5nUmVzcG9u",
+          "c2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiEK",
+          "BHBpbmcYAiABKAsyEy5CYXR0bGVUYWN0aWNhbFBpbmciRQoNQmF0dGxlUGlu",
+          "Z1MyQxIRCgliYXR0bGVfaWQYASABKAQSIQoEcGluZxgCIAEoCzITLkJhdHRs",
+          "ZVRhY3RpY2FsUGluZyLHAQoTQmF0dGxlVGlja2V0UGF5bG9hZBIRCgliYXR0",
+          "bGVfaWQYASABKAQSEQoJcGxheWVyX2lkGAIgASgEEhYKDmJhdHRsZV9ub2Rl",
+          "X2lkGAMgASgNEhoKEmJhdHRsZV9pbnN0YW5jZV9pZBgEIAEoCRIUCgxleHBp",
+          "cmVfYXRfbXMYBSABKAQSIAoEcm9sZRgGIAEoDjISLmVCYXR0bGVUaWNrZXRS",
+          "b2xlEh4KFnNwZWN0YXRvcl9vcGVyYXRpb25faWQYByABKAkiPgoYQmF0dGxl",
+          "VG9rZW5WZXJpZnlSZXF1ZXN0Eg8KB3BheWxvYWQYASABKAwSEQoJc2lnbmF0",
+          "dXJlGAIgASgMIosBChlCYXR0bGVUb2tlblZlcmlmeVJlc3BvbnNlEg8KB3N1",
+          "Y2Nlc3MYASABKAgSDQoFZXJyb3IYAiABKAkSEQoJYmF0dGxlX2lkGAMgASgE",
+          "Eh0KFWhlYXJ0YmVhdF9pbnRlcnZhbF9tcxgEIAEoDRIcChRoZWFydGJlYXRf",
+          "dGltZW91dF9tcxgFIAEoDSK6AQoRQmF0dGxlQXNzaWduZWRTMkMSEQoJYmF0",
+          "dGxlX2lkGAEgASgEEgwKBGhvc3QYAiABKAkSDAoEcG9ydBgDIAEoDRIVCg10",
+          "b2tlbl9wYXlsb2FkGAQgASgMEhcKD3Rva2VuX3NpZ25hdHVyZRgFIAEoDBIU",
+          "CgxleHBpcmVfYXRfbXMYBiABKAQSIAoEcm9sZRgHIAEoDjISLmVCYXR0bGVU",
+          "aWNrZXRSb2xlEg4KBndzX3VybBgIIAEoCSIvChpSZXF1ZXN0QmF0dGxlVGlj",
+          "a2V0UmVxdWVzdBIRCgliYXR0bGVfaWQYASABKAQibQobUmVxdWVzdEJhdHRs",
+          "ZVRpY2tldFJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJ",
+          "bmZvTWVzc2FnZRImCgphc3NpZ25tZW50GAIgASgLMhIuQmF0dGxlQXNzaWdu",
+          "ZWRTMkMirQMKDEJhdHRsZVJlcGxheRIRCgliYXR0bGVfaWQYASABKAQSEgoK",
+          "bWF0Y2hfbW9kZRgCIAEoDRIYChBiYXR0bGVfY29uZmlnX2lkGAMgASgNEhUK",
+          "DXN0YXJ0ZWRfYXRfbXMYBCABKAQSFgoOZmluaXNoZWRfYXRfbXMYBSABKAQS",
+          "IAoHb3V0Y29tZRgGIAEoDjIPLmVCYXR0bGVPdXRjb21lEisKCmVuZF9yZWFz",
+          "b24YByABKA4yFy5lQmF0dGxlUmVwbGF5RW5kUmVhc29uEhQKDHRvdGFsX3Jv",
+          "dW5kcxgIIAEoDRIZChF0YWJsZV9maW5nZXJwcmludBgJIAEoCRIkCgtzdGFy",
+          "dF9zdGF0ZRgKIAEoCzIPLkJhdHRsZVN0YXRlUzJDEh4KBnJvdW5kcxgLIAMo",
+          "CzIOLlR1cm5SZXN1bHRTMkMSJAoLZmluYWxfc3RhdGUYDCABKAsyDy5CYXR0",
+          "bGVTdGF0ZVMyQxIRCgl0cnVuY2F0ZWQYDSABKAgSLgoMYWN0b3JfYnVpbGRz",
+          "GA4gAygLMhguQmF0dGxlQWN0b3JCdWlsZFN1bW1hcnkidgoUQmF0dGxlUmVw",
+          "bGF5RW52ZWxvcGUSFgoOZm9ybWF0X3ZlcnNpb24YASABKA0SIgoFY29kZWMY",
+          "AiABKA4yEy5lQmF0dGxlUmVwbGF5Q29kZWMSEQoJcmF3X2J5dGVzGAMgASgN",
+          "Eg8KB3BheWxvYWQYBCABKAwqpgEKEmVTcGVjdGF0ZUVuZFJlYXNvbhIVChFT",
+          "UEVDVEFURV9FTkRfTk9ORRAAEiAKHFNQRUNUQVRFX0VORF9CQVRUTEVfRklO",
+          "SVNIRUQQARIfChtTUEVDVEFURV9FTkRfQkFUVExFX0FCT1JURUQQAhIYChRT",
+          "UEVDVEFURV9FTkRfUkVNT1ZFRBADEhwKGFNQRUNUQVRFX0VORF9TT1VSQ0Vf",
+          "TE9TVBAEKnUKEWVCYXR0bGVUaWNrZXRSb2xlEhsKF0JBVFRMRV9USUNLRVRf",
+          "Uk9MRV9OT05FEAASIgoeQkFUVExFX1RJQ0tFVF9ST0xFX1BBUlRJQ0lQQU5U",
+          "EAESHwobQkFUVExFX1RJQ0tFVF9ST0xFX09CU0VSVkVSEAIqUAoSZUJhdHRs",
+          "ZVJlcGxheUNvZGVjEhwKGEJBVFRMRV9SRVBMQVlfQ09ERUNfTk9ORRAAEhwK",
+          "GEJBVFRMRV9SRVBMQVlfQ09ERUNfR1pJUBABKoABChZlQmF0dGxlUmVwbGF5",
+          "RW5kUmVhc29uEiEKHUJBVFRMRV9SRVBMQVlfRU5EX1VOU1BFQ0lGSUVEEAAS",
+          "HgoaQkFUVExFX1JFUExBWV9FTkRfRklOSVNIRUQQARIjCh9CQVRUTEVfUkVQ",
+          "TEFZX0VORF9ERUFETElORV9EUkFXEAIy4ggKEkJhdHRsZUNsaWVudFBsYXll",
+          "chJNChJTdWJtaXRCYXR0bGVBY3Rpb24SGi5TdWJtaXRCYXR0bGVBY3Rpb25S",
+          "ZXF1ZXN0GhsuU3VibWl0QmF0dGxlQWN0aW9uUmVzcG9uc2USOQoOR2V0QmF0",
+          "dGxlU3RhdGUSFi5HZXRCYXR0bGVTdGF0ZVJlcXVlc3QaDy5CYXR0bGVTdGF0",
+          "ZVMyQxIzChFOb3RpZnlCYXR0bGVTdGFydBIPLkJhdHRsZVN0YXJ0UzJDGgYu",
+          "RW1wdHkiBYiZyAECEjEKEE5vdGlmeVR1cm5SZXN1bHQSDi5UdXJuUmVzdWx0",
+          "UzJDGgYuRW1wdHkiBYiZyAECEi8KD05vdGlmeUJhdHRsZUVuZBINLkJhdHRs",
+          "ZUVuZFMyQxoGLkVtcHR5IgWImcgBAhI7ChVOb3RpZnlCYXR0bGVSZWNvbm5l",
+          "Y3QSEy5CYXR0bGVSZWNvbm5lY3RTMkMaBi5FbXB0eSIFiJnIAQISRAoPU3Rv",
+          "cFdhdGNoQmF0dGxlEhcuU3RvcFdhdGNoQmF0dGxlUmVxdWVzdBoYLlN0b3BX",
+          "YXRjaEJhdHRsZVJlc3BvbnNlEj4KDVNldEF1dG9CYXR0bGUSFS5TZXRBdXRv",
+          "QmF0dGxlUmVxdWVzdBoWLlNldEF1dG9CYXR0bGVSZXNwb25zZRI3ChNOb3Rp",
+          "ZnlTcGVjdGF0ZVN0YXRlEhEuU3BlY3RhdGVTdGF0ZVMyQxoGLkVtcHR5IgWI",
+          "mcgBAhI5ChhOb3RpZnlTcGVjdGF0ZVR1cm5SZXN1bHQSDi5UdXJuUmVzdWx0",
+          "UzJDGgYuRW1wdHkiBYiZyAECEjMKEU5vdGlmeVNwZWN0YXRlRW5kEg8uU3Bl",
+          "Y3RhdGVFbmRTMkMaBi5FbXB0eSIFiJnIAQISOQoUTm90aWZ5QmF0dGxlQXNz",
+          "aWduZWQSEi5CYXR0bGVBc3NpZ25lZFMyQxoGLkVtcHR5IgWImcgBAhJECg9T",
+          "dXJyZW5kZXJCYXR0bGUSFy5TdXJyZW5kZXJCYXR0bGVSZXF1ZXN0GhguU3Vy",
+          "cmVuZGVyQmF0dGxlUmVzcG9uc2USNwoTTm90aWZ5U3VycmVuZGVyVm90ZRIR",
+          "LlN1cnJlbmRlclZvdGVTMkMaBi5FbXB0eSIFiJnIAQISRwoQVXBkYXRlQmF0",
+          "dGxlUHJlcBIYLlVwZGF0ZUJhdHRsZVByZXBSZXF1ZXN0GhkuVXBkYXRlQmF0",
+          "dGxlUHJlcFJlc3BvbnNlEj0KFk5vdGlmeUJhdHRsZVByZXBVcGRhdGUSFC5C",
+          "YXR0bGVQcmVwVXBkYXRlUzJDGgYuRW1wdHkiBYiZyAECEkEKDlNlbmRCYXR0",
+          "bGVQaW5nEhYuU2VuZEJhdHRsZVBpbmdSZXF1ZXN0GhcuU2VuZEJhdHRsZVBp",
+          "bmdSZXNwb25zZRIxChBOb3RpZnlCYXR0bGVQaW5nEg4uQmF0dGxlUGluZ1My",
+          "QxoGLkVtcHR5IgWImcgBAhoFiKjDAQFCDFoGYmF0dGxlmNRhHmIGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, global::EmptyReflection.Descriptor, global::BattleDataReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::eSpectateEndReason), typeof(global::eBattleTicketRole), typeof(global::eBattleReplayCodec), typeof(global::eBattleReplayEndReason), }, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleTelegraphEntry), global::BattleTelegraphEntry.Parser, new[]{ "SourceActorId", "TargetActorId", "ExecuteRound", "IntentKind", "Status", "Label", "TelegraphRound", "StateVersion", "TargetActorIds" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::BattleStateS2C), global::BattleStateS2C.Parser, new[]{ "BattleId", "RoundIndex", "Actors", "ActionDeadlineMs", "Outcome", "PendingActorIds", "SelfItems", "Telegraphs", "ActivePolarity", "NextPolaritySwitchRound", "ProtectedGuardActorId", "LastResolvedTelegraphs", "BossPhase", "BossMomentumStacks", "BossStanceType", "BossStanceRemainRounds", "BossExposedPct", "BossExposedUntilRound", "BossTrialKind", "BattleDifficulty", "RoundLimit", "EscalationStacks", "EscalationStartRound", "SurrenderUnlockRound", "SurrenderVote", "PrepState", "TournamentContext", "TeamAFormationId", "TeamBFormationId", "TowerContext", "CustomDuelRules", "WuxingSynergyActiveThisRound", "SeasonWeeklyAffixId", "BossWeeklyAffixId", "TeamPings", "SelfStandbyPets", "SelfSummonPetRemaining", "SummonPetUnlockRound", "BannedSkillIds", "TeamABannedSkillIds", "TeamBBannedSkillIds", "TrialVowMask", "TacticalPuzzleContext", "TeamAProtectedSkillId", "TeamBProtectedSkillId", "CounteredBanSkillIds", "SpectateChatEnabled", "SkillCloneRule", "ClonedSkillIds", "TeamAClonedSkillIds", "TeamBClonedSkillIds", "ActionWindowStartMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::BattleAutoCommand), global::BattleAutoCommand.Parser, new[]{ "ActorType", "PetId", "Action" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::BattleStateS2C), global::BattleStateS2C.Parser, new[]{ "BattleId", "RoundIndex", "Actors", "ActionDeadlineMs", "Outcome", "PendingActorIds", "SelfItems", "Telegraphs", "ActivePolarity", "NextPolaritySwitchRound", "ProtectedGuardActorId", "LastResolvedTelegraphs", "BossPhase", "BossMomentumStacks", "BossStanceType", "BossStanceRemainRounds", "BossExposedPct", "BossExposedUntilRound", "BossTrialKind", "BattleDifficulty", "RoundLimit", "EscalationStacks", "EscalationStartRound", "SurrenderUnlockRound", "SurrenderVote", "PrepState", "TournamentContext", "TeamAFormationId", "TeamBFormationId", "TowerContext", "CustomDuelRules", "WuxingSynergyActiveThisRound", "SeasonWeeklyAffixId", "BossWeeklyAffixId", "TeamPings", "SelfStandbyPets", "SelfSummonPetRemaining", "SummonPetUnlockRound", "BannedSkillIds", "TeamABannedSkillIds", "TeamBBannedSkillIds", "TrialVowMask", "TacticalPuzzleContext", "TeamAProtectedSkillId", "TeamBProtectedSkillId", "CounteredBanSkillIds", "SpectateChatEnabled", "SkillCloneRule", "ClonedSkillIds", "TeamAClonedSkillIds", "TeamBClonedSkillIds", "ActionWindowStartMs", "EscalationStepPct", "RoundEndStartMs", "ServerTimeMs", "SelfAutoCommands", "TrialRestraintTier" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleStartS2C), global::BattleStartS2C.Parser, new[]{ "BattleId", "State" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::TurnResultS2C), global::TurnResultS2C.Parser, new[]{ "BattleId", "RoundIndex", "Events", "State", "ActionOrder", "ResolvedTelegraphs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::TurnResultS2C), global::TurnResultS2C.Parser, new[]{ "BattleId", "RoundIndex", "Events", "State", "ActionOrder", "ResolvedTelegraphs", "RoundEndEventBegin" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::FestivalBeastSettlementSummary), global::FestivalBeastSettlementSummary.Parser, new[]{ "ActivityInstanceId", "RewardIdentity", "WinsBefore", "WinsAfter", "RequiredWins", "NewlyEligible", "MaterialUnitsAdded", "MaterialTradableUnitsAdded", "MaterialAvailableUnitsAfter", "MaterialEarnableRemainingAfter" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleEndS2C), global::BattleEndS2C.Parser, new[]{ "BattleId", "Outcome", "Settlement", "ItemsMailed", "MaterialCreditUnitsAdded", "SeasonId", "MaterialTradableUnitsAdded", "MaterialPvpLossIneligible", "FestivalBeastSettlement", "SeasonSealPointsAdded", "SeasonSealProgressAfter", "SeasonSealMaxPoints", "SeasonHonorNewlyUnlocked", "LevelBefore", "LevelAfter", "ExpGain", "SilverGain", "TotalExpAfter", "NextLevelTotalExp", "BattleSilverDiminished", "RetroHonorSeasonId", "RetroHonorPointsAdded", "RetroHonorProgressAfter", "RetroHonorMaxPoints", "RetroHonorNewlyUnlocked" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BattleReconnectS2C), global::BattleReconnectS2C.Parser, new[]{ "BattleId" }, null, null, null, null),
@@ -224,8 +233,8 @@ public static partial class PlayerBattleReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::GetBattleStateRequest), global::GetBattleStateRequest.Parser, new[]{ "BattleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::StopWatchBattleRequest), global::StopWatchBattleRequest.Parser, new[]{ "BattleId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::StopWatchBattleResponse), global::StopWatchBattleResponse.Parser, new[]{ "ErrorMessage" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleRequest), global::SetAutoBattleRequest.Parser, new[]{ "BattleId", "Enabled" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleResponse), global::SetAutoBattleResponse.Parser, new[]{ "ErrorMessage", "ActionDeadlineMs", "ActionWindowStartMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleRequest), global::SetAutoBattleRequest.Parser, new[]{ "BattleId", "Enabled", "CarriedCommands" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SetAutoBattleResponse), global::SetAutoBattleResponse.Parser, new[]{ "ErrorMessage", "ActionDeadlineMs", "ActionWindowStartMs", "AutoCommands" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SurrenderBattleRequest), global::SurrenderBattleRequest.Parser, new[]{ "BattleId", "Agree" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SurrenderBattleResponse), global::SurrenderBattleResponse.Parser, new[]{ "ErrorMessage", "VoteState" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SurrenderVoteS2C), global::SurrenderVoteS2C.Parser, new[]{ "BattleId", "VoteState" }, null, null, null, null),
@@ -827,6 +836,300 @@ public sealed partial class BattleTelegraphEntry : pb::IMessage<BattleTelegraphE
 }
 
 /// <summary>
+/// 一条自动指令:点「自动」时保存下来的当前指令,之后每回合照它出手,取消自动即删除
+/// (docs/planning/battle-round-flow-and-auto-command-v1.md §三)。
+/// </summary>
+[global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+public sealed partial class BattleAutoCommand : pb::IMessage<BattleAutoCommand>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    , pb::IBufferMessage
+#endif
+{
+  private static readonly pb::MessageParser<BattleAutoCommand> _parser = new pb::MessageParser<BattleAutoCommand>(() => new BattleAutoCommand());
+  private pb::UnknownFieldSet _unknownFields;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pb::MessageParser<BattleAutoCommand> Parser { get { return _parser; } }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pbr::MessageDescriptor Descriptor {
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[1]; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  pbr::MessageDescriptor pb::IMessage.Descriptor {
+    get { return Descriptor; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public BattleAutoCommand() {
+    OnConstruction();
+  }
+
+  partial void OnConstruction();
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public BattleAutoCommand(BattleAutoCommand other) : this() {
+    actorType_ = other.actorType_;
+    petId_ = other.petId_;
+    action_ = other.action_ != null ? other.action_.Clone() : null;
+    _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public BattleAutoCommand Clone() {
+    return new BattleAutoCommand(this);
+  }
+
+  /// <summary>Field number for the "actor_type" field.</summary>
+  public const int ActorTypeFieldNumber = 1;
+  private global::eBattleActorType actorType_ = global::eBattleActorType.BattleActorTypeNone;
+  /// <summary>
+  /// PLAYER = 角色本人,PET = 本人出战宝宝
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::eBattleActorType ActorType {
+    get { return actorType_; }
+    set {
+      actorType_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "pet_id" field.</summary>
+  public const int PetIdFieldNumber = 2;
+  private ulong petId_;
+  /// <summary>
+  /// 宝宝的永久编号(角色本人与免费预设的临时宠为 0)。局内 actor_id 每场都变,带到下一场只能认它
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong PetId {
+    get { return petId_; }
+    set {
+      petId_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "action" field.</summary>
+  public const int ActionFieldNumber = 3;
+  private global::BattleAction action_;
+  /// <summary>
+  /// 只会是 ATTACK / SKILL / DEFEND
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::BattleAction Action {
+    get { return action_; }
+    set {
+      action_ = value;
+    }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override bool Equals(object other) {
+    return Equals(other as BattleAutoCommand);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Equals(BattleAutoCommand other) {
+    if (ReferenceEquals(other, null)) {
+      return false;
+    }
+    if (ReferenceEquals(other, this)) {
+      return true;
+    }
+    if (ActorType != other.ActorType) return false;
+    if (PetId != other.PetId) return false;
+    if (!object.Equals(Action, other.Action)) return false;
+    return Equals(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override int GetHashCode() {
+    int hash = 1;
+    if (ActorType != global::eBattleActorType.BattleActorTypeNone) hash ^= ActorType.GetHashCode();
+    if (PetId != 0UL) hash ^= PetId.GetHashCode();
+    if (action_ != null) hash ^= Action.GetHashCode();
+    if (_unknownFields != null) {
+      hash ^= _unknownFields.GetHashCode();
+    }
+    return hash;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override string ToString() {
+    return pb::JsonFormatter.ToDiagnosticString(this);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void WriteTo(pb::CodedOutputStream output) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    output.WriteRawMessage(this);
+  #else
+    if (ActorType != global::eBattleActorType.BattleActorTypeNone) {
+      output.WriteRawTag(8);
+      output.WriteEnum((int) ActorType);
+    }
+    if (PetId != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(PetId);
+    }
+    if (action_ != null) {
+      output.WriteRawTag(26);
+      output.WriteMessage(Action);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(output);
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+    if (ActorType != global::eBattleActorType.BattleActorTypeNone) {
+      output.WriteRawTag(8);
+      output.WriteEnum((int) ActorType);
+    }
+    if (PetId != 0UL) {
+      output.WriteRawTag(16);
+      output.WriteUInt64(PetId);
+    }
+    if (action_ != null) {
+      output.WriteRawTag(26);
+      output.WriteMessage(Action);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(ref output);
+    }
+  }
+  #endif
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public int CalculateSize() {
+    int size = 0;
+    if (ActorType != global::eBattleActorType.BattleActorTypeNone) {
+      size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) ActorType);
+    }
+    if (PetId != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(PetId);
+    }
+    if (action_ != null) {
+      size += 1 + pb::CodedOutputStream.ComputeMessageSize(Action);
+    }
+    if (_unknownFields != null) {
+      size += _unknownFields.CalculateSize();
+    }
+    return size;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(BattleAutoCommand other) {
+    if (other == null) {
+      return;
+    }
+    if (other.ActorType != global::eBattleActorType.BattleActorTypeNone) {
+      ActorType = other.ActorType;
+    }
+    if (other.PetId != 0UL) {
+      PetId = other.PetId;
+    }
+    if (other.action_ != null) {
+      if (action_ == null) {
+        Action = new global::BattleAction();
+      }
+      Action.MergeFrom(other.Action);
+    }
+    _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(pb::CodedInputStream input) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    input.ReadRawMessage(this);
+  #else
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+          break;
+        case 8: {
+          ActorType = (global::eBattleActorType) input.ReadEnum();
+          break;
+        }
+        case 16: {
+          PetId = input.ReadUInt64();
+          break;
+        }
+        case 26: {
+          if (action_ == null) {
+            Action = new global::BattleAction();
+          }
+          input.ReadMessage(Action);
+          break;
+        }
+      }
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+          break;
+        case 8: {
+          ActorType = (global::eBattleActorType) input.ReadEnum();
+          break;
+        }
+        case 16: {
+          PetId = input.ReadUInt64();
+          break;
+        }
+        case 26: {
+          if (action_ == null) {
+            Action = new global::BattleAction();
+          }
+          input.ReadMessage(Action);
+          break;
+        }
+      }
+    }
+  }
+  #endif
+
+}
+
+/// <summary>
 /// ---- 战斗全量状态(开战下发 / 回合后同步 / 重连补拉,v1 全量同步免客户端预测) ----
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
@@ -844,7 +1147,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[1]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[2]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -916,6 +1219,11 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     teamAClonedSkillIds_ = other.teamAClonedSkillIds_.Clone();
     teamBClonedSkillIds_ = other.teamBClonedSkillIds_.Clone();
     actionWindowStartMs_ = other.actionWindowStartMs_;
+    escalationStepPct_ = other.escalationStepPct_;
+    roundEndStartMs_ = other.roundEndStartMs_;
+    serverTimeMs_ = other.serverTimeMs_;
+    selfAutoCommands_ = other.selfAutoCommands_.Clone();
+    trialRestraintTier_ = other.trialRestraintTier_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -967,7 +1275,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
   public const int ActionDeadlineMsFieldNumber = 4;
   private ulong actionDeadlineMs_;
   /// <summary>
-  /// 本回合行动提交截止(Unix 毫秒)
+  /// 本回合收集指令截止(Unix 毫秒),见 54 上方的三段说明
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1232,7 +1540,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
   public const int EscalationStacksFieldNumber = 22;
   private uint escalationStacks_;
   /// <summary>
-  /// 竞技 PVP 后期「战意渐盛」当前层数（0=未开启；每层伤+10%、疗盾-10%）
+  /// 对人战后期「战意渐盛」（帮战叫「决胜煞气」）当前层数（0=未开启；每层幅度见 53）
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1673,8 +1981,7 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
   public const int ActionWindowStartMsFieldNumber = 52;
   private ulong actionWindowStartMs_;
   /// <summary>
-  /// 本回合指令收集窗口的正式起算时刻（Unix 毫秒；开局首回合即开局时刻，第 2 回合起为上一回合攻击演出结束时刻；终局与回放为 0）。
-  /// 攻击演出期间（now &lt; action_window_start_ms）单独计时、不倒扣指令时间；action_deadline_ms = action_window_start_ms + 指令窗口（手动 25s/18s，全自动 3s）。
+  /// 本回合收集指令开始（Unix 毫秒），见 54 上方的三段说明
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -1682,6 +1989,82 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     get { return actionWindowStartMs_; }
     set {
       actionWindowStartMs_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "escalation_step_pct" field.</summary>
+  public const int EscalationStepPctFieldNumber = 53;
+  private uint escalationStepPct_;
+  /// <summary>
+  /// 「战意渐盛」每层的百分点：增伤与疗盾削减同幅（帮战 15，其余 10；0=本模式不启用）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint EscalationStepPct {
+    get { return escalationStepPct_; }
+    set {
+      escalationStepPct_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "round_end_start_ms" field.</summary>
+  public const int RoundEndStartMsFieldNumber = 54;
+  private ulong roundEndStartMs_;
+  /// <summary>
+  /// 一回合三段（docs/planning/battle-round-flow-and-auto-command-v1.md）：上一回合的战斗演到 54，回合结束停到 52，收集指令到 4 为止。
+  /// 三个时刻在上一回合结算时一次定死，开关自动、提前交指令都不改它们；指令齐了最早在 52 开打。第 1 回合前没有战斗，54 等于开局时刻。
+  /// 分出胜负之后与回放里，4、52、54、55 全为 0。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong RoundEndStartMs {
+    get { return roundEndStartMs_; }
+    set {
+      roundEndStartMs_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "server_time_ms" field.</summary>
+  public const int ServerTimeMsFieldNumber = 55;
+  private ulong serverTimeMs_;
+  /// <summary>
+  /// 服务端发出这份状态的时刻（Unix 毫秒）；客户端倒计时以它为基准，不信本机时钟
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong ServerTimeMs {
+    get { return serverTimeMs_; }
+    set {
+      serverTimeMs_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "self_auto_commands" field.</summary>
+  public const int SelfAutoCommandsFieldNumber = 56;
+  private static readonly pb::FieldCodec<global::BattleAutoCommand> _repeated_selfAutoCommands_codec
+      = pb::FieldCodec.ForMessage(450, global::BattleAutoCommand.Parser);
+  private readonly pbc::RepeatedField<global::BattleAutoCommand> selfAutoCommands_ = new pbc::RepeatedField<global::BattleAutoCommand>();
+  /// <summary>
+  /// 收信人本人的自动指令（角色与宝宝各至多一条）。与 self_items 一样只在发给本人的那一份里填：别人看得到就等于知道他下一手出什么。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<global::BattleAutoCommand> SelfAutoCommands {
+    get { return selfAutoCommands_; }
+  }
+
+  /// <summary>Field number for the "trial_restraint_tier" field.</summary>
+  public const int TrialRestraintTierFieldNumber = 57;
+  private uint trialRestraintTier_;
+  /// <summary>
+  /// 以弱胜强 V1：本局生效的试炼「束修破境」压面板档位（0=常规，1=85%，2=70%，3=55%；观战/重连/回放全可见）。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint TrialRestraintTier {
+    get { return trialRestraintTier_; }
+    set {
+      trialRestraintTier_ = value;
     }
   }
 
@@ -1752,6 +2135,11 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     if(!teamAClonedSkillIds_.Equals(other.teamAClonedSkillIds_)) return false;
     if(!teamBClonedSkillIds_.Equals(other.teamBClonedSkillIds_)) return false;
     if (ActionWindowStartMs != other.ActionWindowStartMs) return false;
+    if (EscalationStepPct != other.EscalationStepPct) return false;
+    if (RoundEndStartMs != other.RoundEndStartMs) return false;
+    if (ServerTimeMs != other.ServerTimeMs) return false;
+    if(!selfAutoCommands_.Equals(other.selfAutoCommands_)) return false;
+    if (TrialRestraintTier != other.TrialRestraintTier) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -1811,6 +2199,11 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     hash ^= teamAClonedSkillIds_.GetHashCode();
     hash ^= teamBClonedSkillIds_.GetHashCode();
     if (ActionWindowStartMs != 0UL) hash ^= ActionWindowStartMs.GetHashCode();
+    if (EscalationStepPct != 0) hash ^= EscalationStepPct.GetHashCode();
+    if (RoundEndStartMs != 0UL) hash ^= RoundEndStartMs.GetHashCode();
+    if (ServerTimeMs != 0UL) hash ^= ServerTimeMs.GetHashCode();
+    hash ^= selfAutoCommands_.GetHashCode();
+    if (TrialRestraintTier != 0) hash ^= TrialRestraintTier.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -1995,6 +2388,23 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
       output.WriteRawTag(160, 3);
       output.WriteUInt64(ActionWindowStartMs);
     }
+    if (EscalationStepPct != 0) {
+      output.WriteRawTag(168, 3);
+      output.WriteUInt32(EscalationStepPct);
+    }
+    if (RoundEndStartMs != 0UL) {
+      output.WriteRawTag(176, 3);
+      output.WriteUInt64(RoundEndStartMs);
+    }
+    if (ServerTimeMs != 0UL) {
+      output.WriteRawTag(184, 3);
+      output.WriteUInt64(ServerTimeMs);
+    }
+    selfAutoCommands_.WriteTo(output, _repeated_selfAutoCommands_codec);
+    if (TrialRestraintTier != 0) {
+      output.WriteRawTag(200, 3);
+      output.WriteUInt32(TrialRestraintTier);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -2171,6 +2581,23 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
       output.WriteRawTag(160, 3);
       output.WriteUInt64(ActionWindowStartMs);
     }
+    if (EscalationStepPct != 0) {
+      output.WriteRawTag(168, 3);
+      output.WriteUInt32(EscalationStepPct);
+    }
+    if (RoundEndStartMs != 0UL) {
+      output.WriteRawTag(176, 3);
+      output.WriteUInt64(RoundEndStartMs);
+    }
+    if (ServerTimeMs != 0UL) {
+      output.WriteRawTag(184, 3);
+      output.WriteUInt64(ServerTimeMs);
+    }
+    selfAutoCommands_.WriteTo(ref output, _repeated_selfAutoCommands_codec);
+    if (TrialRestraintTier != 0) {
+      output.WriteRawTag(200, 3);
+      output.WriteUInt32(TrialRestraintTier);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -2308,6 +2735,19 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     size += teamBClonedSkillIds_.CalculateSize(_repeated_teamBClonedSkillIds_codec);
     if (ActionWindowStartMs != 0UL) {
       size += 2 + pb::CodedOutputStream.ComputeUInt64Size(ActionWindowStartMs);
+    }
+    if (EscalationStepPct != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(EscalationStepPct);
+    }
+    if (RoundEndStartMs != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(RoundEndStartMs);
+    }
+    if (ServerTimeMs != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(ServerTimeMs);
+    }
+    size += selfAutoCommands_.CalculateSize(_repeated_selfAutoCommands_codec);
+    if (TrialRestraintTier != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(TrialRestraintTier);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -2466,6 +2906,19 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
     teamBClonedSkillIds_.Add(other.teamBClonedSkillIds_);
     if (other.ActionWindowStartMs != 0UL) {
       ActionWindowStartMs = other.ActionWindowStartMs;
+    }
+    if (other.EscalationStepPct != 0) {
+      EscalationStepPct = other.EscalationStepPct;
+    }
+    if (other.RoundEndStartMs != 0UL) {
+      RoundEndStartMs = other.RoundEndStartMs;
+    }
+    if (other.ServerTimeMs != 0UL) {
+      ServerTimeMs = other.ServerTimeMs;
+    }
+    selfAutoCommands_.Add(other.selfAutoCommands_);
+    if (other.TrialRestraintTier != 0) {
+      TrialRestraintTier = other.TrialRestraintTier;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -2718,6 +3171,26 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
         }
         case 416: {
           ActionWindowStartMs = input.ReadUInt64();
+          break;
+        }
+        case 424: {
+          EscalationStepPct = input.ReadUInt32();
+          break;
+        }
+        case 432: {
+          RoundEndStartMs = input.ReadUInt64();
+          break;
+        }
+        case 440: {
+          ServerTimeMs = input.ReadUInt64();
+          break;
+        }
+        case 450: {
+          selfAutoCommands_.AddEntriesFrom(input, _repeated_selfAutoCommands_codec);
+          break;
+        }
+        case 456: {
+          TrialRestraintTier = input.ReadUInt32();
           break;
         }
       }
@@ -2973,6 +3446,26 @@ public sealed partial class BattleStateS2C : pb::IMessage<BattleStateS2C>
           ActionWindowStartMs = input.ReadUInt64();
           break;
         }
+        case 424: {
+          EscalationStepPct = input.ReadUInt32();
+          break;
+        }
+        case 432: {
+          RoundEndStartMs = input.ReadUInt64();
+          break;
+        }
+        case 440: {
+          ServerTimeMs = input.ReadUInt64();
+          break;
+        }
+        case 450: {
+          selfAutoCommands_.AddEntriesFrom(ref input, _repeated_selfAutoCommands_codec);
+          break;
+        }
+        case 456: {
+          TrialRestraintTier = input.ReadUInt32();
+          break;
+        }
       }
     }
   }
@@ -2995,7 +3488,7 @@ public sealed partial class BattleStartS2C : pb::IMessage<BattleStartS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[2]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[3]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3239,7 +3732,7 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[3]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[4]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3265,6 +3758,7 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     state_ = other.state_ != null ? other.state_.Clone() : null;
     actionOrder_ = other.actionOrder_.Clone();
     resolvedTelegraphs_ = other.resolvedTelegraphs_.Clone();
+    roundEndEventBegin_ = other.roundEndEventBegin_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -3358,6 +3852,21 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     get { return resolvedTelegraphs_; }
   }
 
+  /// <summary>Field number for the "round_end_event_begin" field.</summary>
+  public const int RoundEndEventBeginFieldNumber = 7;
+  private uint roundEndEventBegin_;
+  /// <summary>
+  /// events 从这个下标起属于「回合结束」（中毒、流血、增益到期等），之前的都是战斗
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint RoundEndEventBegin {
+    get { return roundEndEventBegin_; }
+    set {
+      roundEndEventBegin_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -3379,6 +3888,7 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     if (!object.Equals(State, other.State)) return false;
     if(!actionOrder_.Equals(other.actionOrder_)) return false;
     if(!resolvedTelegraphs_.Equals(other.resolvedTelegraphs_)) return false;
+    if (RoundEndEventBegin != other.RoundEndEventBegin) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -3392,6 +3902,7 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     if (state_ != null) hash ^= State.GetHashCode();
     hash ^= actionOrder_.GetHashCode();
     hash ^= resolvedTelegraphs_.GetHashCode();
+    if (RoundEndEventBegin != 0) hash ^= RoundEndEventBegin.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -3425,6 +3936,10 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     }
     actionOrder_.WriteTo(output, _repeated_actionOrder_codec);
     resolvedTelegraphs_.WriteTo(output, _repeated_resolvedTelegraphs_codec);
+    if (RoundEndEventBegin != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(RoundEndEventBegin);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -3450,6 +3965,10 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     }
     actionOrder_.WriteTo(ref output, _repeated_actionOrder_codec);
     resolvedTelegraphs_.WriteTo(ref output, _repeated_resolvedTelegraphs_codec);
+    if (RoundEndEventBegin != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(RoundEndEventBegin);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -3472,6 +3991,9 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     }
     size += actionOrder_.CalculateSize(_repeated_actionOrder_codec);
     size += resolvedTelegraphs_.CalculateSize(_repeated_resolvedTelegraphs_codec);
+    if (RoundEndEventBegin != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RoundEndEventBegin);
+    }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -3499,6 +4021,9 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
     }
     actionOrder_.Add(other.actionOrder_);
     resolvedTelegraphs_.Add(other.resolvedTelegraphs_);
+    if (other.RoundEndEventBegin != 0) {
+      RoundEndEventBegin = other.RoundEndEventBegin;
+    }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -3544,6 +4069,10 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
         }
         case 50: {
           resolvedTelegraphs_.AddEntriesFrom(input, _repeated_resolvedTelegraphs_codec);
+          break;
+        }
+        case 56: {
+          RoundEndEventBegin = input.ReadUInt32();
           break;
         }
       }
@@ -3593,6 +4122,10 @@ public sealed partial class TurnResultS2C : pb::IMessage<TurnResultS2C>
           resolvedTelegraphs_.AddEntriesFrom(ref input, _repeated_resolvedTelegraphs_codec);
           break;
         }
+        case 56: {
+          RoundEndEventBegin = input.ReadUInt32();
+          break;
+        }
       }
     }
   }
@@ -3618,7 +4151,7 @@ public sealed partial class FestivalBeastSettlementSummary : pb::IMessage<Festiv
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[4]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[5]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4153,7 +4686,7 @@ public sealed partial class BattleEndS2C : pb::IMessage<BattleEndS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[5]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[6]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5301,7 +5834,7 @@ public sealed partial class BattleReconnectS2C : pb::IMessage<BattleReconnectS2C
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[6]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[7]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5505,7 +6038,7 @@ public sealed partial class SpectateStateS2C : pb::IMessage<SpectateStateS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[7]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[8]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -5752,7 +6285,7 @@ public sealed partial class SpectateEndS2C : pb::IMessage<SpectateEndS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[8]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[9]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6030,7 +6563,7 @@ public sealed partial class SubmitBattleActionRequest : pb::IMessage<SubmitBattl
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[9]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[10]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6354,7 +6887,7 @@ public sealed partial class SubmitBattleActionResponse : pb::IMessage<SubmitBatt
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[10]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[11]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6561,7 +7094,7 @@ public sealed partial class GetBattleStateRequest : pb::IMessage<GetBattleStateR
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[11]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[12]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6762,7 +7295,7 @@ public sealed partial class StopWatchBattleRequest : pb::IMessage<StopWatchBattl
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[12]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[13]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6960,7 +7493,7 @@ public sealed partial class StopWatchBattleResponse : pb::IMessage<StopWatchBatt
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[13]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[14]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7153,7 +7686,8 @@ public sealed partial class StopWatchBattleResponse : pb::IMessage<StopWatchBatt
 }
 
 /// <summary>
-/// 自动战斗开关(参战者;开启后本人回合视为已就绪,由引擎按默认行动出手)
+/// 自动战斗开关(参战者)。开启:把角色与宝宝本场最近一次手动下的普攻 / 技能 / 防御保存成自动指令,之后每回合视为已就绪、照它出手;
+/// 没下过指令的由系统选技能。关闭:删除自动指令。已经有自动指令的单位不覆盖,重连后重发「开启」是安全的。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleRequest>
@@ -7170,7 +7704,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[14]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[15]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7192,6 +7726,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
   public SetAutoBattleRequest(SetAutoBattleRequest other) : this() {
     battleId_ = other.battleId_;
     enabled_ = other.enabled_;
+    carriedCommands_ = other.carriedCommands_.Clone();
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -7225,6 +7760,20 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
     }
   }
 
+  /// <summary>Field number for the "carried_commands" field.</summary>
+  public const int CarriedCommandsFieldNumber = 3;
+  private static readonly pb::FieldCodec<global::BattleAutoCommand> _repeated_carriedCommands_codec
+      = pb::FieldCodec.ForMessage(26, global::BattleAutoCommand.Parser);
+  private readonly pbc::RepeatedField<global::BattleAutoCommand> carriedCommands_ = new pbc::RepeatedField<global::BattleAutoCommand>();
+  /// <summary>
+  /// 上一场留下的自动指令,开启时带上:本场还没下过指令的单位用它。服务端逐条校验,本单位不会的技能整条忽略,目标一律不认。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<global::BattleAutoCommand> CarriedCommands {
+    get { return carriedCommands_; }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -7242,6 +7791,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
     }
     if (BattleId != other.BattleId) return false;
     if (Enabled != other.Enabled) return false;
+    if(!carriedCommands_.Equals(other.carriedCommands_)) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -7251,6 +7801,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
     int hash = 1;
     if (BattleId != 0UL) hash ^= BattleId.GetHashCode();
     if (Enabled != false) hash ^= Enabled.GetHashCode();
+    hash ^= carriedCommands_.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -7277,6 +7828,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
       output.WriteRawTag(16);
       output.WriteBool(Enabled);
     }
+    carriedCommands_.WriteTo(output, _repeated_carriedCommands_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -7295,6 +7847,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
       output.WriteRawTag(16);
       output.WriteBool(Enabled);
     }
+    carriedCommands_.WriteTo(ref output, _repeated_carriedCommands_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -7311,6 +7864,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
     if (Enabled != false) {
       size += 1 + 1;
     }
+    size += carriedCommands_.CalculateSize(_repeated_carriedCommands_codec);
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -7329,6 +7883,7 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
     if (other.Enabled != false) {
       Enabled = other.Enabled;
     }
+    carriedCommands_.Add(other.carriedCommands_);
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -7354,6 +7909,10 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
         }
         case 16: {
           Enabled = input.ReadBool();
+          break;
+        }
+        case 26: {
+          carriedCommands_.AddEntriesFrom(input, _repeated_carriedCommands_codec);
           break;
         }
       }
@@ -7383,6 +7942,10 @@ public sealed partial class SetAutoBattleRequest : pb::IMessage<SetAutoBattleReq
           Enabled = input.ReadBool();
           break;
         }
+        case 26: {
+          carriedCommands_.AddEntriesFrom(ref input, _repeated_carriedCommands_codec);
+          break;
+        }
       }
     }
   }
@@ -7405,7 +7968,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[15]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[16]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7428,6 +7991,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     errorMessage_ = other.errorMessage_ != null ? other.errorMessage_.Clone() : null;
     actionDeadlineMs_ = other.actionDeadlineMs_;
     actionWindowStartMs_ = other.actionWindowStartMs_;
+    autoCommands_ = other.autoCommands_.Clone();
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -7453,7 +8017,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
   public const int ActionDeadlineMsFieldNumber = 2;
   private ulong actionDeadlineMs_;
   /// <summary>
-  /// 成功时回填房间最新指令收集截止（Unix 毫秒；立即结算终局时为 0）
+  /// 成功时回填当前回合的收集指令截止（Unix 毫秒）；开关自动不会改它
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -7468,7 +8032,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
   public const int ActionWindowStartMsFieldNumber = 3;
   private ulong actionWindowStartMs_;
   /// <summary>
-  /// 成功时回填房间本回合指令收集起算时刻（Unix 毫秒）
+  /// 成功时回填当前回合的收集指令开始（Unix 毫秒）；开关自动不会改它
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -7477,6 +8041,20 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     set {
       actionWindowStartMs_ = value;
     }
+  }
+
+  /// <summary>Field number for the "auto_commands" field.</summary>
+  public const int AutoCommandsFieldNumber = 4;
+  private static readonly pb::FieldCodec<global::BattleAutoCommand> _repeated_autoCommands_codec
+      = pb::FieldCodec.ForMessage(34, global::BattleAutoCommand.Parser);
+  private readonly pbc::RepeatedField<global::BattleAutoCommand> autoCommands_ = new pbc::RepeatedField<global::BattleAutoCommand>();
+  /// <summary>
+  /// 成功时回填本人此刻的自动指令（关闭后为空），客户端据此马上更新按钮
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public pbc::RepeatedField<global::BattleAutoCommand> AutoCommands {
+    get { return autoCommands_; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7497,6 +8075,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     if (!object.Equals(ErrorMessage, other.ErrorMessage)) return false;
     if (ActionDeadlineMs != other.ActionDeadlineMs) return false;
     if (ActionWindowStartMs != other.ActionWindowStartMs) return false;
+    if(!autoCommands_.Equals(other.autoCommands_)) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -7507,6 +8086,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     if (errorMessage_ != null) hash ^= ErrorMessage.GetHashCode();
     if (ActionDeadlineMs != 0UL) hash ^= ActionDeadlineMs.GetHashCode();
     if (ActionWindowStartMs != 0UL) hash ^= ActionWindowStartMs.GetHashCode();
+    hash ^= autoCommands_.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -7537,6 +8117,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
       output.WriteRawTag(24);
       output.WriteUInt64(ActionWindowStartMs);
     }
+    autoCommands_.WriteTo(output, _repeated_autoCommands_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -7559,6 +8140,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
       output.WriteRawTag(24);
       output.WriteUInt64(ActionWindowStartMs);
     }
+    autoCommands_.WriteTo(ref output, _repeated_autoCommands_codec);
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -7578,6 +8160,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     if (ActionWindowStartMs != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(ActionWindowStartMs);
     }
+    size += autoCommands_.CalculateSize(_repeated_autoCommands_codec);
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -7602,6 +8185,7 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
     if (other.ActionWindowStartMs != 0UL) {
       ActionWindowStartMs = other.ActionWindowStartMs;
     }
+    autoCommands_.Add(other.autoCommands_);
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -7636,6 +8220,10 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
           ActionWindowStartMs = input.ReadUInt64();
           break;
         }
+        case 34: {
+          autoCommands_.AddEntriesFrom(input, _repeated_autoCommands_codec);
+          break;
+        }
       }
     }
   #endif
@@ -7668,6 +8256,10 @@ public sealed partial class SetAutoBattleResponse : pb::IMessage<SetAutoBattleRe
         }
         case 24: {
           ActionWindowStartMs = input.ReadUInt64();
+          break;
+        }
+        case 34: {
+          autoCommands_.AddEntriesFrom(ref input, _repeated_autoCommands_codec);
           break;
         }
       }
@@ -7695,7 +8287,7 @@ public sealed partial class SurrenderBattleRequest : pb::IMessage<SurrenderBattl
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[16]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[17]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7933,7 +8525,7 @@ public sealed partial class SurrenderBattleResponse : pb::IMessage<SurrenderBatt
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[17]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[18]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8192,7 +8784,7 @@ public sealed partial class SurrenderVoteS2C : pb::IMessage<SurrenderVoteS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[18]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[19]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8439,7 +9031,7 @@ public sealed partial class UpdateBattlePrepRequest : pb::IMessage<UpdateBattleP
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[19]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[20]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -8979,7 +9571,7 @@ public sealed partial class UpdateBattlePrepResponse : pb::IMessage<UpdateBattle
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[20]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[21]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9238,7 +9830,7 @@ public sealed partial class BattlePrepUpdateS2C : pb::IMessage<BattlePrepUpdateS
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[21]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[22]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9485,7 +10077,7 @@ public sealed partial class SendBattlePingRequest : pb::IMessage<SendBattlePingR
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[22]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[23]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -9757,7 +10349,7 @@ public sealed partial class SendBattlePingResponse : pb::IMessage<SendBattlePing
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[23]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[24]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10016,7 +10608,7 @@ public sealed partial class BattlePingS2C : pb::IMessage<BattlePingS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[24]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[25]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10267,7 +10859,7 @@ public sealed partial class BattleTicketPayload : pb::IMessage<BattleTicketPaylo
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[25]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[26]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10702,7 +11294,7 @@ public sealed partial class BattleTokenVerifyRequest : pb::IMessage<BattleTokenV
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[26]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[27]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -10949,7 +11541,7 @@ public sealed partial class BattleTokenVerifyResponse : pb::IMessage<BattleToken
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[27]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[28]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11313,7 +11905,7 @@ public sealed partial class BattleAssignedS2C : pb::IMessage<BattleAssignedS2C>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[28]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[29]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11792,7 +12384,7 @@ public sealed partial class RequestBattleTicketRequest : pb::IMessage<RequestBat
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[29]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[30]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -11990,7 +12582,7 @@ public sealed partial class RequestBattleTicketResponse : pb::IMessage<RequestBa
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[30]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[31]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12247,7 +12839,7 @@ public sealed partial class BattleReplay : pb::IMessage<BattleReplay>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[31]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[32]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -12955,7 +13547,7 @@ public sealed partial class BattleReplayEnvelope : pb::IMessage<BattleReplayEnve
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public static pbr::MessageDescriptor Descriptor {
-    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[32]; }
+    get { return global::PlayerBattleReflection.Descriptor.MessageTypes[33]; }
   }
 
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

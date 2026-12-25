@@ -20,6 +20,7 @@ namespace MmorpgClient.Table
         private static bool _loading;
 
         public static bool IsLoaded { get; private set; }
+        public static bool IsLoading => _loading;
         public static string LastError { get; private set; }
         public static event Action OnLoaded;
 

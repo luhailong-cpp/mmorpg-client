@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using MmorpgClient.World;
 using MmorpgClient.World.CurrentMaps;
@@ -83,7 +84,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 runtime.Initialize(null, null, null, TianyongMapConfig.LoadDefault());
                 GameObject previousRoot = null;
                 TianyongNavigationGrid previousNavigation = null;
-                foreach (uint sceneId in new uint[] { 1, 3, 4, 6, 10, 11, 12, 14, 15, 16, 22, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 1000, 1007, 2000, 3000, 4000, 6000, 7000, 7001, 8000, 8100, 8200, 9000, 10100, 11000, 15000, 18000, 19000, 19002, 20000, 23000, 23007, 24000, 40140, 41081, 50001, 60000, 1 })
+                foreach (uint sceneId in CurrentMapCatalog.All.Select(map => map.SceneConfigId).Append(1u))
                 {
                     // GameClient clears its actor world before publishing the scene notification.
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
@@ -117,7 +118,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(runtime.ActiveSceneConfigId, Is.Zero);
                 Assert.That(actorObject.GetComponent<TianyongPlayerController>().enabled, Is.False);
                 Assert.That(previousRoot == null, Is.True);
-                Invoke(runtime, "EnterScene", 3u);
+                Invoke(runtime, "EnterScene", 34u);
                 Assert.That(runtime.Appearance, Is.EqualTo("spring"), "A fresh connection must reset to default appearance.");
                 Invoke(runtime, "EnterScene", 999u);
                 Assert.That(runtime.Map, Is.Null, "Unsupported scenes must never retain a different map's navigation.");

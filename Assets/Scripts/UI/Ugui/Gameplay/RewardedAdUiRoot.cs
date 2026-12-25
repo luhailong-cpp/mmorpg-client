@@ -30,6 +30,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private string _adUnitId = string.Empty;
 
         private RectTransform _design;
+        private RectTransform _modalDesign;
         private RectTransform _hud;
         private Button _slot1HudButton;
         private GameObject _confirmOverlay;
@@ -87,14 +88,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             AttachVideoBadge(_slot1HudButton.transform, 28f);
             _slot1HudButton.gameObject.SetActive(false);
 
-            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual, HandleViewportApplied);
-            BuildConfirmOverlay(_design, Viewport.ViewportProfileService.IsPortrait);
+            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "RewardedAdModalCanvas", CanvasSortingOrder + 1, out _modalDesign, HandleViewportApplied);
+            BuildConfirmOverlay(_modalDesign, Viewport.ViewportProfileService.IsPortrait);
             _hud.gameObject.SetActive(false);
         }
 
         private void HandleViewportApplied(Viewport.ViewportSnapshot snapshot)
         {
-            if (_design == null || _confirmBuiltPortrait == snapshot.IsPortrait) return;
+            if (_modalDesign == null || _confirmBuiltPortrait == snapshot.IsPortrait) return;
             bool wasOpen = _confirmOverlay != null && _confirmOverlay.activeSelf;
             uint slot = _pendingSlotId;
             if (_confirmOverlay != null)
@@ -103,7 +105,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 else DestroyImmediate(_confirmOverlay);
                 _confirmOverlay = null;
             }
-            BuildConfirmOverlay(_design, snapshot.IsPortrait);
+            BuildConfirmOverlay(_modalDesign, snapshot.IsPortrait);
             if (wasOpen && slot != 0u && CanShowSlot(slot, out var view))
             {
                 _confirmOverlay.SetActive(true);

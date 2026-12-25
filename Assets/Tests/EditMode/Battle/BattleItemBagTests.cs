@@ -2,13 +2,16 @@ using System.Collections.Generic;
 using System.IO;
 using MmorpgClient.Localization;
 using MmorpgClient.Localization.Generated;
+using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Battle;
 using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
     /// <summary>
-    /// 战斗道具背包纯 C# 模型、友方目标（角色+灵宠）规则与 TeamStyle 共享图集 + 6 枚 128×128 丹药图标完整性单测。
+    /// 战斗道具背包纯 C# 模型、友方目标（角色+灵宠）规则、V4 1920×1080 1:1 层级与 TeamStyle + 8 枚 128×128 图集切片单测。
     /// </summary>
     public sealed class BattleItemBagTests
     {
@@ -134,8 +137,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(topFiles.Length, Is.EqualTo(1), "ItemBag top-level should only contain Icons.meta");
             Assert.That(Path.GetFileName(topFiles[0]), Is.EqualTo("Icons.meta"));
 
-            // 2. 6 枚 128×128 透明战斗丹药图标及 .meta 完整，且已登记进入 UI_Icons_Items SpriteAtlas V2
-            string[] medicineIconResourcePaths =
+            // 2. 6 枚 128×128 透明战斗丹药图标 + 2 枚 V4 详情点睛贴片及 .meta 完整，统一登记入 UI_Icons_Items SpriteAtlas V2
+            string[] itemBagAtlasSprites =
             {
                 BattleItemBagModel.DefaultHpIconPath,
                 BattleItemBagModel.DefaultMpIconPath,
@@ -143,17 +146,19 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 BattleItemBagModel.DefaultMpMidIconPath,
                 BattleItemBagModel.DefaultDualIconPath,
                 BattleItemBagModel.DefaultHpHighIconPath,
+                BattleItemBagPanel.DetailPedestalResourcePath,
+                BattleItemBagPanel.DetailCloudMotifResourcePath,
             };
-            foreach (string resPath in medicineIconResourcePaths)
+            foreach (string resPath in itemBagAtlasSprites)
             {
                 string pngPath = Path.Combine(resourcesRoot, resPath.Replace('/', Path.DirectorySeparatorChar) + ".png");
-                Assert.That(File.Exists(pngPath), Is.True, "Missing battle medicine icon: " + pngPath);
-                Assert.That(File.Exists(pngPath + ".meta"), Is.True, "Missing battle medicine icon .meta: " + pngPath + ".meta");
-                Assert.That(File.ReadAllText(pngPath + ".meta"), Does.Contain("textureType: 8"), "Icon must import as Sprite: " + pngPath);
+                Assert.That(File.Exists(pngPath), Is.True, "Missing battle item bag sprite: " + pngPath);
+                Assert.That(File.Exists(pngPath + ".meta"), Is.True, "Missing battle item bag .meta: " + pngPath + ".meta");
+                Assert.That(File.ReadAllText(pngPath + ".meta"), Does.Contain("textureType: 8"), "Sprite must import as Sprite: " + pngPath);
 
                 ReadPngDimensions(pngPath, out int width, out int height);
-                Assert.That(width, Is.EqualTo(128), "Icon width must be 128px: " + pngPath);
-                Assert.That(height, Is.EqualTo(128), "Icon height must be 128px: " + pngPath);
+                Assert.That(width, Is.EqualTo(128), "Sprite width must be 128px: " + pngPath);
+                Assert.That(height, Is.EqualTo(128), "Sprite height must be 128px: " + pngPath);
             }
 
             // 3. QdaoTeamWindowShell + UI_Common_TeamStyle / WorldHudV3 共享图集切片与 .meta 完整
@@ -211,6 +216,71 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(atlasGenSource, Does.Contain("Assets/Resources/UI/Ugui/Battle/ItemBag/Icons"));
             Assert.That(atlasGenSource, Does.Contain("UI_Icons_Items.spriteatlasv2"));
             Assert.That(atlasGenSource, Does.Contain("UI_Common_TeamStyle.spriteatlasv2"));
+
+            // 4. V4 1:1 窗口缩放护栏与源码零硬编码/零伪粗体/零回合误清 PVP 计数契约核验
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(1920f, 1080f, 1552f, 916f), Is.EqualTo(1f).Within(1e-5f));
+            Assert.That(QdaoMaster1to1Fit.ComputeScale(2560f, 1080f, 1552f, 916f), Is.EqualTo(1f).Within(1e-5f));
+
+            string panelSource = File.ReadAllText(Path.Combine(projectRoot, "Assets", "Scripts", "UI", "Ugui", "Battle", "BattleItemBagPanel.cs"));
+            Assert.That(panelSource, Does.Contain("DetailPedestalResourcePath"));
+            Assert.That(panelSource, Does.Contain("DetailCloudMotifResourcePath"));
+            Assert.That(panelSource, Does.Contain("AttachContactShadow"));
+            Assert.That(panelSource, Does.Not.Contain("FontStyles.Bold"));
+            Assert.That(panelSource, Does.Not.Contain(".font ="));
+
+            string battleScreenSource = File.ReadAllText(Path.Combine(projectRoot, "Assets", "Scripts", "UI", "Ugui", "Battle", "BattleScreen.cs"));
+            Assert.That(battleScreenSource, Does.Contain("BattleItemBagModalCanvas"));
+        }
+
+        [Test]
+        public void BattleItemBagPanel_V4Hierarchy_Mounts1to1AndConfirmsUseOnAllyPet()
+        {
+            var hostGo = new GameObject("BattleItemBagV4TestCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            try
+            {
+                var rt = (RectTransform)hostGo.transform;
+                rt.sizeDelta = new Vector2(QdaoMaster1to1.WindowCanvasWidth, QdaoMaster1to1.WindowCanvasHeight);
+
+                ulong confirmedTarget = 0UL;
+                var panel = new BattleItemBagPanel(
+                    hostGo.transform,
+                    (_, targetId) => confirmedTarget = targetId,
+                    (_, _) => { });
+
+                const ulong myHeroId = 101UL;
+                const ulong myPetId = 102UL;
+                var state = new BattleStateS2C();
+                state.Actors.Add(new BattleActorState
+                {
+                    ActorId = myHeroId, TeamIndex = 0u, ActorType = eBattleActorType.BattleActorTypePlayer,
+                    MaxHealth = 1600, MaxMana = 600, Attributes = new BaseAttributesComp { Health = 1200, Mana = 400 }
+                });
+                state.Actors.Add(new BattleActorState
+                {
+                    ActorId = myPetId, TeamIndex = 0u, OwnerPlayerId = myHeroId, ActorType = eBattleActorType.BattleActorTypePet,
+                    MaxHealth = 980, MaxMana = 420, Attributes = new BaseAttributesComp { Health = 620, Mana = 240 }
+                });
+
+                panel.Show(state, myHeroId, 0u, isPve: true, pvpUsedCount: 0u, _ => default, id => id == myPetId ? "Pet" : "Hero");
+                Assert.That(panel.IsVisible, Is.True);
+                Assert.That(panel.Frame.localScale, Is.EqualTo(UnityEngine.Vector3.one), "1920×1080 视口必须锁定 scale=1.000");
+
+                var well = panel.Frame.Find("BattleItemBagFrame/InnerChamberWell");
+                var pedestal = panel.Frame.Find("BattleItemBagFrame/BattleItemBagContent/DetailPedestal")?.GetComponent<Image>();
+                var cloud = panel.Frame.Find("BattleItemBagFrame/BattleItemBagContent/DetailCloudMotif")?.GetComponent<Image>();
+                Assert.That(well, Is.Not.Null, "V4 内腔微沉分区底槽必须挂载");
+                Assert.That(pedestal != null && pedestal.sprite != null, Is.True, "详情圆玉丹托必须加载成功");
+                Assert.That(cloud != null && cloud.sprite != null, Is.True, "详情祥云暗纹必须加载成功");
+
+                var petRowBtn = panel.Frame.Find("BattleItemBagFrame/BattleItemBagContent/TargetViewport/TargetContent/TargetRow_1")?.GetComponent<Button>();
+                Assert.That(petRowBtn, Is.Not.Null, "友方灵宠目标行必须渲染");
+                petRowBtn.onClick.Invoke();
+                Assert.That(panel.SelectedTargetId, Is.EqualTo(myPetId), "点击灵宠目标行后必须选中友方灵宠");
+            }
+            finally
+            {
+                Object.DestroyImmediate(hostGo);
+            }
         }
 
         private static void ReadPngDimensions(string path, out int width, out int height)

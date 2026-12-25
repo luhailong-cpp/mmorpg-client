@@ -2,6 +2,7 @@ using System;
 using Google.Protobuf;
 using Chatpb;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using MmorpgClient.Localization;
 
@@ -146,6 +147,7 @@ namespace MmorpgClient.Game.Social
         }
         private static bool IsDefiniteRejection(string error)
         {
+            if(error==RpcGuard.CircuitOpenError)return true; // 本地就拦下了，没有发出去
             const string prefix="server tip=";
             if(string.IsNullOrEmpty(error)||!error.StartsWith(prefix,StringComparison.Ordinal)||!uint.TryParse(error.Substring(prefix.Length),out uint tip))return false;
             // ServiceUnavailable 与 ChatContentCheckUnavailable 均按故障处理:发送结果尚未确认。

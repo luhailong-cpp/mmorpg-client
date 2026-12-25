@@ -215,3 +215,20 @@ pwsh -File tools/build_client.ps1 -Development
   3. `runtime_skills` 里不在 `skill_table_ids` 的技能是只读的被动 / 条件追击 / 开场，只展示说明，不可施放。
   4. 冷却原因的回合数取 `skill_cooldown_rounds`；旧技能按 `cooldown_id` 分组共享冷却，本技能键上可能没有回合数，这时只显示「冷却中」。
 - **混跑**：项目未上线，服务端与客户端同批发布。旧服务端不下发这两个字段时，面板表现为全部可点、没有被动行，提交仍由服务端校验。
+
+## 战斗回合分三段、自动指令由服务端保存（2026-12-25）
+
+- **协议**：
+  - `BattleStateS2C` 新增 `round_end_start_ms = 54`、`server_time_ms = 55`、`self_auto_commands = 56`；`TurnResultS2C` 新增 `round_end_event_begin = 7`。
+  - `SetAutoBattleRequest` 新增 `carried_commands = 3`，`SetAutoBattleResponse` 新增 `auto_commands = 4`，两者都是 `BattleAutoCommand` 列表。
+  - 玩法与服务端实现见服务端仓 `docs/planning/battle-round-flow-and-auto-command-v1.md`。
+- **回合时间**：服务端结算一回合时定好三个时刻，之后开关自动、提前提交都不会改动它们。
+  1. 到 `round_end_start_ms` 为止是本回合战斗（真正出手的单位数 × 1.5 秒）。
+  2. 到 `action_window_start_ms` 为止是回合结束（3 秒，同时播 `round_end_event_begin` 起的中毒、流血、回血）。
+  3. 然后收集指令，到 `action_deadline_ms` 截止；所有人都下完指令就提前开打。
+- **客户端约定**：
+  1. 倒计时和演出节奏一律用 `BattleServerClock` 换算出的服务端时间，不拿本机系统时间直接比较。
+  2. 演出按 `PlaybackBudget.PaceSlot` 对时间表：动画短就等满，长就加快；到收集指令时还没播完就直接落终态。
+  3. 决定胜负的那一回合三个时刻都是 0：原速播完就进结算，不等 3 秒。战报回放同样不对时间表。
+  4. 自动指令以服务端返回的为准：`BattleClient` 只记住最近一次的结果，下一场开自动时随 `carried_commands` 带过去；取消自动或重新登录后清空。
+- **混跑**：项目未上线，服务端与客户端同批发布。

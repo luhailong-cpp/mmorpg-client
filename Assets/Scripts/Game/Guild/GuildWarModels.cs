@@ -647,7 +647,12 @@ namespace MmorpgClient.Game.Guild
         public bool Settled { get; }
         public ulong BattleId { get; }
         public GuildWarBattleKind WarBattleKind { get; }
+        /// <summary>1 进攻方胜 / 2 防守方胜 / 3 平。对看的人说胜负用 ViewerWon / ViewerLost。</summary>
         public uint Outcome { get; }
+        /// <summary>看结算的人这一局打的是守方。</summary>
+        public bool ViewerDefended { get; }
+        public bool ViewerWon => Outcome == (ViewerDefended ? 2u : 1u);
+        public bool ViewerLost => Outcome == (ViewerDefended ? 1u : 2u);
         public uint Rounds { get; }
         /// <summary>本局 660 装备材料三项是否已知:材料由 scene 结算,帮会服务不给,只取客户端收到的本局 BattleEndS2C。</summary>
         public bool HasMaterialFacts { get; }
@@ -675,7 +680,7 @@ namespace MmorpgClient.Game.Guild
         public bool RivalryBonus { get; }
         public bool FeudBonus { get; }
 
-        /// <param name="battleEnd">客户端收到的最近一局 BattleEndS2C;是同一局才取其中的材料事实。</param>
+        /// <param name="battleEnd">客户端收到的 BattleEndS2C;是同一局才取其中的材料事实和本人打哪一方。</param>
         public GuildWarBattleSettlementSnapshot(GetGuildWarBattleResultResponse resp, global::BattleEndS2C battleEnd = null)
         {
             if (resp == null) return;
@@ -687,6 +692,7 @@ namespace MmorpgClient.Game.Guild
             if (battleEnd != null && battleEnd.BattleId == resp.BattleId)
             {
                 HasMaterialFacts = true;
+                ViewerDefended = battleEnd.Settlement?.PlayerTeamIndex == 1u; // 开战时进攻方编 0 队,防守方编 1 队
                 MaterialUnitsAdded = battleEnd.MaterialCreditUnitsAdded;
                 MaterialTradableAdded = battleEnd.MaterialTradableUnitsAdded;
                 MaterialPvpLossIneligible = battleEnd.MaterialPvpLossIneligible;

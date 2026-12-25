@@ -67,6 +67,15 @@ namespace MmorpgClient.Game.WorldTravel
             }
         }
 
+        /// <summary>
+        /// 切图没成、人还站在触发圈里：这个出口要等玩家走出触发半径 + 缓冲距离、再走回来才重新触发，
+        /// 否则服务端每拒绝一次，原地就会立刻再发一次。
+        /// </summary>
+        public void SuppressUntilExit(uint portalId)
+        {
+            if (portalId != 0u) _hysteresisSuppressedPortals.Add(portalId);
+        }
+
         /// <summary>按当前帧玩家脚底坐标评估是否应静默预热邻图或触发无缝切换场景。</summary>
         public PortalProximityEvaluation Evaluate(
             double playerUnityX,

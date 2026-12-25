@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Linq;
 using System.Reflection;
+using MmorpgClient.Game;
 using MmorpgClient.Net;
 using MmorpgClient.UI;
 using MmorpgClient.UI.Ugui;
@@ -16,6 +18,8 @@ namespace MmorpgClient.Tests.EditMode.Ugui
         private GameObject _root, _appHost;
         private QdaoServerSelectView _view;
         private SessionModel _session;
+        private AppBootstrap _app;
+        private GameClient _game;
 
         [SetUp]
         public void SetUp()
@@ -26,16 +30,19 @@ namespace MmorpgClient.Tests.EditMode.Ugui
             _view.ShowLanding(true);
             _appHost = new GameObject("LoginPresentationFixture");
             _appHost.SetActive(false);
-            var app = _appHost.AddComponent<AppBootstrap>();
+            _app = _appHost.AddComponent<AppBootstrap>();
             _session = new SessionModel();
-            typeof(AppBootstrap).GetField("<Session>k__BackingField", Private).SetValue(app, _session);
-            typeof(QdaoServerSelectView).GetField("_app", Private).SetValue(_view, app);
+            typeof(AppBootstrap).GetField("<Session>k__BackingField", Private).SetValue(_app, _session);
+            typeof(QdaoServerSelectView).GetField("_app", Private).SetValue(_view, _app);
             typeof(QdaoServerSelectView).GetMethod("BindEvents", Private).Invoke(_view, null);
         }
 
         [TearDown]
         public void TearDown()
         {
+            _game?.Disconnect();
+            if (_game?.World.Root != null) Object.DestroyImmediate(_game.World.Root.gameObject);
+            _game = null;
             if (_root != null) Object.DestroyImmediate(_root);
             if (_appHost != null) Object.DestroyImmediate(_appHost);
         }
@@ -138,6 +145,82 @@ namespace MmorpgClient.Tests.EditMode.Ugui
             }
         }
 
+        // 注销时渠道凭证被拒:没有口令的账号一律提示重新拉起渠道。早先漏了两个小游戏,会落进口令面板,永远注销不了。
+        [TestCase(LoginAuthTypes.Passport)]
+        [TestCase(LoginAuthTypes.Apple)]
+        [TestCase(LoginAuthTypes.Google)]
+        [TestCase(LoginAuthTypes.WeChatMiniGame)]
+        [TestCase(LoginAuthTypes.DouyinMiniGame)]
+        public void RejectedChannelDeletion_OffersTheChannelAgainInsteadOfAPassword(string authType)
+        {
+            ViewCall("OnDeletionResult", authType, new GatewayAccountDeletionResult { code = GatewayLoginResult.CodeAuthRejected });
+
+            Assert.That(Panel("_accountDialog").activeSelf, Is.True);
+            Assert.That(Required<Button>("AccountDialogSecondary").gameObject.activeSelf, Is.True, "可以重试,也可以取消");
+            Assert.That(Panel("_credentialPanel").activeSelf, Is.False);
+        }
+
+        [Test]
+        public void RejectedPasswordDeletion_AsksForThePasswordAgain()
+        {
+            ViewCall("OnDeletionResult", LoginAuthTypes.Password, new GatewayAccountDeletionResult { code = GatewayLoginResult.CodeAuthRejected });
+
+            Assert.That(Panel("_credentialPanel").activeSelf, Is.True);
+            Assert.That(Panel("_accountDialog").activeSelf, Is.False);
+        }
+
+        // 排队可能要几小时,进区期间整个界面是锁住的:弹窗跟着显示排位,点「取消排队」当场回到可以操作的登录页。
+        [Test]
+        public void QueueDialog_ShowsProgressAndCancelReturnsToTheUsableLandingPage()
+        {
+            EnterQueue();
+            ViewCall("SetStatus", "排队中… 第 3 位 / 共 5 人");
+
+            var cancel = Required<Button>("AccountDialogPrimary");
+            Assert.That(Panel("_accountDialog").activeSelf, Is.True);
+            Assert.That(Required<TMP_Text>("AccountDialogBody").text, Is.EqualTo("排队中… 第 3 位 / 共 5 人"));
+            Assert.That(cancel.interactable, Is.True);
+            Assert.That(cancel.GetComponentInChildren<TMP_Text>(true).text, Is.EqualTo("取消排队"));
+            Assert.That(Required<Button>("AccountDialogSecondary").gameObject.activeSelf, Is.False);
+            Assert.That(Required<Button>("SwitchAccount").interactable, Is.False);
+
+            Click("AccountDialogPrimary");
+
+            Assert.That(_game.IsWaitingInQueue, Is.False, "管线停下");
+            Assert.That(Panel("_accountDialog").activeSelf, Is.False);
+            Assert.That(Required<TMP_Text>("LoginStatus").text, Is.EqualTo("已取消排队。"));
+            Assert.That(Required<Button>("SwitchAccount").interactable, Is.True);
+        }
+
+        [Test]
+        public void QueueDialog_ClosesByItselfWhenAdmitted()
+        {
+            EnterQueue();
+            GameSet("_queueWaitGen", 0); // 放行
+
+            _view.Tick(0f);
+
+            Assert.That(Panel("_accountDialog").activeSelf, Is.False);
+            Assert.That(Required<Button>("SwitchAccount").interactable, Is.False, "还在进区,界面照旧锁着");
+        }
+
+        // 排队结束紧接着弹「你之前的账号已注销」,用的是同一个弹窗:收起排队不能把这个提示一起收掉。
+        [Test]
+        public void QueueDialog_DoesNotCloseTheNoticeThatReplacesIt()
+        {
+            EnterQueue();
+            GameSet("_queueWaitGen", 0);
+            var notice = (IEnumerator)ViewCall("ShowPreviousDeletionNotice", ViewGet("_enterRunId"), 1_700_000_000L);
+            Assert.That(notice.MoveNext(), Is.True);
+
+            _view.Tick(0f);
+
+            Assert.That(Panel("_accountDialog").activeSelf, Is.True);
+            Assert.That(Required<Button>("AccountDialogPrimary").interactable, Is.True);
+            Click("AccountDialogPrimary");
+            Assert.That(notice.MoveNext(), Is.False, "玩家确认后进区继续");
+        }
+
         // Apple / Google 品牌合规守卫(account-deletion-handoff §3 第 8 步):官方文案、官方底图与标志、同尺寸且高度 >= 44pt(@2x=88px)。
         [Test]
         public void ChannelSignInButtons_FollowAppleAndGoogleBrandCopyAndSizing()
@@ -166,5 +249,22 @@ namespace MmorpgClient.Tests.EditMode.Ugui
             return result;
         }
         private void Click(string name) => Required<Button>(name).onClick.Invoke();
+
+        /// <summary>界面处于「正在进区、管线在排队」:只摆出管线对外的状态,不起协程、不发请求。</summary>
+        private void EnterQueue()
+        {
+            _game = new GameClient("http://127.0.0.1:1");
+            typeof(AppBootstrap).GetField("<GameClient>k__BackingField", Private).SetValue(_app, _game);
+            GameSet("_pipelineGen", 7);
+            GameSet("_queueWaitGen", 7);
+            typeof(QdaoServerSelectView).GetField("_busy", Private).SetValue(_view, true);
+            _view.Tick(0f);
+        }
+
+        private GameObject Panel(string field) => ((RectTransform)ViewGet(field)).gameObject;
+        private object ViewGet(string field) => typeof(QdaoServerSelectView).GetField(field, Private).GetValue(_view);
+        private object ViewCall(string method, params object[] args) =>
+            typeof(QdaoServerSelectView).GetMethod(method, Private).Invoke(_view, args);
+        private void GameSet(string field, object value) => typeof(GameClient).GetField(field, Private).SetValue(_game, value);
     }
 }

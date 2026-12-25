@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.Share;
 using MmorpgClient.Game.Social;
 using MmorpgClient.Game.TrialJournal;
+using MmorpgClient.UI.Share;
 using MmorpgClient.UI.Ugui.Jianghu;
 using MmorpgClient.UI.Ugui.TrialJournal;
 using MmorpgClient.World.Tianyong;
@@ -27,7 +29,7 @@ namespace MmorpgClient.UI.Ugui.Social
         public event Action<SocialChannel,string> SendRequested;
         public event Action<SocialChannel,SocialMessage,uint,string> ReportRequested;
         public event Action<ulong> TeamInviteRequested;
-        public event Action FriendRequestsRequested;
+        public event Action FriendsRequested;
         public event Action Closed;
         private readonly RectTransform _root,_frame,_body;
         private readonly CanvasGroup _frameControls;
@@ -55,8 +57,6 @@ namespace MmorpgClient.UI.Ugui.Social
             Text(_frame,UiText.Get(UiTextIds.UI_SOCIAL_0023),130,16,430,48,28,Muted,heading:true);Text(_frame,UiText.Get(UiTextIds.UI_SOCIAL_0024),1660,18,478,43,26,Muted,heading:true,align:TextAlignmentOptions.MidlineRight);
             Button(_frame,"SocialClose","",2193,5,76,76,Hide,key:"close_button");
             int index=0;foreach(SocialPage page in Enum.GetValues(typeof(SocialPage))){var captured=page;_tabs[page]=Button(_frame,"SocialTab_"+page,PageName(page),84+index*181,91,169,65,()=>Show(captured),size:31);index++;}
-            Button(_frame,"SocialFriendRequests",UiText.Get(UiTextIds.UI_SOCIAL_0025),790,95,260,58,
-                ()=>FriendRequestsRequested?.Invoke(),enabled:!State.IsPreview,size:28);
             Text(_frame,State.IsPreview?UiText.Get(UiTextIds.UI_SOCIAL_0026):UiText.Get(UiTextIds.UI_SOCIAL_0027),1640,102,494,44,25,Muted,align:TextAlignmentOptions.MidlineRight);
             Line(_frame,84,164,2132);_body=QdaoUguiFactory.CreateRect("SocialBody",_frame,84,185,2132,653);Line(_frame,84,855,2132);
             Art(_frame,"notice_icon",90,871,27,27,true);_status=Text(_frame,"",128,864,2010,48,23,Muted,name:"SocialStatus");
@@ -186,13 +186,20 @@ namespace MmorpgClient.UI.Ugui.Social
             {
                 bool self=m.Sender==State.PlayerId;var person=State.Person(m.Sender);
                 bool hasTrialCard=TrialJournalModels.TryParseChallengeCardId(m.Text,out ulong trialCardId);
-                string displayText=hasTrialCard?TrialJournalModels.StripChallengeCardTag(m.Text):m.Text;
+                ulong brShareId=0ul;
+                bool hasBrCard=!hasTrialCard&&MiniGameDeepLinkModels.TryParseBattleReportShareId(m.Text,out brShareId);
+                ulong openDuelId=0ul;
+                bool hasDuelCard=!hasTrialCard&&!hasBrCard&&MiniGameDeepLinkModels.TryParseOpenDuelChallengeId(m.Text,out openDuelId);
+                bool hasAnyShareCard=hasTrialCard||hasBrCard||hasDuelCard;
+                string displayText=hasAnyShareCard?MiniGameDeepLinkModels.StripShareToken(m.Text):m.Text;
                 if(hasTrialCard&&string.IsNullOrEmpty(displayText))displayText=UiText.Get(UiTextIds.UI_SOCIAL_0048);
+                else if(hasBrCard&&string.IsNullOrEmpty(displayText))displayText=UiText.Get(UiTextIds.GAME_SHARE_CHAT_REPLAY_BTN);
+                else if(hasDuelCard&&string.IsNullOrEmpty(displayText))displayText=UiText.Get(UiTextIds.GAME_SHARE_CHAT_ACCEPT_DUEL_BTN);
                 float maxBubble=width-116,bubble=Mathf.Min(maxBubble,Mathf.Max(360,SocialState.TextLength(displayText)*28*.60f+58));
-                if(hasTrialCard)bubble=Mathf.Max(Mathf.Min(540,maxBubble),bubble);
+                if(hasAnyShareCard)bubble=Mathf.Max(Mathf.Min(540,maxBubble),bubble);
                 else if(!string.IsNullOrEmpty(m.Card))bubble=Mathf.Max(Mathf.Min(650,maxBubble),bubble);
                 var probe=Text(content,displayText,0,0,bubble-40,100,28,Ink,wrap:true);float textH=Mathf.Max(45,probe.GetPreferredValues(displayText,bubble-40,float.PositiveInfinity).y);probe.gameObject.SetActive(false);if(Application.isPlaying)UnityEngine.Object.Destroy(probe.gameObject);else UnityEngine.Object.DestroyImmediate(probe.gameObject);
-                float cardH=hasTrialCard?76:(string.IsNullOrEmpty(m.Card)?0:90);float height=44+textH+24+cardH;
+                float cardH=hasAnyShareCard?76:(string.IsNullOrEmpty(m.Card)?0:90);float height=44+textH+24+cardH;
                 var row=QdaoUguiFactory.CreateRect("SocialMessage_"+m.Id,content,0,y,width,height);
                 float avatarX=self?width-83:0,bubbleX=self?width-105-bubble:104;
                 Portrait(row,"SocialPortrait_"+m.Sender,person.Portrait,avatarX,0,77,()=>ShowProfile(m.Sender));
@@ -204,6 +211,16 @@ namespace MmorpgClient.UI.Ugui.Social
                     ulong capturedCardId=trialCardId;
                     Button(row,"SocialTrialReplay_"+m.Id,UiText.Get(UiTextIds.UI_SOCIAL_0050),bubbleX+18,62+textH,180,54,()=>HandleWatchSharedTrialReplay(capturedCardId),enabled:!State.IsPreview,size:23);
                     Button(row,"SocialTrialChallenge_"+m.Id,UiText.Get(UiTextIds.UI_SOCIAL_0051),bubbleX+210,62+textH,210,54,()=>HandleAcceptTrialChallengeCard(capturedCardId),primary:true,enabled:!State.IsPreview,size:23);
+                }
+                else if(hasBrCard)
+                {
+                    ulong capturedShareId=brShareId;
+                    Button(row,"SocialBattleReportReplay_"+m.Id,UiText.Get(UiTextIds.GAME_SHARE_CHAT_REPLAY_BTN),bubbleX+18,62+textH,220,54,()=>HandleWatchSharedBattleReportCard(capturedShareId),primary:true,enabled:!State.IsPreview,size:23);
+                }
+                else if(hasDuelCard)
+                {
+                    ulong capturedDuelId=openDuelId;
+                    Button(row,"SocialOpenDuelAccept_"+m.Id,UiText.Get(UiTextIds.GAME_SHARE_CHAT_ACCEPT_DUEL_BTN),bubbleX+18,62+textH,220,54,()=>HandleAcceptOpenDuelShareCard(capturedDuelId),primary:true,enabled:!State.IsPreview,size:23);
                 }
                 else if(cardH>0){string label=m.Card=="talisman"?UiText.Get(UiTextIds.UI_SOCIAL_0052):m.Card=="bamboo"?UiText.Get(UiTextIds.UI_SOCIAL_0053):UiText.Get(UiTextIds.UI_SOCIAL_0054);Button(row,"SocialCard_"+m.Id,label,bubbleX+18,59+textH,bubble-36,70,()=>ShowCard(m.Card),size:25);}
                 y+=height+23;
@@ -479,6 +496,28 @@ namespace MmorpgClient.UI.Ugui.Social
             Hide();
             MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiRoot.EnsureSpawned();
             MmorpgClient.UI.Ugui.TacticalPuzzle.TacticalPuzzleUiRoot.Instance?.WatchSolutionById(puzzleId);
+        }
+        private void HandleWatchSharedBattleReportCard(ulong shareId)
+        {
+            if(shareId==0ul)return;
+            var reports=BattleReportClient.Instance;
+            if(reports==null){State?.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0146));return;}
+            if(reports.FetchSharedBattleReplay(shareId)){Hide();State?.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0147));}
+            else State?.Notify(UiText.Get(UiTextIds.UI_SOCIAL_0148));
+        }
+        private void HandleAcceptOpenDuelShareCard(ulong challengeId)
+        {
+            if(challengeId==0ul)return;
+            Hide();
+            MiniGameDeepLinkCoordinator.Instance?.QueueOrDispatchIntent(
+                new DeepLinkShareIntent(DeepLinkShareKind.OpenDuelInvite, challengeId), allowImmediateRepeat: true);
+        }
+        private void HandlePasteDeepLinkCode()
+        {
+            string draft=_composer!=null?_composer.text:null;
+            string explicitCode=(!string.IsNullOrWhiteSpace(draft)&&MiniGameDeepLinkModels.TryParseAny(draft,out _))?draft:null;
+            if(MiniGameDeepLinkCoordinator.Instance?.TryDispatchFromTextOrClipboard(explicitCode)==true)
+                Hide();
         }
         public void Dispose(){State.Changed-=Changed;DisposeFidelityVirtualLists();_messageHeightCache.Clear();Hide();_countdowns.Clear();}
     }

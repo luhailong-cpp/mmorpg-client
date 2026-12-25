@@ -115,8 +115,9 @@ namespace MmorpgClient.UI.Ugui
             canvas.sortingOrder = CanvasSortingOrder;
 
             _designRoot = QdaoUguiFactory.CreateCenteredRect("DesignRoot", _canvasObject.transform,
-                UiViewportConstants.LandscapeDesignWidthPx, UiViewportConstants.LandscapeDesignHeightPx);
-            UiViewportHost.Attach(_canvasObject, _designRoot, UiViewportLayoutKind.NativeDual, HandleViewportApplied);
+                QdaoMaster1to1.WindowCanvasWidth, QdaoMaster1to1.WindowCanvasHeight);
+            UiViewportHost.Attach(_canvasObject, null, UiViewportLayoutKind.NativeDual, HandleViewportApplied,
+                QdaoMaster1to1.WindowCanvasWidth, QdaoMaster1to1.WindowCanvasHeight, QdaoMaster1to1.WindowCanvasWidth);
         }
 
         private void HandleViewportApplied(ViewportSnapshot snapshot)
@@ -198,8 +199,14 @@ namespace MmorpgClient.UI.Ugui
             _builtMode = snapshot.Mode;
             _builtLanguageVersion = UiText.SnapshotVersion;
             bool portrait = snapshot.IsPortrait;
-            float w = snapshot.DesignWidthPx;
-            float h = snapshot.DesignHeightPx;
+            float w = portrait ? snapshot.DesignWidthPx : QdaoMaster1to1.WindowCanvasWidth;
+            float h = portrait ? snapshot.DesignHeightPx : QdaoMaster1to1.WindowCanvasHeight;
+            if (_designRoot != null)
+            {
+                _designRoot.anchoredPosition = Vector2.zero;
+                _designRoot.localScale = UnityEngine.Vector3.one;
+                _designRoot.sizeDelta = new Vector2(w, h);
+            }
 
             _panelRoot = QdaoUguiFactory.CreateRect("CitySettingsPanel", _designRoot, 0f, 0f, w, h);
             var blocker = QdaoUguiFactory.CreateHitButton("SettingsDimBlocker", _panelRoot, -1000f, -1000f, w + 2000f, h + 2000f);
@@ -236,7 +243,7 @@ namespace MmorpgClient.UI.Ugui
                 fallbackBg.raycastTarget = true;
                 var title = QdaoUguiFactory.CreateText("CitySettingsTitle", _panelRoot, fx + 40f, fy + 26f, fw - 120f, 56f,
                     UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0003), 38f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.Center);
-                title.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyTypography(title, QdaoUiTypographyRole.Heading);
                 var close = QdaoUguiFactory.CreateHitButton("CitySettingsClose", _panelRoot, fx + fw - 84f, fy + 20f, 64f, 64f);
                 close.GetComponent<Image>().color = QdaoUguiTheme.SelectedRed;
                 close.onClick.AddListener(HidePanel);
@@ -254,7 +261,7 @@ namespace MmorpgClient.UI.Ugui
             QdaoWindowShellV3.CreatePaperCard(_panelRoot, "VolumeCard", contentX, cursorY, contentW, volCardH, QdaoUguiTheme.PanelPaper);
             var volLabel = QdaoUguiFactory.CreateText("VolumeLabel", _panelRoot, contentX + 24f, cursorY + 14f, 180f, 44f,
                 UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0001), portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
-            volLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(volLabel, QdaoUiTypographyRole.Heading);
             float sliderX = portrait ? contentX + 24f : contentX + 220f;
             float sliderY = portrait ? cursorY + 70f : cursorY + 24f;
             float sliderW = portrait ? contentW - 160f : contentW - 360f;
@@ -262,7 +269,7 @@ namespace MmorpgClient.UI.Ugui
             _volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
             _volumeValueText = QdaoUguiFactory.CreateText("VolumeValue", _panelRoot, sliderX + sliderW + 16f, sliderY - 4f, 110f, 52f,
                 "100%", 28f, QdaoUguiTheme.GuildDeepJade, TextAlignmentOptions.MidlineLeft);
-            _volumeValueText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(_volumeValueText, QdaoUiTypographyRole.Heading);
             cursorY += volCardH + (portrait ? 22f : 18f);
 
             // 2. 屏幕方向切换行（横屏 / 竖屏；小游戏单方向构建自动隐藏）
@@ -271,7 +278,7 @@ namespace MmorpgClient.UI.Ugui
             QdaoWindowShellV3.CreatePaperCard(_orientationSection, "OrientationCard", 0f, 0f, contentW, orientCardH, QdaoUguiTheme.PanelPaper);
             var orientTitle = QdaoUguiFactory.CreateText("OrientationTitle", _orientationSection, 24f, 14f, 260f, 44f,
                 UiText.Get(UiTextIds.UI_CITYSETTINGSUIROOT_0002), portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
-            orientTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(orientTitle, QdaoUiTypographyRole.Heading);
 
             float btnY = portrait ? 70f : 62f;
             float btnH = portrait ? 88f : 64f; // 竖屏 ≥ 88px 满足单手拇指 44pt 规范
@@ -300,7 +307,7 @@ namespace MmorpgClient.UI.Ugui
             QdaoWindowShellV3.CreatePaperCard(langSection, "LanguageCard", 0f, 0f, contentW, langCardH, QdaoUguiTheme.PanelPaper);
             var langTitle = QdaoUguiFactory.CreateText("LanguageTitle", langSection, 24f, 14f, 260f, 44f,
                 UiText.Get(UiTextIds.COMMON_LANGUAGE_SECTION_TITLE), portrait ? 32f : 30f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
-            langTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(langTitle, QdaoUiTypographyRole.Heading);
 
             float langBtnY = portrait ? 68f : 52f;
             float langBtnH = portrait ? 82f : 60f;
@@ -331,7 +338,7 @@ namespace MmorpgClient.UI.Ugui
             var check = QdaoUguiFactory.CreateImage("FullscreenCheck", toggleRoot, 10f, 14f, 28f, 28f, QdaoCoreFidelityArt.Load("check"), false);
             if (check.sprite == null) check.color = QdaoUguiTheme.GuildDeepJade;
             var fsLabel = QdaoUguiFactory.CreateText("FullscreenLabel", toggleRoot, 68f, 0f, 280f, 56f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0005), 28f, QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.MidlineLeft);
-            fsLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(fsLabel, QdaoUiTypographyRole.Heading);
             _fullscreenToggle = toggleRoot.gameObject.AddComponent<Toggle>();
             _fullscreenToggle.targetGraphic = box;
             _fullscreenToggle.graphic = check;
@@ -478,14 +485,18 @@ namespace MmorpgClient.UI.Ugui
             out TMP_Text label,
             Action onClick)
         {
-            var sprite = QdaoCoreFidelityArt.Load("clean_tab");
+            var sprite = TeamStyle.QdaoTeamWindowShell.LoadCommon("win_btn_secondary") ?? QdaoCoreFidelityArt.Load("clean_tab");
             var button = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, sprite, out image);
-            if (sprite != null) image.type = Image.Type.Sliced;
-            else image.color = QdaoUguiTheme.Html("#E8D8B5");
+            if (sprite != null)
+                image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            else
+                image.color = QdaoUguiTheme.Html("#E8D8B5");
+            TeamStyle.QdaoTeamWindowShell.AttachContactShadow(image, -2.5f, 0.14f);
             label = QdaoUguiFactory.CreateText(name + "Label", button.transform, 10f, 0f, w - 20f, h, text, 28f,
                 QdaoUguiTheme.GuildRichInk, TextAlignmentOptions.Center);
-            label.fontStyle = FontStyles.Bold;
+            label.fontStyle = FontStyles.Normal;
             label.raycastTarget = false;
+            QdaoUguiTheme.ApplyTypography(label, QdaoUiTypographyRole.Heading);
             if (onClick != null) button.onClick.AddListener(() => onClick());
             return button;
         }
@@ -494,20 +505,25 @@ namespace MmorpgClient.UI.Ugui
         {
             if (image != null)
             {
-                var sprite = QdaoCoreFidelityArt.Load(selected ? "clean_primary" : "clean_tab");
+                var sprite = TeamStyle.QdaoTeamWindowShell.LoadCommon(selected ? "win_btn_primary" : "win_btn_secondary")
+                    ?? QdaoCoreFidelityArt.Load(selected ? "clean_primary" : "clean_tab");
                 if (sprite != null)
                 {
                     image.sprite = sprite;
-                    image.type = Image.Type.Sliced;
+                    image.type = sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
                     image.color = Color.white;
                 }
                 else
                 {
                     image.color = selected ? QdaoUguiTheme.Html("#1F6B4E") : QdaoUguiTheme.Html("#E8D8B5");
                 }
+                TeamStyle.QdaoTeamWindowShell.AttachContactShadow(image, -2.5f, selected ? 0.22f : 0.14f, jadeShadow: selected);
             }
             if (label != null)
+            {
                 label.color = selected ? QdaoUguiTheme.Cream : QdaoUguiTheme.GuildRichInk;
+                QdaoUguiTheme.ApplyTypography(label, selected ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
+            }
         }
 
         private void OnDestroy()

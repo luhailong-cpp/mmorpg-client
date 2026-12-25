@@ -1,9 +1,9 @@
 # 战斗道具背包 1:1 客户端接入设计方案
 
-> **日期**：2026-12-24  
-> **涉及仓库**：`mmorpg-client`、`xuanming-server-mmo-cpp`（`UiText_Ui.xlsx` 双语文案同步）、图仓 `designs/battle-item-bag-v1/`（Azure `image/main` 提交 `8962993c085fd9e3a677f1ba91c4ba73d7198e38`）  
-> **双形态适配**：横屏（`2560×1080` / `1920×1080` 严格 `scale = 1.000` 整数 1:1 显示）+ 竖屏（`1080×1920` 安全等比缩放零裁切），兼容抖音/微信小游戏（WebGL2 单线程、内置字库）与 iOS/Android App（零 Hover 依赖）  
-> **Atlas/Icon 收口状态（2026-12-24 已完成）**：已按 [ui-team-style-unified-atlas-architecture.md](ui-team-style-unified-atlas-architecture.md#7-增量新增窗口-atlasicon-收口交接清单跨窗口同步) §7.1 完成统一收口——`BattleItemBagPanel.cs` 全面改由 `QdaoTeamWindowShell.CreateWindow(...)` + `UI_Common_TeamStyle` / `WorldHudV3` 共享图集拼装，物理删除 `ItemBag/shell_empty.png`（1.84 MB）、24 张重复控件散图及 `layout.json`（连带 `.meta`），仅保留 `Icons/` 下 6 枚 `128×128` 透明丹药图标并由 `UiSpriteAtlasPrebuildGenerator` 统一打入 `UI_Icons_Items.spriteatlasv2`。
+> **日期**：2026-12-25  
+> **涉及仓库**：`mmorpg-client`、`xuanming-server-mmo-cpp`（`UiText_Ui.xlsx` 双语文案同步）、图仓 `designs/battle-item-bag-v2/`（Azure `image/main` 提交 `e1422b4636b9533d578cad303accf293a79c242b`，OpenAI API Key 直出 `gpt-image-2.6-sunburst / max`，承接 `v1` `8962993c` 全面升级至 `team-ui-v2` V4 标准）  
+> **双形态适配**：独立 `1920×1080` 窗口画布（横屏 `2560×1080` / `1920×1080` 严格 `scale = 1.000` 整数 1:1 显示，杜绝 `2560` HUD `0.75×` 缩图发虚）+ 竖屏（`1080×1920` 安全等比缩放零裁切），兼容抖音/微信小游戏（WebGL2 单线程、内置字库）与 iOS/Android App（零 Hover 依赖）  
+> **V4 Atlas/Icon 原画精装状态（2026-12-25 已完成）**：已按 [ui-team-style-unified-atlas-architecture.md](ui-team-style-unified-atlas-architecture.md#7-增量新增窗口-atlasicon-收口交接清单跨窗口同步) §7.1 与 [all-windows-fidelity-upgrade-v3.md](all-windows-fidelity-upgrade-v3.md) 完成 V4 原画级精装升级——`BattleItemBagPanel.cs` 依托 `QdaoTeamWindowShell.CreateWindow(...)` 四层立体窗壳 + `UI_Common_TeamStyle` / `WorldHudV3` 共享图集拼装，并以 OpenAI API Key 直出的 `master_battle_item_bag_v2.png`（`1680×944`）与 `master_battle_elixir_icons_v2.png`（`1536×1024` 纯透明）离线 Lanczos3 预缩更新 `Icons/` 下 8 枚 `128×128` 零脏尘切片（6 枚宋画丹药保持原 `.meta` GUID + `icon_detail_pedestal` 圆玉祥云丹托 + `icon_detail_cloud_motif` 祥云暗纹），统一由 `UiSpriteAtlasPrebuildGenerator` 打入 `UI_Icons_Items.spriteatlasv2`。
 
 ---
 

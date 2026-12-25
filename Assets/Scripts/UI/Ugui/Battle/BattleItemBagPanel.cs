@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MmorpgClient.Localization;
 using MmorpgClient.Localization.Generated;
 using MmorpgClient.UI.Ugui.TeamStyle;
+using MmorpgClient.UI.Ugui.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,27 +12,31 @@ using Image = UnityEngine.UI.Image;
 namespace MmorpgClient.UI.Ugui.Battle
 {
     /// <summary>
-    /// 战斗道具背包弹窗（统一收敛至 QdaoTeamWindowShell + UI_Common_TeamStyle / WorldHudV3 共享图集 + UI_Icons_Items 丹药图集）：
-    /// - 仅列出本场战斗可用道具（BattleStateS2C.SelfItems），支持「全部 / 回血 / 回蓝 / 双补」页签筛选；
-    /// - 右侧展示选中道具详情与友方目标列表（己方角色、己方灵宠、队友角色、队友灵宠），
-    ///   支持「确认使用」直接对所选友方角色/灵宠施药，或「战场点选」收起背包在战场点选友方单位；
-    /// - 严格在 BattleFidelityArt.ApplyHud 之后构造，依托 QdaoTeamWindowShell 9-slice 窗壳与 QdaoMaster1to1Fit
-    ///   确保 1920×1080 横屏 scale=1.000 清晰显示、竖屏/窄屏安全等比缩放零裁切，零整屏死图与重复散切片。
+    /// 战斗道具背包弹窗（V4 原画级精装 · QdaoTeamWindowShell + UI_Common_TeamStyle + UI_Icons_Items 共享图集）：
+    /// - 1:1 对齐 OpenAI API 直出母图 designs/battle-item-bag-v2/master_battle_item_bag_v2.png（1680×944）；
+    /// - 挂载于独立 1920×1080 窗口画布（横屏 1920×1080 / 2560×1080 严格锁定 scale=1.000 零 0.75x 缩图发虚，窄屏/竖屏安全等比适配）；
+    /// - 仅列出本场战斗可用丹药（BattleStateS2C.SelfItems），支持「全部 / 回血 / 回蓝 / 双补」4 页签与 3×3 宽敞宣纸丹格（带铜金余量圆章）；
+    /// - 右上详情卡搭载同源 128×128 圆玉祥云丹托（icon_detail_pedestal）与祥云暗纹（icon_detail_cloud_motif），根治平涂表单感；
+    /// - 右下展示友方存活角色与出战灵宠列表（己方角色 → 己方灵宠 → 队友角色 → 队友灵宠），支持「确认使用」直接对角色/灵宠施药或「战场点选」。
     /// </summary>
     public sealed class BattleItemBagPanel
     {
         public const string ArtRoot = "UI/Ugui/Battle/ItemBag";
+        public const string DetailPedestalResourcePath = "UI/Ugui/Battle/ItemBag/Icons/icon_detail_pedestal";
+        public const string DetailCloudMotifResourcePath = "UI/Ugui/Battle/ItemBag/Icons/icon_detail_cloud_motif";
         public const float NativeWidth = 1680f;
         public const float NativeHeight = 944f;
 
         private const float BodyWidth = 1440f;
         private const float BodyHeight = 804f;
-        private const int MinVisibleSlots = 12;
-        private const int SlotColumns = 4;
+        private const int MinVisibleSlots = 9;
+        private const int SlotColumns = 3;
+        private const float SlotCellWidth = 190f;
+        private const float SlotCellHeight = 162f;
         private const float SlotSpacingX = 10f;
-        private const float SlotSpacingY = 8f;
+        private const float SlotSpacingY = 10f;
         private const float TargetRowHeight = 94f;
-        private const float TargetRowSpacing = 6f;
+        private const float TargetRowSpacing = 8f;
 
         private static readonly Color InkDark = QdaoTeamWindowShell.Ink;
         private static readonly Color InkBrown = QdaoTeamWindowShell.MutedInk;
@@ -39,6 +44,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private static readonly Color HpGreen = QdaoUguiTheme.Html("#18803E");
         private static readonly Color MpBlue = QdaoUguiTheme.Html("#1A6DB3");
         private static readonly Color RemainRed = QdaoUguiTheme.Html("#B62E26");
+        private static readonly Color CountBadgeBronze = QdaoUguiTheme.Html("#8A6234");
 
         private readonly RectTransform _backdropRoot;
         private readonly RectTransform _frame;
@@ -61,7 +67,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly GameObject _emptyOverlay;
         private readonly TMP_Text _emptyOverlayText;
 
-        private readonly Image _detailIconSlot;
+        private readonly Image _detailCloudMotif;
+        private readonly Image _detailPedestal;
         private readonly Image _detailIcon;
         private readonly TMP_Text _detailName;
         private readonly Image _detailTypePill;
@@ -96,6 +103,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly Sprite _pillRoleSprite;
         private readonly Sprite _pillPetSprite;
         private readonly Sprite _pillTeammateSprite;
+        private readonly Sprite _countBadgeSprite;
+        private readonly Sprite _detailPedestalSprite;
+        private readonly Sprite _detailCloudSprite;
         private readonly Sprite _barTrackSprite;
         private readonly Sprite _barFillHpSprite;
         private readonly Sprite _barFillMpSprite;
@@ -135,8 +145,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             public Image FrameImage;
             public Button Button;
             public Image IconImage;
-            public TMP_Text NameText;
+            public Image CountBadgeImage;
             public TMP_Text CountText;
+            public TMP_Text NameText;
             public uint ItemTableId;
         }
 
@@ -181,18 +192,21 @@ namespace MmorpgClient.UI.Ugui.Battle
             _pillRoleSprite = QdaoTeamWindowShell.LoadHud("pill_btn_jade") ?? _btnPrimarySprite;
             _pillPetSprite = QdaoTeamWindowShell.LoadHud("merchant_pill") ?? _btnSecondarySprite;
             _pillTeammateSprite = QdaoTeamWindowShell.LoadHud("side_collapse_btn") ?? _targetRowSelectedSprite;
+            _countBadgeSprite = QdaoTeamWindowShell.LoadHud("merchant_pill") ?? _targetCheckSprite;
+            _detailPedestalSprite = LoadIcon(DetailPedestalResourcePath) ?? _slotSelectedSprite;
+            _detailCloudSprite = LoadIcon(DetailCloudMotifResourcePath);
             _barTrackSprite = QdaoTeamWindowShell.LoadHud("bar_track");
             _barFillHpSprite = QdaoTeamWindowShell.LoadHud("bar_fill_hp");
             _barFillMpSprite = QdaoTeamWindowShell.LoadHud("bar_fill_mp");
             _scrollTrackSprite = QdaoTeamWindowShell.LoadCommon("win_input_field") ?? _targetRowNormalSprite;
             _scrollThumbSprite = _btnPrimarySprite;
 
-            _backdropRoot = QdaoMaster1to1.CreateDimBackdrop(parent, "BattleItemBagPanel", new Color(0.05f, 0.08f, 0.06f, 0.68f));
+            _backdropRoot = QdaoMaster1to1.CreateDimBackdrop(parent, "BattleItemBagPanel", new Color(0.04f, 0.08f, 0.06f, 0.70f));
             var dismissBtn = _backdropRoot.gameObject.AddComponent<Button>();
             dismissBtn.transition = Selectable.Transition.None;
             dismissBtn.onClick.AddListener(Hide);
 
-            // 1. 公共 TeamStyle 窗壳（9-slice 外框 + 平铺宣纸纹 + 顶中云匾 + 圆玉关闭钮 + 流苏 + 桃花 + 淡墨远山）
+            // 1. V4 四层公共 TeamStyle 窗壳（15px 青玉香槟金框 + 平铺宣纸纹 + 内腔微沉凹槽 + 顶中太极云匾 + 圆玉关闭钮 + 流苏 + 桃花 + 淡墨远山）
             var window = QdaoTeamWindowShell.CreateWindow(
                 _backdropRoot,
                 "BattleItemBag",
@@ -203,6 +217,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _frame = window.StageRoot;
             _fit = window.StageRoot.GetComponent<QdaoMaster1to1Fit>();
+            UiInteractiveFeedback.AttachPopupReveal(_frame);
             _titleText = window.TitleText;
             _titleText.name = "BagTitle";
             _closeButton = window.CloseButton;
@@ -210,38 +225,46 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var content = window.ContentRoot;
 
-            // 2. 顶部摘要信息条
-            QdaoTeamWindowShell.CreateCard(content, "SummaryBarCard", 36f, 48f, 1368f, 54f);
+            // 2. 顶部摘要信息条 [36, 48, 1368, 56]
+            QdaoTeamWindowShell.CreateCard(content, "SummaryBarCard", 36f, 48f, 1368f, 56f);
             var taijiSprite = QdaoTeamWindowShell.LoadHud("icon_level_taiji");
             if (taijiSprite != null)
             {
-                var taijiImg = QdaoUguiFactory.CreateImage("ActorTalisman", content, 52f, 57f, 36f, 36f, taijiSprite, raycastTarget: false);
+                var taijiImg = QdaoUguiFactory.CreateImage("ActorTalisman", content, 52f, 58f, 36f, 36f, taijiSprite, raycastTarget: false);
                 taijiImg.preserveAspect = true;
             }
 
             _actorText = QdaoMaster1to1.CreateStyledText(content, "ActorLabel", string.Empty,
-                96f, 54f, 278f, 42f,
+                96f, 55f, 274f, 42f,
                 23f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 16f);
 
+            CreateVerticalHairline(content, "SummaryDiv1", 376f, 62f, 28f);
+
             _itemCountText = QdaoMaster1to1.CreateStyledText(content, "ItemCountLabel", string.Empty,
-                384f, 54f, 216f, 42f,
+                388f, 55f, 212f, 42f,
                 23f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 16f);
 
-            var scopeImg = CreateSliceImage(content, "ScopePill", new Rect(614f, 55f, 424f, 40f),
+            CreateVerticalHairline(content, "SummaryDiv2", 606f, 62f, 28f);
+
+            var scopeImg = CreateSliceImage(content, "ScopePill", new Rect(620f, 56f, 412f, 40f),
                 _pillRoleSprite, new Color(0.20f, 0.44f, 0.34f, 0.95f));
+            QdaoTeamWindowShell.AttachContactShadow(scopeImg, -2f, 0.18f, jadeShadow: true);
             _scopePillText = QdaoMaster1to1.CreateStyledText(scopeImg.transform, "ScopePillText", UiText.Get(UiTextIds.UI_BATTLE_0545),
-                14f, 0f, 396f, 40f,
-                19f, _pillRoleSprite != null ? Ivory : Ivory, QdaoUiTypographyRole.Primary,
+                14f, 0f, 384f, 40f,
+                19f, Ivory, QdaoUiTypographyRole.Primary,
                 TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
 
-            var limitImg = CreateSliceImage(content, "LimitPill", new Rect(1052f, 55f, 336f, 40f),
-                _targetRowSelectedSprite, new Color(0.94f, 0.91f, 0.82f, 0.96f));
+            CreateVerticalHairline(content, "SummaryDiv3", 1044f, 62f, 28f);
+
+            var limitImg = CreateSliceImage(content, "LimitPill", new Rect(1056f, 56f, 332f, 40f),
+                _btnSecondarySprite, new Color(0.95f, 0.92f, 0.84f, 0.96f));
+            QdaoTeamWindowShell.AttachContactShadow(limitImg, -2f, 0.12f, jadeShadow: false);
             _limitPillText = QdaoMaster1to1.CreateStyledText(limitImg.transform, "LimitPillText", string.Empty,
-                14f, 0f, 308f, 40f,
+                14f, 0f, 304f, 40f,
                 19f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
 
-            // 3. 左栏底卡 + 4 个分类页签
-            QdaoTeamWindowShell.CreateCard(content, "LeftBagCard", 36f, 114f, 744f, 656f);
+            // 3. 左栏丹药袋底卡 [36, 116, 652, 648] + 4 个分类金扣页签
+            QdaoTeamWindowShell.CreateCard(content, "LeftBagCard", 36f, 116f, 652f, 648f);
             var tabSpecs = new (BattleItemCategory Cat, uint LabelId)[]
             {
                 (BattleItemCategory.All, UiTextIds.UI_BATTLE_0091),
@@ -252,27 +275,28 @@ namespace MmorpgClient.UI.Ugui.Battle
             for (int i = 0; i < tabSpecs.Length; i++)
             {
                 var spec = tabSpecs[i];
-                float tabX = 52f + i * 180f;
-                const float tabY = 128f;
-                const float tabW = 172f;
-                const float tabH = 54f;
+                float tabX = 54f + i * 156f;
+                const float tabY = 130f;
+                const float tabW = 148f;
+                const float tabH = 50f;
                 var initSprite = i == 0 ? _tabSelectedSprite : _tabNormalSprite;
                 var btn = QdaoUguiFactory.CreateArtButton("Tab_" + spec.Cat, content, tabX, tabY, tabW, tabH, initSprite, out var img);
                 ApplySlicedOrSimple(img, initSprite, i == 0 ? QdaoUguiTheme.GuildDeepJade : QdaoUguiTheme.PanelPaper);
+                QdaoTeamWindowShell.AttachContactShadow(img, -2f, i == 0 ? 0.20f : 0.12f, jadeShadow: i == 0);
                 QdaoTeamWindowShell.ConfigureButtonFeedback(btn);
                 var cat = spec.Cat;
                 btn.onClick.AddListener(() => SelectCategory(cat));
                 var lbl = QdaoMaster1to1.CreateStyledText(btn.transform, "Label", UiText.Get(spec.LabelId),
-                    10f, 0f, tabW - 20f, tabH, 25f, i == 0 ? Ivory : InkDark,
+                    10f, 0f, tabW - 20f, tabH, 24f, i == 0 ? Ivory : InkDark,
                     i == 0 ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading,
-                    TextAlignmentOptions.Center, autoSize: true, minFontSize: 17f);
+                    TextAlignmentOptions.Center, autoSize: true, minFontSize: 16f);
                 _tabButtons[i] = btn;
                 _tabImages[i] = img;
                 _tabLabels[i] = lbl;
             }
 
-            // 4. 左侧 4×3 可滚动战斗道具格
-            _slotViewport = QdaoUguiFactory.CreateRect("BagGridViewport", content, 52f, 192f, 690f, 524f);
+            // 4. 左侧 3×3 宽敞宣纸战斗丹药网格 [52, 192, 606, 522]
+            _slotViewport = QdaoUguiFactory.CreateRect("BagGridViewport", content, 52f, 192f, 606f, 522f);
             var svImg = _slotViewport.gameObject.AddComponent<Image>();
             svImg.color = new Color(0f, 0f, 0f, 0.001f);
             svImg.raycastTarget = true;
@@ -285,79 +309,88 @@ namespace MmorpgClient.UI.Ugui.Battle
             _slotScroll.vertical = true;
             _slotScroll.movementType = ScrollRect.MovementType.Clamped;
             _slotScroll.scrollSensitivity = 48f;
-            BuildScrollbar(content, "BagScrollbar", _slotScroll, new Rect(748f, 196f, 16f, 516f), _scrollTrackSprite, _scrollThumbSprite);
+            BuildScrollbar(content, "BagScrollbar", _slotScroll, new Rect(662f, 196f, 14f, 514f), _scrollTrackSprite, _scrollThumbSprite);
 
-            var emptyCard = QdaoTeamWindowShell.CreateCard(content, "BagEmptyOverlay", 138f, 384f, 540f, 126f);
+            var emptyCard = QdaoTeamWindowShell.CreateCard(content, "BagEmptyOverlay", 92f, 384f, 540f, 126f);
             _emptyOverlay = emptyCard.gameObject;
             _emptyOverlayText = QdaoMaster1to1.CreateStyledText(emptyCard.transform, "BagEmptyText",
                 UiText.Get(UiTextIds.UI_BATTLE_0564), 18f, 10f, 504f, 106f,
-                24f, InkBrown, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, wrap: true, autoSize: true, minFontSize: 17f);
+                23f, InkBrown, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, wrap: true, autoSize: true, minFontSize: 16f);
             _emptyOverlay.SetActive(false);
 
             _footerText = QdaoMaster1to1.CreateStyledText(content, "BagFooterText", UiText.Get(UiTextIds.UI_BATTLE_0551),
-                54f, 724f, 708f, 36f,
-                19f, InkBrown, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
+                54f, 722f, 616f, 34f,
+                18f, InkBrown, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, autoSize: true, minFontSize: 13f);
 
-            // 5. 右上：选中道具详情卡
-            QdaoTeamWindowShell.CreateCard(content, "DetailCard", 796f, 114f, 608f, 208f);
-            _detailIconSlot = QdaoTeamWindowShell.CreateSlot(content, "DetailIconSlot", 816f, 142f, 152f, selected: true);
-            _detailIcon = QdaoUguiFactory.CreateImage("DetailIcon", content, 832f, 158f, 120f, 120f, null, raycastTarget: false);
+            // 5. 右上：选中丹药精装详情卡 [704, 116, 700, 204]（含祥云暗纹与圆玉祥云丹托）
+            QdaoTeamWindowShell.CreateCard(content, "DetailCard", 704f, 116f, 700f, 204f);
+            _detailCloudMotif = QdaoUguiFactory.CreateImage("DetailCloudMotif", content,
+                1228f, 152f, 164f, 156f, _detailCloudSprite, raycastTarget: false);
+            _detailCloudMotif.preserveAspect = true;
+            _detailCloudMotif.color = _detailCloudSprite != null ? new Color(1f, 1f, 1f, 0.46f) : Color.clear;
+
+            _detailPedestal = QdaoUguiFactory.CreateImage("DetailPedestal", content,
+                724f, 138f, 160f, 160f, _detailPedestalSprite, raycastTarget: false);
+            _detailPedestal.preserveAspect = true;
+            _detailPedestal.color = _detailPedestalSprite != null ? Color.white : new Color(0.95f, 0.91f, 0.82f, 0.96f);
+            QdaoTeamWindowShell.AttachContactShadow(_detailPedestal, -2.5f, 0.16f, jadeShadow: false);
+
+            _detailIcon = QdaoUguiFactory.CreateImage("DetailIcon", content, 745f, 159f, 118f, 118f, null, raycastTarget: false);
             _detailIcon.preserveAspect = true;
 
             _detailName = QdaoMaster1to1.CreateStyledText(content, "DetailName", string.Empty,
-                986f, 128f, 248f, 42f,
+                902f, 128f, 310f, 42f,
                 30f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 20f);
 
             var detailPillSprite = QdaoTeamWindowShell.LoadCommon("win_section_header") ?? _pillRoleSprite;
-            _detailTypePill = CreateSliceImage(content, "DetailTypePill", new Rect(1242f, 131f, 144f, 36f),
+            _detailTypePill = CreateSliceImage(content, "DetailTypePill", new Rect(1224f, 131f, 160f, 36f),
                 detailPillSprite, new Color(0.20f, 0.44f, 0.34f, 0.95f));
+            QdaoTeamWindowShell.AttachContactShadow(_detailTypePill, -2f, 0.18f, jadeShadow: true);
             _detailTypeText = QdaoMaster1to1.CreateStyledText(_detailTypePill.transform, "DetailTypeText", string.Empty,
-                10f, 0f, 124f, 36f,
+                10f, 0f, 140f, 36f,
                 18f, Ivory, QdaoUiTypographyRole.Primary, TextAlignmentOptions.Center, autoSize: true, minFontSize: 13f);
 
             _detailEffect = QdaoMaster1to1.CreateStyledText(content, "DetailEffect", string.Empty,
-                986f, 176f, 244f, 32f,
+                902f, 176f, 296f, 32f,
                 22f, HpGreen, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
 
             _detailRemain = QdaoMaster1to1.CreateStyledText(content, "DetailRemain", string.Empty,
-                1236f, 176f, 148f, 32f,
+                1206f, 176f, 178f, 32f,
                 21f, RemainRed, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineRight, autoSize: true, minFontSize: 15f);
 
             _detailScope = QdaoMaster1to1.CreateStyledText(content, "DetailScope", UiText.Get(UiTextIds.UI_BATTLE_0558),
-                986f, 212f, 398f, 30f,
+                902f, 212f, 482f, 30f,
                 20f, InkDark, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
 
             _detailDesc = QdaoMaster1to1.CreateStyledText(content, "DetailDesc", string.Empty,
-                986f, 246f, 398f, 62f,
+                902f, 246f, 482f, 62f,
                 18f, InkBrown, QdaoUiTypographyRole.Body, TextAlignmentOptions.TopLeft, wrap: true, autoSize: true, minFontSize: 14f);
 
             _detailEmptyText = QdaoMaster1to1.CreateStyledText(content, "DetailEmptyText", UiText.Get(UiTextIds.UI_BATTLE_0565),
-                820f, 180f, 560f, 76f,
-                26f, InkBrown, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
+                734f, 180f, 640f, 76f,
+                25f, InkBrown, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center);
             _detailEmptyText.gameObject.SetActive(false);
 
-            // 6. 右中：友方存活角色 & 灵宠目标列表
-            QdaoTeamWindowShell.CreateCloudDivider(content, "TargetCloudDivider", 808f, 320f, 584f);
-            if (_targetCheckSprite != null)
-            {
-                var dImg = QdaoUguiFactory.CreateImage("TargetHeadingIcon", content, 800f, 344f, 22f, 22f, _targetCheckSprite, raycastTarget: false);
-                dImg.preserveAspect = true;
-            }
+            // 6. 右中：友方存活角色 & 灵宠施药目标列表 [704, 330..680]
+            QdaoTeamWindowShell.CreateCloudDivider(content, "TargetCloudDivider", 708f, 332f, 688f);
+            var targetHeaderPlate = CreateSliceImage(content, "TargetHeaderPlate", new Rect(784f, 330f, 352f, 40f),
+                _btnSecondarySprite, new Color(0.96f, 0.92f, 0.84f, 0.98f));
+            QdaoTeamWindowShell.AttachContactShadow(targetHeaderPlate, -2f, 0.14f, jadeShadow: false);
 
-            _targetHeading = QdaoMaster1to1.CreateStyledText(content, "TargetHeading", UiText.Get(UiTextIds.UI_BATTLE_0559),
-                828f, 336f, 304f, 36f,
-                25f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 18f);
+            _targetHeading = QdaoMaster1to1.CreateStyledText(targetHeaderPlate.transform, "TargetHeading", UiText.Get(UiTextIds.UI_BATTLE_0559),
+                14f, 0f, 324f, 40f,
+                22f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 16f);
 
             _targetSubHint = QdaoMaster1to1.CreateStyledText(content, "TargetSubHint", UiText.Get(UiTextIds.UI_BATTLE_0560),
-                1140f, 338f, 260f, 32f,
-                19f, InkBrown, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineRight, autoSize: true, minFontSize: 14f);
+                1146f, 334f, 254f, 32f,
+                18f, InkBrown, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineRight, autoSize: true, minFontSize: 13f);
 
-            _targetViewport = QdaoUguiFactory.CreateRect("TargetViewport", content, 796f, 376f, 584f, 304f);
+            _targetViewport = QdaoUguiFactory.CreateRect("TargetViewport", content, 704f, 380f, 676f, 300f);
             var tvImg = _targetViewport.gameObject.AddComponent<Image>();
             tvImg.color = new Color(0f, 0f, 0f, 0.001f);
             tvImg.raycastTarget = true;
             _targetViewport.gameObject.AddComponent<RectMask2D>();
-            _targetContent = QdaoUguiFactory.CreateRect("TargetContent", _targetViewport, 0f, 0f, 584f, 304f);
+            _targetContent = QdaoUguiFactory.CreateRect("TargetContent", _targetViewport, 0f, 0f, 676f, 300f);
             _targetScroll = _targetViewport.gameObject.AddComponent<ScrollRect>();
             _targetScroll.viewport = _targetViewport;
             _targetScroll.content = _targetContent;
@@ -365,30 +398,32 @@ namespace MmorpgClient.UI.Ugui.Battle
             _targetScroll.vertical = true;
             _targetScroll.movementType = ScrollRect.MovementType.Clamped;
             _targetScroll.scrollSensitivity = 48f;
-            BuildScrollbar(content, "TargetScrollbar", _targetScroll, new Rect(1386f, 378f, 16f, 300f), _scrollTrackSprite, _scrollThumbSprite);
+            BuildScrollbar(content, "TargetScrollbar", _targetScroll, new Rect(1386f, 382f, 14f, 296f), _scrollTrackSprite, _scrollThumbSprite);
 
             _targetEmptyText = QdaoMaster1to1.CreateStyledText(content, "TargetEmptyText", UiText.Get(UiTextIds.UI_BATTLE_0566),
-                812f, 486f, 552f, 80f,
+                742f, 488f, 600f, 80f,
                 22f, InkBrown, QdaoUiTypographyRole.Body, TextAlignmentOptions.Center, wrap: true);
             _targetEmptyText.gameObject.SetActive(false);
 
-            // 7. 右下双操作按钮：「战场点选」与「确认使用」
+            // 7. 右下双操作金扣按钮：「战场点选」[704, 694, 334, 70] 与「确认使用」[1056, 694, 348, 70]
             _pickOnFieldButton = QdaoUguiFactory.CreateArtButton("BattleItemPickOnField", content,
-                796f, 694f, 282f, 72f, _btnSecondarySprite, out var secImg);
+                704f, 694f, 334f, 70f, _btnSecondarySprite, out var secImg);
             ApplySlicedOrSimple(secImg, _btnSecondarySprite, QdaoUguiTheme.PanelPaper);
+            QdaoTeamWindowShell.AttachContactShadow(secImg, -2.5f, 0.14f, jadeShadow: false);
             QdaoTeamWindowShell.ConfigureButtonFeedback(_pickOnFieldButton);
             _pickOnFieldButton.onClick.AddListener(OnPickOnFieldClicked);
             _pickOnFieldLabel = QdaoMaster1to1.CreateStyledText(_pickOnFieldButton.transform, "Label", UiText.Get(UiTextIds.UI_BATTLE_0562),
-                18f, 0f, 246f, 72f,
+                20f, 0f, 294f, 70f,
                 26f, InkDark, QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 18f);
 
             _confirmUseButton = QdaoUguiFactory.CreateArtButton("BattleItemConfirmUse", content,
-                1094f, 694f, 310f, 72f, _btnPrimarySprite, out var priImg);
+                1056f, 694f, 348f, 70f, _btnPrimarySprite, out var priImg);
             ApplySlicedOrSimple(priImg, _btnPrimarySprite, QdaoUguiTheme.GuildDeepJade);
+            QdaoTeamWindowShell.AttachContactShadow(priImg, -2.5f, 0.22f, jadeShadow: true);
             QdaoTeamWindowShell.ConfigureButtonFeedback(_confirmUseButton);
             _confirmUseButton.onClick.AddListener(OnConfirmUseClicked);
             _confirmUseLabel = QdaoMaster1to1.CreateStyledText(_confirmUseButton.transform, "Label", UiText.Get(UiTextIds.UI_BATTLE_0563),
-                20f, 0f, 270f, 72f,
+                22f, 0f, 304f, 70f,
                 27f, Ivory, QdaoUiTypographyRole.Primary, TextAlignmentOptions.Center, autoSize: true, minFontSize: 18f);
 
             _backdropRoot.gameObject.SetActive(false);
@@ -501,6 +536,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 bool active = i == (int)_activeCategory;
                 var sprite = active ? _tabSelectedSprite : _tabNormalSprite;
                 ApplySlicedOrSimple(_tabImages[i], sprite, active ? QdaoUguiTheme.GuildDeepJade : QdaoUguiTheme.PanelPaper);
+                QdaoTeamWindowShell.AttachContactShadow(_tabImages[i], -2f, active ? 0.20f : 0.12f, jadeShadow: active);
                 _tabLabels[i].color = active ? Ivory : InkDark;
                 QdaoUguiTheme.ApplyTypography(_tabLabels[i], active ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
             }
@@ -511,10 +547,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             int slotCount = Math.Max(MinVisibleSlots, ((_filteredItems.Count + SlotColumns - 1) / SlotColumns) * SlotColumns);
             EnsureSlotPool(slotCount);
 
-            const float cellW = 160f;
-            const float cellH = 148f;
-            const float startX = 10f;
-            const float startY = 8f;
+            const float startX = 8f;
+            const float startY = 6f;
 
             for (int i = 0; i < _slotViews.Count; i++)
             {
@@ -525,10 +559,10 @@ namespace MmorpgClient.UI.Ugui.Battle
 
                 int row = i / SlotColumns;
                 int col = i % SlotColumns;
-                float x = startX + col * (cellW + SlotSpacingX);
-                float y = startY + row * (cellH + SlotSpacingY);
+                float x = startX + col * (SlotCellWidth + SlotSpacingX);
+                float y = startY + row * (SlotCellHeight + SlotSpacingY);
                 view.Root.anchoredPosition = new Vector2(x, -y);
-                view.Root.sizeDelta = new Vector2(cellW, cellH);
+                view.Root.sizeDelta = new Vector2(SlotCellWidth, SlotCellHeight);
 
                 if (i < _filteredItems.Count)
                 {
@@ -542,6 +576,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     view.IconImage.sprite = icon;
                     view.IconImage.color = icon != null ? Color.white : new Color(0.82f, 0.72f, 0.56f, 0.7f);
                     view.IconImage.gameObject.SetActive(true);
+                    view.CountBadgeImage.gameObject.SetActive(true);
                     view.NameText.text = item.DisplayName;
                     view.CountText.text = item.Count.ToString();
                 }
@@ -552,13 +587,14 @@ namespace MmorpgClient.UI.Ugui.Battle
                     ApplySlotFrame(view.FrameImage, selected: false);
                     view.IconImage.sprite = null;
                     view.IconImage.gameObject.SetActive(false);
+                    view.CountBadgeImage.gameObject.SetActive(false);
                     view.NameText.text = string.Empty;
                     view.CountText.text = string.Empty;
                 }
             }
 
             int totalRows = (slotCount + SlotColumns - 1) / SlotColumns;
-            float contentH = startY * 2f + totalRows * cellH + Math.Max(0, totalRows - 1) * SlotSpacingY;
+            float contentH = startY * 2f + totalRows * SlotCellHeight + Math.Max(0, totalRows - 1) * SlotSpacingY;
             _slotContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(_slotViewport.sizeDelta.y, contentH));
             _slotScroll.verticalNormalizedPosition = 1f;
 
@@ -576,7 +612,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             var sprite = selected ? _slotSelectedSprite : _slotNormalSprite;
             ApplySlicedOrSimple(frameImg, sprite,
-                selected ? new Color(0.76f, 0.92f, 0.78f, 0.98f) : new Color(0.95f, 0.90f, 0.80f, 0.95f));
+                selected ? new Color(0.80f, 0.92f, 0.80f, 0.98f) : new Color(0.96f, 0.92f, 0.84f, 0.96f));
+            QdaoTeamWindowShell.AttachContactShadow(frameImg, -2f, selected ? 0.18f : 0.12f, jadeShadow: selected);
 
             var rt = frameImg.rectTransform;
             if (selected)
@@ -596,7 +633,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             while (_slotViews.Count < count)
             {
                 int idx = _slotViews.Count;
-                var root = QdaoUguiFactory.CreateRect("BagSlot_" + idx, _slotContent, 0f, 0f, 160f, 148f);
+                var root = QdaoUguiFactory.CreateRect("BagSlot_" + idx, _slotContent, 0f, 0f, SlotCellWidth, SlotCellHeight);
                 var frameGo = QdaoUguiFactory.CreateStretch("Frame", root, Vector4.zero);
                 var frameImg = frameGo.gameObject.AddComponent<Image>();
                 frameImg.raycastTarget = true;
@@ -604,15 +641,21 @@ namespace MmorpgClient.UI.Ugui.Battle
                 btn.targetGraphic = frameImg;
                 QdaoTeamWindowShell.ConfigureButtonFeedback(btn);
 
-                var icon = QdaoUguiFactory.CreateImage("Icon", root, 34f, 10f, 92f, 92f, null, raycastTarget: false);
+                var icon = QdaoUguiFactory.CreateImage("Icon", root, 43f, 10f, 104f, 104f, null, raycastTarget: false);
                 icon.preserveAspect = true;
 
+                var badge = CreateSliceImage(root, "CountBadge", new Rect(130f, 88f, 48f, 30f),
+                    _countBadgeSprite, CountBadgeBronze);
+                badge.color = _countBadgeSprite != null ? new Color(0.76f, 0.58f, 0.34f, 0.98f) : CountBadgeBronze;
+                QdaoTeamWindowShell.AttachContactShadow(badge, -1.5f, 0.18f, jadeShadow: false);
+
+                var countTxt = QdaoMaster1to1.CreateStyledText(badge.transform, "Count", string.Empty,
+                    4f, 0f, 40f, 30f, 17f, Ivory, QdaoUiTypographyRole.Primary,
+                    TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
+
                 var nameTxt = QdaoMaster1to1.CreateStyledText(root, "Name", string.Empty,
-                    12f, 108f, 102f, 30f, 19f, InkDark, QdaoUiTypographyRole.Body,
-                    TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
-                var countTxt = QdaoMaster1to1.CreateStyledText(root, "Count", string.Empty,
-                    108f, 108f, 40f, 30f, 20f, InkDark, QdaoUiTypographyRole.Heading,
-                    TextAlignmentOptions.MidlineRight, autoSize: true, minFontSize: 14f);
+                    10f, 122f, 170f, 32f, 20f, InkDark, QdaoUiTypographyRole.Heading,
+                    TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f);
 
                 var view = new ItemSlotView
                 {
@@ -620,8 +663,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                     FrameImage = frameImg,
                     Button = btn,
                     IconImage = icon,
-                    NameText = nameTxt,
+                    CountBadgeImage = badge,
                     CountText = countTxt,
+                    NameText = nameTxt,
                 };
                 btn.onClick.AddListener(() => OnSlotClicked(view));
                 _slotViews.Add(view);
@@ -654,7 +698,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             var item = FindSelectedItem();
             bool hasItem = item != null;
             _detailEmptyText.gameObject.SetActive(!hasItem);
-            _detailIconSlot.gameObject.SetActive(hasItem);
+            _detailPedestal.gameObject.SetActive(hasItem);
             _detailIcon.gameObject.SetActive(hasItem);
             _detailName.gameObject.SetActive(hasItem);
             _detailTypePill.gameObject.SetActive(hasItem);
@@ -712,17 +756,19 @@ namespace MmorpgClient.UI.Ugui.Battle
                     _ => _pillTeammateSprite,
                 };
                 ApplySlicedOrSimple(row.RolePillImage, pillSprite,
-                    t.IsPet ? new Color(0.95f, 0.84f, 0.62f, 0.95f) : new Color(0.82f, 0.90f, 0.78f, 0.95f));
-                bool darkPill = t.RoleKind == BattleAllyRoleKind.SelfHero && pillSprite != null;
-                row.RolePillText.color = darkPill ? Ivory : InkDark;
-                QdaoUguiTheme.ApplyTypography(row.RolePillText, darkPill ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Body);
+                    t.IsPet ? new Color(0.92f, 0.78f, 0.50f, 0.96f) : new Color(0.80f, 0.90f, 0.78f, 0.96f));
+                if (t.IsPet && pillSprite != null)
+                    row.RolePillImage.color = new Color(0.86f, 0.69f, 0.40f, 1f);
+                bool lightTextOnPill = (t.RoleKind == BattleAllyRoleKind.SelfHero || t.IsPet) && pillSprite != null;
+                row.RolePillText.color = lightTextOnPill ? Ivory : InkDark;
+                QdaoUguiTheme.ApplyTypography(row.RolePillText, lightTextOnPill ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Body);
 
                 row.HpLabel.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0096);
                 row.MpLabel.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0097);
                 row.HpFill.fillAmount = t.HealthRatio;
                 row.MpFill.fillAmount = t.ManaRatio;
-                row.HpValue.text = $"{t.Health}/{t.MaxHealth}";
-                row.MpValue.text = $"{t.Mana}/{t.MaxMana}";
+                row.HpValue.text = $"{t.Health} / {t.MaxHealth}";
+                row.MpValue.text = $"{t.Mana} / {t.MaxMana}";
             }
 
             float contentH = _allyTargets.Count * TargetRowHeight + Math.Max(0, _allyTargets.Count - 1) * TargetRowSpacing;
@@ -735,6 +781,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             var bgSprite = selected ? _targetRowSelectedSprite : _targetRowNormalSprite;
             ApplySlicedOrSimple(row.BgImage, bgSprite,
                 selected ? new Color(0.86f, 0.93f, 0.82f, 0.98f) : new Color(0.96f, 0.92f, 0.85f, 0.95f));
+            QdaoTeamWindowShell.AttachContactShadow(row.BgImage, -2f, selected ? 0.18f : 0.12f, jadeShadow: selected);
             row.CheckImage.gameObject.SetActive(selected);
         }
 
@@ -751,41 +798,49 @@ namespace MmorpgClient.UI.Ugui.Battle
                 btn.targetGraphic = bg;
                 QdaoTeamWindowShell.ConfigureButtonFeedback(btn);
 
-                var check = QdaoUguiFactory.CreateImage("Check", root, 12f, 33f, 28f, 28f, _targetCheckSprite, raycastTarget: false);
+                var check = QdaoUguiFactory.CreateImage("Check", root, 14f, 33f, 28f, 28f, _targetCheckSprite, raycastTarget: false);
                 check.preserveAspect = true;
-                if (_targetCheckSprite == null) check.color = HpGreen;
+                check.color = _targetCheckSprite != null ? new Color(0.45f, 0.86f, 0.56f, 1f) : HpGreen;
 
-                QdaoTeamWindowShell.CreateSlot(root, "AvatarSlot", 46f, 8f, 78f);
-                var avatarMask = QdaoUguiFactory.CreateRect("AvatarMask", root, 52f, 14f, 66f, 66f);
+                var avatarPedestal = QdaoUguiFactory.CreateImage("AvatarSlot", root, 48f, 8f, 78f, 78f,
+                    _detailPedestalSprite ?? _slotNormalSprite, raycastTarget: false);
+                avatarPedestal.preserveAspect = true;
+                QdaoTeamWindowShell.AttachContactShadow(avatarPedestal, -1.5f, 0.14f, jadeShadow: false);
+
+                var avatarMask = QdaoUguiFactory.CreateRect("AvatarMask", root, 56f, 16f, 62f, 62f);
                 avatarMask.gameObject.AddComponent<RectMask2D>();
-                var avatar = QdaoUguiFactory.CreateImage("Avatar", avatarMask, 0f, 0f, 66f, 66f, null, raycastTarget: false);
+                var avatar = QdaoUguiFactory.CreateImage("Avatar", avatarMask, 0f, 0f, 62f, 62f, null, raycastTarget: false);
                 avatar.preserveAspect = true;
 
                 var nameTxt = QdaoMaster1to1.CreateStyledText(root, "Name", string.Empty,
-                    136f, 12f, 152f, 34f, 22f, InkDark, QdaoUiTypographyRole.Heading,
-                    TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
+                    138f, 12f, 200f, 34f, 23f, InkDark, QdaoUiTypographyRole.Heading,
+                    TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 16f);
 
-                var rolePill = CreateSliceImage(root, "RolePill", new Rect(136f, 50f, 96f, 30f), _pillRoleSprite, new Color(0.84f, 0.91f, 0.80f, 0.95f));
+                var rolePill = CreateSliceImage(root, "RolePill", new Rect(138f, 50f, 108f, 30f),
+                    _pillRoleSprite, new Color(0.84f, 0.91f, 0.80f, 0.95f));
+                QdaoTeamWindowShell.AttachContactShadow(rolePill, -1.5f, 0.14f, jadeShadow: false);
                 var roleText = QdaoMaster1to1.CreateStyledText(rolePill.transform, "RoleText", string.Empty,
-                    6f, 0f, 84f, 30f, 17f, Ivory, QdaoUiTypographyRole.Primary,
+                    8f, 0f, 92f, 30f, 17f, Ivory, QdaoUiTypographyRole.Primary,
                     TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
 
                 var hpLabel = QdaoMaster1to1.CreateStyledText(root, "HpLabel", string.Empty,
-                    294f, 14f, 52f, 26f, 18f, InkDark, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft);
-                var hpTrack = CreateSliceImage(root, "HpTrack", new Rect(350f, 16f, 214f, 24f), _barTrackSprite, new Color(0.32f, 0.28f, 0.22f, 0.88f));
-                var hpFill = QdaoUguiFactory.CreateImage("HpFill", hpTrack.transform, 3f, 2f, 208f, 20f, _barFillHpSprite, raycastTarget: false);
+                    348f, 14f, 54f, 26f, 18f, InkDark, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft);
+                var hpTrack = CreateSliceImage(root, "HpTrack", new Rect(406f, 16f, 250f, 24f),
+                    _barTrackSprite, new Color(0.32f, 0.28f, 0.22f, 0.88f));
+                var hpFill = QdaoUguiFactory.CreateImage("HpFill", hpTrack.transform, 3f, 2f, 244f, 20f, _barFillHpSprite, raycastTarget: false);
                 ConfigureHorizontalBarFill(hpFill, _barFillHpSprite, HpGreen);
                 var hpValue = QdaoMaster1to1.CreateStyledText(hpTrack.transform, "HpValue", string.Empty,
-                    4f, 0f, 206f, 24f, 15f, Ivory, QdaoUiTypographyRole.Primary,
+                    6f, 0f, 238f, 24f, 15f, Ivory, QdaoUiTypographyRole.Primary,
                     TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
 
                 var mpLabel = QdaoMaster1to1.CreateStyledText(root, "MpLabel", string.Empty,
-                    294f, 50f, 52f, 26f, 18f, InkDark, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft);
-                var mpTrack = CreateSliceImage(root, "MpTrack", new Rect(350f, 52f, 214f, 24f), _barTrackSprite, new Color(0.32f, 0.28f, 0.22f, 0.88f));
-                var mpFill = QdaoUguiFactory.CreateImage("MpFill", mpTrack.transform, 3f, 2f, 208f, 20f, _barFillMpSprite, raycastTarget: false);
+                    348f, 50f, 54f, 26f, 18f, InkDark, QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineLeft);
+                var mpTrack = CreateSliceImage(root, "MpTrack", new Rect(406f, 52f, 250f, 24f),
+                    _barTrackSprite, new Color(0.32f, 0.28f, 0.22f, 0.88f));
+                var mpFill = QdaoUguiFactory.CreateImage("MpFill", mpTrack.transform, 3f, 2f, 244f, 20f, _barFillMpSprite, raycastTarget: false);
                 ConfigureHorizontalBarFill(mpFill, _barFillMpSprite, MpBlue);
                 var mpValue = QdaoMaster1to1.CreateStyledText(mpTrack.transform, "MpValue", string.Empty,
-                    4f, 0f, 206f, 24f, 15f, Ivory, QdaoUiTypographyRole.Primary,
+                    6f, 0f, 238f, 24f, 15f, Ivory, QdaoUiTypographyRole.Primary,
                     TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
 
                 var row = new TargetRowView
@@ -864,6 +919,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             var sp = Resources.Load<Sprite>(resourcePath);
             if (sp != null) _iconCache[resourcePath] = sp;
             return sp;
+        }
+
+        private static void CreateVerticalHairline(UnityEngine.Transform parent, string name, float x, float y, float height)
+        {
+            var img = QdaoUguiFactory.CreateImage(name, parent, x, y, 2f, height, null, raycastTarget: false);
+            img.color = QdaoTeamWindowShell.HairlineGold;
         }
 
         private static void ApplySlicedOrSimple(Image img, Sprite sprite, Color fallbackColor)

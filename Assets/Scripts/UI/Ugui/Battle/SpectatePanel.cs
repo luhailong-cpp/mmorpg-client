@@ -170,7 +170,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             string featuredTag = summary.Featured ? UiText.Get(UiTextIds.UI_BATTLE_0463) : string.Empty;
             string chatTag = summary.SpectateChatEnabled ? UiText.Get(UiTextIds.UI_BATTLE_0464) : UiText.Get(UiTextIds.UI_BATTLE_0465);
             var head = QdaoUguiFactory.CreateText("Head", entry.Rect, 22f, 8f, rowW - 44f, 30f,
-                $"{featuredTag}{chatTag}{ModeName(summary.Mode)} · {DescribeElapsed(summary.CreatedAtMs)}",
+                $"{featuredTag}{chatTag}{BattleReportClient.ModeName(summary.Mode)} · {DescribeElapsed(summary.CreatedAtMs)}",
                 21f, BattleFidelityArt.Ink);
             QdaoUguiTheme.ApplyTypography(head, QdaoUiTypographyRole.Heading);
 
@@ -256,23 +256,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             var spectate = _owner?.Spectate;
             if (spectate == null) { SetStatus(UiText.Get(UiTextIds.UI_BATTLE_0460)); return; }
             spectate.WatchBattle(battleId);
-        }
-
-        private static string ModeName(Match.MatchMode mode)
-        {
-            switch (mode)
-            {
-                case Match.MatchMode.PveSolo: return UiText.Get(UiTextIds.GAME_BATTLE_0128);
-                case Match.MatchMode.PveTeam: return UiText.Get(UiTextIds.GAME_BATTLE_0129);
-                case Match.MatchMode._1V1: return "PVP 1v1";
-                case Match.MatchMode._3V3: return "PVP 3v3";
-                case Match.MatchMode._5V5: return "PVP 5v5";
-                case Match.MatchMode.GuildWarPvp: return UiText.Get(UiTextIds.GAME_BATTLE_0124);
-                case Match.MatchMode.GuildWarSiege: return UiText.Get(UiTextIds.GAME_BATTLE_0125);
-                case Match.MatchMode.PvpChallenge: return UiText.Get(UiTextIds.GAME_BATTLE_0127);
-                case Match.MatchMode.JianghuDuel: return UiText.Get(UiTextIds.UI_BATTLE_0470);
-                default: return UiText.Format(UiTextIds.GAME_BATTLE_0130, (int)mode);
-            }
         }
 
         private static string DescribeElapsed(ulong createdAtMs)

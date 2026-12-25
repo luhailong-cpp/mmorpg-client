@@ -1048,6 +1048,120 @@ namespace MmorpgClient.Tests.EditMode.Role
 
         // 赠礼价由服务端按百宝阁现价算好下发，界面照着显示、下单原样回传；0 = 现在不能送，入口不出现。
         [Test]
+        public void CircuitOpenRejectionDoesNotLockTheWardrobeUntilReconnect()
+        {
+            var net = new FakeTransport();
+            float now = 10f;
+            net.Responder = (_, _) => (null, RpcGuard.CircuitOpenError);
+            using var client = new AppearanceClient(net, () => net, () => now, Ids);
+            Assert.That(client.SwitchAppearance("01_ice_sword_girl"), Is.True);
+            net.Flush();
+            Assert.That(client.RequiresReconnect, Is.False, "没有发出去的请求不会留下未知结果");
+            Assert.That(client.StatusIsError, Is.True);
+
+            now += 5f;
+            Assert.That(client.SwitchAppearance("01_ice_sword_girl"), Is.True, "过一会能直接再点");
+        }
+
+        [Test]
+        public void CosmeticGift_RejectedResendOfAnAcceptedOrderKeepsWaitingForItsResult()
+        {
+            var giftIds = new AppearanceMessageIds(442, 443, 444, 445, 447, 530, 531, 592, 593, 594, 595, 596, 597, 598);
+            var net = new FakeTransport();
+            float now = 100f;
+            var conn = new object();
+            var savedChannel = ClientDistributionPolicy.ActiveChannel;
+            try
+            {
+                ClientDistributionPolicy.ActiveChannel = ClientDistributionChannel.SteamPc;
+                string envelopeError = null;
+                SendCosmeticGiftRequest lastGift = null;
+                net.Responder = (msgId, req) =>
+                {
+                    if (msgId == giftIds.Get)
+                        return (new GetAppearanceInfoResponse { Info = new PlayerAppearanceInfo { ServerNow = 2000, CosmeticGiftSendEnabled = true } }, null);
+                    lastGift = (SendCosmeticGiftRequest)req;
+                    if (envelopeError != null) return (null, envelopeError);
+                    return (new SendCosmeticGiftResponse { Pending = true }, null);
+                };
+                using var client = new AppearanceClient(net, () => conn, () => now, giftIds);
+                client.RequestInfo(force: true);
+                net.Flush();
+                now += 2f;
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
+                net.Flush();
+                ulong requestId = lastGift.ClientRequestId;
+
+                envelopeError = "server tip=" + (uint)common_error.KRateLimitExceeded;
+                now += AppearanceClient.GiftResultWaitSeconds;
+                client.Tick();
+                net.Flush();
+                Assert.That(client.ActionPending, Is.True, "重发被限频不等于没送成，这时放开按钮玩家会再付一次");
+                Assert.That(client.StatusIsError || client.RequiresReconnect, Is.False);
+
+                net.EmitNotify(giftIds.NotifyCosmeticGiftSendResult, new CosmeticGiftSendResultNotify
+                {
+                    ClientRequestId = requestId,
+                    GiftOrderId = 5001,
+                    SpentDiamond = 180,
+                    DiamondBalance = 320,
+                    SentThisWeek = 1,
+                    WeeklyLimit = 5,
+                });
+                Assert.That(client.ActionPending, Is.False);
+                Assert.That(client.Info.CosmeticGiftSentThisWeek, Is.EqualTo(1u));
+
+                // 第一次就被挡在门外的单没有受理过：照常报错收尾。
+                now += 2f;
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
+                net.Flush();
+                Assert.That(client.ActionPending, Is.False);
+                Assert.That(client.StatusIsError, Is.True);
+            }
+            finally
+            {
+                ClientDistributionPolicy.ActiveChannel = savedChannel;
+            }
+        }
+
+        [Test]
+        public void CosmeticGift_ZoneClosedAfterTheSnapshotShowsTheTipTextAndHidesTheEntry()
+        {
+            var giftIds = new AppearanceMessageIds(442, 443, 444, 445, 447, 530, 531, 592, 593, 594, 595, 596, 597, 598);
+            var net = new FakeTransport();
+            float now = 100f;
+            var conn = new object();
+            var savedChannel = ClientDistributionPolicy.ActiveChannel;
+            try
+            {
+                ClientDistributionPolicy.ActiveChannel = ClientDistributionChannel.SteamPc;
+                uint featureUnavailable = (uint)common_error.KFeatureUnavailable;
+                bool zoneSendEnabled = true;
+                net.Responder = (msgId, req) =>
+                {
+                    if (msgId == giftIds.Get)
+                        return (new GetAppearanceInfoResponse { Info = new PlayerAppearanceInfo { ServerNow = 2000, CosmeticGiftSendEnabled = zoneSendEnabled } }, null);
+                    return (new SendCosmeticGiftResponse { ErrorMessage = new TipInfoMessage { Id = featureUnavailable } }, null);
+                };
+                using var client = new AppearanceClient(net, () => conn, () => now, giftIds);
+                client.RequestInfo(force: true);
+                net.Flush();
+                Assert.That(client.CosmeticGiftAvailable, Is.True);
+
+                zoneSendEnabled = false;
+                now += 2f;
+                Assert.That(client.SendCosmeticGift(9002ul, CosmeticGiftTargetKind.CosmeticGiftTargetTravelPass, 2u, "", 180ul), Is.True);
+                net.Flush();
+                Assert.That(client.Status, Is.EqualTo(MmorpgClient.Localization.UiText.GetTip(featureUnavailable)), "给玩家看文字，不是错误码");
+                Assert.That(client.CosmeticGiftAvailable, Is.False);
+            }
+            finally
+            {
+                ClientDistributionPolicy.ActiveChannel = savedChannel;
+            }
+        }
+
+        [Test]
         public void GiftPrices_ComeFromTheServerSnapshotAndZeroMeansNotGiftable()
         {
             var info = new PlayerAppearanceInfo { CharacterGiftPriceDiamond = 110 };

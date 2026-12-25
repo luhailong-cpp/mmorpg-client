@@ -459,14 +459,14 @@ namespace MmorpgClient.Game.Team
 
         /// <param name="targetTeamSize">0 为直接开局；目标人数更大时等待补位，必须由服务端明确声明支持。</param>
         public bool StartMatch(uint battleConfigId, uint targetTeamSize = 0, Match.MatchMode matchMode = Match.MatchMode.PveTeam,
-                               uint rankedRuleVersion = 0, uint trialVowMask = 0)
+                               uint rankedRuleVersion = 0, uint trialVowMask = 0, uint trialRestraintTier = 0)
         {
             if (MatchNetworkPreparing) { Status = UiText.Get(UiTextIds.GAME_TEAM_0038); NotifyChanged(); return false; }
             if (matchMode == Match.MatchMode.Unspecified) matchMode = Match.MatchMode.PveTeam;
             RestoreStartIntent();
             DropRetiredStartIntent();
             if(_startRecoveryBlocked){Status=UiText.Get(UiTextIds.GAME_TEAM_0039);NotifyChanged();return false;}
-            if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask)){Status=UiText.Get(UiTextIds.GAME_TEAM_0040);NotifyChanged();return false;}
+            if(_pendingStart!=null&&(_pendingStart.BattleConfigId!=battleConfigId||_pendingStart.TargetTeamSize!=targetTeamSize||EffectiveMode(_pendingStart.MatchMode)!=matchMode||_pendingStart.TrialVowMask!=trialVowMask||_pendingStart.TrialRestraintTier!=trialRestraintTier)){Status=UiText.Get(UiTextIds.GAME_TEAM_0040);NotifyChanged();return false;}
             // 旧补位分支忽略 UUID。未知结果只能先读权威队列，不能盲目重发成为第二次开局。
             if (_pendingStart != null && _pendingStart.TargetTeamSize > 0 && _startHadUncertainAttempt
                 && !_backfillIntentRecoverySupported)
@@ -476,7 +476,7 @@ namespace MmorpgClient.Game.Team
                 NotifyChanged();
                 return false;
             }
-            if (PrepareMatchNetwork == null) return SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask);
+            if (PrepareMatchNetwork == null) return SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask, trialRestraintTier);
             int generation = _generation; ulong teamId = Snapshot.TeamId;
             int prepareVersion = ++_matchPrepareVersion;
             MatchNetworkPreparing = true;
@@ -487,7 +487,7 @@ namespace MmorpgClient.Game.Team
                     if (_disposed || prepareVersion != _matchPrepareVersion) return;
                     MatchNetworkPreparing = false;
                     if (generation == _generation && Snapshot.TeamId == teamId && HasFreshView)
-                        SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask);
+                        SendStartMatch(battleConfigId, targetTeamSize, matchMode, rankedRuleVersion, trialVowMask, trialRestraintTier);
                     else { Status = UiText.Get(UiTextIds.GAME_TEAM_0042); NotifyChanged(); }
                 },
                 error => { if (!_disposed && prepareVersion == _matchPrepareVersion) { MatchNetworkPreparing = false; Status = error; NotifyChanged(); } });
@@ -497,9 +497,9 @@ namespace MmorpgClient.Game.Team
 
         private static Match.MatchMode EffectiveMode(Match.MatchMode mode) => mode == Match.MatchMode.Unspecified ? Match.MatchMode.PveTeam : mode;
 
-        private bool SendStartMatch(uint battleConfigId, uint targetTeamSize, Match.MatchMode matchMode, uint rankedRuleVersion = 0, uint trialVowMask = 0)
+        private bool SendStartMatch(uint battleConfigId, uint targetTeamSize, Match.MatchMode matchMode, uint rankedRuleVersion = 0, uint trialVowMask = 0, uint trialRestraintTier = 0)
         {
-            var request=_pendingStart??new StartTeamMatchRequest{BattleConfigId=battleConfigId,ExpectedTeamId=Snapshot.TeamId,TargetTeamSize=targetTeamSize,MatchMode=matchMode,RankedRuleVersion=rankedRuleVersion,TrialVowMask=trialVowMask,RequestId=Guid.NewGuid().ToString("D")};
+            var request=_pendingStart??new StartTeamMatchRequest{BattleConfigId=battleConfigId,ExpectedTeamId=Snapshot.TeamId,TargetTeamSize=targetTeamSize,MatchMode=matchMode,RankedRuleVersion=rankedRuleVersion,TrialVowMask=trialVowMask,TrialRestraintTier=trialRestraintTier,RequestId=Guid.NewGuid().ToString("D")};
             bool backfill = EffectiveMode(request.MatchMode) == Match.MatchMode.PvpTeam || request.TargetTeamSize > Snapshot.Members.Count;
             return Send(TeamAction.StartMatch,0,MessageIds.StartTeamMatch,request,TeamResponse.Parser,false,reply=>{
                 FinishWrite(TeamAction.StartMatch,0,reply,UiText.Get(UiTextIds.GAME_TEAM_0043));

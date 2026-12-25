@@ -226,6 +226,8 @@ namespace MmorpgClient.Game.Battle.Presentation
         public bool HasActorManaAfter;
         /// <summary>本拍对应的首个事件在 events[] 中的下标(调试/回放定位)。</summary>
         public int FirstEventIndex;
+        /// <summary>本拍是一次出手的开头(见 <see cref="PlaybackBudget.PaceSlot"/>);反击算在引出它的那次出手里。</summary>
+        public bool StartsSlot;
 
         public BeatTarget FindTarget(ulong actorId)
         {
@@ -296,6 +298,9 @@ namespace MmorpgClient.Game.Battle.Presentation
         /// <summary>输入是否带 group_id(任一事件非 0)。</summary>
         public bool UsedGroupIds;
 
+        /// <summary>从第几拍起是回合结束的结算(中毒、流血、回血等);没有这一段时等于 <see cref="Count"/>。</summary>
+        public int RoundEndBeatIndex;
+
         public int Count => Beats.Count;
 
         /// <summary>整段演出时长(秒):各拍时长之和,扣除非末拍的尾段重叠(与 BattleSequencer 推进规则一致)。</summary>
@@ -333,11 +338,13 @@ namespace MmorpgClient.Game.Battle.Presentation
             var inputs = new List<TurnEventInput>();
             Func<ulong, bool> isMine = null;
             uint round = 0;
+            int roundEndEventBegin = 0;
             IEnumerable<ulong> order = null;
 
             if (result != null)
             {
                 round = result.RoundIndex;
+                roundEndEventBegin = (int)result.RoundEndEventBegin;
                 order = result.ActionOrder; // D3 出手序,旧服务端为空
                 if (result.Events != null)
                 {
@@ -358,14 +365,18 @@ namespace MmorpgClient.Game.Battle.Presentation
                 }
             }
 
-            var plan = Build(inputs, isMine);
+            var plan = Build(inputs, isMine, roundEndEventBegin);
             plan.RoundIndex = round;
             if (order != null) plan.ActionOrder.AddRange(order);
             return plan;
         }
 
-        /// <summary>从纯数据事件构建(EditMode 测试入口;isMine 可空)。</summary>
-        public static TurnPlan Build(IReadOnlyList<TurnEventInput> events, Func<ulong, bool> isMine = null)
+        /// <summary>
+        /// 从纯数据事件构建(EditMode 测试入口;isMine 可空)。
+        /// roundEndEventBegin = events[] 里回合结束结算的首条下标,之后的事件不并进前面的出手;缺省为没有这一段。
+        /// </summary>
+        public static TurnPlan Build(IReadOnlyList<TurnEventInput> events, Func<ulong, bool> isMine = null,
+            int roundEndEventBegin = int.MaxValue)
         {
             var plan = new TurnPlan();
             if (events == null || events.Count == 0) return plan;
@@ -397,9 +408,16 @@ namespace MmorpgClient.Game.Battle.Presentation
                 pendingDeaths.Clear();
             }
 
+            int roundEndBeatIndex = -1;
             for (int i = 0; i < events.Count; i++)
             {
                 var ev = events[i];
+                if (i == roundEndEventBegin)
+                {
+                    FlushDeaths();
+                    current = null;
+                    roundEndBeatIndex = plan.Beats.Count;
+                }
 
                 switch (ev.Type)
                 {
@@ -610,7 +628,25 @@ namespace MmorpgClient.Game.Battle.Presentation
             }
 
             FlushDeaths();
+            plan.RoundEndBeatIndex = roundEndBeatIndex >= 0 ? roundEndBeatIndex : plan.Beats.Count;
+            MarkSlots(plan);
             return plan;
+        }
+
+        /// <summary>
+        /// 标出每次出手的开头。服务端给每次出手新开一组(group_id 递增),反击也新开一组但算在同一次出手里。
+        /// 首次出手之前的事件带着上回合的旧组号(首回合为 0),并进第一次出手;回合结束的结算整段算一次。
+        /// </summary>
+        private static void MarkSlots(TurnPlan plan)
+        {
+            for (int i = 0; i < plan.Beats.Count; i++)
+            {
+                var beat = plan.Beats[i];
+                uint previousGroupId = i > 0 ? plan.Beats[i - 1].GroupId : 0;
+                beat.StartsSlot = i == 0 || i == plan.RoundEndBeatIndex ||
+                    i < plan.RoundEndBeatIndex && previousGroupId != 0 && beat.GroupId > previousGroupId &&
+                    beat.HitKind != eBattleHitKind.BattleHitCounter;
+            }
         }
 
         // ── 合并判定 ─────────────────────────────────────────

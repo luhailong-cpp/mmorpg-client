@@ -178,5 +178,110 @@ mergeInto(LibraryManager.library, {
     } catch (e) {
       return 0;
     }
+  },
+
+  $MmorpgMiniGameShareState: {
+    onShowRegistered: false,
+    onShowCallback: 0,
+    resolveHost: function () {
+      if (typeof tt !== 'undefined' && (typeof tt.getLaunchOptionsSync === 'function' || typeof tt.shareAppMessage === 'function' || typeof tt.login === 'function')) return tt;
+      if (typeof wx !== 'undefined' && (typeof wx.getLaunchOptionsSync === 'function' || typeof wx.shareAppMessage === 'function' || typeof wx.login === 'function')) return wx;
+      return null;
+    },
+    serializeQueryObject: function (q) {
+      if (!q) return '';
+      if (typeof q === 'string') return q.replace(/^\?/, '');
+      if (typeof q !== 'object') return '';
+      var parts = [];
+      for (var k in q) {
+        if (!Object.prototype.hasOwnProperty.call(q, k)) continue;
+        var v = q[k];
+        if (v === undefined || v === null) continue;
+        parts.push(encodeURIComponent(String(k)) + '=' + encodeURIComponent(String(v)));
+      }
+      return parts.join('&');
+    }
+  },
+
+  // 读取小游戏冷启动 query（tt/wx.getLaunchOptionsSync().query，普通 H5 浏览器回落至 window.location.search）。
+  MmorpgMiniGameGetLaunchQuery__deps: ['$MmorpgMiniGameShareState', '$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
+  MmorpgMiniGameGetLaunchQuery: function (callback) {
+    var queryStr = '';
+    try {
+      var host = MmorpgMiniGameShareState.resolveHost();
+      if (host && typeof host.getLaunchOptionsSync === 'function') {
+        var opts = host.getLaunchOptionsSync();
+        queryStr = MmorpgMiniGameShareState.serializeQueryObject(opts && opts.query);
+      } else if (typeof window !== 'undefined' && window.location && window.location.search) {
+        queryStr = String(window.location.search).replace(/^\?/, '');
+      }
+    } catch (e) {
+      queryStr = '';
+    }
+    var size = lengthBytesUTF8(queryStr) + 1;
+    var buffer = _malloc(size);
+    stringToUTF8(queryStr, buffer, size);
+    {{{ makeDynCall('vi', 'callback') }}}(buffer);
+    _free(buffer);
+  },
+
+  // 订阅小游戏热启动切前台 onShow(res.query) 参数直达（先判 tt 再判 wx，整个进程只向宿主挂一次监听）。
+  MmorpgMiniGameRegisterOnShowQuery__deps: ['$MmorpgMiniGameShareState', '$lengthBytesUTF8', '$stringToUTF8', 'malloc', 'free'],
+  MmorpgMiniGameRegisterOnShowQuery: function (callback) {
+    MmorpgMiniGameShareState.onShowCallback = callback;
+    if (MmorpgMiniGameShareState.onShowRegistered) return;
+    var host = MmorpgMiniGameShareState.resolveHost();
+    if (!host || typeof host.onShow !== 'function') return;
+    MmorpgMiniGameShareState.onShowRegistered = true;
+    try {
+      host.onShow(function (res) {
+        var cb = MmorpgMiniGameShareState.onShowCallback;
+        if (!cb) return;
+        var q = MmorpgMiniGameShareState.serializeQueryObject(res && res.query);
+        if (!q) return;
+        var size = lengthBytesUTF8(q) + 1;
+        var buffer = _malloc(size);
+        stringToUTF8(q, buffer, size);
+        {{{ makeDynCall('vi', 'cb') }}}(buffer);
+        _free(buffer);
+      });
+    } catch (e) { }
+  },
+
+  // 拉起微信/抖音原生好友转发卡片（带 query 参数直达对局/回放）；成功拉起返回 1，非小游戏或不支持返回 0。
+  MmorpgMiniGameShareAppMessage__deps: ['$MmorpgMiniGameShareState', '$UTF8ToString'],
+  MmorpgMiniGameShareAppMessage: function (titlePtr, queryPtr) {
+    var host = MmorpgMiniGameShareState.resolveHost();
+    if (!host || typeof host.shareAppMessage !== 'function') return 0;
+    try {
+      var title = UTF8ToString(titlePtr) || '';
+      var query = UTF8ToString(queryPtr) || '';
+      host.shareAppMessage({
+        title: title,
+        query: query
+      });
+      return 1;
+    } catch (e) {
+      return 0;
+    }
+  },
+
+  // 写入微信/抖音宿主剪贴板或浏览器剪贴板；成功发起返回 1，否则返回 0 交 C# GUIUtility 兜底。
+  MmorpgMiniGameSetClipboardData__deps: ['$MmorpgMiniGameShareState', '$UTF8ToString'],
+  MmorpgMiniGameSetClipboardData: function (textPtr) {
+    var text = UTF8ToString(textPtr) || '';
+    if (!text) return 0;
+    var host = MmorpgMiniGameShareState.resolveHost();
+    try {
+      if (host && typeof host.setClipboardData === 'function') {
+        host.setClipboardData({ data: text });
+        return 1;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text);
+        return 1;
+      }
+    } catch (e) { }
+    return 0;
   }
 });

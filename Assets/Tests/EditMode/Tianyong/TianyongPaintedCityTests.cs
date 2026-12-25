@@ -46,10 +46,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void AllCurrentLayoutsAndMatchingNavigation_AreDeliveredRuntimeResources()
         {
-            foreach (var sceneId in new[] { 1u, 2u, 3u, 5u })
+            Assert.That(CurrentMapCatalog.All, Is.Not.Empty);
+            foreach (var definition in CurrentMapCatalog.All)
             {
-                var definition = CurrentMapCatalog.FindForOnline(sceneId);
-                Assert.That(definition, Is.Not.Null);
+                Assert.That(definition.CanTravelOnline, Is.True, definition.Key);
                 Assert.That(Resources.Load<TextAsset>(definition.SourcePath), Is.Not.Null, definition.Key);
                 Assert.That(Resources.Load<TextAsset>(definition.MaskPath), Is.Not.Null, definition.Key);
                 var texture = definition.LoadTexture();

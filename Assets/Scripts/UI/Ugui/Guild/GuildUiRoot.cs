@@ -1,3 +1,4 @@
+using System.Linq;
 using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Guild;
@@ -30,10 +31,8 @@ namespace MmorpgClient.UI.Ugui.Guild
         public GuildWarClient WarClient => _warClient;
         public GuildWarFieldHud FieldHud => _fieldHud;
         public GuildWarLeylineWorldBanner LeylineBanner => _leylineBanner;
-        public bool IsActiveGuildWarBattle(ulong battleId) =>
-            battleId != 0 && _warClient != null &&
-            (_warClient.LastLaunchedBattleId == battleId || _warClient.Overview?.ActiveBattleId == battleId);
         public const float EntryX = 68, EntryY = 600;
+        // 每隔这么久看一眼附近有谁;要不要去问帮会服务由 GuildWarClient.ObserveFieldPlayers 定。
         private const float FieldInspectIntervalSec = 3f;
         private GameClient _game;
         private GuildClient _client;
@@ -133,10 +132,12 @@ namespace MmorpgClient.UI.Ugui.Guild
             _window.TrialRequested += (id, members) => { if (_available) _client?.StartTrial(id, members); };
             _window.TrialInviteResponded += (lobby, accept) => { if (_available) _client?.RespondTrialInvite(lobby, accept); };
             _warWindow = new GuildWarWindow(design);
-            _window.GuildWarRequested += OpenGuildWar;
+            _window.GuildWarRequested += () => OpenGuildWar();
             _warWindow.BackToGuildRequested += () => { if (_available) { _window.Show(); RefreshOrQueue(); } };
             _warWindow.OpenGuildShopRequested += () => { if (_available) { _window.Show(GuildPage.Shop); RefreshOrQueue(); } };
             _warWindow.WatchBattleRequested += WatchBattle;
+            // 没有要回的对局 = 总览上的按钮已经过时(这一局打完了),重拉总览把它收掉。
+            _warWindow.ReturnToBattleRequested += () => { if (!(BattleUiRoot.Instance?.ReturnToOwnBattle() ?? false)) _warClient?.RefreshOverview(); };
             _warWindow.TravelToSceneRequested += TravelToScene;
             _warWindow.ReplayBattleRequested += battleId =>
             {
@@ -157,14 +158,14 @@ namespace MmorpgClient.UI.Ugui.Guild
             {
                 _guildSync?.Dispose(); _guildSync = null;
                 if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.WarCreditNotDelivered -= OnWarCreditNotDelivered; _client.Dispose(); }
-                if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.AlertReceived -= OnWarAlertReceived; _warClient.Dispose(); _warClient = null; }
+                if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.AlertReceived -= OnWarAlertReceived; _warClient.ActionRefused -= OnWarActionRefused; _warClient.Dispose(); _warClient = null; }
                 _game = game;
                 _client = game == null ? null : new GuildClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
                     economyRecovery: DurableRequestFileStore.ForOrigin(
                         System.IO.Path.Combine(Application.persistentDataPath, "guild-economy-intents-v1"),
                         AppBootstrap.Instance.Session.GatewayBaseUrl, () => game.OwnerRevision));
                 _warClient = game == null ? null : new GuildWarClient(new GameClientBattleTransport(game), () => game.GateConnectionIdentity,
-                    lastBattleEnd: () => game.Battle?.LastBattleEnd);
+                    lastBattleEnd: () => game.Battle?.LastBattleEnd, guildMateName: id => _client.MemberDisplayName(id));
                 if (_client != null) {
                     _client.PrepareMatchNetwork=(ready,failed)=>game.Battle.RegionProbe.Prepare(_=>ready(),failed);
                     _client.Changed += Changed; _client.AssetsChanged += OnAssetsChanged; _client.WarUpdated += OnWarUpdated;
@@ -172,7 +173,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     _client.WarCreditNotDelivered += OnWarCreditNotDelivered;
                     if (game.LandingSync != null) _guildSync = LandingSyncBindings.BindGuild(game.LandingSync, _client);
                 }
-                if (_warClient != null) { _warClient.Changed += OnWarClientChanged; _warClient.AssetsChanged += OnAssetsChanged; _warClient.AlertReceived += OnWarAlertReceived; }
+                if (_warClient != null) { _warClient.Changed += OnWarClientChanged; _warClient.AssetsChanged += OnAssetsChanged; _warClient.AlertReceived += OnWarAlertReceived; _warClient.ActionRefused += OnWarActionRefused; }
                 _window.ResetSession(); _window.SetClient(_client);
                 _warWindow?.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, _client?.IsOfficerOrLeader ?? false);
                 _fieldHud?.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, game?.CurrentSceneConfigId ?? 0u);
@@ -193,18 +194,14 @@ namespace MmorpgClient.UI.Ugui.Guild
             bool inBattle = BattleUiRoot.Instance?.IsBattleLayerVisible ?? false;
             // 战斗层刚收起 = 一场战斗刚结束。打的若是同道历练,活动快照里还留着"历练进行中 / 已开启":结算推送可能丢、
             // 也可能晚到,让客户端把这份快照标成过时,下次进活动页自动重拉(没有在途历练时它什么也不做)。
-            if (_inBattle && !inBattle)
-            {
-                _client?.NoteBattleEnded();
-                if (_warClient != null && _warClient.LastLaunchedBattleId != 0)
-                    _warClient.QueryBattleResult(_warClient.LastLaunchedBattleId);
-            }
+            if (_inBattle && !inBattle) _client?.NoteBattleEnded();
             _inBattle = inBattle;
             _available = inGame && !inBattle;
             _hud.gameObject.SetActive(_available);
             // 开战(收到 NotifyBattleStart 后战斗层显示)由战斗界面接管:本窗口连同邀请框 / 选人框在这里关掉。
             // 战斗中到达的历练邀请不弹,标志留在 GuildClient 里(有时限,见 TrialInvitePending)。
             if (!_available) { HidePanel(); _leylineBanner?.Hide(); return; }
+            _warClient?.ObserveFinishedBattle();
             _warClient?.Tick();
             _warWindow?.Tick(Time.unscaledTime);
             UpdateFieldWarPresence(game);
@@ -229,12 +226,12 @@ namespace MmorpgClient.UI.Ugui.Guild
             else if (!typing && Input.GetKeyDown(KeyCode.G)) Toggle();
 #endif
         }
-        public void OpenGuildWar()
+        public void OpenGuildWar(GuildWarPage page = GuildWarPage.Main)
         {
             if (!HasView || !_available || _warWindow == null) return;
             _window.Hide();
             _warWindow.SetContext(_warClient, _client?.Info?.GuildId ?? 0UL, _client?.IsOfficerOrLeader ?? false);
-            _warWindow.Show(GuildWarPage.Main);
+            _warWindow.Show(page);
         }
         public void Toggle()
         {
@@ -320,6 +317,11 @@ namespace MmorpgClient.UI.Ugui.Guild
         private void OnWarBountyEscrowSettled(bool activated) => _warClient?.NoteBountyEscrowSettled(activated);
         /// <summary>本人的一笔帮战入账没有全部到账(GuildClient 收到 WAR_CREDIT_NOT_DELIVERED):交帮战模块提示。</summary>
         private void OnWarCreditNotDelivered() => _warClient?.NoteWarCreditNotDelivered();
+        /// <summary>窗口开着时原因在状态栏里;关着时(野外动作条上点的)改用飘字。</summary>
+        private void OnWarActionRefused(string reason)
+        {
+            if (_warWindow == null || !_warWindow.IsVisible) BattleUiRoot.Instance?.ShowToast(reason, true);
+        }
         private void OnWarClientChanged()
         {
             _window?.SetWarOverview(_warClient?.Overview);
@@ -329,13 +331,33 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (battleId == 0) return;
             (_game?.Spectate ?? SpectateClient.Instance)?.WatchBattle(battleId);
         }
+        /// <summary>
+        /// 去灵脉或追杀目标那里。跨图走地图传送(超时、断线、跨节点交接和途中失败的提示都由它管),同图只换线。
+        /// 没走成就留着窗口并说明原因,不能窗口收了人却没动。
+        /// </summary>
         private void TravelToScene(uint sceneConfigId, ulong sceneId)
         {
             if (_game == null || !_available || sceneConfigId == 0) return;
-            _warWindow?.Hide();
-            StartCoroutine(_game.EnterScene(sceneConfigId, sceneId,
-                () => { _nextFieldInspectSec = 0f; },
-                _ => { }));
+            string error = string.Empty;
+            bool leaving;
+            if (sceneConfigId != _game.CurrentSceneConfigId)
+            {
+                var travel = CityTravelUiRoot.Instance;
+                leaving = travel != null && travel.RequestTravelToScene(sceneConfigId, sceneId, out error);
+                if (leaving) BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_GAMEPLAY_1032) + GuildWarText.SceneName(sceneConfigId) + "…");
+            }
+            else if (sceneId == 0 || sceneId == _game.CurrentSceneId)
+            {
+                leaving = true; // 已经在现场,收起窗口就看得到
+            }
+            else
+            {
+                var channel = SceneChannelUiRoot.Instance?.Client;
+                leaving = channel != null && channel.RequestSwitch(sceneId);
+                error = channel?.Status;
+            }
+            if (leaving) HidePanel();
+            else BattleUiRoot.Instance?.ShowToast(string.IsNullOrEmpty(error) ? MysteryMerchantUiRoot.TravelUnavailableText : error, true);
         }
         private void UpdateFieldWarPresence(GameClient game)
         {
@@ -346,6 +368,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             {
                 _lastObservedSceneConfigId = sceneConf;
                 _nextFieldInspectSec = 0f;
+                _warClient.ObserveFieldPlayers(System.Array.Empty<ulong>()); // 上一张图附近的人不带过来
             }
             _fieldHud?.UpdateScene(sceneConf, gid);
             if (gid == 0 || !GuildWarFieldHud.IsWildWarScene(sceneConf))
@@ -367,16 +390,15 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (now >= _nextFieldInspectSec && game.World != null)
             {
                 _nextFieldInspectSec = now + FieldInspectIntervalSec;
-                var ids = new System.Collections.Generic.List<ulong>(GuildWarClient.MaxFieldInspectPlayers);
-                foreach (var kv in game.World.Actors)
-                {
-                    var actor = kv.Value;
-                    if (actor == null || actor.Kind != MmorpgClient.World.ActorKind.Player) continue;
-                    if (actor.PlayerId == 0 || actor.PlayerId == _player) continue;
-                    ids.Add(actor.PlayerId);
-                    if (ids.Count >= GuildWarClient.MaxFieldInspectPlayers) break;
-                }
-                if (ids.Count > 0) _warClient.InspectFieldWarTargets(ids);
+                // 点选的人排最前:附近的人超过一次能问的数目时,他也一定问得到,选中条才有内容。
+                ulong picked = _fieldHud?.SelectedTargetPlayerId ?? 0UL;
+                _warClient.ObserveFieldPlayers(game.World.Actors.Values
+                    .Where(actor => actor != null && actor.Kind == MmorpgClient.World.ActorKind.Player &&
+                                    actor.PlayerId != 0 && actor.PlayerId != _player)
+                    .Select(actor => actor.PlayerId)
+                    .OrderByDescending(id => id == picked)
+                    .Take(GuildWarClient.MaxFieldInspectPlayers)
+                    .ToList());
             }
             TryPickWildActor(game);
         }
@@ -438,6 +460,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 if (hitTr == actor.Go.transform || hitTr.IsChildOf(actor.Go.transform))
                 {
                     _fieldHud.SelectFieldTarget(actor.PlayerId);
+                    _warClient.MarkFieldTargetsStale();
                     return;
                 }
             }
@@ -456,7 +479,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         {
             _guildSync?.Dispose(); _guildSync = null;
             if (_client != null) { _client.Changed -= Changed; _client.AssetsChanged -= OnAssetsChanged; _client.WarUpdated -= OnWarUpdated; _client.WarBountyEscrowSettled -= OnWarBountyEscrowSettled; _client.WarCreditNotDelivered -= OnWarCreditNotDelivered; _client.Dispose(); }
-            if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.AlertReceived -= OnWarAlertReceived; _warClient.Dispose(); _warClient = null; }
+            if (_warClient != null) { _warClient.Changed -= OnWarClientChanged; _warClient.AssetsChanged -= OnAssetsChanged; _warClient.AlertReceived -= OnWarAlertReceived; _warClient.ActionRefused -= OnWarActionRefused; _warClient.Dispose(); _warClient = null; }
             _warWindow?.SetContext(null, 0UL, false);
             _fieldHud?.SetContext(null, 0UL, 0u);
             _leylineBanner?.Hide();

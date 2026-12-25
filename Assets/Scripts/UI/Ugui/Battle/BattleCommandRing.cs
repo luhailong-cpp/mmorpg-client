@@ -32,7 +32,7 @@ namespace MmorpgClient.UI.Ugui.Battle
     /// 右下问道式命令环(turn-battle-presentation.md §4):
     ///  - UI/command_ring.png 做底,攻击/法术/防御/道具/捕捉/逃跑/自动 七键圆形排布(BattleHudLogic.RingPosition);
     ///  - 仅野怪允许捕捉;PVP 逃跑置灰;不可行动时除"自动"外全部置灰;
-    ///  - 自动战斗中整环换成"角色 / 宠物 / 取消自动"三键(金框方形)。
+    ///  - 自动战斗中整环换成"角色 / 宠物 / 取消自动"三键(金框方形),前两键第二行写保存着的自动指令。
     /// </summary>
     public sealed class BattleCommandRing
     {
@@ -120,6 +120,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                     BattleUiStyle.ButtonText);
                 BattleRoundCounter.ApplyNineSlice(button.Plate, "button_9slice");
                 button.Label.fontStyle = FontStyles.Bold;
+                button.Label.enableAutoSizing = true; // 技能名长时缩小,不截断
+                button.Label.fontSizeMin = 14f;
+                button.Label.fontSizeMax = 24f;
                 button.Button.onClick.AddListener(() => onAutoCommand?.Invoke(command));
                 frame.raycastTarget = false; // 金框先建即在按钮之下,只做底
                 _autoFrames.Add(frame);
@@ -169,7 +172,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     var btn = _autoButtons[i];
                     btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
                     btn.Rect.sizeDelta = new Vector2(rect.width, rect.height);
-                    btn.Label.fontSize = 30f;
+                    btn.Label.fontSizeMax = 30f;
                     btn.Label.alignment = TextAlignmentOptions.Center;
                     btn.Label.rectTransform.anchorMin = Vector2.zero;
                     btn.Label.rectTransform.anchorMax = Vector2.one;
@@ -211,7 +214,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     var btn = _autoButtons[i];
                     btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
                     btn.Rect.sizeDelta = new Vector2(AutoButtonSize, AutoButtonSize);
-                    btn.Label.fontSize = 24f;
+                    btn.Label.fontSizeMax = 24f;
                 }
             }
         }
@@ -252,6 +255,19 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             _buttons[(int)BattleCommand.Auto].SetText(autoOn ? UiText.Get(UiTextIds.UI_BATTLE_0007) : UiText.Get(UiTextIds.UI_BATTLE_0005));
             _buttons[(int)BattleCommand.Capture].SetText(canRecallPet ? UiText.Get(UiTextIds.UI_BATTLE_0008) : UiText.Get(UiTextIds.UI_BATTLE_0003));
+        }
+
+        /// <summary>「角色」「宠物」键第二行写保存着的自动指令,玩家才知道挂机在放什么;null = 这一方没有可指挥的单位。</summary>
+        public void SetAutoCommandNames(string character, string pet)
+        {
+            SetAutoKeyText(AutoBattleCommand.Character, UiTextIds.GAME_JUBAOZHAI_0129, character);
+            SetAutoKeyText(AutoBattleCommand.Pet, UiTextIds.GAME_JUBAOZHAI_0130, pet);
+        }
+
+        private void SetAutoKeyText(AutoBattleCommand key, uint nameTextId, string commandName)
+        {
+            string name = UiText.Get(nameTextId);
+            _autoButtons[(int)key].SetText(commandName == null ? name : $"{name}\n<size=70%>{commandName}</size>");
         }
 
         public void SetAutoKeysInteractable(bool interactable)

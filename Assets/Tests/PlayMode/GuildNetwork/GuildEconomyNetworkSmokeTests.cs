@@ -27,8 +27,12 @@ namespace MmorpgClient.Tests.PlayMode
     public sealed class GuildEconomyNetworkSmokeTests
     {
         // 与服务端 robot/guild_economy_smoke.go 使用同一组配表验收值；变化时明确失败。
-        private const uint DonateId = 2, GoodsId = 101, RewardItemId = 15;
-        private const ulong DonationCost = 100000, ContributionGain = 120, FundsGain = 12000, ShopCost = 30;
+        private const uint DonateId = 1, GoodsId = 101, RewardItemId = 15;
+        private const ulong DonationCost = 10000, ContributionGain = 20, FundsGain = 2000, ShopCost = 30;
+        // 捐一次得 20 帮贡,兑换要 30:本轮捐两次。
+        private const uint DonationCount = 2;
+        private const ulong SilverSpent = DonationCost * DonationCount, ContributionEarned = ContributionGain * DonationCount,
+            FundsEarned = FundsGain * DonationCount;
         private const uint RewardCount = 5;
         private const double RpcSeconds = 25, SettlementSeconds = 45;
         private GameObject _root;
@@ -124,7 +128,7 @@ namespace MmorpgClient.Tests.PlayMode
             yield return ReadShop();
             AssertDonationOption();
             AssertShopGoods();
-            Assert.That(DonationOption().UsedToday, Is.Zero);
+            Assert.That(DonationOption().UsedThisWeek, Is.Zero);
             Assert.That(ShopGoods().UsedCount, Is.Zero);
             Assert.That(_guild.Donations.PendingDonations, Is.Empty);
             Assert.That(_guild.Shop.PendingOrders, Is.Empty);
@@ -132,17 +136,17 @@ namespace MmorpgClient.Tests.PlayMode
             GetBagResponse initialBag = null;
             yield return ReadBag(response => initialBag = response);
             ulong silverBefore = SilverBeforeFirstWrite(initialBag);
-            if (silverBefore < DonationCost)
+            if (silverBefore < SilverSpent)
             {
                 GmAddCurrencyResponse granted = null;
                 yield return Rpc(SceneCurrencyClientPlayerRpc.GmAddCurrencyMessageId,
-                    new GmAddCurrencyRequest { CurrencyType = 0, Amount = checked((long)(DonationCost - silverBefore)) },
+                    new GmAddCurrencyRequest { CurrencyType = 0, Amount = checked((long)(SilverSpent - silverBefore)) },
                     GmAddCurrencyResponse.Parser, response => granted = response, "GM仅补足自有角色银两");
                 AssertTip(granted.ErrorMessage);
-                Assert.That(granted.BalanceAfter, Is.EqualTo(DonationCost));
+                Assert.That(granted.BalanceAfter, Is.EqualTo(SilverSpent));
                 yield return ReadBag(response => initialBag = response);
                 silverBefore = Silver(initialBag);
-                Assert.That(silverBefore, Is.EqualTo(DonationCost));
+                Assert.That(silverBefore, Is.EqualTo(SilverSpent));
             }
             ulong itemsBefore = ItemCount(initialBag);
             Note("初始资产", "silver=" + silverBefore + " funds=" + fundsBefore + " contribution=" + balanceBefore
@@ -165,21 +169,29 @@ namespace MmorpgClient.Tests.PlayMode
             Assert.That(donationReply.Donation.FundsGain, Is.EqualTo(FundsGain));
             Note("新捐献请求", "client_request=" + donationRequest.ClientRequestId + " op=" + donationReply.Donation.OpId);
             yield return WaitDonationApplied(donationReply.Donation.OpId);
+            // 同一消息号连发要隔开,免得被网关的写类限流挡下。
+            yield return new WaitForSecondsRealtime(1.1f);
+            yield return GuildCall(() => _guild.Donate(DonateId), MessageIds.DonateToGuild, "再捐一次凑够帮贡");
+            var secondDonation = _net.Response<DonateToGuildResponse>(MessageIds.DonateToGuild);
+            AssertTip(secondDonation.ErrorMessage);
+            Assert.That(secondDonation.Donation, Is.Not.Null);
+            Assert.That(secondDonation.Donation.OpId, Is.Not.Zero.And.Not.EqualTo(donationReply.Donation.OpId));
+            yield return WaitDonationApplied(secondDonation.Donation.OpId);
             yield return ReadGuild();
             GetBagResponse afterDonation = null;
             yield return ReadBag(response => afterDonation = response);
             // 只读一次:Silver 要求槽位按时间顺序只增不减,之后别再拿这份较早的快照去比。
             ulong silverAfterDonation = Silver(afterDonation);
-            Assert.That(silverAfterDonation, Is.EqualTo(silverBefore - DonationCost));
+            Assert.That(silverAfterDonation, Is.EqualTo(silverBefore - SilverSpent));
             Assert.That(ItemCount(afterDonation), Is.EqualTo(itemsBefore));
-            Assert.That(_guild.Info.Funds, Is.EqualTo(fundsBefore + FundsGain));
-            Assert.That(Me().ContributionBalance, Is.EqualTo(balanceBefore + ContributionGain));
-            Assert.That(Me().ContributionTotal, Is.EqualTo(totalBefore + ContributionGain));
-            Assert.That(DonationOption().UsedToday, Is.EqualTo(1));
-            Assert.That(_guild.Donations.ContributionBalance, Is.EqualTo(balanceBefore + ContributionGain));
+            Assert.That(_guild.Info.Funds, Is.EqualTo(fundsBefore + FundsEarned));
+            Assert.That(Me().ContributionBalance, Is.EqualTo(balanceBefore + ContributionEarned));
+            Assert.That(Me().ContributionTotal, Is.EqualTo(totalBefore + ContributionEarned));
+            Assert.That(DonationOption().UsedThisWeek, Is.EqualTo(DonationCount));
+            Assert.That(_guild.Donations.ContributionBalance, Is.EqualTo(balanceBefore + ContributionEarned));
             Assert.That(_guild.HasPendingEconomyWrite || File.Exists(_pending), Is.False);
             Note("捐献到账", "silver=" + silverAfterDonation + " funds=" + _guild.Info.Funds
-                + " contribution=" + Me().ContributionBalance + " used_today=" + DonationOption().UsedToday);
+                + " contribution=" + Me().ContributionBalance + " used_this_week=" + DonationOption().UsedThisWeek);
 
             yield return RetireCorruptRecord(Encoding.UTF8.GetBytes("本轮损坏头部，不能重发"), "兑换前坏头文件");
             yield return ReadDonations();
@@ -204,13 +216,13 @@ namespace MmorpgClient.Tests.PlayMode
             yield return ReadBag(response => afterShop = response);
             Assert.That(Silver(afterShop), Is.EqualTo(silverAfterDonation));
             Assert.That(ItemCount(afterShop), Is.EqualTo(itemsBefore + RewardCount));
-            Assert.That(_guild.Info.Funds, Is.EqualTo(fundsBefore + FundsGain));
-            Assert.That(Me().ContributionBalance, Is.EqualTo(balanceBefore + ContributionGain - ShopCost));
-            Assert.That(Me().ContributionTotal, Is.EqualTo(totalBefore + ContributionGain));
-            Assert.That(_guild.Shop.ContributionBalance, Is.EqualTo(balanceBefore + ContributionGain - ShopCost));
-            Assert.That(ShopGoods().UsedCount, Is.EqualTo(1));
+            Assert.That(_guild.Info.Funds, Is.EqualTo(fundsBefore + FundsEarned));
+            Assert.That(Me().ContributionBalance, Is.EqualTo(balanceBefore + ContributionEarned - ShopCost));
+            Assert.That(Me().ContributionTotal, Is.EqualTo(totalBefore + ContributionEarned));
+            Assert.That(_guild.Shop.ContributionBalance, Is.EqualTo(balanceBefore + ContributionEarned - ShopCost));
+            Assert.That(ShopGoods().UsedCount, Is.Zero, "101 不限购，服务端不记已兑份数");
             Assert.That(_guild.HasPendingEconomyWrite || File.Exists(_pending), Is.False);
-            Assert.That(_net.Count(MessageIds.DonateToGuild), Is.EqualTo(1));
+            Assert.That(_net.Count(MessageIds.DonateToGuild), Is.EqualTo((int)DonationCount));
             Assert.That(_net.Count(MessageIds.BuyGuildShopGoods), Is.EqualTo(1));
             Note("兑换到账", "contribution=" + Me().ContributionBalance + " item_15=" + ItemCount(afterShop)
                 + " used_count=" + ShopGoods().UsedCount + " distinct_new_keys=true");
@@ -225,7 +237,7 @@ namespace MmorpgClient.Tests.PlayMode
                 Is.EqualTo((uint)guild_error.KGuildNotInGuild));
             Assert.That(_guild.Info, Is.Null);
             _passed = true;
-            Note("通过", "corrupt_retirements=2 donation_writes=1 shop_writes=1 own_guild_disbanded=true");
+            Note("通过", "corrupt_retirements=2 donation_writes=2 shop_writes=1 own_guild_disbanded=true");
         }
 
         [UnityTearDown]
@@ -480,7 +492,7 @@ namespace MmorpgClient.Tests.PlayMode
             Assert.That(option.CostAmount, Is.EqualTo(DonationCost));
             Assert.That(option.ContributionGain, Is.EqualTo(ContributionGain));
             Assert.That(option.FundsGain, Is.EqualTo(FundsGain));
-            Assert.That(option.DailyLimit, Is.EqualTo(2));
+            Assert.That(option.WeeklyLimit, Is.EqualTo(3));
         }
 
         private void AssertShopGoods()
@@ -490,7 +502,7 @@ namespace MmorpgClient.Tests.PlayMode
             Assert.That(goods.ItemId, Is.EqualTo(RewardItemId));
             Assert.That(goods.ItemCount, Is.EqualTo(RewardCount));
             Assert.That(goods.CostContribution, Is.EqualTo(ShopCost));
-            Assert.That(goods.LimitCount, Is.EqualTo(10));
+            Assert.That(goods.LimitCount, Is.Zero, "101 不限购");
         }
 
         private static void AssertTip(TipInfoMessage tip) => Assert.That(tip?.Id ?? 0, Is.Zero, "服务端业务拒绝或故障");

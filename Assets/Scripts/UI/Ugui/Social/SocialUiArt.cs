@@ -77,10 +77,12 @@ namespace MmorpgClient.UI.Ugui.Social
             var viewport=QdaoUguiFactory.CreateStretch("Viewport",rect,Vector4.zero);viewport.gameObject.AddComponent<RectMask2D>();
             content=QdaoUguiFactory.CreateRect("Content",viewport,0,0,w-16,h);var scroll=rect.gameObject.AddComponent<ScrollRect>();scroll.viewport=viewport;scroll.content=content;scroll.horizontal=false;scroll.vertical=true;scroll.movementType=ScrollRect.MovementType.Clamped;scroll.scrollSensitivity=48;return scroll;
         }
-        public static void Portrait(UnityEngine.Transform parent,string name,string key,float x,float y,float size,Action clicked=null)
+        public static void Portrait(UnityEngine.Transform parent,string name,string key,float x,float y,float size,Action clicked=null)=>
+            Portrait(parent,name,string.IsNullOrEmpty(key)?null:Load(key),x,y,size,clicked);
+        public static void Portrait(UnityEngine.Transform parent,string name,Sprite sprite,float x,float y,float size,Action clicked=null)
         {
             var mask=QdaoUguiFactory.CreateImage(name,parent,x,y,size,size,QdaoUguiTheme.RequireSprite(QdaoUguiTheme.StatusDotSpritePath));mask.gameObject.AddComponent<Mask>().showMaskGraphic=false;
-            if(!string.IsNullOrEmpty(key))Art(mask.transform,key,-size*.5f,-size*.07f,size*2,size*2,true);
+            if(sprite!=null)QdaoUguiFactory.CreateImage("Portrait",mask.transform,-size*.5f,-size*.07f,size*2,size*2,sprite).preserveAspect=true;
             else{Solid(mask.transform,"UnknownPortrait",0,0,size,size,QdaoUguiTheme.Html("#E7E7CD"));Text(mask.transform,UiText.Get(UiTextIds.UI_ATTRIBUTE_0050),0,size*.2f,size,size*.6f,size*.25f,Muted,align:TextAlignmentOptions.Center);}
             Art(parent,"portrait_frame",x,y,size,size,true);
             if(clicked!=null){var b=QdaoUguiFactory.CreateHitButton(name+"Button",parent,x,y,size,size);b.navigation=new Navigation{mode=Navigation.Mode.Automatic};b.onClick.AddListener(()=>clicked());}

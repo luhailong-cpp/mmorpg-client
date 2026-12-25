@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Gameplay;
 using NUnit.Framework;
 using TMPro;
@@ -14,6 +15,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
     /// <summary>通过正式原生控件观察任务栏行为，不创建会话、网络客户端或奖励写入口。</summary>
     public sealed class QuestHudContentTests
     {
+        // 服务端只发配置表行 ID；测试要的展示文字写进客户端配置表，每个用例结束还原。
+        private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
+        [TearDown]
+        public void RestoreTableText() => TableText.Restore();
+
         private GameObject _fixture;
         private QuestHudContent _hud;
         private MissionTrackingState _tracking;
@@ -77,13 +84,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var snapshot = Missions(1);
             var mission = snapshot.Missions[0];
             mission.Objectives.Clear();
+            TableText.Add(new ConditionTable { Id = 12, Description = "这是需要换行且仍须完整查看的真实任务说明文字。长说明继续记录后续交互条件与服务器确认要求，不能被卡片永久截断。" });
             for (uint i = 0; i < 7; ++i)
-                mission.Objectives.Add(new MissionObjectiveInfo
-                {
-                    ObjectiveIndex = i * 3, ConditionId = 12, Progress = i, Target = 20,
-                    Completed = i == 0,
-                    Description = "不同目标" + i + "：这是需要换行且仍须完整查看的真实任务说明文字。长说明继续记录后续交互条件与服务器确认要求，不能被卡片永久截断。"
-                });
+                mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = i * 3, ConditionId = 12, Progress = i, Target = 20, Completed = i == 0 });
             Set(snapshot);
             Click("QuestExpand_" + MissionTrackingState.Key(mission));
 
@@ -108,8 +111,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var snapshot = Missions(1);
             var mission = snapshot.Missions[0];
             mission.Objectives[0].Completed = true;
-            mission.Objectives.Add(new MissionObjectiveInfo
-            { ObjectiveIndex = 9, ConditionId = 12, Description = "尚需完成的后续目标", Progress = 1, Target = 6 });
+            mission.Objectives.Add(TableText.Describe(new MissionObjectiveInfo { ObjectiveIndex = 9, ConditionId = 13, Progress = 1, Target = 6 },
+                new ConditionTable { Id = 13, Description = "尚需完成的后续目标" }));
             Set(snapshot);
             AssertText("尚需完成的后续目标");
             AssertText("目标 2 项 · 已达成 1 项");
@@ -123,13 +126,13 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var snapshot = Missions(1);
             var mission = snapshot.Missions[0];
-            mission.Name = ""; mission.MissionType = 99;
+            mission.MissionId = 990; mission.MissionType = 99; // 990 不在任务表里
             mission.Objectives.Clear();
             mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 6, Target = 0 });
             Set(snapshot);
-            Assert.That(TextNamed("QuestTitle").text, Is.EqualTo("任务 · 1"));
+            Assert.That(TextNamed("QuestTitle").text, Is.EqualTo("任务 · 990"));
             Assert.That(TextNamed("QuestCategory").text, Is.EqualTo("类型 99"));
-            Assert.That(TextNamed("QuestObjective_0_1_6").text, Does.Contain("数量待确认"));
+            Assert.That(TextNamed("QuestObjective_0_990_6").text, Does.Contain("数量待确认"));
             Assert.That(AllText().Any(text => text.Contains("0/0")), Is.False);
             AssertText("暂无定位信息");
             Assert.That(_hud.Root.GetComponentsInChildren<Button>(true)
@@ -176,7 +179,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             var snapshot = Missions(1);
             var otherScope = snapshot.Missions[0].Clone();
-            otherScope.Scope = 2; otherScope.Name = "另一归属的同编号任务";
+            otherScope.Scope = 2;
             snapshot.Missions.Add(otherScope);
             Set(snapshot);
             Click("QuestDetails_" + MissionTrackingState.Key(otherScope));
@@ -222,9 +225,11 @@ namespace MmorpgClient.Tests.EditMode.Battle
             const string longText = "后续目标需要仔细核对所有条件，长段中文必须根据实际字体与可用宽度换行。重复条件编号不代表同一目标，因此这段目标仍须独立展示、独立记录，并且最后一行不能藏在下一个目标之后。";
             const string lastLine = "最后一个目标及其尾行";
             mission.Objectives.Clear();
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, ConditionId = 12, Description = multiline, Target = 10 });
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 7, ConditionId = 12, Description = longText, Target = 10 });
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 19, ConditionId = 12, Description = lastLine, Target = 10 });
+            TableText.Add(new ConditionTable { Id = 12, Description = multiline }, new ConditionTable { Id = 13, Description = longText },
+                new ConditionTable { Id = 14, Description = lastLine });
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, ConditionId = 12, Target = 10 });
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 7, ConditionId = 13, Target = 10 });
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 19, ConditionId = 14, Target = 10 });
             using var window = CreateWindow();
             window.SetMissions(snapshot, false, null);
             window.ShowMission(0, 1);
@@ -442,11 +447,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var snapshot = new GetMissionListResponse { StatePersistent = true };
             for (uint id = 1; id <= count; ++id)
             {
-                var mission = new PlayerMissionInfo
-                { Scope = 0, MissionId = id, MissionType = 1, Name = "测试任务" + id,
-                    Status = (PlayerMissionStatus)1, Configured = true };
-                mission.Objectives.Add(new MissionObjectiveInfo
-                { ObjectiveIndex = 0, ConditionId = 12, Description = "目标说明" + id, Progress = id, Target = 10 });
+                var mission = TableText.Describe(new PlayerMissionInfo
+                { Scope = 0, MissionId = id, MissionType = 1, Status = (PlayerMissionStatus)1, Configured = true },
+                    new MissionTable { Id = id, Name = "测试任务" + id }, new ConditionTable { Id = 12, Description = "目标说明" });
+                mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, ConditionId = 12, Progress = id, Target = 10 });
                 snapshot.Missions.Add(mission);
             }
             return snapshot;

@@ -55,6 +55,10 @@ if (-not $Development -and (-not $GatewayUrl -or -not $TermsUrl -or -not $Privac
     Write-Host "[build-webgl] 未传正式包外部域名参数，自动按 -Development 本地联调档构建。"
     $Development = $true
 }
+if ($Development) {
+    if (-not $TermsUrl) { $TermsUrl = 'http://127.0.0.1:18100/legal/terms' }
+    if (-not $PrivacyUrl) { $PrivacyUrl = 'http://127.0.0.1:18100/legal/privacy' }
+}
 
 $buildsRoot = Join-Path $projectPath 'Builds'
 $null = New-Item -ItemType Directory -Path $buildsRoot -Force
@@ -258,19 +262,23 @@ try {
     Write-Host ("[build-webgl] Total output size: {0:F2} MB" -f ($totalBytes / 1MB))
 }
 finally {
-    Restore-StagedResources
-    if (-not $KeepWebGLTarget -and -not $NoSlimResources) {
-        # 切回 win64 激活目标，避免下次直接打开 Unity 编辑器时对已还原的 11GB 资源触发全量 WebGL 重导。
-        Write-Host "[build-webgl] Restoring active build target to win64 for fast Editor reopen ..."
-        $restoreLog = Join-Path $logDir "restore-win64-$buildId.log"
-        $rp = Start-Process -FilePath $UnityExe -ArgumentList @(
-            '-batchmode', '-nographics', '-quit',
-            '-projectPath', $projectPath,
-            '-buildTarget', 'win64',
-            '-logFile', $restoreLog
-        ) -Wait -PassThru
-        if ($rp.ExitCode -ne 0) {
-            Write-Warning "[build-webgl] Restore win64 target exited with $($rp.ExitCode); log: $restoreLog"
+    try {
+        if (-not $KeepWebGLTarget -and -not $NoSlimResources) {
+            # 先在轻量资源状态下切回 win64，再 O(1) 还原暂移目录，既避免 8 分钟全量重扫又保证编辑器打开仍在 win64。
+            Write-Host "[build-webgl] Restoring active build target to win64 for fast Editor reopen ..."
+            $restoreLog = Join-Path $logDir "restore-win64-$buildId.log"
+            $rp = Start-Process -FilePath $UnityExe -ArgumentList @(
+                '-batchmode', '-nographics', '-quit',
+                '-projectPath', $projectPath,
+                '-buildTarget', 'win64',
+                '-logFile', $restoreLog
+            ) -Wait -PassThru
+            if ($rp.ExitCode -ne 0) {
+                Write-Warning "[build-webgl] Restore win64 target exited with $($rp.ExitCode); log: $restoreLog"
+            }
         }
+    }
+    finally {
+        Restore-StagedResources
     }
 }

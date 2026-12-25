@@ -354,6 +354,9 @@ namespace MmorpgClient.Game.Ranked
                 RevengedOpponentName = end.Settlement?.RevengedOpponentName ?? string.Empty,
                 RevengedWinsAfter = end.Settlement?.RevengedWinsAfter ?? 0u,
                 RevengedLossesAfter = end.Settlement?.RevengedLossesAfter ?? 0u,
+                EntryPowerScore = end.Settlement?.EntryPowerScore ?? 0u,
+                OpponentAvgPowerScore = end.Settlement?.OpponentAvgPowerScore ?? 0u,
+                UnderdogDeficitPct = end.Settlement?.UnderdogDeficitPct ?? 0u,
                 RematchOpponentId = end.Settlement?.RematchOpponentId ?? 0ul,
                 RematchOpponentName = end.Settlement?.RematchOpponentName ?? string.Empty,
                 RatingLoading = !isVoid,
@@ -389,6 +392,12 @@ namespace MmorpgClient.Game.Ranked
                 MaterialCreditUnitsAdded = result.MaterialCreditUnitsAdded,
                 MaterialTradableUnitsAdded = result.MaterialTradableUnitsAdded,
                 MaterialPvpLossIneligible = result.MaterialPvpLossIneligible,
+                EntryPowerScore = result.EntryPowerScore,
+                OpponentAvgPowerScore = result.OpponentAvgPowerScore,
+                UnderdogDeficitPct = result.UnderdogDeficitPct,
+                HighlightKind = result.UnderdogDeficitPct >= 12u
+                    ? BattleHighlightKind.BattleHighlightUnderdogReversal
+                    : BattleHighlightKind.BattleHighlightNone,
                 Progression = MmorpgClient.Game.CoreLoop.PlayerProgressionModels.BuildSettlementView(result),
                 RatingLoading = !isVoid,
             };

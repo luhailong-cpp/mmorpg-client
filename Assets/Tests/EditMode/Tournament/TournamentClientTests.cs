@@ -459,6 +459,47 @@ namespace MmorpgClient.Tests.EditMode.Tournament
         }
 
         [Test]
+        public void StartMatch_AlsoUpdatesTheSameMatchInTheBracket()
+        {
+            var waiting = new TournamentMatchView
+            {
+                MatchId = 7101UL,
+                Phase = TournamentMatchPhase.Knockout,
+                BestOf = 3u,
+                SquadAId = 5001UL,
+                SquadBId = 6001UL,
+                State = TournamentMatchState.Intermission,
+                MyPredictedSquadId = 5001UL,
+            };
+            Assert.That(_client.RequestOverview(), Is.True);
+            _net.Calls[0].Reply(new GetTournamentOverviewResponse
+            {
+                CurrentSeason = new TournamentSeasonView { SeasonId = 1u, Stage = TournamentStage.Knockout, Enabled = true },
+                MySquad = new TournamentSquadView { SquadId = 5001UL, CaptainPlayerId = 1001UL, State = TournamentSquadState.Registered },
+                MyActiveMatch = waiting,
+            });
+            _now += 2f;
+            Assert.That(_client.RequestStandings(1u, 1u, 20u), Is.True);
+            var standings = new ListTournamentStandingsResponse { Season = new TournamentSeasonView { SeasonId = 1u } };
+            standings.KnockoutBracket.Add(waiting);
+            standings.KnockoutBracket.Add(new TournamentMatchView { MatchId = 7102UL, Phase = TournamentMatchPhase.Knockout });
+            _net.Calls[1].Reply(standings);
+
+            _now += 2f;
+            Assert.That(_client.StartMatch(7101UL, new[] { 1001UL, 1002UL, 1003UL }), Is.True);
+            var ready = waiting.Clone();
+            ready.ReadyA = true;
+            ready.MyPredictedSquadId = 0UL;
+            _net.Calls[2].Reply(new StartTournamentMatchResponse { Match = ready });
+
+            Assert.That(_client.Overview.MyActiveMatch.ReadyA, Is.True);
+            Assert.That(_client.Standings.FindMatch(7101UL).ReadyA, Is.True, "从对阵树再点开这一场时要显示已就绪");
+            Assert.That(_client.Standings.FindMatch(7101UL).MyPredictedSquadId, Is.EqualTo(5001UL), "开赛应答不带竞猜，不能抹掉已投的");
+            Assert.That(_client.Standings.FindMatch(7102UL).ReadyA, Is.False);
+            Assert.That(_client.Standings.FindMatch(9999UL), Is.Null);
+        }
+
+        [Test]
         public void V4_BanLeylineAndHighlights_SyncStandingsOverviewAndReset()
         {
             Assert.That(_client.RequestOverview(), Is.True);

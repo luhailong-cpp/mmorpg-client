@@ -489,6 +489,8 @@ namespace MmorpgClient.Game.Tournament
                     }
                     if (Overview != null && resp?.Match != null)
                         Overview = Overview.WithActiveMatch(resp.Match);
+                    if (Standings != null && resp?.Match != null)
+                        Standings = Standings.WithUpdatedMatch(resp.Match); // 对阵树上的同一场也跟着变，否则从对阵树再点开还是「未就绪」
                     LastError = string.Empty;
                     if (resp != null && resp.BattleId != 0UL)
                     {

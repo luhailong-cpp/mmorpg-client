@@ -311,14 +311,24 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (!queued && _wasQueued) _waitPromptDismissedAtSec = 0u;
             _wasQueued = queued;
 
+            if (!queued && !preparing)
+            {
+                bool curOpen = profile != null ? profile.IsTeamSizeOpen(_selectedSize) : (_selectedSize == 1u || _selectedSize == 3u);
+                bool keepFourChooseFive = inTeam && partySize == 4u && _selectedSize == 5u;
+                if (!curOpen && !keepFourChooseFive)
+                    _selectedSize = partySize <= 1u ? 1u : 3u;
+            }
+
             for (int i = 0; i < 5; i++)
             {
                 uint size = (uint)(i + 1);
                 bool selected = size == _selectedSize;
+                bool sizeOpen = profile != null ? profile.IsTeamSizeOpen(size) : (size == 1u || size == 3u);
+                bool allowFourChooseFive = inTeam && partySize == 4u && size == 5u;
                 _sizeImages[i].sprite = LoadGuildApproved(selected ? "guild_tab_selected" : "guild_tab_normal");
-                _sizeLabels[i].color = selected ? ButtonGoldText : InkSecondary;
-                // 排队/开局期间锁定档位；组队时允许点选 5V5 以展示 4人排5V5 引导态，低于当前人数档置灰
-                _sizeButtons[i].interactable = !queued && !preparing && size >= partySize;
+                _sizeLabels[i].color = selected ? ButtonGoldText : (sizeOpen ? InkSecondary : InkMuted);
+                // 冷启动仅开放 1V1 / 3V3（保留 4 人队点 5V5 的引导提示态），排队/开局期间锁定档位
+                _sizeButtons[i].interactable = !queued && !preparing && size >= partySize && (sizeOpen || allowFourChooseFive);
             }
 
             if (inTeam)

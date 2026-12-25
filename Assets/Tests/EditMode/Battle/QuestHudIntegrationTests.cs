@@ -252,10 +252,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
         {
             Missions = { new PlayerMissionInfo
             {
-                Scope = 2, MissionId = 81, MissionType = 2, Name = "真实装配离线任务",
+                Scope = 2, MissionId = 81, MissionType = 2,
                 Status = PlayerMissionStatus.PlayerMissionActive, Configured = true,
-                Objectives = { new MissionObjectiveInfo { ObjectiveIndex = 7, ConditionId = 12,
-                    Description = "受控回包中的任务目标", Progress = progress, Target = 10 } }
+                Objectives = { new MissionObjectiveInfo { ObjectiveIndex = 7, ConditionId = 12, Progress = progress, Target = 10 } }
             } }
         };
     }

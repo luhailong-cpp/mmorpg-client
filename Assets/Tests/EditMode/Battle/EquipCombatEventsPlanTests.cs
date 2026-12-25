@@ -687,10 +687,10 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.AreEqual(900UL, HealthAfterPlayback(plan)[B]);
         }
 
-        // ── 演出预算:反击多出来的拍计入总时长,压不进窗口就整回合只落终态 ──
+        // ── 演出节奏:反击和引出它的那次出手共用一份时间,不多占 ──
 
         [Test]
-        public void CounterBeats_CountTowardThePlaybackBudget_WhichCompressesOrSkipsInsteadOfOverrunning()
+        public void CounterBeats_ShareTheTimeOfTheActionTheyAnswer()
         {
             // 5v5 十个单位各普攻一次;withCounters 时其中两次引发反击(多两组)
             Round FiveVsFive(bool withCounters)
@@ -704,6 +704,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                     if (withCounters && i < 2)
                         round.BeginGroup().Attack(defender, attacker, Counter).Damage(defender, attacker, 1, 400 - i, Counter);
                 }
+                round.Result.RoundEndEventBegin = (uint)round.Result.Events.Count;
                 return round;
             }
 
@@ -713,14 +714,20 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.AreEqual(12, countered.Count);
             Assert.AreEqual(plain.TotalSeconds + 2 * TurnPlan.AttackSeconds, countered.TotalSeconds, Eps);
 
-            // 全员自动:服务端下一回合窗口 2s,被动方只留 PassiveReserveSeconds;基础倍率 1.5(BattlePresenter.AutoBattleSpeed)
-            float budget = 2f - PlaybackBudget.PassiveReserveSeconds;
+            // 服务端给 10 次出手共 15 秒;有没有反击都正好在 15 秒打完
+            const long RoundEndStartMs = 15_000L;
             foreach (var plan in new[] { plain, countered })
             {
-                var decision = PlaybackBudget.DecideWithBudget(plan.TotalSeconds, budget, 1.5f);
-                bool fits = plan.TotalSeconds / budget <= PlaybackBudget.MaxSpeed;
-                Assert.AreEqual(!fits, decision.Skip);
-                if (!decision.Skip) Assert.LessOrEqual(plan.TotalSeconds / decision.Speed, budget + Eps);
+                int actions = 0;
+                float nowSeconds = 0f, speed = 1f;
+                for (int i = 0; i < plan.Count; i++)
+                {
+                    float? paced = PlaybackBudget.PaceSlot(plan, i, (long)(nowSeconds * 1000f), RoundEndStartMs, RoundEndStartMs + 3_000L);
+                    if (paced.HasValue) { actions++; speed = paced.Value; }
+                    nowSeconds += TurnPlan.EffectiveSeconds(plan.Beats[i], i == plan.Count - 1) / speed;
+                }
+                Assert.AreEqual(10, actions);
+                Assert.AreEqual(15f, nowSeconds, 0.05f);
             }
         }
     }

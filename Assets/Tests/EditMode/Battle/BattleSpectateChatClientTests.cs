@@ -1,6 +1,7 @@
 using Match;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Localization;
+using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
 
@@ -216,6 +217,124 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.AreEqual(0UL, client.ActiveBattleId);
             Assert.IsFalse(client.SettingLoaded);
             Assert.IsFalse(client.ChatEnabled);
+        }
+
+        [Test]
+        public void LateRepliesOfPreviousBattle_DoNotTouchTheNewOne()
+        {
+            var net = new FakeBattleTransport { PlayerId = 5005UL, IsReady = true };
+            double now = 50.0;
+            using var client = new BattleSpectateChatClient(net, () => "conn-1", () => now);
+            client.SyncBattleContext(7001UL, chatEnabled: true, pollingActive: true);
+            Assert.IsTrue(client.Send(7001UL, "上一场的话"));
+            Assert.IsFalse(client.Send(7002UL, "不在这一场"), "只能往当前这一场发言");
+            Assert.AreEqual(UiText.Get(UiTextIds.GAME_BATTLE_0186), client.LastError);
+            Assert.IsFalse(client.Pull(7002UL));
+
+            client.SyncBattleContext(7002UL, chatEnabled: true, pollingActive: true);
+            Assert.IsTrue(client.Send(7002UL, "这一场的话"));
+            var sends = net.CallsOf(MatchServiceRpc.SendBattleSpectateChatMessageId);
+            var pulls = net.CallsOf(MatchServiceRpc.PullBattleSpectateChatMessageId);
+            Assert.AreEqual(2, sends.Count);
+            Assert.AreEqual(2, pulls.Count);
+
+            // 上一场的发送失败、拉取失败这时才到：不能把新一场「发送中」的标记清掉，也不能把旧错误写上去
+            sends[0].FailWith("timeout");
+            pulls[0].FailWith("timeout");
+            Assert.IsTrue(client.Sending);
+            Assert.IsEmpty(client.LastError);
+            now = 60.0;
+            client.Tick(now);
+            Assert.AreEqual(2, net.CallsOf(MatchServiceRpc.PullBattleSpectateChatMessageId).Count, "新一场的拉取还在途，不重复拉");
+
+            // 离开观战后，迟到的应答不能把已清掉的房间又拉回来
+            client.ClearBattleContext();
+            sends[1].Respond(new SendBattleSpectateChatResponse { Enabled = true, Message = ChatMessage(1UL, 5005UL) });
+            Assert.AreEqual(0UL, client.ActiveBattleId);
+            Assert.AreEqual(0, client.Messages.Count);
+        }
+
+        [Test]
+        public void SessionReset_DropsThePreviousRolesSetting()
+        {
+            var net = new FakeBattleTransport { PlayerId = 1001UL, IsReady = true };
+            using var client = new BattleSpectateChatClient(net, () => "conn-1", () => 1.0);
+            client.RefreshSetting();
+            net.CallsOf(SceneSceneClientPlayerRpc.GetSpectateChatSettingMessageId)[0].Respond(new GetSpectateChatSettingResponse
+            {
+                Preference = eSpectateChatPreference.SpectateChatPrefForbid,
+                EffectiveAllow = false,
+            });
+            Assert.IsFalse(client.EffectiveAllowSpectateChat);
+
+            net.RaiseDisconnected();
+            Assert.IsTrue(client.EffectiveAllowSpectateChat, "换角色后不能显示上一个角色的开关");
+            Assert.AreEqual(eSpectateChatPreference.SpectateChatPrefUnspecified, client.Preference);
+            Assert.IsEmpty(client.SettingStatus);
+        }
+
+        [Test]
+        public void SharedGuard_ChatOnlyLooksAndLeavesQuotaAndProbeToTheTransport()
+        {
+            const uint pullId = MatchServiceRpc.PullBattleSpectateChatMessageId;
+            float guardNow = 0f;
+            // 接法与 GameClient 一致：守卫是全客户端共用的，配额与探测名额由真正发包的那一处占
+            var guard = new RpcGuard(() => guardNow, _ => (2, 1f), _ => "match", _ => false);
+            var net = new FakeBattleTransport { PlayerId = 3003UL, IsReady = true };
+            double now = 100.0;
+            using var client = new BattleSpectateChatClient(net, () => "conn-1", () => now, guard);
+
+            client.SyncBattleContext(9901UL, chatEnabled: true, pollingActive: true);
+            Assert.AreEqual(1, net.CallsOf(pullId).Count);
+            Assert.IsTrue(guard.TryBeginCall(pullId, out _));
+            Assert.IsTrue(guard.TryBeginCall(pullId, out _), "聊天这一层不占配额，2 次都要留给发包处");
+            net.CallsOf(pullId)[0].Respond(new PullBattleSpectateChatResponse { Enabled = true });
+
+            // 连续超时后熔断：轮询停着；发言给出原因，不是点了没反应
+            for (int i = 0; i < RpcGuard.DefaultCircuitFailureThreshold; i++) guard.CompleteCall(pullId, RpcStatus.Timeout("timeout"));
+            now = 110.0;
+            client.Tick(now);
+            Assert.AreEqual(1, net.CallsOf(pullId).Count);
+            Assert.IsFalse(client.Send(9901UL, "好险"));
+            Assert.AreEqual(UiText.Get(UiTextIds.GAME_JIANGHU_0080), client.LastError);
+
+            // 冷却过后轮询照常放行，而唯一的探测名额还在：被聊天占掉的话，整个 match 域会一直被拒到断线重连
+            guardNow += RpcGuard.DefaultCircuitOpenSeconds + 1f;
+            now = 130.0;
+            client.Tick(now);
+            Assert.AreEqual(2, net.CallsOf(pullId).Count);
+            Assert.IsTrue(guard.TryBeginCall(pullId, out _), "探测名额要留给真正发包的那一处");
+        }
+
+        [Test]
+        public void RateLimitedSendAndSetting_TellThePlayerWhy()
+        {
+            var guard = new RpcGuard(() => 0f, _ => (1, 1f), _ => "match", _ => false);
+            var net = new FakeBattleTransport { PlayerId = 3003UL, IsReady = true };
+            using var client = new BattleSpectateChatClient(net, () => "conn-1", () => 1.0, guard);
+            client.SyncBattleContext(9901UL, chatEnabled: true, pollingActive: false);
+            Assert.IsTrue(guard.TryBeginCall(MatchServiceRpc.SendBattleSpectateChatMessageId, out _));
+            Assert.IsTrue(guard.TryBeginCall(SceneSceneClientPlayerRpc.SetSpectateChatSettingMessageId, out _));
+
+            Assert.IsFalse(client.Send(9901UL, "好险"));
+            Assert.AreEqual(UiText.Get(UiTextIds.GAME_JIANGHU_0079), client.LastError);
+            Assert.IsFalse(client.SetAllowSpectateChat(false));
+            Assert.AreEqual(UiText.Get(UiTextIds.GAME_JIANGHU_0079), client.SettingStatus);
+            Assert.AreEqual(0, net.Calls.Count);
+        }
+
+        [TestCase("circuit open", UiTextIds.GAME_JIANGHU_0080)]
+        [TestCase("server tip=1008", UiTextIds.GAME_JIANGHU_0079)]
+        [TestCase("server tip=1003", UiTextIds.GAME_JIANGHU_0080)]
+        [TestCase("server tip=16004", UiTextIds.GAME_JIANGHU_0080)]
+        public void TransportRejections_AreShownInPlayerWords(string transportError, uint expectedTextId)
+        {
+            var net = new FakeBattleTransport { PlayerId = 3003UL, IsReady = true };
+            using var client = new BattleSpectateChatClient(net, () => "conn-1", () => 1.0);
+            client.SyncBattleContext(9901UL, chatEnabled: true, pollingActive: false);
+            Assert.IsTrue(client.Send(9901UL, "好险"));
+            net.CallsOf(MatchServiceRpc.SendBattleSpectateChatMessageId)[0].FailWith(transportError);
+            Assert.AreEqual(UiText.Get(expectedTextId), client.LastError);
         }
 
         [Test]

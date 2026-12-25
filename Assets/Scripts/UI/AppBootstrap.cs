@@ -106,6 +106,33 @@ namespace MmorpgClient.UI
             WorldMap.Initialize(GameClient, worldCamera, directionalSun, mapConfig);
 
             Debug.Log("[AppBootstrap] Awake (native uGUI)");
+            if (!MmorpgClient.Localization.ClientLocalizationBootstrap.IsSwitching
+                && !MmorpgClient.Table.ClientTableBootstrap.IsLoading)
+            {
+                InitializeUiRuntime();
+            }
+            else
+            {
+                // WebGL / Android 的语种包与配置表经 UnityWebRequest 异步拉取，待首批拉齐再构建 uGUI，避免出现 "#403434" 占位符与空表状态。
+                StartCoroutine(WaitForAsyncBootstrapThenInitUi());
+            }
+        }
+
+        private IEnumerator WaitForAsyncBootstrapThenInitUi()
+        {
+            float deadline = Time.realtimeSinceStartup + 10f;
+            while ((MmorpgClient.Localization.ClientLocalizationBootstrap.IsSwitching
+                    || MmorpgClient.Table.ClientTableBootstrap.IsLoading)
+                   && Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+            }
+            if (this == null || _instance != this) yield break;
+            InitializeUiRuntime();
+        }
+
+        private void InitializeUiRuntime()
+        {
             try
             {
                 Ugui = QdaoUguiRuntime.Create(this);
@@ -116,6 +143,7 @@ namespace MmorpgClient.UI
                 MmorpgClient.UI.Ugui.Skills.SkillUiRoot.EnsureSpawned();
                 MmorpgClient.UI.Ugui.Skills.SkillUiRoot.Instance?.Bind(GameClient.Skills);
                 MmorpgClient.UI.Ugui.Skills.SkillUiRoot.Instance?.BindCraft(GameClient.SkillCraft);
+                MmorpgClient.UI.Share.MiniGameDeepLinkCoordinator.Attach(this);
             }
             catch (Exception ex)
             {

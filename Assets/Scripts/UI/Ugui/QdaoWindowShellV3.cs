@@ -257,6 +257,7 @@ namespace MmorpgClient.UI.Ugui
                 var teamShellImg = QdaoUguiFactory.CreateImage(shellObjectName, parent, bodyX, bodyY, bodyW, bodyH, teamFrame, raycastShell);
                 teamShellImg.type = teamFrame.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
                 teamShellImg.color = Color.white;
+                TeamStyle.QdaoTeamWindowShell.AttachContactShadow(teamShellImg, -6f, 0.24f, jadeShadow: true);
                 var shellRt = teamShellImg.rectTransform;
 
                 var grain = LoadCached("UI/Ugui/TeamStyleCommon/win_paper_grain_tile");
@@ -265,11 +266,18 @@ namespace MmorpgClient.UI.Ugui
                     var grainImg = QdaoUguiFactory.CreateImage("PaperGrainOverlay", shellRt, 18f, 18f, bodyW - 36f, bodyH - 36f, grain, false);
                     grainImg.type = Image.Type.Tiled;
                 }
+                var well = LoadCached("UI/Ugui/TeamStyleCommon/win_card_9slice");
+                if (well != null && bodyW > 180f && bodyH > 140f)
+                {
+                    var wellImg = QdaoUguiFactory.CreateImage("InnerChamberWell", shellRt, 22f, 34f, bodyW - 44f, bodyH - 58f, well, false);
+                    wellImg.type = well.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                    wellImg.color = new Color(0.945f, 0.914f, 0.848f, 0.56f);
+                }
                 var mtn = LoadCached("UI/Ugui/TeamStyleCommon/win_mountain_strip");
                 if (mtn != null && bodyW > 200f && bodyH > 160f)
                 {
                     var mtnImg = QdaoUguiFactory.CreateImage("BottomMountain", shellRt, 24f, bodyH - 72f, bodyW - 48f, 62f, mtn, false);
-                    mtnImg.color = new Color(1f, 1f, 1f, 0.45f);
+                    mtnImg.color = new Color(1f, 1f, 1f, 0.62f);
                 }
                 bool portraitCompact = bodyW < 760f;
                 if (!portraitCompact)
@@ -301,6 +309,7 @@ namespace MmorpgClient.UI.Ugui
                         (bodyW - plaqueW) * 0.5f, -plaqueH * 0.58f, plaqueW, plaqueH, plaqueSprite, false);
                     plaqueImg.preserveAspect = true;
                     if (plaqueSprite == null) plaqueImg.color = QdaoUguiTheme.Html("#2E6650");
+                    TeamStyle.QdaoTeamWindowShell.AttachContactShadow(plaqueImg, -3.5f, 0.24f, jadeShadow: true);
 
                     teamTitle = QdaoUguiFactory.CreateText(titleObjectName, parent,
                         bodyX + (bodyW - plaqueW * 0.66f) * 0.5f, bodyY - plaqueH * 0.58f + plaqueH * 0.34f,
@@ -327,6 +336,7 @@ namespace MmorpgClient.UI.Ugui
                         teamClose = QdaoUguiFactory.CreateArtButton(closeButtonName, parent,
                             bodyX + bodyW - 76f, bodyY - 61f, 108f, 112f, closeSprite, out var closeArt);
                         closeArt.preserveAspect = true;
+                        TeamStyle.QdaoTeamWindowShell.AttachContactShadow(closeArt, -3f, 0.22f, jadeShadow: true);
                         TeamStyle.QdaoTeamWindowShell.ConfigureButtonFeedback(teamClose);
                     }
                     else
@@ -363,13 +373,14 @@ namespace MmorpgClient.UI.Ugui
                 float th = shellH * metrics.TitleNh;
                 titleLabel = QdaoUguiFactory.CreateText(titleObjectName, parent, tx, ty, tw, th,
                     title, titleFontMax, TitleCream, TextAlignmentOptions.Center);
-                titleLabel.fontStyle = FontStyles.Bold;
+                titleLabel.fontStyle = FontStyles.Normal;
                 titleLabel.enableAutoSizing = true;
                 titleLabel.fontSizeMin = titleFontMin;
                 titleLabel.fontSizeMax = titleFontMax;
                 titleLabel.textWrappingMode = TextWrappingModes.NoWrap;
                 titleLabel.overflowMode = TextOverflowModes.Truncate;
                 titleLabel.raycastTarget = false;
+                QdaoUguiTheme.ApplyTypography(titleLabel, QdaoUiTypographyRole.Title);
             }
 
             Button closeBtn = null;
@@ -387,8 +398,9 @@ namespace MmorpgClient.UI.Ugui
                 var glyph = QdaoUguiFactory.CreateText(closeButtonName + "Glyph", closeBtn.transform,
                     0f, 0f, hitSize, hitSize, "×", Mathf.Clamp(hitSize * 0.50f, 28f, 46f),
                     TitleCream, TextAlignmentOptions.Center);
-                glyph.fontStyle = FontStyles.Bold;
+                glyph.fontStyle = FontStyles.Normal;
                 glyph.raycastTarget = false;
+                QdaoUguiTheme.ApplyTypography(glyph, QdaoUiTypographyRole.Title);
             }
 
             if (parent is RectTransform parentRect)
@@ -412,6 +424,7 @@ namespace MmorpgClient.UI.Ugui
                 img.type = Image.Type.Simple;
                 img.color = fallback;
             }
+            TeamStyle.QdaoTeamWindowShell.AttachContactShadow(img, -2.5f, 0.14f);
             return img;
         }
     }

@@ -19,6 +19,13 @@ namespace MmorpgClient.Net
 
         /// <summary>只用于 gate 上的会话绑定,不是首次登录方式。</summary>
         public const string AccessToken = "access_token";
+
+        /// <summary>
+        /// 渠道账号(通行证 / Apple / Google / 小游戏……):没有口令,要重新认证只能再拉起渠道取新凭证。
+        /// 界面按它决定重新拉起渠道还是请玩家重输口令;以后加的渠道自动算在内。
+        /// </summary>
+        public static bool IsChannel(string authType) =>
+            !string.IsNullOrEmpty(authType) && authType != Password && authType != AccessToken;
     }
 
     /// <summary>
@@ -53,7 +60,7 @@ namespace MmorpgClient.Net
 
         public static LoginCredential ForThirdParty(string authType, string authToken)
         {
-            if (string.IsNullOrEmpty(authType) || authType == LoginAuthTypes.Password || authType == LoginAuthTypes.AccessToken)
+            if (!LoginAuthTypes.IsChannel(authType))
                 throw new ArgumentException("third-party login needs a provider auth_type", nameof(authType));
             if (string.IsNullOrEmpty(authToken))
                 throw new ArgumentException("third-party login needs the credential issued by the channel", nameof(authToken));

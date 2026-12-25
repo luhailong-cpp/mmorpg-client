@@ -38,26 +38,30 @@ namespace MmorpgClient.UI.Ugui.Battle
         private readonly ScrollRect _rewardScroll;
         private readonly UiTextButton _confirmButton;
         private readonly UiTextButton _watchReplayButton;
+        private readonly UiTextButton _shareReplayButton;
         private readonly CanvasGroup _confirmGroup;
         private readonly List<GameObject> _rowObjects = new List<GameObject>();
         private readonly object _token = new object();
         private readonly Action _onConfirm;
         private readonly Action<ulong> _onWatchReplay;
         private readonly Action<uint> _onOpenTrialJournal;
+        private readonly Action<ulong> _onShareReplay;
         private readonly TrialJournalBattleResultHint _trialJournalHint;
         private readonly TacticalPuzzleBattleResultHint _tacticalPuzzleHint;
         private ulong _replayBattleId;
+        private string _activeConfirmText = string.Empty;
         private float _currentRowsViewportHeight = RowsViewportHeight;
 
         public bool IsVisible => _root != null && _root.gameObject.activeSelf;
         public RectTransform Root => _root;
 
         public BattleResultPanel(UnityEngine.Transform parent, Action onConfirm, Action<ulong> onWatchReplay = null,
-            Action<uint> onOpenTrialJournal = null)
+            Action<uint> onOpenTrialJournal = null, Action<ulong> onShareReplay = null)
         {
             _onConfirm = onConfirm;
             _onWatchReplay = onWatchReplay;
             _onOpenTrialJournal = onOpenTrialJournal;
+            _onShareReplay = onShareReplay;
             _root = QdaoUguiFactory.CreateCenteredRect("BattleResultPanel", parent, PanelW, PanelH);
             var bg = _root.gameObject.AddComponent<Image>();
             bg.raycastTarget = true;
@@ -103,16 +107,28 @@ namespace MmorpgClient.UI.Ugui.Battle
             _confirmGroup = _confirmButton.Rect.gameObject.AddComponent<CanvasGroup>();
             _confirmButton.Button.onClick.AddListener(() => _onConfirm?.Invoke());
 
-            // 近期 PVP 战果补弹面板的可选「看回放」入口(docs/handoff/battle-report-replay-client.md §1.3)
+            // 现场与补弹结算的「看回放」与「分享战报回放」入口
             _watchReplayButton = BattleUiWidgets.CreateTextButton("WatchReplay", _root,
-                PanelW * 0.5f - 280f, PanelH - 116f, 240f, 76f,
-                UiText.Get(UiTextIds.UI_BATTLE_0105), 26f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+                PanelW * 0.5f - 390f, PanelH - 116f, 236f, 76f,
+                UiText.Get(UiTextIds.GAME_UNDERDOG_WATCH_REPLAY_BTN), 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
             BattleRoundCounter.ApplyNineSlice(_watchReplayButton.Plate, "button_9slice");
             _watchReplayButton.Button.onClick.AddListener(() =>
             {
                 if (_replayBattleId != 0) _onWatchReplay?.Invoke(_replayBattleId);
             });
             _watchReplayButton.SetVisible(false);
+
+            _shareReplayButton = BattleUiWidgets.CreateTextButton("ShareReplay", _root,
+                (PanelW - 246f) * 0.5f, PanelH - 116f, 246f, 76f,
+                UiText.Get(UiTextIds.GAME_UNDERDOG_SHARE_REPORT_BTN), 24f, BattleUiStyle.ButtonPlate, BattleUiStyle.ButtonText);
+            BattleRoundCounter.ApplyNineSlice(_shareReplayButton.Plate, "button_9slice");
+            _shareReplayButton.Button.onClick.AddListener(() =>
+            {
+                if (_replayBattleId == 0) return;
+                CancelAutoConfirmCountdown();
+                _onShareReplay?.Invoke(_replayBattleId);
+            });
+            _shareReplayButton.SetVisible(false);
 
             // 试炼志行内提示条（仅在 TrialJournalEntryId != 0 时展示，不弹窗打断）
             _trialJournalHint = new TrialJournalBattleResultHint(_root, 40f, 510f, entryId => _onOpenTrialJournal?.Invoke(entryId));
@@ -150,9 +166,20 @@ namespace MmorpgClient.UI.Ugui.Battle
             string subtitle = voided ? VoidSubtitle
                 : settlement != null ? UiText.Format(UiTextIds.GAME_BATTLE_0142,settlement.TotalRounds) : string.Empty;
             var lines = voided ? BuildVoidLines() : BuildRewardLines(end);
-            ConfigureActionButtons(replayBattleId: 0);
+            ulong liveReplayId = _onWatchReplay != null && BattleReportClient.CanWatchReplayFromLive(end)
+                ? (end.BattleId != 0ul ? end.BattleId : (settlement?.BattleId ?? 0ul))
+                : 0ul;
+            ConfigureActionButtons(liveReplayId);
             string buttonText = string.IsNullOrEmpty(confirmText) ? LiveConfirmText : confirmText;
-            Present(title, titleColor, subtitle, lines, buttonText, autoConfirm ? AutoReturnSeconds : 0);
+            // 有以弱胜强金印或 PVE 首领战败需要看破招诊断时自动延长停留秒数，免得玩家还没来得及晒单/看诊断就被 3 秒切走
+            bool holdLonger = autoConfirm && !voided && settlement != null && (
+                settlement.UnderdogDeficitPct >= 12u
+                || settlement.HighlightKind == BattleHighlightKind.BattleHighlightUnderdogReversal
+                || (MmorpgClient.Game.CoreLoop.CoreGameplayLoopModels.IsBossTrialKind(settlement.BossTrialKind)
+                    && !((outcome == eBattleOutcome.BattleOutcomeSideAWin && myTeam == 0u)
+                         || (outcome == eBattleOutcome.BattleOutcomeSideBWin && myTeam == 1u))));
+            int confirmSeconds = !autoConfirm ? 0 : (holdLonger ? 10 : AutoReturnSeconds);
+            Present(title, titleColor, subtitle, lines, buttonText, confirmSeconds);
         }
 
         /// <summary>
@@ -222,12 +249,40 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             _replayBattleId = replayBattleId;
             bool showReplay = replayBattleId != 0 && _watchReplayButton != null;
+            bool showShare = replayBattleId != 0 && _shareReplayButton != null && _onShareReplay != null;
             _watchReplayButton?.SetVisible(showReplay);
+            _shareReplayButton?.SetVisible(showShare);
             if (_confirmButton?.Rect != null)
             {
-                float confirmX = showReplay ? PanelW * 0.5f + 40f : (PanelW - 260f) * 0.5f;
-                _confirmButton.Rect.anchoredPosition = new Vector2(confirmX, -(PanelH - 116f));
+                if (showReplay && showShare)
+                {
+                    _watchReplayButton.Rect.anchoredPosition = new Vector2(68f, -(PanelH - 116f));
+                    _shareReplayButton.Rect.anchoredPosition = new Vector2(322f, -(PanelH - 116f));
+                    _confirmButton.Rect.anchoredPosition = new Vector2(586f, -(PanelH - 116f));
+                }
+                else if (showReplay)
+                {
+                    _watchReplayButton.Rect.anchoredPosition = new Vector2(PanelW * 0.5f - 280f, -(PanelH - 116f));
+                    _confirmButton.Rect.anchoredPosition = new Vector2(PanelW * 0.5f + 40f, -(PanelH - 116f));
+                }
+                else
+                {
+                    _confirmButton.Rect.anchoredPosition = new Vector2((PanelW - 260f) * 0.5f, -(PanelH - 116f));
+                }
             }
+        }
+
+        private void CancelAutoConfirmCountdown()
+        {
+            KillTweens();
+            if (_confirmGroup != null)
+            {
+                _confirmGroup.alpha = 1f;
+                _confirmGroup.interactable = true;
+                _confirmGroup.blocksRaycasts = true;
+            }
+            if (!string.IsNullOrEmpty(_activeConfirmText))
+                _confirmButton?.SetText(_activeConfirmText);
         }
 
         // 胜负大字:作废排在最前(落进「失败」分支会显示成输了);胜 = outcome 对照我方 team。
@@ -265,6 +320,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void Present(string title, Color titleColor, string subtitle, List<string> lines, string confirmText,
             int autoConfirmSeconds)
         {
+            _activeConfirmText = confirmText ?? string.Empty;
             _titleText.text = title;
             _titleText.color = titleColor;
             _roundsText.text = subtitle;

@@ -82,6 +82,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
         private TournamentModalKind _renderedModal = TournamentModalKind.None;
         private string _renderedModalError = string.Empty;
+        private bool _renderedModalBusy;
+        private TournamentMatchView _renderedIntermissionMatch;
         private int _renderedLineupSig = -1;
         private int _renderedInviteSig = -1;
         private TMP_InputField _createInput;
@@ -201,12 +203,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _model.CloseModal();
             ForceCloseModalVisual();
             _lastLoadoutBar = null;
+            _toastHideAt = -1f;
+            _toastBox.gameObject.SetActive(false);
             Root.gameObject.SetActive(false);
         }
 
         public void ShowToast(string message, bool isError, float nowRealtimeSeconds)
         {
-            if (string.IsNullOrEmpty(message)) return;
+            // 窗口关着时不留提示：计时只在窗口开着时走，留下的旧提示会在下次打开时又冒出来
+            if (string.IsNullOrEmpty(message) || !IsVisible) return;
             _toastBg.color = isError ? TournamentArtCatalog.ToastErrorBg : TournamentArtCatalog.Jade;
             _toastText.text = message;
             _toastBox.gameObject.SetActive(true);
@@ -221,14 +226,12 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 if (_toastBox != null) _toastBox.gameObject.SetActive(false);
             }
             if (!IsVisible || _lastOverview == null || !_lastOverview.HasSeason) return;
-            ulong rem = _model.ComputeStageRemainingMs(_lastOverview, nowRealtimeSeconds);
-            string cd = rem > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042,TournamentFormatting.FormatCountdown(rem)) : UiText.Get(UiTextIds.UI_TOURNAMENT_0043);
+            string cd = StageCountdownText(_lastOverview, nowRealtimeSeconds);
             if (_activeStageSubLabel != null) _activeStageSubLabel.text = cd;
-            if (_heroStageTagLabel != null && _lastOverview.Season.Stage == TournamentStage.Registration)
-                _heroStageTagLabel.text = UiText.Format(UiTextIds.UI_TOURNAMENT_0044,cd);
+            if (_heroStageTagLabel != null) _heroStageTagLabel.text = TournamentFormatting.FormatStageTag(_lastOverview, cd);
             if (_intermissionCountdownLabel != null && _model.ActiveModal == TournamentModalKind.IntermissionSwap)
             {
-                var active = _lastOverview.MyActiveMatch;
+                var active = _model.IntermissionMatch;
                 if (active != null && active.State == TournamentMatchState.Intermission)
                 {
                     ulong interRem = _model.ComputeIntermissionRemainingMs(_lastOverview, active, nowRealtimeSeconds);
@@ -241,6 +244,15 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     _intermissionCountdownLabel.text = UiText.Get(UiTextIds.UI_TOURNAMENT_0047);
                 }
             }
+        }
+
+        // 整页重画和每半秒的刷新都用这一句：各写一份时，倒计时归零那一刻会在两种说法之间来回跳
+        private string StageCountdownText(TournamentOverviewSnapshot overview, float nowRealtimeSeconds)
+        {
+            ulong remainingMs = _model.ComputeStageRemainingMs(overview, nowRealtimeSeconds);
+            return remainingMs > 0UL
+                ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042, TournamentFormatting.FormatCountdown(remainingMs))
+                : UiText.Get(UiTextIds.UI_TOURNAMENT_0043);
         }
 
         public void Render(
@@ -268,6 +280,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             _lastInviteSourceStatus = inviteSourceStatus ?? string.Empty;
 
             if (overview != null) _model.ObserveOverview(overview, nowRealtimeSeconds);
+            _model.ObserveIntermission(overview, standings);
 
             RenderTopLine(overview);
             RenderStageRail(overview, nowRealtimeSeconds);
@@ -310,8 +323,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             string[] titles = { UiText.Get(UiTextIds.GAME_TOURNAMENT_0090), UiText.Get(UiTextIds.GAME_TOURNAMENT_0091), UiText.Get(UiTextIds.GAME_TOURNAMENT_0092), UiText.Get(UiTextIds.GAME_TOURNAMENT_0093) };
             float colW = (_stageRailRoot.sizeDelta.x) / 4f;
-            ulong remMs = overview != null ? _model.ComputeStageRemainingMs(overview, nowRealtimeSeconds) : 0UL;
-            string activeCd = remMs > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042,TournamentFormatting.FormatCountdown(remMs)) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121);
+            string activeCd = StageCountdownText(overview, nowRealtimeSeconds);
 
             for (int i = 0; i < 4; i++)
             {
@@ -405,7 +417,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             TournamentArtCatalog.ClearChildren(_pageRoot);
             _heroStageTagLabel = null;
 
-            if (_model.ShowNotOpenState || (overview != null && overview.HasSeason && !overview.IsEnabled))
+            if (_model.ShowNotOpenState || (overview != null && (!overview.HasSeason || !overview.IsEnabled)))
             {
                 RenderEmptyState(UiText.Get(UiTextIds.UI_TOURNAMENT_0054),
                     UiText.Get(UiTextIds.UI_TOURNAMENT_0055));
@@ -469,40 +481,33 @@ namespace MmorpgClient.UI.Ugui.Tournament
             uint subSlots = season.RosterMaxSize > teamSize ? season.RosterMaxSize - teamSize : 1u;
             uint maxQual = season.QualifierMaxMatches == 0 ? 6u : season.QualifierMaxMatches;
             uint minPart = season.ParticipationMinMatches == 0 ? 2u : season.ParticipationMinMatches;
-            ulong remMs = _model.ComputeStageRemainingMs(overview, nowRealtimeSeconds);
-            string cd = remMs > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0042,TournamentFormatting.FormatCountdown(remMs)) : UiText.Get(UiTextIds.GAME_FESTIVALBEAST_0121);
+            string stageTag = TournamentFormatting.FormatStageTag(overview, StageCountdownText(overview, nowRealtimeSeconds));
 
             // 左上主视觉卡（310px 高）
             var hero = TournamentArtCatalog.BorderedCard("HeroCard", _pageRoot, 0f, 0f, leftW, 310f,
                 TournamentArtCatalog.Paper, TournamentArtCatalog.Gold, 2f);
             string kicker = !string.IsNullOrEmpty(season.SeasonName) ? season.SeasonName : UiText.Format(UiTextIds.UI_TOURNAMENT_0058,season.SeasonId);
-            string heroTitle, heroCopy, stageTag, sealCaption;
+            string heroTitle, heroCopy, sealCaption;
             switch (season.Stage)
             {
                 case TournamentStage.Qualifier:
                     heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0059);
                     heroCopy = UiText.Format(UiTextIds.UI_TOURNAMENT_0060,maxQual);
-                    stageTag = overview.HasSquad
-                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0061,overview.MySquad.QualifierPlayed,maxQual)
-                        : UiText.Format(UiTextIds.UI_TOURNAMENT_0062,cd);
                     sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0063);
                     break;
                 case TournamentStage.Knockout:
                     heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0064);
                     heroCopy = UiText.Get(UiTextIds.UI_TOURNAMENT_0065);
-                    stageTag = season.KnockoutTeamCount > 0 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0066,season.KnockoutTeamCount,cd) : UiText.Format(UiTextIds.UI_TOURNAMENT_0067,cd);
                     sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0068);
                     break;
                 case TournamentStage.Settled:
                     heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0069);
                     heroCopy = UiText.Get(UiTextIds.UI_TOURNAMENT_0070);
-                    stageTag = UiText.Format(UiTextIds.UI_TOURNAMENT_0071,cd);
                     sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0072);
                     break;
                 default:
                     heroTitle = UiText.Get(UiTextIds.UI_TOURNAMENT_0073);
                     heroCopy = UiText.Format(UiTextIds.UI_TOURNAMENT_0074,teamSize,subSlots,minPart);
-                    stageTag = UiText.Format(UiTextIds.UI_TOURNAMENT_0044,cd);
                     sealCaption = UiText.Get(UiTextIds.UI_TOURNAMENT_0075);
                     break;
             }
@@ -1651,7 +1656,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     string itemsSummary = FormatRewardItems(r.Items, r.GoldAmount);
                     TournamentArtCatalog.Label("Items", rc, 14f, 46f, rc.sizeDelta.x - 28f, 40f,
                         UiText.Get(UiTextIds.UI_TOURNAMENT_0200) + itemsSummary, 15f, TournamentArtCatalog.Ink, wrap: true);
-                    string honor = FormatHonorLine(r.TitleCode, r.BadgeCode);
+                    string honor = TournamentFormatting.FormatHonorLine(r.TierKind, r.TitleCode, r.BadgeCode);
                     if (!string.IsNullOrEmpty(honor))
                         TournamentArtCatalog.Label("Honor", rc, 14f, 90f, rc.sizeDelta.x - 28f, 24f, honor, 14f, TournamentArtCatalog.GoldTagText);
                     ry += 134f;
@@ -1693,7 +1698,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     RenderRewardTierRow(tierContent, ty, rightW - 40f,
                         TournamentFormatting.RewardTierDisplayName(t.TierKind),
                         FormatRewardItems(t.Items, t.GoldAmount),
-                        FormatHonorLine(t.TitleCode, t.BadgeCode));
+                        TournamentFormatting.FormatHonorLine(t.TierKind, t.TitleCode, t.BadgeCode));
                     ty += 52f;
                 }
             }
@@ -1710,7 +1715,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                     RenderRewardTierRow(tierContent, ty, rightW - 40f,
                         TournamentFormatting.RewardTierDisplayName((TournamentRewardTierKind)row.TierKind),
                         FormatRewardItems(items, row.GoldAmount),
-                        FormatHonorLine(row.TitleCode, row.BadgeCode));
+                        TournamentFormatting.FormatHonorLine((TournamentRewardTierKind)row.TierKind, row.TitleCode, row.BadgeCode));
                     ty += 52f;
                 }
             }
@@ -1904,6 +1909,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 || (_model.ActiveModal == TournamentModalKind.ConfirmLineup && _model.LineupModalIsForMatchStart);
             bool needRebuild = _renderedModal != _model.ActiveModal
                 || !string.Equals(_renderedModalError, _model.ModalInlineError, StringComparison.Ordinal)
+                || (_renderedModalBusy && !isBusy) // 有请求在途时建的弹窗按钮是灰的，请求回来要重建才点得动
+                || (_model.ActiveModal == TournamentModalKind.IntermissionSwap && !ReferenceEquals(_renderedIntermissionMatch, _model.IntermissionMatch))
                 || (_model.ActiveModal == TournamentModalKind.CreateSquad && _renderedCreateEmblem != _model.SelectedCreateEmblemId)
                 || (_model.ActiveModal == TournamentModalKind.SelectEmblem && _renderedSelectEmblem != _model.SelectedEmblemDraft)
                 || ((_model.ActiveModal == TournamentModalKind.ConfirmLineup
@@ -1929,6 +1936,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
 
             _renderedModal = _model.ActiveModal;
             _renderedModalError = _model.ModalInlineError ?? string.Empty;
+            _renderedModalBusy = isBusy;
+            _renderedIntermissionMatch = _model.IntermissionMatch;
             _renderedLineupSig = lineupSig;
             _renderedInviteSig = inviteSig;
             _renderedInspectLeyline = _model.SelectedLeylineInspect;
@@ -1992,6 +2001,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             _renderedModal = TournamentModalKind.None;
             _renderedModalError = string.Empty;
+            _renderedModalBusy = false;
+            _renderedIntermissionMatch = null;
             _renderedLineupSig = -1;
             _renderedInviteSig = -1;
             _renderedPredBoard = null;
@@ -2354,7 +2365,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 ForceCloseModalVisual();
             });
 
-            var match = overview?.MyActiveMatch;
+            var match = _model.IntermissionMatch;
             var squad = overview?.MySquad;
             uint teamSize = overview?.Season?.BattleTeamSize > 0 ? overview.Season.BattleTeamSize : 3u;
             bool isCaptain = overview != null && overview.IsCaptain(_lastPlayerId);
@@ -2753,7 +2764,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 ForceCloseModalVisual();
             });
 
-            var board = _lastPredictionBoard;
+            var board = _model.SelectedPredictionBoard(overview, _lastPredictionBoard);
             string summaryLine = board == null
                 ? UiText.Get(UiTextIds.UI_TOURNAMENT_0274)
                 : UiText.Format(UiTextIds.UI_TOURNAMENT_0275,board.MyHitCount,board.MyTotalPoints,(board.MyRank > 0 ? UiText.Format(UiTextIds.UI_RANKED_0114,board.MyRank) : UiText.Get(UiTextIds.UI_RANKED_0115)),Math.Max(1u, board.MinHitsForReward));
@@ -3065,7 +3076,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 ForceCloseModalVisual();
             });
 
-            var snap = _lastHighlights;
+            var snap = _model.SelectedHighlights(overview, _lastHighlights);
             var sumBar = TournamentArtCatalog.BorderedCard("HighSumBar", _modalContent, 42f, 70f, w - 84f, 38f,
                 TournamentArtCatalog.JadeSoft, TournamentArtCatalog.Jade, 1.2f);
             string sumText = snap == null
@@ -3185,17 +3196,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             var target = _model.BanTargetMatch;
             if (target == null || target.MatchId == 0UL) return null;
-            if (_lastStandings != null)
-            {
-                for (int i = 0; i < _lastStandings.KnockoutBracket.Count; i++)
-                {
-                    var m = _lastStandings.KnockoutBracket[i];
-                    if (m != null && m.MatchId == target.MatchId) return m;
-                }
-            }
-            if (overview?.MyActiveMatch != null && overview.MyActiveMatch.MatchId == target.MatchId)
-                return overview.MyActiveMatch;
-            return target;
+            return _lastStandings?.FindMatch(target.MatchId) ?? overview?.FindMatch(target.MatchId) ?? target;
         }
 
         private static int ComputeBanSig(TournamentMatchView m)
@@ -3275,16 +3276,6 @@ namespace MmorpgClient.UI.Ugui.Tournament
             }
             if (gold > 0UL) parts.Add(UiText.Format(UiTextIds.UI_TOURNAMENT_0312,gold.ToString("N0", CultureInfo.InvariantCulture)));
             return parts.Count > 0 ? string.Join(" · ", parts) : UiText.Get(UiTextIds.UI_TOURNAMENT_0313);
-        }
-
-        private static string FormatHonorLine(string titleCode, string badgeCode)
-        {
-            bool hasTitle = !string.IsNullOrEmpty(titleCode);
-            bool hasBadge = !string.IsNullOrEmpty(badgeCode);
-            if (hasTitle && hasBadge) return UiText.Format(UiTextIds.UI_TOURNAMENT_0314,titleCode,badgeCode);
-            if (hasTitle) return UiText.Format(UiTextIds.UI_TOURNAMENT_0315,titleCode);
-            if (hasBadge) return UiText.Format(UiTextIds.UI_TOURNAMENT_0316,badgeCode);
-            return string.Empty;
         }
 
         private static string FormatUtc8Date(ulong unixMs)

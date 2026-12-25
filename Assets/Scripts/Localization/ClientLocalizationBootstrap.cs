@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -242,13 +243,36 @@ namespace MmorpgClient.Localization
         private static void LoadPackAndReplaceShownTexts(byte[] bytes)
         {
             var replacements = UiText.DefaultStore.SwitchActivePackBytes(bytes);
-            if (replacements.Count == 0) return; // 首次加载：屏上还没有旧语种文案
             // shortcut: TMP 的 text 赋同内容的字符串时保留旧对象，同一标签先后显示两条中文相同的条目时按先显示的那条换；真遇到这种界面，让它订阅 LanguageChanged 重画。
+            // 首次异步加载（WebGL/Android）：构建早于语种包到达的控件上留有 "#<id>" / "#tip:<id>" 占位符，也要一并回填。
             foreach (var label in UnityEngine.Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 string shown = label.text;
-                if (shown != null && replacements.TryGetValue(shown, out string text)) label.text = text;
+                if (string.IsNullOrEmpty(shown)) continue;
+                if (replacements.Count > 0 && replacements.TryGetValue(shown, out string text))
+                {
+                    label.text = text;
+                }
+                else if (TryResolvePlaceholderText(shown, out string resolved))
+                {
+                    label.text = resolved;
+                }
             }
+        }
+
+        public static bool TryResolvePlaceholderText(string shown, out string resolved)
+        {
+            resolved = null;
+            if (string.IsNullOrEmpty(shown) || shown.Length < 2 || shown[0] != '#') return false;
+            if (shown.StartsWith("#tip:", StringComparison.Ordinal))
+            {
+                return uint.TryParse(shown.Substring(5), NumberStyles.None, CultureInfo.InvariantCulture, out uint tipId)
+                    && tipId != 0u
+                    && UiText.DefaultStore.TryGetTipText(tipId, out resolved);
+            }
+            return uint.TryParse(shown.Substring(1), NumberStyles.None, CultureInfo.InvariantCulture, out uint id)
+                && id != 0u
+                && UiText.DefaultStore.TryGetUiText(id, out resolved);
         }
 
         private static bool TryLoadInitialFromDirectory(string localizationDir, string preferredLanguage)

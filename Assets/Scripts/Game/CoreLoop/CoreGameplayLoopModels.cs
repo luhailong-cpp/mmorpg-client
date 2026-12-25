@@ -1102,6 +1102,8 @@ namespace MmorpgClient.Game.CoreLoop
                         return new BattleTacticalReviewView(true, wildTag, wildReason,
                             UiText.Get(UiTextIds.GAME_CORELOOP_0163));
                     }
+                    var wildDiag = TryBuildCounterplayDefeatDiagnosis(wildTag, f);
+                    if (wildDiag != null) return wildDiag;
                     string wildTip = bossKind == BossTrialKindWildWind
                         ? UiText.Get(UiTextIds.GAME_CORELOOP_0164)
                         : (bossKind == BossTrialKindWildBell
@@ -1133,6 +1135,9 @@ namespace MmorpgClient.Game.CoreLoop
                             : UiText.Get(UiTextIds.GAME_CORELOOP_0178));
                     return new BattleTacticalReviewView(true, tag, reason, next);
                 }
+
+                var diag = TryBuildCounterplayDefeatDiagnosis(tag, f);
+                if (diag != null) return diag;
 
                 if ((bossKind == 1u || bossKind == 8u) && f != null && f.BossGuardHealTotal > 0ul && f.HealInterruptBacklashCount == 0u)
                 {
@@ -1296,6 +1301,15 @@ namespace MmorpgClient.Game.CoreLoop
                 }
                 if (won)
                 {
+                    if (s.HighlightKind == BattleHighlightKind.BattleHighlightUnderdogReversal || s.UnderdogDeficitPct >= 12u)
+                    {
+                        uint gap = s.UnderdogDeficitPct >= 12u ? s.UnderdogDeficitPct : 12u;
+                        return new BattleTacticalReviewView(
+                            true,
+                            tag,
+                            UiText.Format(UiTextIds.GAME_UNDERDOG_STAMP_FMT, gap),
+                            UiText.Get(UiTextIds.GAME_CORELOOP_0223));
+                    }
                     return new BattleTacticalReviewView(
                         true,
                         tag,
@@ -1323,6 +1337,51 @@ namespace MmorpgClient.Game.CoreLoop
                         : UiText.Get(UiTextIds.GAME_CORELOOP_0229));
             }
 
+            return null;
+        }
+
+        /// <summary>
+        /// 以弱胜强方案 A：按权威 BattleTrialJournalFacts 输出四类精准「破招诊断书」，彻底消除新手“卡关=逼氪刷数值”误解。
+        /// 优先级：慢速重劈未防御倒地 → 回春护卫回血 ≥15% 未断疗 → 灵障未破吃强法重击 → 被封控跳过 ≥2 次行动且零解控。
+        /// </summary>
+        public static BattleTacticalReviewView TryBuildCounterplayDefeatDiagnosis(string modeTag, global::BattleTrialJournalFacts f)
+        {
+            if (f == null) return null;
+            if (f.DiedToUnparriedCleave)
+            {
+                return new BattleTacticalReviewView(
+                    false,
+                    modeTag,
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CLEAVE_HEAD),
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CLEAVE_TIP));
+            }
+            if (f.BossGuardHealTotal > 0ul
+                && f.HealInterruptBacklashCount == 0u
+                && f.BossMaxHealth > 0ul
+                && f.BossGuardHealTotal * 100ul >= f.BossMaxHealth * 15ul)
+            {
+                return new BattleTacticalReviewView(
+                    false,
+                    modeTag,
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_HEAL_HEAD),
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_HEAL_TIP));
+            }
+            if (f.HitByUnbrokenBarrierBlast)
+            {
+                return new BattleTacticalReviewView(
+                    false,
+                    modeTag,
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_BARRIER_HEAD),
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_BARRIER_TIP));
+            }
+            if (f.AllyControlledTurns >= 2u && !f.SelfTriggeredAntiControlOrSeasonSkill)
+            {
+                return new BattleTacticalReviewView(
+                    false,
+                    modeTag,
+                    UiText.Format(UiTextIds.GAME_UNDERDOG_DIAG_CONTROL_HEAD, f.AllyControlledTurns),
+                    UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CONTROL_TIP));
+            }
             return null;
         }
 

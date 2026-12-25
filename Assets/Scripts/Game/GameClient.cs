@@ -59,7 +59,8 @@ namespace MmorpgClient.Game
         private readonly Dictionary<ulong, string> _sceneAppearances = new();
 
         private long _accessTokenExpire;       // unix seconds
-        private float _lastRefreshAttempt;     // realtimeSinceStartup
+        private int _tokenRefreshFailures;     // 局内换令牌连续失败的次数,拿到新令牌清零
+        private double _nextTokenRefreshAt;    // 局内下一次可以换令牌的时刻(MonotonicSeconds)
         private bool _enteredScene;            // set by NotifyEnterScene
         // EnterGame 已被受理、正在等 NotifyEnterScene 的那一段(EnterGameAndWaitScene 的等待循环)。
         // 单独一个布尔而不是拿 !InGame 反推:游戏内换图失败也会收到同一个码(kEnterSceneFailed),
@@ -304,10 +305,13 @@ namespace MmorpgClient.Game
 
         public event Action<string> OnLog;
         public event Action OnDisconnected;
-        /// <summary>服务端签发或轮换 RefreshToken 后触发(仅新令牌非空时),供外层同步更新系统安全存储。</summary>
-        public event Action<string> OnRefreshTokenUpdated;
-        /// <summary>服务端确认当前登录态已失效(401 拒绝刷新、改密/停用或注销踢线)时触发,供外层立刻清除本地加密 RefreshToken。</summary>
-        public event Action OnSessionInvalidated;
+        /// <summary>
+        /// 同一次登录的 RefreshToken 轮换后触发:(被换掉的旧令牌, 新令牌),供外层把系统安全存储里的那一枚换新。
+        /// 新登录(口令、渠道)签发的不算轮换、不触发:外层存着的可能是另一个账号,进区成功后才由外层整条改存。
+        /// </summary>
+        public event Action<string, string> OnRefreshTokenRotated;
+        /// <summary>服务端确认登录态已失效(401 拒绝刷新、改密/停用或注销踢线)时触发,带着失效的 RefreshToken,供外层清除存着的同一枚。</summary>
+        public event Action<string> OnSessionInvalidated;
         /// <summary>Queue progress during EnterZone (assign-gate code=100).</summary>
         public event Action<AssignGateResult> OnQueueUpdate;
         /// <summary>Coarse progress text for the UI status line.</summary>
@@ -759,8 +763,24 @@ namespace MmorpgClient.Game
             AccessToken = access;
             RefreshToken = refresh;
             _accessTokenExpire = accessExpire;
-            if (!string.IsNullOrEmpty(refresh))
-                OnRefreshTokenUpdated?.Invoke(refresh);
+            _tokenRefreshFailures = 0;
+            _nextTokenRefreshAt = 0;
+        }
+
+        // 轮换换来的新一对:记下,并让外层把存着的旧令牌换掉(留着已作废的旧令牌,下次用就会被当成重用而吊销整条登录)。
+        private void AdoptRotatedTokens(string access, string refresh, long accessExpire)
+        {
+            string replaced = RefreshToken;
+            SetTokens(access, refresh, accessExpire);
+            OnRefreshTokenRotated?.Invoke(replaced, refresh);
+        }
+
+        // 登录失效:清掉内存里的令牌,并告诉外层失效的是哪一枚。
+        private void InvalidateSession()
+        {
+            string rejected = RefreshToken;
+            SetTokens(null, null, 0);
+            OnSessionInvalidated?.Invoke(rejected);
         }
 
         /// <summary>本区暂停创建新角色时给玩家的文案:服务端建角被拒(tip kLoginZoneCreateRoleClosed)与排队前的预判共用。</summary>
@@ -818,28 +838,10 @@ namespace MmorpgClient.Game
             => EnterZone(zoneId, LoginCredential.ForPassword(account, password), deviceId, onSuccess, onError, zoneCreateRoleClosed);
 
         /// <summary>
-        /// 用任一种登录方式进区(口令,或小游戏 / Apple / Google 等渠道凭证,见 <see cref="LoginCredential"/>)。
-        /// 只有第 1 步按登录方式组请求;之后分配 gate、gate 上绑定会话都只用这一步签发的 access token。
-        /// </summary>
-        /// <param name="onAccountDeletionPending">
-        /// 账号在注销冷静期或执行中(/api/login 回 account_deletion_state 非 0,服务端 docs/design/account-deletion.md §4.3):
-        /// 管线到此为止、不分配 gate,签发的令牌留在 <see cref="AccessToken"/> 给撤销用;回调收 (state, execute_after Unix 秒)。
-        /// 不传时按失败回 onError。
-        /// </param>
-        /// <param name="previousAccountDeletedNotice">
-        /// 同一身份以前的账号已注销完成、这次登录建的是新账号(previous_account_deleted_at 非 0,§4.5):管线等这个协程结束
-        /// 再往下走,让玩家先看到提示。只有建新账号的那一次登录会带;不传时只记日志。
-        /// </param>
-        /// <param name="realNameRequired">
-        /// 本次登录的渠道要游戏方实名、账号还没实名(anti_addiction.real_name_required,服务端
-        /// docs/design/real-name-anti-addiction.md §5.2):管线等这个协程结束。协程里由界面收集姓名和身份证号、调
-        /// <see cref="SubmitRealName"/>;提交成功后 <see cref="AntiAddiction"/> 随之更新,管线据此继续或停下。不传时按失败回 onError。
-        /// </param>
-        /// <summary>
         /// 用本地系统安全存储持久化的 RefreshToken 静默续期并直接进区:
-        ///   1. POST /api/refresh-token 轮换新令牌对(触发 <see cref="OnRefreshTokenUpdated"/>,先持久化新 RefreshToken 再进区);
-        ///   2. 401 失效(过期、吊销、通行证改密/封禁/删除)时清内存令牌、触发 <see cref="OnSessionInvalidated"/> 并通知 onSessionExpired;
-        ///   3. 网络或 500 故障不清除本地 RefreshToken,方便玩家稍后重试;
+        ///   1. POST /api/refresh-token 轮换新令牌对(触发 <see cref="OnRefreshTokenRotated"/>,先持久化新 RefreshToken 再进区);
+        ///   2. 只有 401(过期、吊销、通行证改密/封禁/删除)算登录失效:清内存令牌、触发 <see cref="OnSessionInvalidated"/> 并通知 onSessionExpired;
+        ///   3. 断网、限流(429)与服务端故障都不清除本地 RefreshToken,玩家稍后点一下就能再进;
         ///   4. 轮换成功后携新 AccessToken 走完整 <see cref="EnterZone"/>(含实名、注销冷静期、排队与建角)。
         /// </summary>
         public IEnumerator EnterZoneWithRefreshToken(uint zoneId, string refreshToken, string deviceId,
@@ -860,42 +862,55 @@ namespace MmorpgClient.Game
             int gen = ++_pipelineGen;
             Log("refreshing the remembered session");
             Status(UiText.Get(UiTextIds.GAME_GAMECLIENT_0007));
-            GatewayRefreshTokenResult refreshed = null;
-            string refreshErr = null;
-            yield return _http.RefreshToken(refreshToken, x => refreshed = x, e => refreshErr = e);
+            // 令牌来自本机安全存储,先认领:RefreshTokens 靠它分辨途中有没有换账号。内存里的 access token 可能是另一个账号的,一并放掉。
+            SetTokens(null, refreshToken, 0);
+            var refresh = new TokenRefreshResult();
+            yield return RefreshTokens(refreshToken, refresh);
             if (gen != _pipelineGen) yield break;
 
-            if (refreshErr != null || refreshed == null)
+            if (refresh.Rejected)
             {
-                ReportFlowFailure(onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0008),
-                    $"remembered session refresh failed: {refreshErr ?? "empty response"}");
-                yield break;
-            }
-            if (refreshed.code == GatewayLoginResult.CodeInternal)
-            {
-                ReportFlowFailure(onError, UiText.Get(UiTextIds.GAME_GAMECLIENT_0009),
-                    $"remembered session refresh internal error: {refreshed.message}");
-                yield break;
-            }
-            if (refreshed.code != GatewayLoginResult.CodeOk || string.IsNullOrEmpty(refreshed.access_token))
-            {
-                SetTokens(null, null, 0);
-                OnSessionInvalidated?.Invoke();
                 onSessionExpired?.Invoke();
                 ReportFlowFailure(onError, DescribeChannelCredentialRejected(new GatewayLoginResult
                 {
-                    code = refreshed.code,
-                    message = refreshed.message,
-                }), $"remembered session rejected code={refreshed.code} msg={refreshed.message}");
+                    code = refresh.Response.code,
+                    message = refresh.Response.message,
+                }), $"remembered session rejected: {refresh.Diagnostic}");
+                yield break;
+            }
+            if (!refresh.Refreshed)
+            {
+                ReportFlowFailure(onError, UiText.Get(
+                        refresh.Response == null ? UiTextIds.GAME_GAMECLIENT_0008
+                        : refresh.Response.code == GatewayLoginResult.CodeRateLimited ? UiTextIds.GAME_GAMECLIENT_0057
+                        : UiTextIds.GAME_GAMECLIENT_0009),
+                    $"remembered session refresh failed: {refresh.Diagnostic}");
                 yield break;
             }
 
-            SetTokens(refreshed.access_token, refreshed.refresh_token, refreshed.access_token_expire);
-            yield return EnterZone(zoneId, LoginCredential.ForAccessToken(refreshed.access_token), deviceId,
+            yield return EnterZone(zoneId, LoginCredential.ForAccessToken(AccessToken), deviceId,
                 onSuccess, onError, zoneCreateRoleClosed,
                 onAccountDeletionPending, previousAccountDeletedNotice, realNameRequired);
         }
 
+        /// <summary>
+        /// 用任一种登录方式进区(口令,或小游戏 / Apple / Google 等渠道凭证,见 <see cref="LoginCredential"/>)。
+        /// 只有第 1 步按登录方式组请求;之后分配 gate、gate 上绑定会话都只用这一步签发的 access token。
+        /// </summary>
+        /// <param name="onAccountDeletionPending">
+        /// 账号在注销冷静期或执行中(/api/login 回 account_deletion_state 非 0,服务端 docs/design/account-deletion.md §4.3):
+        /// 管线到此为止、不分配 gate,签发的令牌留在 <see cref="AccessToken"/> 给撤销用;回调收 (state, execute_after Unix 秒)。
+        /// 不传时按失败回 onError。
+        /// </param>
+        /// <param name="previousAccountDeletedNotice">
+        /// 同一身份以前的账号已注销完成、这次登录建的是新账号(previous_account_deleted_at 非 0,§4.5):管线等这个协程结束
+        /// 再往下走,让玩家先看到提示。只有建新账号的那一次登录会带;不传时只记日志。
+        /// </param>
+        /// <param name="realNameRequired">
+        /// 本次登录的渠道要游戏方实名、账号还没实名(anti_addiction.real_name_required,服务端
+        /// docs/design/real-name-anti-addiction.md §5.2):管线等这个协程结束。协程里由界面收集姓名和身份证号、调
+        /// <see cref="SubmitRealName"/>;提交成功后 <see cref="AntiAddiction"/> 随之更新,管线据此继续或停下。不传时按失败回 onError。
+        /// </param>
         public IEnumerator EnterZone(uint zoneId, LoginCredential credential, string deviceId,
                                      Action onSuccess, Action<string> onError, bool zoneCreateRoleClosed = false,
                                      Action<uint, long> onAccountDeletionPending = null,
@@ -949,10 +964,7 @@ namespace MmorpgClient.Game
                 if (r.code != GatewayLoginResult.CodeOk)
                 {
                     if (credential.AuthType == LoginAuthTypes.AccessToken && r.code == GatewayLoginResult.CodeAuthRejected)
-                    {
-                        SetTokens(null, null, 0);
-                        OnSessionInvalidated?.Invoke();
-                    }
+                        InvalidateSession();
                     // 渠道凭证被拒不是「账号或密码错误」:渠道令牌一次性,要重新向渠道取,不重发旧的。
                     ReportFlowFailure(onError, !credential.IsPassword && r.code == GatewayLoginResult.CodeAuthRejected
                         ? DescribeChannelCredentialRejected(r)
@@ -962,6 +974,7 @@ namespace MmorpgClient.Game
                 loginHttp = r;
                 break;
             }
+            _queueWaitGen = 0; // 第 1 步不再等了,界面收起「取消排队」
 
             if (!string.IsNullOrEmpty(loginHttp.access_token))
                 SetTokens(loginHttp.access_token, loginHttp.refresh_token, loginHttp.access_token_expire);
@@ -1041,28 +1054,24 @@ namespace MmorpgClient.Game
                 // 每个请求发出前确认排队总预算没用完(第 7 条);已发出的请求照常等回包,截止后才到的放行照样进。
                 if (QueueNowSeconds >= queueDeadline) { ReportFlowFailure(onError, QueueBudgetExceededMessage, "queue wait budget used up"); yield break; }
                 // 排队可能比 access token(2 小时)还长:快到期就先换一对新令牌,否则恢复重入回 401、放行后进 gate 也认证不过。
-                // 网络失败或 429 / 500 隔 60 秒再试(查询不用 access token,照常进行);refresh 令牌被拒就是登录失效。
+                // 暂时换不成就隔 60 秒再试(查询不用 access token,照常进行);refresh 令牌被拒就是登录失效。
                 if (AccessTokenExpiresSoon() && QueueNowSeconds >= nextTokenRefreshAt)
                 {
-                    nextTokenRefreshAt = QueueNowSeconds + QueueTokenRefreshRetrySeconds;
-                    GatewayRefreshTokenResult refreshed = null;
-                    string refreshErr = null;
-                    yield return _http.RefreshToken(RefreshToken, x => refreshed = x, e => refreshErr = e);
+                    var refresh = new TokenRefreshResult();
+                    yield return RefreshTokens(RefreshToken, refresh);
                     if (gen != _pipelineGen) yield break;
-                    if (refreshErr == null && refreshed.code == GatewayLoginResult.CodeAuthRejected)
+                    if (refresh.Rejected)
                     {
-                        SetTokens(null, null, 0);
-                        OnSessionInvalidated?.Invoke();
                         ReportFlowFailure(onError, LoginExpiredMessage, "refresh token rejected while queueing");
                         yield break;
                     }
-                    if (refreshErr == null && refreshed.code == GatewayLoginResult.CodeOk && !string.IsNullOrEmpty(refreshed.access_token))
-                    {
-                        SetTokens(refreshed.access_token, refreshed.refresh_token, refreshed.access_token_expire);
+                    if (refresh.Refreshed)
                         Log("access_token refreshed while queueing");
-                    }
                     else
-                        Log($"access_token refresh while queueing failed ({refreshErr ?? "code=" + refreshed.code}); retrying in {QueueTokenRefreshRetrySeconds}s");
+                    {
+                        nextTokenRefreshAt = QueueNowSeconds + TokenRefreshSlowRetrySeconds;
+                        Log($"access_token refresh while queueing failed ({refresh.Diagnostic}); retrying in {TokenRefreshSlowRetrySeconds}s");
+                    }
                     // refresh 请求本身可能耗时跨过总预算:紧接其后的 assign-gate / queue-status 发出前再核一次。
                     if (QueueNowSeconds >= queueDeadline) { ReportFlowFailure(onError, QueueBudgetExceededMessage, "queue wait budget used up"); yield break; }
                 }
@@ -1109,11 +1118,11 @@ namespace MmorpgClient.Game
                 {
                     if (r.queue_source == "login" && !string.IsNullOrEmpty(r.queue_token))
                         queueToken = r.queue_token;
-                    OnQueueUpdate?.Invoke(r);
                     Log($"assign-gate queueing source={r.queue_source} rank={r.queue_rank} total={r.queue_total}");
                     Status(r.queue_source == "login"
                         ? UiText.Format(UiTextIds.GAME_GAMECLIENT_0016,r.queue_rank + 1,Math.Max(r.queue_total, r.queue_rank + 1))
                         : holdingToken ? UiText.Get(UiTextIds.GAME_GAMECLIENT_0015) : UiText.Get(UiTextIds.GAME_GAMECLIENT_0017));
+                    OnQueueUpdate?.Invoke(r); // 放在 Status 之后:选服界面用它写更清楚的「第几位 / 共几人」
                     yield return WaitQueueMs(gen, QueueRetryDelayMs(r.retry_after_ms, statusFailures), queueDeadline);
                     if (gen != _pipelineGen) yield break;
                     continue;
@@ -1146,6 +1155,7 @@ namespace MmorpgClient.Game
                 assigned = r;
                 break;
             }
+            _queueWaitGen = 0; // 轮到了,接下来是连接与入场,不再能「取消排队」
             Log($"assigned gate {assigned.gate_ip}:{assigned.gate_port}");
 
             // ── 3~6. Connect, verify, bind session, enter ──
@@ -2077,6 +2087,12 @@ namespace MmorpgClient.Game
             // 不说"失败";也**不**进 IsTravelFailureTip(那是"确定没成"的判据,跨区传送的失败不发这个码)。
             // 服务端:docs/design/grpc-client-deadline-failure-callback.md §5。
             (uint)scene_error.KEnterSceneServerBusy => UiText.Get(UiTextIds.GAME_GAMECLIENT_0048),
+            // 换图请求没送到 scene 节点(节点正在重启 / 换主)时 gate 推的码,同样是结果未知,口径同上一条。
+            (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_GAMECLIENT_0048),
+            // 直达某条分线(跨图寻神秘商人)时 scene_manager 选线预检的三个拒绝,文案与切线面板同一份。
+            (uint)scene_error.KEnterSceneSceneFull => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0028),
+            (uint)scene_error.KSceneChannelUnavailable => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0030),
+            (uint)scene_error.KSceneChannelSwitchCooldown => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0025),
             _ => UiText.Format(UiTextIds.GAME_GAMECLIENT_0049,tipId),
         };
 
@@ -2378,9 +2394,24 @@ namespace MmorpgClient.Game
 
         private double QueueNowSeconds => _queueClockOverride != null ? _queueClockOverride() : MonotonicSeconds;
 
-        // 排队 / 限流重试等待:跟随管线世代(_pipelineGen)与排队截止时刻(deadline)随时可中断,
-        // 避免登出、切服或总预算已到时协程继续干等到 30s / 120s 计时结束。
+        // 正停在排队 / 限流等待上的那条管线的世代;与 _pipelineGen 不同就作废(取消、换管线)。轮到了或失败了归 0。
+        private int _queueWaitGen;
+
+        /// <summary>
+        /// <see cref="EnterZone"/> 正在排队或等限流过去(开服时可能是几小时)。界面据此提供「取消排队」,放弃用 <see cref="Disconnect"/>:
+        /// 这时还没有 gate 连接,协程随世代退出、不发断线通知。服务端的排位不用另外撤销,没人再来查就自己过期;很快回来的人还能接上原来的位置。
+        /// </summary>
+        public bool IsWaitingInQueue => _queueWaitGen != 0 && _queueWaitGen == _pipelineGen;
+
         private IEnumerator WaitQueueMs(int gen, long ms, double deadline)
+        {
+            _queueWaitGen = gen;
+            return WaitMs(gen, ms, deadline);
+        }
+
+        // 重试前的等待:跟随管线世代(_pipelineGen)与截止时刻(deadline)随时可中断,
+        // 避免登出、切服或总预算已到时协程继续干等到 30s / 120s 计时结束。
+        private IEnumerator WaitMs(int gen, long ms, double deadline)
         {
             if (_queueWaitOverride != null)
             {
@@ -2404,8 +2435,6 @@ namespace MmorpgClient.Game
         // access token 只有 2 小时,排队循环里快到期就换新(AccessTokenExpiresSoon),不靠预算兜。
         private const double QueueWaitBudgetSeconds = 24 * 60 * 60;
         private static string QueueBudgetExceededMessage => UiText.Get(UiTextIds.GAME_GAMECLIENT_0053);
-        // 排队中换 access token 失败(网络 / 500)后隔多久再试;与局内 MaybeRefreshToken 的冷却相同。
-        private const double QueueTokenRefreshRetrySeconds = 60;
         // access token 剩不到这么久就换新(局内 MaybeRefreshToken 与排队循环共用)。
         private const long AccessTokenRefreshMarginSeconds = 10 * 60;
         // 无票 429 最多重试几次(30、60、120 秒各一次),之后报错交玩家,不无限重试。
@@ -2440,13 +2469,88 @@ namespace MmorpgClient.Game
             !string.IsNullOrEmpty(RefreshToken) && _accessTokenExpire != 0 &&
             _accessTokenExpire - DateTimeOffset.UtcNow.ToUnixTimeSeconds() <= AccessTokenRefreshMarginSeconds;
 
+        // ── 换令牌 ──
+        // 回包丢了(断网、超时、网关回 500)时,客户端分不清服务端有没有已经轮换。服务端只在轮换后 30 秒内认同一枚旧令牌的重发、
+        // 原样回同一对;过了这个窗口再发,会被当成令牌被盗、吊销整条登录(服务端 docs/design/dual-token-authentication.md
+        // 「轮换重试的宽限窗口」)。所以结果未知时先在窗口内尽快重发几次,都不行才退到 60 秒一次。
+        private const int TokenRefreshQuickRetries = 3;
+        private const double TokenRefreshSlowRetrySeconds = 60;
+        // 局内换令牌单独用短超时(与 HTTP 的 5 秒相同):通用的 15 秒会让窗口里只来得及重发一次。
+        private const float TokenRefreshCallTimeoutSec = 5f;
+
         /// <summary>
-        /// HTTP 登录失败码 → 给人看的文案(网关 LoginResponse,服务端 docs/design/third-party-login-end-to-end-design.md §三)。
-        /// 500 除了 login 不可达(login_unavailable)与网关内部异常,2026-10-18 起还包括 Tip.xlsx 标了 fault 的
-        /// login in-band 码(message 仍是 upstream_err=&lt;tip&gt;):都是服务端出错、凭证不一定有问题,只提示稍后重试,
-        /// 不能落到"账号或密码错误"。message 原样留在括号里,玩家反馈时带得出 tip 码。
-        /// 测试程序集没有 InternalsVisibleTo,所以只能是 public。
+        /// 换令牌连续失败 failures 次(1 起)后隔几秒再发:1、2、4 秒,之后 60 秒。每次最多等 5 秒超时,第三次重发最晚在第 22 秒发出,
+        /// 落在服务端 30 秒的重发窗口里。测试程序集没有 InternalsVisibleTo,所以只能是 public。
         /// </summary>
+        public static double TokenRefreshRetrySeconds(int failures) =>
+            failures > TokenRefreshQuickRetries ? TokenRefreshSlowRetrySeconds : 1 << (Math.Max(failures, 1) - 1);
+
+        /// <summary><see cref="RefreshTokens"/> 的结论。Refreshed 与 Rejected 都不是:暂时没换成,旧令牌留着,稍后再试。</summary>
+        private sealed class TokenRefreshResult
+        {
+            public bool Refreshed; // 已换成新的一对并记下
+            public bool Rejected;  // 401:登录失效,令牌已清、外层已通知
+            public GatewayRefreshTokenResult Response; // 最后一次的回包;没收到就是 null
+            public string Diagnostic; // 英文原因,只进日志
+        }
+
+        /// <summary>
+        /// 用 refresh token 换一对新令牌(HTTP;免登进区、排队中、断线恢复共用这一份口径):
+        ///   - 换成了立刻记下。令牌属于这次登录、不属于发起它的管线,管线中途被取消也要记,否则手里只剩已作废的旧令牌;
+        ///   - 401 是登录失效:清令牌,触发 <see cref="OnSessionInvalidated"/>;
+        ///   - 限流(429)没有转发到 login,旧令牌一定还有效,不急着重发;其余失败结果未知,按 <see cref="TokenRefreshRetrySeconds"/> 尽快重发。
+        /// 途中退出登录或换了账号(手里已不是发出去的那一枚),就不再动任何令牌。
+        /// </summary>
+        private IEnumerator RefreshTokens(string refreshToken, TokenRefreshResult result)
+        {
+            for (int failures = 1; ; failures++)
+            {
+                GatewayRefreshTokenResult r = null;
+                string err = null;
+                yield return _http.RefreshToken(refreshToken, x => r = x, e => err = e);
+                result.Response = r;
+                result.Diagnostic = err ?? $"code={r?.code} msg={r?.message}";
+                bool issued = r != null && r.code == GatewayLoginResult.CodeOk && !string.IsNullOrEmpty(r.access_token);
+                if (RefreshToken != refreshToken)
+                {
+                    // 同一枚旧令牌的另一次请求先换成了:服务端对两次请求回的是同一对。
+                    result.Refreshed = issued && r.refresh_token == RefreshToken;
+                    yield break;
+                }
+                if (issued)
+                {
+                    AdoptRotatedTokens(r.access_token, r.refresh_token, r.access_token_expire);
+                    result.Refreshed = true;
+                    yield break;
+                }
+                if (r != null && r.code == GatewayLoginResult.CodeAuthRejected)
+                {
+                    result.Rejected = true;
+                    InvalidateSession();
+                    yield break;
+                }
+                if (r != null && r.code == GatewayLoginResult.CodeRateLimited) yield break;
+                if (failures > TokenRefreshQuickRetries) yield break;
+                Log($"token refresh attempt {failures} failed, retrying in {TokenRefreshRetrySeconds(failures)}s: {result.Diagnostic}");
+                yield return WaitMs(_pipelineGen, (long)(TokenRefreshRetrySeconds(failures) * 1000), double.PositiveInfinity);
+                if (RefreshToken != refreshToken) yield break;
+            }
+        }
+
+        /// <summary>
+        /// 请服务端作废本机已经不要了的一次登录(退出登录等)。尽力而为:本机已经忘掉它,网关连不上时玩家照样算退出了,
+        /// 那次登录等令牌自己到期。内存里正用着的那一次不动。
+        /// </summary>
+        public IEnumerator RevokeLogin(string refreshToken)
+        {
+            if (string.IsNullOrEmpty(refreshToken) || refreshToken == RefreshToken) yield break;
+            GatewayLogoutResult result = null;
+            string error = null;
+            yield return _http.Logout(refreshToken, r => result = r, e => error = e);
+            if (result == null || result.code != GatewayLoginResult.CodeOk)
+                Log($"logout: the server did not revoke the login, it stays valid until it expires: {error ?? $"code={result.code} msg={result.message}"}");
+        }
+
         /// <summary>
         /// 渠道凭证被拒(401)的文案。网关把 login 的业务拒绝原样写成 message = upstream_err=&lt;tip&gt;:
         /// 官方通行证在改密之前签的授权被拒时说清原因,其余一律「登录授权已失效」。
@@ -2456,6 +2560,13 @@ namespace MmorpgClient.Game
                 ? PassportCredentialChangedMessage
                 : ChannelCredentialRejectedMessage;
 
+        /// <summary>
+        /// HTTP 登录失败码 → 给人看的文案(网关 LoginResponse,服务端 docs/design/third-party-login-end-to-end-design.md §三)。
+        /// 500 除了 login 不可达(login_unavailable)与网关内部异常,2026-10-18 起还包括 Tip.xlsx 标了 fault 的
+        /// login in-band 码(message 仍是 upstream_err=&lt;tip&gt;):都是服务端出错、凭证不一定有问题,只提示稍后重试,
+        /// 不能落到"账号或密码错误"。message 原样留在括号里,玩家反馈时带得出 tip 码。
+        /// 测试程序集没有 InternalsVisibleTo,所以只能是 public。
+        /// </summary>
         public static string DescribeLoginCode(GatewayLoginResult r) => r.code switch
         {
             GatewayLoginResult.CodeQueueTimeout => UiText.Get(UiTextIds.GAME_GAMECLIENT_0055),
@@ -2541,8 +2652,8 @@ namespace MmorpgClient.Game
             if (reason == "trade_commerce") return UiText.Get(UiTextIds.GAME_GAMECLIENT_0068);
             if (reason.StartsWith("team_", StringComparison.Ordinal)) return UiText.Get(UiTextIds.GAME_GAMECLIENT_0069);
             if (reason.StartsWith("match_", StringComparison.Ordinal)) return UiText.Get(UiTextIds.GAME_GAMECLIENT_0070);
-            if (reason.EndsWith("_asset_op", StringComparison.Ordinal) || reason == "player_inbox_item" ||
-                reason.StartsWith("guild_trial_", StringComparison.Ordinal))
+            if (reason.EndsWith("_asset_op", StringComparison.Ordinal) || reason.EndsWith("_owed", StringComparison.Ordinal) ||
+                reason == "player_inbox_item" || reason.StartsWith("guild_trial_", StringComparison.Ordinal))
                 return UiText.Get(UiTextIds.GAME_GAMECLIENT_0071);
             return UiText.Get(UiTextIds.GAME_GAMECLIENT_0072);
         }
@@ -2582,6 +2693,7 @@ namespace MmorpgClient.Game
         internal void ReportFlowFailure(Action<string> onError, string playerText, string diagnostic)
         {
             LastFlowFailure = diagnostic;
+            _queueWaitGen = 0;
             Log($"[flow] failed: {diagnostic}");
             onError?.Invoke(playerText);
         }
@@ -2977,10 +3089,7 @@ namespace MmorpgClient.Game
                 if (reasonId == (uint)login_error.KLoginPassportCredentialChanged ||
                     reasonId == (uint)login_error.KLoginAccountDeletionPending ||
                     reasonId == (uint)login_error.KLoginAccountDeletionInProgress)
-                {
-                    SetTokens(null, null, 0);
-                    OnSessionInvalidated?.Invoke();
-                }
+                    InvalidateSession();
                 if (text == null)
                 {
                     Disconnect();
@@ -3087,25 +3196,23 @@ namespace MmorpgClient.Game
 
         private void MaybeRefreshToken()
         {
-            if (!IsGateReady || !AccessTokenExpiresSoon()) return;
-            if (Time.realtimeSinceStartup - _lastRefreshAttempt < 60f) return; // 60s cooldown
-            _lastRefreshAttempt = Time.realtimeSinceStartup;
+            if (!IsGateReady || !AccessTokenExpiresSoon() || MonotonicSeconds < _nextTokenRefreshAt) return;
+            _nextTokenRefreshAt = double.PositiveInfinity; // 这一次有结论之前不再发;CallMethod 保证回调(回包 / 超时 / 断线)
             Log("refreshing access_token");
-            // 请求自带回调:轮换后的令牌对从这次调用的回包里取。失败只记日志,60s 冷却后 MaybeRefreshToken 自然重试。
+            // 请求自带回调:轮换后的令牌对从这次调用的回包里取。没换成就按 TokenRefreshRetrySeconds 再发,断线的话重连上就补发。
             CallMethod(MessageIds.RefreshToken, new RefreshTokenRequest { RefreshToken = RefreshToken },
                 RefreshTokenResponse.Parser, (status, r) =>
                 {
-                    if (!status.IsOk)
+                    if (status.IsOk && !string.IsNullOrEmpty(r.AccessToken))
                     {
-                        Log($"access_token refresh failed: {status}");
+                        AdoptRotatedTokens(r.AccessToken, r.RefreshToken, r.AccessTokenExpire);
+                        Log("access_token refreshed");
                         return;
                     }
-                    if (!string.IsNullOrEmpty(r.AccessToken))
-                    {
-                        SetTokens(r.AccessToken, r.RefreshToken, r.AccessTokenExpire);
-                        Log("access_token refreshed");
-                    }
-                });
+                    double retryIn = TokenRefreshRetrySeconds(++_tokenRefreshFailures);
+                    _nextTokenRefreshAt = MonotonicSeconds + retryIn;
+                    Log($"access_token refresh failed ({(status.IsOk ? "tip=" + (r.ErrorMessage?.Id ?? 0) : status.ToString())}); retrying in {retryIn}s");
+                }, TokenRefreshCallTimeoutSec);
         }
 
         private void Log(string s) => OnLog?.Invoke(s);

@@ -174,7 +174,7 @@ namespace MmorpgClient.Game.Appearance
             (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
             (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0029),
             (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_APPEARANCE_0111),
-            _ => UiText.Format(UiTextIds.GAME_APPEARANCE_0112,tipId),
+            _ => UiText.TryGetTip(tipId, out string text) ? text : UiText.Format(UiTextIds.GAME_APPEARANCE_0112,tipId),
         };
     }
 
@@ -996,6 +996,8 @@ namespace MmorpgClient.Game.Appearance
                         SendGiftAttempt(request, generation, resent: true);
                         return;
                     }
+                    // 这一单早已受理，这次只是重发没进门（限频、没发出去）：成没成还不知道，说成失败玩家会再付一次。接着等，到点再问。
+                    if (_awaitingGift != null && !ClientRequestKeys.ShouldResendOnce(error)) return;
                     _awaitingGift = null;
                     HandleWriteTransportError(error, resent);
                 });
@@ -1223,6 +1225,7 @@ namespace MmorpgClient.Game.Appearance
                 || tipId == (uint)appearance_error.KCosmeticGiftPriceChanged
                 || tipId == (uint)appearance_error.KCosmeticGiftInvalidTarget
                 || tipId == (uint)appearance_error.KCosmeticGiftWeeklyLimitReached
+                || tipId == (uint)common_error.KFeatureUnavailable // 本区刚关掉赠礼：入口跟着新快照收起
                 || tipId == (uint)pet_error.KPetNotFound)
                 RequestInfo(force: true);
             Changed?.Invoke();
@@ -1232,7 +1235,12 @@ namespace MmorpgClient.Game.Appearance
         {
             ActionPending = false;
             uint tipId = RpcStatus.TryParseLegacyServerTip(error, out uint parsed) ? parsed : 0;
-            if (!resent && tipId != 0 && tipId != (uint)common_error.KServiceUnavailable)
+            if (!resent && error == RpcGuard.CircuitOpenError)
+            {
+                // 熔断期内在本地就拦下了，没有发出去：稍后能直接再点，不用锁到重连。
+                SetStatus(AppearanceModels.DescribeTip((uint)common_error.KServiceUnavailable), true);
+            }
+            else if (!resent && tipId != 0 && tipId != (uint)common_error.KServiceUnavailable)
             {
                 if (tipId == (uint)common_error.KRateLimitExceeded) _nextActionAt = _clock() + MinInfoIntervalSeconds;
                 SetStatus(AppearanceModels.DescribeTip(tipId), true);

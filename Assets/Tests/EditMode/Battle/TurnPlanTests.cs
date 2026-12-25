@@ -615,7 +615,77 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.IsFalse(plan.Beats[1].ActorIsMine);
         }
 
+        // ── 出手与回合结束的划分(演出按它对服务端时间表) ─────
+
+        private static bool[] SlotStarts(TurnPlan plan)
+        {
+            var starts = new bool[plan.Count];
+            for (int i = 0; i < plan.Count; i++) starts[i] = plan.Beats[i].StartsSlot;
+            return starts;
+        }
+
+        [Test]
+        public void Slots_OnePerAction_CounterBelongsToTheActionItAnswers()
+        {
+            var counter = Ev(BattleEventCodes.Attack, B, A, group: 2);
+            counter.HitKind = eBattleHitKind.BattleHitCounter;
+            var plan = TurnPlan.Build(new List<TurnEventInput>
+            {
+                Ev(BattleEventCodes.Attack, A, B, group: 1),
+                Ev(BattleEventCodes.Damage, A, B, 5, group: 1),
+                counter,
+                Ev(BattleEventCodes.Attack, B, A, group: 3),
+            });
+
+            CollectionAssert.AreEqual(new[] { true, false, true }, SlotStarts(plan));
+            Assert.AreEqual(plan.Count, plan.RoundEndBeatIndex, "没有回合结束的结算");
+        }
+
+        [Test]
+        public void Slots_RoundStartEventsJoinTheFirstAction()
+        {
+            // 首次出手之前的事件带着上回合最后的组号,首回合是 0
+            foreach (uint staleGroup in new uint[] { 0, 5 })
+            {
+                var plan = TurnPlan.Build(new List<TurnEventInput>
+                {
+                    Ev(BattleEventCodes.BuffTick, A, A, group: staleGroup),
+                    Ev(BattleEventCodes.Attack, A, B, group: 1),
+                    Ev(BattleEventCodes.Attack, B, A, group: 2),
+                });
+                CollectionAssert.AreEqual(new[] { true, false, true }, SlotStarts(plan), $"stale group {staleGroup}");
+            }
+        }
+
+        [Test]
+        public void RoundEndEvents_AreOneSlot_AfterTheDeathsOfTheLastAction()
+        {
+            var plan = TurnPlan.Build(new List<TurnEventInput>
+            {
+                Ev(BattleEventCodes.Attack, A, B, group: 1),
+                Ev(BattleEventCodes.Damage, A, B, 5, group: 1),
+                Ev(BattleEventCodes.Death, B, B, group: 1),
+                Ev(BattleEventCodes.BuffTick, A, A, group: 1), // 回合结束从这里起,首条还带着旧组号
+                Ev(BattleEventCodes.BuffTick, A, C, group: 2),
+            }, roundEndEventBegin: 3);
+
+            Assert.AreEqual(4, plan.Count);
+            Assert.AreEqual(BeatKind.Death, plan.Beats[1].Kind, "倒下算在引起它的那次出手里");
+            Assert.AreEqual(2, plan.RoundEndBeatIndex);
+            CollectionAssert.AreEqual(new[] { true, false, true, false }, SlotStarts(plan));
+        }
+
         // ── 真 proto 构建 ───────────────────────────────────
+
+        [Test]
+        public void BuildFromProto_ReadsWhereTheRoundEndBegins()
+        {
+            var result = new TurnResultS2C { RoundEndEventBegin = 1 };
+            result.Events.Add(new BattleEventItem { EventType = eBattleEventType.BattleEventAttack, SourceId = A, TargetId = B, GroupId = 1 });
+            result.Events.Add(new BattleEventItem { EventType = eBattleEventType.BattleEventBuffTick, SourceId = A, TargetId = B, GroupId = 1 });
+
+            Assert.AreEqual(1, TurnPlan.Build(result, 0).RoundEndBeatIndex);
+        }
 
         [Test]
         public void BuildFromProto_WithGroupIds_ActionOrder_AndManaAfter()

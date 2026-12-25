@@ -488,28 +488,111 @@ namespace MmorpgClient.Tests.EditMode.Net
             finally { release.Set(); freshListener.Stop(); _gatewayListener.Stop(); Assert.That(server.Join(3000), Is.True); }
         }
 
+        /// <summary>长时间挂起后令牌已到期:换令牌一时没成(这里是限流)按退避重来,不因为一次抖动就把玩家踢回选服。</summary>
+        [UnityTest]
+        public IEnumerator RecoveryRetriesATokenRefreshThatFailsTemporarily()
+        {
+            using var ready = new ManualResetEventSlim();
+            using var release = new ManualResetEventSlim();
+            var freshListener = new TcpListener(IPAddress.Loopback, 0); freshListener.Start();
+            int freshPort = ((IPEndPoint)freshListener.LocalEndpoint).Port;
+            Exception serverFailure = null;
+            var logs = new List<string>();
+            _game.OnLog += logs.Add;
+            string rotated = null;
+            _game.OnRefreshTokenRotated += (_, token) => rotated = token;
+            var server = new Thread(() =>
+            {
+                try
+                {
+                    ServeRefreshToken("{\"code\":429,\"message\":\"IP_RATE_LIMIT\"}");
+                    ServeRefreshToken("{\"code\":0,\"access_token\":\"test-access\",\"refresh_token\":\"rt-2\",\"access_token_expire\":" +
+                        (DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 7200) + "}");
+                    ServeAssignGate(freshPort); // 断言带的是刚换出的 access token
+                    using var fresh = ServeEnteredGate(freshListener);
+                    ready.Set();
+                    release.Wait(5000);
+                }
+                catch (Exception ex) { serverFailure = ex; ready.Set(); }
+            }) { IsBackground = true };
+            server.Start();
+            try
+            {
+                _game.PlayerChooser = (_, __, ___) => throw new InvalidOperationException("恢复时不能重新选角");
+                _game.SetTokens("expired-access", "test-refresh", DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 10);
+                PeerEof(); _game.Tick();
+                yield return PumpRecovery(_routines[0]);
+                Assert.That(ready.Wait(1000), Is.True, string.Join("\n", logs));
+                Assert.That(serverFailure, Is.Null);
+                Assert.That(_game.InGame, Is.True);
+                Assert.That(_game.PlayerId, Is.EqualTo(42ul));
+                Assert.That(_disconnected, Is.Zero, "期限内恢复成功，不能弹断线");
+                Assert.That(rotated, Is.EqualTo("rt-2"));
+                Assert.That(logs.Exists(line => line.Contains("reconnect attempt 1 failed") && line.Contains("token refresh failed")), Is.True,
+                    string.Join("\n", logs));
+            }
+            finally { release.Set(); freshListener.Stop(); _gatewayListener.Stop(); Assert.That(server.Join(3000), Is.True); }
+        }
+
+        /// <summary>refresh 令牌被拒是确定结论:立刻结束恢复、清掉登录,不再去领票。</summary>
+        [UnityTest]
+        public IEnumerator RejectedRefreshTokenEndsRecoveryAndInvalidatesTheSession()
+        {
+            Exception serverFailure = null;
+            var invalidated = new List<string>();
+            _game.OnSessionInvalidated += invalidated.Add;
+            var server = new Thread(() =>
+            {
+                try { ServeRefreshToken("{\"code\":401,\"message\":\"refresh token expired\"}"); }
+                catch (Exception ex) { serverFailure = ex; }
+            }) { IsBackground = true };
+            server.Start();
+            _game.SetTokens("expired-access", "test-refresh", DateTimeOffset.UtcNow.ToUnixTimeSeconds() - 10);
+            PeerEof(); _game.Tick();
+            yield return PumpRecovery(_routines[0]);
+            Assert.That(server.Join(3000), Is.True);
+            Assert.That(serverFailure, Is.Null);
+            Assert.That(_game.IsReconnecting, Is.False);
+            Assert.That(_disconnected, Is.EqualTo(1));
+            Assert.That(invalidated, Is.EqualTo(new[] { "test-refresh" }));
+            Assert.That(_game.RefreshToken, Is.Null);
+            Assert.That(_gatewayListener.Pending(), Is.False);
+        }
+
+        /// <summary>假网关:收一次 refresh-token(必须是手里那一枚),原样回 json。</summary>
+        private void ServeRefreshToken(string json) => ServeHttp("/api/refresh-token", body =>
+        {
+            Assert.That(UnityEngine.JsonUtility.FromJson<GatewayRefreshTokenRequest>(body).refresh_token, Is.EqualTo("test-refresh"));
+            return json;
+        });
+
         /// <summary>假网关:收一次 assign-gate,回指定 gate 端口、结果码与可选排队来源。</summary>
         private void ServeAssignGate(int gatePort, int code = AssignGateResult.CodeOk, string queueSource = null, long retryAfterMs = 0)
+            => ServeHttp("/api/assign-gate", body =>
+        {
+            var request = UnityEngine.JsonUtility.FromJson<AssignGateRequest>(body);
+            Assert.That(request.access_token, Is.EqualTo("test-access"));
+            Assert.That(body, Does.Not.Contain("\"account\""));
+            string extra = queueSource != null
+                ? ",\"queue_source\":\"" + queueSource + "\",\"retry_after_ms\":" + retryAfterMs
+                : "";
+            return "{\"code\":" + code + ",\"gate_ip\":\"127.0.0.1\",\"gate_port\":" + gatePort +
+                ",\"token_payload\":\"AQID\",\"token_signature\":\"BAUG\"" + extra + "}";
+        });
+
+        private void ServeHttp(string path, Func<string, string> reply)
         {
             using var http = _gatewayListener.AcceptTcpClient();
             http.GetStream().ReadTimeout = 5000;
             using var reader = new StreamReader(http.GetStream(), Encoding.UTF8, false, 1024, true);
-            Assert.That(reader.ReadLine(), Does.StartWith("POST /api/assign-gate "));
+            Assert.That(reader.ReadLine(), Does.StartWith("POST " + path + " "));
             int bodyLength = 0;
             for (string line = reader.ReadLine(); !string.IsNullOrEmpty(line); line = reader.ReadLine())
                 if (line.StartsWith("Content-Length:", StringComparison.OrdinalIgnoreCase)) bodyLength = int.Parse(line.Substring(15));
             var body = new char[bodyLength];
             for (int offset = 0; offset < body.Length;)
             { int n = reader.Read(body, offset, body.Length - offset); if (n == 0) throw new EndOfStreamException(); offset += n; }
-            string requestJson = new string(body);
-            var request = UnityEngine.JsonUtility.FromJson<AssignGateRequest>(requestJson);
-            Assert.That(request.access_token, Is.EqualTo("test-access"));
-            Assert.That(requestJson, Does.Not.Contain("\"account\""));
-            string extra = queueSource != null
-                ? ",\"queue_source\":\"" + queueSource + "\",\"retry_after_ms\":" + retryAfterMs
-                : "";
-            string json = "{\"code\":" + code + ",\"gate_ip\":\"127.0.0.1\",\"gate_port\":" + gatePort +
-                ",\"token_payload\":\"AQID\",\"token_signature\":\"BAUG\"" + extra + "}";
+            string json = reply(new string(body));
             byte[] response = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " +
                 json.Length + "\r\nConnection: close\r\n\r\n" + json);
             http.GetStream().Write(response, 0, response.Length);

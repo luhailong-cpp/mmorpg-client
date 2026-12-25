@@ -37,16 +37,23 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         private TrialJournalCommentary _readingCommentary;
         private bool _compactCloseOnLeft;
         private uint _selectedVowMask;
+        private uint _selectedRestraintTier;
         private Match.TrialChallengeCardView _activeChallengeCard;
+        private uint _solutionsEntryId;
+        private bool _solutionsLoading;
+        private uint _viewerPowerScore;
+        private IReadOnlyList<Match.TrialUnderdogSolutionView> _activeSolutions = Array.Empty<Match.TrialUnderdogSolutionView>();
 
         // 缓存上次有效快照，满足「刷新保留旧图」与「断线保留旧快照」要求
         private global::TrialJournalSnapshot _lastValidSnapshot;
         private bool _demoBadgeVisible;
 
         public event Action CloseRequested;
-        public event Action<global::TrialJournalEntryView, uint> JumpRequested;
+        public event Action<global::TrialJournalEntryView, uint, uint> JumpRequested;
         public event Action<ulong> WatchReplayRequested;
         public event Action<global::TrialJournalEntryView, ulong> ShareChallengeRequested;
+        public event Action<uint> UnderdogSolutionsRequested;
+        public event Action<Match.TrialUnderdogSolutionView> ApplyUnderdogSolutionRequested;
         public event Action<uint> ClaimMilestoneRequested;
         public event Action<uint> RedeemVoucherRequested;
         public event Action ViewChanged;
@@ -57,6 +64,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         public TrialJournalNavTab ActiveTab => _activeTab;
         public uint SelectedEntryId => _selectedEntryId;
         public uint SelectedVowMask => _selectedVowMask;
+        public uint SelectedRestraintTier => _selectedRestraintTier;
         public Match.TrialChallengeCardView ActiveChallengeCard => _activeChallengeCard;
 
         public TrialJournalWindow(UnityEngine.Transform parent)
@@ -118,9 +126,26 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             _readingCommentary = null;
             _activeTab = TrialJournalNavTab.Overview;
             _selectedVowMask = 0u;
+            _selectedRestraintTier = 0u;
             _activeChallengeCard = null;
+            _solutionsEntryId = 0u;
+            _solutionsLoading = false;
+            _viewerPowerScore = 0u;
+            _activeSolutions = Array.Empty<Match.TrialUnderdogSolutionView>();
             _demoBadgeVisible = false;
             HideModals();
+        }
+
+        public void SetUnderdogSolutions(
+            uint entryId,
+            IReadOnlyList<Match.TrialUnderdogSolutionView> solutions,
+            bool loading,
+            uint viewerPowerScore = 0u)
+        {
+            _solutionsEntryId = entryId;
+            _solutionsLoading = loading;
+            _viewerPowerScore = viewerPowerScore;
+            _activeSolutions = solutions ?? Array.Empty<Match.TrialUnderdogSolutionView>();
         }
 
         public void SetChallengeTarget(global::TrialJournalSnapshot snapshot, Match.TrialChallengeCardView card)
@@ -129,6 +154,9 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             if (_activeChallengeCard != null)
             {
                 _selectedVowMask = _activeChallengeCard.VowMask & TrialJournalModels.VowMaskAll;
+                _selectedRestraintTier = TrialJournalModels.IsValidRestraintTier(_activeChallengeCard.RestraintTier)
+                    ? _activeChallengeCard.RestraintTier
+                    : 0u;
                 FocusTarget(snapshot, _activeChallengeCard.JournalEntryId, 0u);
             }
         }
@@ -560,9 +588,20 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 ulong replayBattleId = ResolveEntryReplayBattleId(entry);
                 bool showVowBar = selected && entry.VowSupported && entry.CanEnter;
                 bool showReplayShareBar = selected && replayBattleId != 0ul && (entry.SourceKind == 1u || entry.SourceKind == 2u);
+                bool showUnderdogSolutions = selected && (entry.SourceKind == 1u || entry.SourceKind == 2u);
+                if (showUnderdogSolutions && _solutionsEntryId != entry.EntryId && !_solutionsLoading)
+                {
+                    UnderdogSolutionsRequested?.Invoke(entry.EntryId);
+                }
+                int solutionRowCount = showUnderdogSolutions && _solutionsEntryId == entry.EntryId && !_solutionsLoading && _activeSolutions != null
+                    ? Mathf.Min(5, _activeSolutions.Count)
+                    : 0;
+                float solutionsBlockH = !showUnderdogSolutions
+                    ? 0f
+                    : 32f + Mathf.Max(1, solutionRowCount) * 44f + 8f;
                 float rowH = !selected
                     ? 90f
-                    : 186f + (showVowBar ? 82f : 0f) + (showReplayShareBar ? 54f : 0f);
+                    : 186f + (showVowBar ? 142f : 0f) + (showReplayShareBar ? 54f : 0f) + solutionsBlockH;
 
                 var dedicatedRow = TrialJournalUiArt.LoadDedicatedOnly(selected ? "entry_row_selected" : "entry_row_idle");
                 var rowImg = TrialJournalUiArt.SlicedOrTint($"Entry_{entry.EntryId}", parent,
@@ -662,11 +701,12 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                     : litCount == totalSeals && totalSeals > 0 ? UiText.Get(UiTextIds.UI_TRIALJOURNAL_0075) : UiText.Get(UiTextIds.UI_GAMEPLAY_0907);
                 var capturedEntry = entry;
                 uint activeVowMask = selected && entry.VowSupported ? _selectedVowMask : 0u;
+                uint activeRestraintTier = selected && entry.VowSupported ? _selectedRestraintTier : 0u;
                 TrialJournalUiArt.SpriteButton($"Jump_{entry.EntryId}", rowImg.transform,
                     709f, 18f, 152f, 50f, actionLabel, 19f,
                     primary: selected && entry.CanEnter,
                     interactable: canClickJump,
-                    onClick: () => JumpRequested?.Invoke(capturedEntry, activeVowMask));
+                    onClick: () => JumpRequested?.Invoke(capturedEntry, activeVowMask, activeRestraintTier));
 
                 // 展开态详情区（y=91 分割线下方：战法印逐条状态 + 单人配装复盘 / 好友合战纪录）
                 if (selected)
@@ -753,7 +793,35 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                                 on ? TrialJournalUiArt.ButtonCream : TrialJournalUiArt.Jade,
                                 bold: on, wrap: false, alignment: TextAlignmentOptions.Center);
                         }
-                        detailY += 82f;
+                        detailY += 80f;
+
+                        // 以弱胜强 V1：束修破境三档自愿压面板选择（100% / 85% / 70% / 55%）
+                        TrialJournalUiArt.Label("RestraintHeading", rowImg.transform, 104f, detailY, 120f, 38f,
+                            UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_LABEL), 15.5f, TrialJournalUiArt.Jade, bold: true);
+                        for (int rt = 0; rt < TrialJournalModels.AllRestraintTiers.Length; rt++)
+                        {
+                            uint tierVal = TrialJournalModels.AllRestraintTiers[rt];
+                            bool rOn = _selectedRestraintTier == tierVal;
+                            float rChipX = 216f + rt * 162f;
+                            var rChipImg = TrialJournalUiArt.SlicedOrTint($"RestraintChip_{entry.EntryId}_{rt}", rowImg.transform,
+                                rChipX, detailY + 2f, 154f, 38f,
+                                TrialJournalUiArt.LoadV3Skin(rOn ? "vow_chip_active" : "vow_chip_idle",
+                                    rOn ? "rail_tab_selected" : "entry_row_idle"),
+                                rOn ? TrialJournalUiArt.Jade : TrialJournalUiArt.CardBg, raycast: true);
+                            var rChipBtn = rChipImg.gameObject.AddComponent<Button>();
+                            rChipBtn.targetGraphic = rChipImg;
+                            uint capturedTier = tierVal;
+                            rChipBtn.onClick.AddListener(() =>
+                            {
+                                _selectedRestraintTier = capturedTier;
+                                ViewChanged?.Invoke();
+                            });
+                            TrialJournalUiArt.Label("RLabel", rChipImg.transform, 6f, 0f, 142f, 38f,
+                                (rOn ? "✓ " : "") + TrialJournalModels.RestraintTierLabel(tierVal), 15f,
+                                rOn ? TrialJournalUiArt.ButtonCream : TrialJournalUiArt.Jade,
+                                bold: rOn, wrap: false, alignment: TextAlignmentOptions.Center);
+                        }
+                        detailY += 62f;
                     }
 
                     if (showReplayShareBar)
@@ -779,6 +847,59 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                                 464f, detailY + 2f, 136f, 44f, UiText.Get(UiTextIds.UI_TRIALJOURNAL_0089), 16.5f,
                                 primary: false, interactable: true,
                                 onClick: ClearChallengeTarget);
+                        }
+                        detailY += 54f;
+                    }
+
+                    if (showUnderdogSolutions)
+                    {
+                        QdaoUguiFactory.CreateImage("SolutionsRule", rowImg.transform, 104f, detailY, 754f, 1f, null)
+                            .color = TrialJournalUiArt.GoldSoft;
+                        TrialJournalUiArt.Label("SolutionsHeading", rowImg.transform, 104f, detailY + 4f, 754f, 24f,
+                            UiText.Get(UiTextIds.GAME_UNDERDOG_SOLUTIONS_HEADER), 16f, TrialJournalUiArt.Jade, bold: true);
+                        float solY = detailY + 30f;
+                        if (_solutionsLoading && _solutionsEntryId == entry.EntryId)
+                        {
+                            TrialJournalUiArt.Label("SolutionsLoading", rowImg.transform, 104f, solY, 754f, 38f,
+                                UiText.Get(UiTextIds.GAME_UNDERDOG_SOLUTIONS_LOADING), 15.5f, TrialJournalUiArt.Sub);
+                        }
+                        else if (solutionRowCount == 0)
+                        {
+                            TrialJournalUiArt.Label("SolutionsEmpty", rowImg.transform, 104f, solY, 754f, 38f,
+                                UiText.Get(UiTextIds.GAME_UNDERDOG_SOLUTIONS_EMPTY), 15.5f, TrialJournalUiArt.Sub);
+                        }
+                        else
+                        {
+                            for (int sIdx = 0; sIdx < solutionRowCount; sIdx++)
+                            {
+                                var sol = _activeSolutions[sIdx];
+                                if (sol == null) continue;
+                                float curY = solY + sIdx * 44f;
+                                string pName = !string.IsNullOrEmpty(sol.PlayerName)
+                                    ? sol.PlayerName
+                                    : UiText.Format(UiTextIds.UI_BATTLE_0228, sol.PlayerId);
+                                string lowerNote = TrialJournalModels.FormatSolutionPowerComparison(sol.EntryPowerScore, _viewerPowerScore);
+                                string tierTag = sol.RestraintTier > 0u
+                                    ? " · " + TrialJournalModels.RestraintTierLabel(sol.RestraintTier)
+                                    : string.Empty;
+                                string summaryLine = UiText.Format(UiTextIds.GAME_UNDERDOG_SOLUTION_ROW_FMT,
+                                    sIdx + 1, pName, sol.EntryPowerScore, sol.TotalRounds) + lowerNote + tierTag;
+                                TrialJournalUiArt.Label($"SolText_{sIdx}", rowImg.transform, 104f, curY, 496f, 40f,
+                                    summaryLine, 15.5f, TrialJournalUiArt.Ink, bold: sIdx == 0, wrap: false);
+
+                                ulong solBattleId = sol.BattleId;
+                                TrialJournalUiArt.SpriteButton($"SolWatch_{entry.EntryId}_{sIdx}", rowImg.transform,
+                                    608f, curY + 1f, 118f, 38f, UiText.Get(UiTextIds.GAME_UNDERDOG_WATCH_SOLUTION_BTN), 15.5f,
+                                    primary: false, interactable: view.OnlineWriteEnabled && solBattleId != 0ul,
+                                    onClick: () => WatchReplayRequested?.Invoke(solBattleId));
+
+                                var capturedSol = sol;
+                                TrialJournalUiArt.SpriteButton($"SolApply_{entry.EntryId}_{sIdx}", rowImg.transform,
+                                    734f, curY + 1f, 124f, 38f, UiText.Get(UiTextIds.GAME_UNDERDOG_APPLY_BUILD_BTN), 15.5f,
+                                    primary: true,
+                                    interactable: view.OnlineWriteEnabled && (sol.FormationId != 0u || sol.SeasonSealId != 0u || sol.PetTableId != 0u),
+                                    onClick: () => ApplyUnderdogSolutionRequested?.Invoke(capturedSol));
+                            }
                         }
                     }
                 }

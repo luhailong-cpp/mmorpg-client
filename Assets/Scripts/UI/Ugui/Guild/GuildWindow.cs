@@ -709,7 +709,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         }
         // ── 捐献(B5,服务端 05-economy.md §5.35.1)──────────────────────────
         // 几何沿用"三面板":银两 / 灵石 / 建设物资。GuildUiArt.Text 把字号抬到至少 30,所以每个选项只排两行:
-        // 第一行 名称:花费 + 右侧今日次数,第二行 帮贡与资金;完整数字写在确认框里。
+        // 第一行 名称:花费 + 右侧本周次数,第二行 帮贡与资金;完整数字写在确认框里。
         // 单行正文框高一律 ≥ 46:QdaoBody(Noto)30 号一行要 (74.24+18.432)×30/64 ≈ 43.4,框比它矮时
         // CreateText 默认的 Ellipsis 在第一个字就判溢出,整行一个字都不出(同 TeamWindow.Label 的注释)。
         private void RenderDonate()
@@ -772,7 +772,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 // 两行各 46 高、行距 48;第二个选项底边 262+106+48+46 = 462,不压 484 的按钮。
                 float y0 = 262 + j * 106;
                 Text(_body, UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, option.Name, GuildClient.FormatAmount(option.CostAmount)), x + 24, y0, 300, 46, 30);
-                Text(_body, option.Unlocked ? UiText.Get(UiTextIds.UI_GUILD_0294) + option.UsedToday + "/" + option.DailyLimit : UiText.Format(UiTextIds.UI_GUILD_0295, option.MinGuildLevel),
+                Text(_body, option.Unlocked ? UiText.Get(UiTextIds.UI_GUILD_0294) + option.UsedThisWeek + "/" + option.WeeklyLimit : UiText.Format(UiTextIds.UI_GUILD_0295, option.MinGuildLevel),
                     x + 310, y0, 150, 46, 30, option.Unlocked ? Muted : Gold, alignment: TextAlignmentOptions.MidlineRight);
                 Text(_body, UiText.Get(UiTextIds.UI_GUILD_0296) + option.ContributionGain + UiText.Get(UiTextIds.UI_GUILD_0297) + GuildClient.FormatAmount(option.FundsGain),
                     x + 24, y0 + 48, 436, 46, 30, Muted);
@@ -781,7 +781,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                     option.ContributionGain, GuildClient.FormatAmount(option.FundsGain));
                 // 一个选项独占宽按钮;两个并排时标签用选项全名,不按字数截:各语种的货币前缀长短不同。
                 string label = options.Count == 1 ? UiText.Get(UiTextIds.UI_GUILD_0300) : option.Name;
-                bool enabled = option.Unlocked && option.UsedToday < option.DailyLimit && !Busy;
+                bool enabled = option.Unlocked && option.UsedThisWeek < option.WeeklyLimit && !Busy;
                 float bx = options.Count == 1 ? x + 66 : x + 24 + j * 224, bw = options.Count == 1 ? 352 : 212;
                 NamedButton(_body, "GuildDonate_" + id, label, bx, 484, bw, 64,
                     () => Confirm(UiText.Get(UiTextIds.UI_GUILD_0301), description, () => DonateRequested?.Invoke(id)), true, enabled, fontSize: 28);

@@ -33,6 +33,9 @@ namespace MmorpgClient.UI.Ugui
         private bool _credentialForDeletion;
         // 进区管线停在「之前的账号已注销」提示上:_busy 仍为 true,只放开弹窗自己的按钮。
         private bool _entryNoticeOpen;
+        // 进区管线在排队:弹窗显示排位,只有「取消排队」一个按钮(SyncQueueDialog)。
+        private bool _queueDialogOpen;
+        private bool AccountDialogLive => !_busy || _entryNoticeOpen || _queueDialogOpen;
 
         // 冷静期按负责人定案的 7 天写(§9);服务端改 AccountDirectory.DeletionCoolingOff 时这里同步。完成时刻以应答为准。
         private static string AccountDeletionTerms => UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWLOGINUTILITIES_0023);
@@ -245,8 +248,8 @@ namespace MmorpgClient.UI.Ugui
 
         private static void FocusUtility(Selectable target)
         {
-            if (EventSystem.current != null && target != null)
-                EventSystem.current.SetSelectedGameObject(target.gameObject);
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(target != null ? target.gameObject : null);
         }
 
         private void RefreshLoginUtilityState()
@@ -265,10 +268,9 @@ namespace MmorpgClient.UI.Ugui
             _settingsVolumeSlider.interactable = !_busy;
             _settingsFullscreen.interactable = !_busy;
             _settingsDeleteAccount.interactable = !_busy;
-            bool dialogLive = !_busy || _entryNoticeOpen;
-            _accountDialogSecondary.interactable = dialogLive;
-            _accountDialogAcknowledge.interactable = dialogLive;
-            _accountDialogPrimary.interactable = dialogLive &&
+            _accountDialogSecondary.interactable = AccountDialogLive;
+            _accountDialogAcknowledge.interactable = AccountDialogLive;
+            _accountDialogPrimary.interactable = AccountDialogLive &&
                 (!_accountDialogAcknowledge.gameObject.activeSelf || _accountDialogAcknowledge.isOn);
         }
 
@@ -281,6 +283,7 @@ namespace MmorpgClient.UI.Ugui
         private void ShowAccountDialog(string title, string body, string primary, Action onPrimary,
             string secondary = null, Action onSecondary = null, bool acknowledge = false)
         {
+            _queueDialogOpen = false; // 同一个弹窗改作他用
             _accountDialogTitle.text = title;
             _accountDialogBody.text = body;
             _accountDialogPrimaryText.text = primary;
@@ -302,20 +305,53 @@ namespace MmorpgClient.UI.Ugui
 
         private void CloseAccountDialog()
         {
+            _queueDialogOpen = false;
             _accountDialog.gameObject.SetActive(false);
             RefreshVisualState();
         }
 
+        // ── 排队 ────────────────────────────────────────────────
+
+        /// <summary>
+        /// 开服时排队可能要几小时,而进区期间整个界面是锁住的:排队时盖一个弹窗,显示排位并给「取消排队」,不必杀进程才能退出。
+        /// 每帧对一次状态,放行、失败、断线都会自己收起。
+        /// </summary>
+        private void SyncQueueDialog()
+        {
+            bool waiting = _busy && (_app?.GameClient?.IsWaitingInQueue ?? false);
+            if (waiting == _queueDialogOpen) return;
+            if (!waiting) { CloseAccountDialog(); return; }
+            var zone = FindZone(_selectedZoneId);
+            ShowAccountDialog(zone == null ? UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEW_0050) : CardDisplayName(zone),
+                _landingStatusText.text, UiText.Get(UiTextIds.UI_BATTLE_0043), CancelQueuedEntry);
+            _queueDialogOpen = true;
+            RefreshLoginUtilityState();
+            FocusUtility(null); // 不默认选中:等着的时候随手按一下回车,不该把队取消掉
+        }
+
+        /// <summary>
+        /// 放弃这一次进区。排队时还没有 gate 连接,<see cref="GameClient.Disconnect"/> 只是让管线停下。
+        /// 已登录的令牌留着:想继续排,再点一次「进入」就能接上原来的位置。
+        /// </summary>
+        private void CancelQueuedEntry()
+        {
+            _enterRunId++;
+            _busy = false;
+            _app.GameClient.Disconnect();
+            CloseAccountDialog();
+            SetStatus(UiText.Get(UiTextIds.GAME_CORELOOP_0005));
+        }
+
         private void OnAccountDialogPrimary()
         {
-            if ((_busy && !_entryNoticeOpen) || !AccountDialogOpen) return;
+            if (!AccountDialogLive || !AccountDialogOpen) return;
             if (_accountDialogAcknowledge.gameObject.activeSelf && !_accountDialogAcknowledge.isOn) return;
             _accountDialogPrimaryAction?.Invoke();
         }
 
         private void OnAccountDialogSecondary()
         {
-            if ((_busy && !_entryNoticeOpen) || !AccountDialogOpen) return;
+            if (!AccountDialogLive || !AccountDialogOpen) return;
             _accountDialogSecondaryAction?.Invoke();
         }
 
@@ -333,16 +369,14 @@ namespace MmorpgClient.UI.Ugui
         }
 
         /// <summary>
-        /// 确认之后重新认证(重新认证就是二次确认):Apple / Google 重新拉起渠道,小游戏向宿主重新要一次登录 code,其余重输账号口令。
-        /// 小游戏账号没有口令,落到口令面板就永远注销不了。
+        /// 确认之后重新认证(重新认证就是二次确认):渠道账号没有口令,重新拉起渠道(小游戏是向宿主重新要一次登录 code),
+        /// 落到口令面板就永远注销不了;其余重输账号口令。
         /// </summary>
         private void BeginDeletionReauth()
         {
             CloseAccountDialog();
             string method = ClientSettings.LastLoginMethod;
-            if (method == LoginAuthTypes.Apple || method == LoginAuthTypes.Google ||
-                method == LoginAuthTypes.Passport ||
-                method == LoginAuthTypes.WeChatMiniGame || method == LoginAuthTypes.DouyinMiniGame)
+            if (LoginAuthTypes.IsChannel(method))
             {
                 RequestChannelDeletion(method);
                 return;
@@ -449,8 +483,7 @@ namespace MmorpgClient.UI.Ugui
             }
             if (step == GameClient.AccountDeletionStep.Reauthorize || step == GameClient.AccountDeletionStep.CredentialRejected)
             {
-                if (authType != LoginAuthTypes.Apple && authType != LoginAuthTypes.Google &&
-                    authType != LoginAuthTypes.Passport)
+                if (!LoginAuthTypes.IsChannel(authType))
                 {
                     OpenDeletionCredentialPanel(UiText.Get(UiTextIds.GAME_GAMECLIENT_0056));
                     return;

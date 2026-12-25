@@ -18,7 +18,7 @@ namespace MmorpgClient.UI.Ugui.Guild
     /// </summary>
     public sealed class GuildWarFieldHud
     {
-        public event Action OpenWarWindowRequested;
+        public event Action<GuildWarPage> OpenWarWindowRequested;
         public event Action<ulong> WatchBattleRequested;
 
         public RectTransform Root => _root;
@@ -169,7 +169,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                 274f, 15f, 94f, 46f, () => _client.SetPeaceMode(!peace),
                 primary: peace, enabled: !busy, fontSize: 17f);
             ActionButton(_capsuleRoot, "FieldCapsuleOpenWar", UiText.Get(UiTextIds.UI_GUILD_0009),
-                374f, 15f, 86f, 46f, () => OpenWarWindowRequested?.Invoke(),
+                374f, 15f, 86f, 46f, () => OpenWarWindowRequested?.Invoke(GuildWarPage.Main),
                 danger: true, fontSize: 18f);
 
             uint sceneLeylineId = GuildWarLeylineWorldBanner.LeylineIdForScene(_sceneConfigId);
@@ -310,12 +310,13 @@ namespace MmorpgClient.UI.Ugui.Guild
                 Label(_targetBarRoot, "PickedLeylineSub", leySub, 88f, 56f, leyTextW, 34f, 18f, LabelBrown);
 
                 uint lid = _selectedLeylineId;
-                ActionButton(_targetBarRoot, "PickedLeylineSiegeBtn", ally ? UiText.Get(UiTextIds.UI_GUILD_0034) : UiText.Get(UiTextIds.UI_GUILD_0035), 472f, 24f, 150f, 60f,
-                    () => { ClearSelection(); _client.StartLeylineSiege(lid); },
-                    danger: !ally, primary: ally, enabled: !busy, fontSize: 21f);
+                // 自家灵脉打不了(服务端以同帮拒绝);人已经在现场,能做的是布守旗阵。
+                ActionButton(_targetBarRoot, "PickedLeylineSiegeBtn", ally ? UiText.Get(UiTextIds.UI_GUILD_0043) : UiText.Get(UiTextIds.UI_GUILD_0035), 472f, 24f, 150f, 60f,
+                    () => { ClearSelection(); if (ally) OpenWarWindowRequested?.Invoke(GuildWarPage.Garrison); else _client.StartLeylineSiege(lid); },
+                    danger: !ally, primary: ally, enabled: ally || !busy, fontSize: 21f);
                 ulong watchId = ley?.FeaturedWatchBattleId ?? 0UL;
                 ActionButton(_targetBarRoot, "PickedLeylineWatchBtn", watchId != 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0179) : UiText.Get(UiTextIds.UI_CORELOOP_0060), 630f, 24f, 96f, 60f,
-                    () => { ClearSelection(); if (watchId != 0) WatchBattleRequested?.Invoke(watchId); else OpenWarWindowRequested?.Invoke(); },
+                    () => { ClearSelection(); if (watchId != 0) WatchBattleRequested?.Invoke(watchId); else OpenWarWindowRequested?.Invoke(GuildWarPage.Main); },
                     primary: watchId != 0, fontSize: 20f);
                 ActionButton(_targetBarRoot, "PickedLeylineCloseBtn", UiText.Get(UiTextIds.COMMON_CANCEL), 734f, 24f, 88f, 60f, ClearSelection, fontSize: 20f);
             }

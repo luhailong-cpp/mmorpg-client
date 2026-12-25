@@ -239,7 +239,7 @@ namespace MmorpgClient.Game.Battle
             ObserveConnection();
             if (!_net.IsReady || PlayerId == 0UL) return false;
             if (_settingLoading) return false;
-            if (!TryConsumeBudget(SceneSceneClientPlayerRpc.GetSpectateChatSettingMessageId)) return false;
+            if (BudgetRefusal(SceneSceneClientPlayerRpc.GetSpectateChatSettingMessageId) != null) return false; // 打开面板时的后台读取，被挡住不打扰玩家
 
             int gen = _generation;
             ulong player = PlayerId;
@@ -288,7 +288,13 @@ namespace MmorpgClient.Game.Battle
                 return false;
             }
             if (_settingSaving) return false;
-            if (!TryConsumeBudget(SceneSceneClientPlayerRpc.SetSpectateChatSettingMessageId)) return false;
+            string refusal = BudgetRefusal(SceneSceneClientPlayerRpc.SetSpectateChatSettingMessageId);
+            if (refusal != null)
+            {
+                SettingStatus = refusal;
+                SettingChanged?.Invoke();
+                return false;
+            }
 
             int gen = _generation;
             ulong player = PlayerId;
@@ -345,17 +351,17 @@ namespace MmorpgClient.Game.Battle
                 FailChatLocal(NotInGameMessage);
                 return false;
             }
-            if (battleId == 0UL)
+            if (battleId == 0UL || battleId != ActiveBattleId)
             {
                 FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0186));
                 return false;
             }
-            if (battleId == ActiveBattleId && !ChatEnabled)
+            if (!ChatEnabled)
             {
                 FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0187));
                 return false;
             }
-            if (battleId == ActiveBattleId && BattleEnded)
+            if (BattleEnded)
             {
                 FailChatLocal(UiText.Get(UiTextIds.GAME_BATTLE_0188));
                 return false;
@@ -372,7 +378,12 @@ namespace MmorpgClient.Game.Battle
                 return false;
             }
             if (_sending) return false;
-            if (!TryConsumeBudget(MatchServiceRpc.SendBattleSpectateChatMessageId)) return false;
+            string refusal = BudgetRefusal(MatchServiceRpc.SendBattleSpectateChatMessageId);
+            if (refusal != null)
+            {
+                FailChatLocal(refusal);
+                return false;
+            }
 
             int gen = _generation;
             ulong player = PlayerId;
@@ -386,11 +397,10 @@ namespace MmorpgClient.Game.Battle
                 SendBattleSpectateChatResponse.Parser,
                 resp =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrentBattle(gen, player, battleId)) return;
                     _sending = false;
-                    if (resp != null && (ActiveBattleId == 0UL || battleId == ActiveBattleId))
+                    if (resp != null)
                     {
-                        if (ActiveBattleId == 0UL) ActiveBattleId = battleId;
                         UpdateCooldown(resp.CooldownUntilMs, resp.ServerTimeMs);
                         if (resp.BattleEnded)
                         {
@@ -421,7 +431,7 @@ namespace MmorpgClient.Game.Battle
                 },
                 err =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrentBattle(gen, player, battleId)) return;
                     _sending = false;
                     LastErrorTipId = 0u;
                     LastError = DescribeTransport(UiText.Get(UiTextIds.GAME_BATTLE_0191), err);
@@ -434,13 +444,14 @@ namespace MmorpgClient.Game.Battle
         {
             if (_disposed || battleId == 0UL) return false;
             ObserveConnection();
+            if (battleId != ActiveBattleId) return false;
             if (!_net.IsReady || PlayerId == 0UL || _pulling) return false;
-            if (!TryConsumeBudget(MatchServiceRpc.PullBattleSpectateChatMessageId)) return false;
+            if (BudgetRefusal(MatchServiceRpc.PullBattleSpectateChatMessageId) != null) return false; // 轮询被挡住就等下一拍
 
             int gen = _generation;
             ulong player = PlayerId;
             _pulling = true;
-            ulong effAfter = afterSeq != 0UL ? afterSeq : (battleId == ActiveBattleId ? LatestSeq : 0UL);
+            ulong effAfter = afterSeq != 0UL ? afterSeq : LatestSeq;
 
             _net.Call(MatchServiceRpc.PullBattleSpectateChatMessageId,
                 new PullBattleSpectateChatRequest
@@ -452,9 +463,8 @@ namespace MmorpgClient.Game.Battle
                 PullBattleSpectateChatResponse.Parser,
                 resp =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrentBattle(gen, player, battleId)) return;
                     _pulling = false;
-                    if (battleId != ActiveBattleId) return;
                     if (HasTip(resp?.ErrorMessage))
                     {
                         if (resp.ErrorMessage.Id == (uint)match_error.KMatchBattleNotWatchable)
@@ -489,7 +499,7 @@ namespace MmorpgClient.Game.Battle
                 },
                 _ =>
                 {
-                    if (!IsCurrent(gen, player)) return;
+                    if (!IsCurrentBattle(gen, player, battleId)) return;
                     _pulling = false;
                 });
             return true;
@@ -529,10 +539,17 @@ namespace MmorpgClient.Game.Battle
             ChatChanged?.Invoke();
         }
 
-        private bool TryConsumeBudget(uint messageId)
+        /// <summary>
+        /// 熔断或限流会不会挡住这次调用：挡住时返回给玩家看的原因，放行返回 null。只看不占——
+        /// 这个 RpcGuard 是全客户端共用的，配额与熔断后的探测名额由 GameClient.CallMethod 统一占、等应答回来再还。
+        /// 这里先占一次的话，配额只剩一半；熔断冷却后唯一的探测名额还会被占走却没有发包，也就没人归还，
+        /// 整个 match 服务域（排队、赛事、观战）从此一直被拒，直到断线重连。
+        /// </summary>
+        private string BudgetRefusal(uint messageId)
         {
-            if (_guard == null) return true;
-            return _guard.TryBeginCall(messageId, out _);
+            if (_guard == null) return null;
+            if (_guard.IsCircuitOpen(messageId)) return UiText.Get(UiTextIds.GAME_JIANGHU_0080);
+            return _guard.IsRateLimited(messageId) ? UiText.Get(UiTextIds.GAME_JIANGHU_0079) : null;
         }
 
         private void ObserveConnection()
@@ -560,7 +577,11 @@ namespace MmorpgClient.Game.Battle
             _pollingActive = false;
             _nextPollAt = 0.0;
             _cooldownUntilLocal = 0.0;
+            // 换了角色：上一个角色的开关不能留在界面上，回到缺省值等重新读取
+            Preference = eSpectateChatPreference.SpectateChatPrefUnspecified;
+            EffectiveAllowSpectateChat = true;
             SettingLoaded = false;
+            SettingStatus = string.Empty;
             ActiveBattleId = 0UL;
             ChatEnabled = false;
             BattleEnded = false;
@@ -579,6 +600,10 @@ namespace MmorpgClient.Game.Battle
             ObserveConnection();
             return _generation == generation && PlayerId == playerId && playerId != 0UL;
         }
+
+        // 换到另一场之后，上一场的发送与拉取应答整条丢弃：在途标记、错误提示、消息都已经是新一场的了。
+        private bool IsCurrentBattle(int generation, ulong playerId, ulong battleId) =>
+            IsCurrent(generation, playerId) && battleId == ActiveBattleId;
 
         private static bool HasTip(TipInfoMessage tip) => tip != null && tip.Id != 0u;
 
@@ -601,14 +626,23 @@ namespace MmorpgClient.Game.Battle
                     return UiText.Get(UiTextIds.GAME_BATTLE_0195);
                 case (uint)match_error.KMatchBattleNotWatchable:
                     return UiText.Get(UiTextIds.GAME_BATTLE_0196);
+                case (uint)common_error.KRateLimitExceeded:
+                    return UiText.Get(UiTextIds.GAME_JIANGHU_0079);
+                case (uint)common_error.KServiceUnavailable:
+                case (uint)match_error.KMatchInternal:
+                    return UiText.Get(UiTextIds.GAME_JIANGHU_0080);
                 default:
                     return UiText.Format(UiTextIds.GAME_BATTLE_0197,tip.Id);
             }
         }
 
+        // 熔断与服务端信封拒绝走的是同一条字符串错误通道（"circuit open"、"server tip=N"），翻成玩家看得懂的提示。
         private static string DescribeTransport(string prefix, string err)
         {
-            return string.IsNullOrWhiteSpace(err) ? prefix : UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, prefix, err);
+            if (string.IsNullOrWhiteSpace(err)) return prefix;
+            if (err == RpcGuard.CircuitOpenError) return UiText.Get(UiTextIds.GAME_JIANGHU_0080);
+            if (RpcStatus.TryParseLegacyServerTip(err, out uint tipId)) return DescribeTip(new TipInfoMessage { Id = tipId });
+            return UiText.Format(UiTextIds.COMMON_LABEL_VALUE_FMT, prefix, err);
         }
     }
 }

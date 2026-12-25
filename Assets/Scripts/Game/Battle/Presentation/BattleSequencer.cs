@@ -40,7 +40,7 @@ namespace MmorpgClient.Game.Battle.Presentation
         public int CurrentIndex { get; private set; } = -1;
         public int BeatCount => _beats.Count;
 
-        /// <summary>播放速度倍率(自动战斗 1.5,预算压缩时更高);仅影响之后开始的拍。</summary>
+        /// <summary>播放速度倍率;仅影响之后开始的拍。</summary>
         public float SpeedScale
         {
             get => _speedScale;

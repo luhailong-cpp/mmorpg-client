@@ -336,10 +336,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             {
                 bool stackedUp = stacks > _lastEscalationStacks && stacks > 0u;
                 _lastEscalationStacks = stacks;
-                uint dmgPct = stacks * 10u;
-                uint healCut = stacks * 10u > 80u ? 80u : stacks * 10u;
+                uint stepPct = battle.EscalationStepPct;
+                uint dmgPct = stacks * stepPct;
+                uint healCut = dmgPct > 80u ? 80u : dmgPct;
                 string escTitle = stacks > 0u ? UiText.Format(UiTextIds.UI_CORELOOP_0020,stacks) : UiText.Format(UiTextIds.UI_CORELOOP_0021,escStart);
-                string escSub = stacks > 0u ? UiText.Format(UiTextIds.UI_CORELOOP_0022,dmgPct,healCut) : UiText.Get(UiTextIds.UI_CORELOOP_0023);
+                string escSub = stacks > 0u ? UiText.Format(UiTextIds.UI_CORELOOP_0022,dmgPct,healCut) : UiText.Format(UiTextIds.UI_CORELOOP_0023, stepPct);
                 var fireSprite = CoreLoopUiArt.LoadV2("banner_escalation_fire");
                 var escSprite = fireSprite ?? SeasonEconomyUiArt.LoadRankedPlayV2Control("escalation-badge-base")
                     ?? SeasonEconomyUiArt.LoadBattleArenaControl("escalation-cinnabar");

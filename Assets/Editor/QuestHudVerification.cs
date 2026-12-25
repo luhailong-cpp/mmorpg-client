@@ -8,6 +8,7 @@ using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
@@ -20,6 +21,9 @@ using UnityEngine.UI;
 /// <summary>正式任务内容与07/08实际挂载的离线原生截图；受控内存Transport不连接账号或网络。</summary>
 public static class QuestHudVerification
 {
+    // 服务端只发配置表行 ID；样例文字写进客户端配置表，截完还原。
+    private static readonly TableRowOverlay TableText = new TableRowOverlay();
+
     public static string OutputDirectory { get; set; } = Path.GetFullPath(Path.Combine(
         Application.dataPath, "../.codex-artifacts/quest-hud-20261022/native"));
 
@@ -59,6 +63,7 @@ public static class QuestHudVerification
         }
         finally
         {
+            TableText.Restore();
             report.checks = checks.ToArray();
             report.screenshots = screenshots.ToArray();
             File.WriteAllText(Path.Combine(OutputDirectory, "verification.json"), JsonUtility.ToJson(report, true));
@@ -211,8 +216,8 @@ public static class QuestHudVerification
             Require(HasText(content.Root, "活动期限已结束"), "失败原因保留服务器原文");
             Shoot("07-failed", "失败：保留原因，追踪入口不可用");
 
-            var claimable = new PlayerMissionInfo { Scope = 2, MissionId = 12, Status = (PlayerMissionStatus)3,
-                MissionType = 2, Name = "修行奖励待领取（样例）", CanClaim = true, Configured = true };
+            var claimable = TableText.Describe(new PlayerMissionInfo { Scope = 2, MissionId = 12, Status = (PlayerMissionStatus)3,
+                MissionType = 2, CanClaim = true, Configured = true }, new MissionTable { Id = 12, Name = "修行奖励待领取（样例）" });
             Set(new GetMissionListResponse { Missions = { claimable } });
             uint detailsScope = uint.MaxValue, detailsId = 0;
             int detailsCount = 0;
@@ -369,19 +374,18 @@ public static class QuestHudVerification
     private static GetMissionListResponse ListFixture()
     {
         var response = new GetMissionListResponse { StatePersistent = true };
+        TableText.Add(new ConditionTable { Id = 12, Description = "完成已确认的修行目标" });
         for (uint index = 0; index < 6; index++)
         {
-            var mission = new PlayerMissionInfo
+            var mission = TableText.Describe(new PlayerMissionInfo
             {
                 Scope = 0, MissionId = 101 + index, MissionType = index < 3 ? 1U : 2U,
                 Status = (PlayerMissionStatus)(index == 4 ? 3 : index == 5 ? 4 : 1),
-                Name = new[] { "初入仙门（样例）", "山中修行（样例）", "长风古道寻访（样例）", "每日修行（样例）", "历练回响（样例）", "限时修行（样例）" }[index],
                 Configured = true, CanClaim = index == 4,
                 UnavailableReason = index == 5 ? "活动期限已结束，请查看任务详情" : ""
-            };
+            }, new MissionTable { Id = 101 + index, Name = new[] { "初入仙门（样例）", "山中修行（样例）", "长风古道寻访（样例）", "五行修行（样例）", "历练回响（样例）", "限时修行（样例）" }[index] });
             if (index != 5)
-                mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, ConditionId = 12,
-                    Description = "完成已确认的修行目标", Progress = index + 1, Target = 10, Completed = index == 4 });
+                mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, ConditionId = 12, Progress = index + 1, Target = 10, Completed = index == 4 });
             response.Missions.Add(mission);
         }
         return response;
@@ -389,11 +393,12 @@ public static class QuestHudVerification
 
     private static GetMissionListResponse MultiObjectiveFixture()
     {
-        var mission = new PlayerMissionInfo { Scope = 0, MissionId = 108, MissionType = 1, Status = (PlayerMissionStatus)1,
-            Name = "问道长卷：多目标修行（离线样例）", Configured = true };
+        var mission = TableText.Describe(new PlayerMissionInfo { Scope = 0, MissionId = 108, MissionType = 1, Status = (PlayerMissionStatus)1, Configured = true },
+            new MissionTable { Id = 108, Name = "问道长卷：多目标修行（离线样例）" },
+            new ConditionTable { Id = 13, Description = "重复条件：核对来自同一任务快照的目标内容与进度，长说明支持换行。" },
+            new ConditionTable { Id = 14, Description = "待确认数量的目标说明" });
         for (uint index = 0; index < 8; index++)
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = index, ConditionId = 12,
-                Description = index == 6 ? "待确认数量的目标说明" : "修行阶段" + (index + 1) + "：核对来自同一任务快照的目标内容与进度，长说明支持换行。",
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = index, ConditionId = index == 6 ? 14U : 13U,
                 Progress = index, Target = index == 6 ? 0U : 10U, Completed = index == 0 });
         return new GetMissionListResponse { StatePersistent = true, Missions = { mission } };
     }

@@ -79,6 +79,56 @@ namespace MmorpgClient.Game.TrialJournal
 
         public static readonly uint[] AllVowBits = { VowBanControl, VowSingleArtifact, VowNoPet, VowTightRounds };
 
+        // 以弱胜强 V1 自愿压面板「束修破境」三档（与服务端 underdog_power_rules.h 严格一致：0=100%, 1=85%, 2=70%, 3=55%）
+        public const uint RestraintNone = 0u;
+        public const uint RestraintTier1 = 1u;
+        public const uint RestraintTier2 = 2u;
+        public const uint RestraintTier3 = 3u;
+        public const uint MaxRestraintTier = RestraintTier3;
+        public static readonly uint[] AllRestraintTiers = { RestraintNone, RestraintTier1, RestraintTier2, RestraintTier3 };
+
+        public static bool IsValidRestraintTier(uint tier) => tier <= MaxRestraintTier;
+
+        public static string RestraintTierLabel(uint tier) => tier switch
+        {
+            RestraintTier1 => UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_TIER1),
+            RestraintTier2 => UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_TIER2),
+            RestraintTier3 => UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_TIER3),
+            _ => UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_NONE),
+        };
+
+        /// <summary>计算解法录通关修为相比当前查看者修为低多少百分比（仅低 >=1% 时返回非 0）。</summary>
+        public static uint ComputeLowerPowerPercent(uint clearPower, uint viewerPower)
+        {
+            if (clearPower == 0u || viewerPower <= clearPower) return 0u;
+            ulong diff = viewerPower - clearPower;
+            return (uint)(diff * 100UL / viewerPower);
+        }
+
+        public static string FormatSolutionPowerComparison(uint clearPower, uint viewerPower)
+        {
+            uint lowerPct = ComputeLowerPowerPercent(clearPower, viewerPower);
+            return lowerPct > 0u ? " " + UiText.Format(UiTextIds.GAME_UNDERDOG_SOLUTION_LOWER_FMT, lowerPct) : string.Empty;
+        }
+
+        /// <summary>为全入口首领试炼（含主城 BossTrialPrepPanel journal_entry_id=0）反推对应试炼志关卡格，供战败一键跳转破关录。</summary>
+        public static uint ResolveEntryIdForBossTrial(uint journalEntryId, uint bossTrialKind, uint battleDifficulty)
+        {
+            if (journalEntryId != 0u) return journalEntryId;
+            return bossTrialKind switch
+            {
+                1u => battleDifficulty >= 2u ? 103u : 101u,
+                2u => battleDifficulty >= 2u ? 104u : 102u,
+                3u => battleDifficulty >= 2u ? 203u : 201u,
+                4u => battleDifficulty >= 2u ? 204u : 202u,
+                8u => 105u,
+                12u => 401u,
+                13u => 402u,
+                14u => 403u,
+                _ => 0u,
+            };
+        }
+
         public const string ChallengeCardTagPrefix = "#TJC:";
         public const string ChallengeCardTagSuffix = "#";
 

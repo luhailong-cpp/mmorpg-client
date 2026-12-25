@@ -137,6 +137,7 @@ public static class GameplayUiVerification
             var actionMission = MissionFixture().Missions[0].Clone();
             actionMission.Status = PlayerMissionStatus.PlayerMissionNotAccepted;
             actionMission.CanAccept = true; actionMission.RewardId = 990001;
+            TableText.Add(new RewardTable { Id = 990001, Reward = { new Rewardreward { RewardItem = 900004, RewardCount = 2 }, new Rewardreward { RewardItem = 900011, RewardCount = 1 } } });
             actionFixture.Missions.Add(actionMission);
             window.SetMissions(actionFixture, false, null);
             window.Show(GameplayPage.Missions); Shoot("09-mission-accept");
@@ -212,16 +213,16 @@ public static class GameplayUiVerification
         PlayerMissionStatus[] statuses = { PlayerMissionStatus.PlayerMissionActive, PlayerMissionStatus.PlayerMissionActive,
             PlayerMissionStatus.PlayerMissionCompleted, PlayerMissionStatus.PlayerMissionClaimable,
             PlayerMissionStatus.PlayerMissionNotAccepted, PlayerMissionStatus.PlayerMissionFailed };
+        TableText.Add(new ConditionTable { Id = 910001, Description = "记录沿途的修行见闻" },
+            new ConditionTable { Id = 910002, Description = "整理道法札记" }, new ConditionTable { Id = 910003, Description = "完成五行修习" });
         for (uint i = 0; i < names.Length; ++i)
         {
-            var mission = new PlayerMissionInfo {
-                MissionId = 910000 + i, Name = names[i], Status = statuses[i], Configured = true,
-                Description = "循着山间清风，记录修行途中每一点收获。\n此处目标与进度仅用于编辑器视觉验收。"
-            };
+            var mission = TableText.Describe(new PlayerMissionInfo { MissionId = 910000 + i, Status = statuses[i], Configured = true },
+                new MissionTable { Id = 910000 + i, Name = names[i], Description = "循着山间清风，记录修行途中每一点收获。\n此处目标与进度仅用于编辑器视觉验收。" });
             bool completed = i == 2 || i == 3;
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, Description = "记录沿途的修行见闻", Progress = completed ? 5U : i == 0 ? 3U : i == 5 ? 2U : i, Target = 5, Completed = completed });
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 1, Description = "整理道法札记", Progress = completed || i == 0 ? 1U : 0U, Target = 1, Completed = completed || i == 0 });
-            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 2, Description = "完成今日修习", Progress = completed ? 3U : 0U, Target = 3, Completed = completed });
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, ConditionId = 910001, Progress = completed ? 5U : i == 0 ? 3U : i == 5 ? 2U : i, Target = 5, Completed = completed });
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 1, ConditionId = 910002, Progress = completed || i == 0 ? 1U : 0U, Target = 1, Completed = completed || i == 0 });
+            mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 2, ConditionId = 910003, Progress = completed ? 3U : 0U, Target = 3, Completed = completed });
             result.Missions.Add(mission);
         }
         return result;

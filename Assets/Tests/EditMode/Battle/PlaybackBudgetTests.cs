@@ -1,109 +1,111 @@
 using MmorpgClient.Game.Battle.Presentation;
-using MmorpgClient.UI.Ugui.Battle;
 using NUnit.Framework;
 
 namespace MmorpgClient.Tests.EditMode.Battle
 {
     /// <summary>
-    /// 演出预算(PlaybackBudget):服务端行动窗口(手动 25s / 全员自动 2s 起)在广播 TurnResult 前就已起算,
-    /// 客户端必须把演出压进 窗口 − 输入余量,否则多人局玩家永远拿不到手动输入。
+    /// 回合演出对着服务端时间表播(PlaybackBudget.PaceSlot),以及战斗服务器的时钟(BattleServerClock)。
+    /// 用例统一用两次出手的时间表:战斗 0 到 3 秒,回合结束 3 到 6 秒,6 秒起收集指令。
     /// </summary>
     public sealed class PlaybackBudgetTests
     {
         private const float Eps = 1e-3f;
-        private const long Now = 1_700_000_000_000L;
+        private const long RoundEndStartMs = 3_000L;
+        private const long CollectStartMs = 6_000L;
+
+        /// <summary>前 roundEndBeatIndex 拍是出手,其余是回合结束的结算。</summary>
+        private static TurnPlan Plan(int roundEndBeatIndex, params (float Seconds, bool StartsSlot)[] beats)
+        {
+            var plan = new TurnPlan { RoundEndBeatIndex = roundEndBeatIndex };
+            foreach (var beat in beats)
+                plan.Beats.Add(new Beat { DurationSeconds = beat.Seconds, StartsSlot = beat.StartsSlot });
+            return plan;
+        }
+
+        private static float? Pace(TurnPlan plan, int index, long nowMs)
+            => PlaybackBudget.PaceSlot(plan, index, nowMs, RoundEndStartMs, CollectStartMs);
 
         [Test]
-        public void Manual_5v5_AllAttacks_9s_In6sWindow_CompressesToFitWithInputReserve()
+        public void ShortAction_PlaysAtNormalSpeed_AndWaitsOutItsShare()
         {
-            // 10 拍 × 0.9s = 9s,窗口 6s,余量 2.5s → 预算 3.5s → 2.57x,不跳过
-            float plan = 10 * TurnPlan.AttackSeconds;
-            var d = PlaybackBudget.Decide(plan, (ulong)(Now + 6000), Now, passive: false, baseSpeed: 1f);
-            Assert.IsFalse(d.Skip);
-            Assert.IsFalse(d.Unbounded);
-            Assert.AreEqual(6f - PlaybackBudget.ManualInputReserveSeconds, d.BudgetSeconds, Eps);
-            Assert.AreEqual(plan / 3.5f, d.Speed, Eps);
-            Assert.LessOrEqual(plan / d.Speed, d.BudgetSeconds + Eps, "压缩后必须在预算内播完");
+            var plan = Plan(2, (0.9f, true), (0.9f, true));
+
+            Assert.AreEqual(1f, Pace(plan, 0, 0).Value, Eps);
+            Assert.AreEqual(1.5f, plan.Beats[0].DurationSeconds, Eps);
+            Assert.AreEqual(1f, Pace(plan, 1, 1_500).Value, Eps);
+            Assert.AreEqual(1.5f, plan.Beats[1].DurationSeconds, Eps);
         }
 
         [Test]
-        public void Manual_3v3_WithTwoSkills_6p4s_AlsoFits()
+        public void LongAction_SpeedsUp_AndLeavesTheNextOneItsShare()
         {
-            float plan = 4 * TurnPlan.AttackSeconds + 2 * TurnPlan.CastSeconds; // 6.4s
-            var d = PlaybackBudget.Decide(plan, (ulong)(Now + 6000), Now, passive: false, baseSpeed: 1f);
-            Assert.IsFalse(d.Skip);
-            Assert.LessOrEqual(plan / d.Speed, 3.5f + Eps);
+            var plan = Plan(2, (3f, true), (0.9f, true));
+
+            Assert.AreEqual(2f, Pace(plan, 0, 0).Value, Eps);
+            Assert.AreEqual(3f, plan.Beats[0].DurationSeconds, Eps);
+            Assert.AreEqual(1f, Pace(plan, 1, 1_500).Value, Eps);
+            Assert.AreEqual(1.5f, plan.Beats[1].DurationSeconds, Eps);
         }
 
         [Test]
-        public void Auto_5v5_In2sWindow_CompressesWithinMaxSpeed_NoSkip()
+        public void ActionWithSeveralBeats_IsPacedOnce_AndWaitsOnItsLastBeat()
         {
-            // 全员自动 2s 节奏:预算 1.7s,9s 演出 → 5.3x(≤ 6x 上限),自动基础 1.5x 被更高需求覆盖
-            float plan = 10 * TurnPlan.AttackSeconds;
-            var d = PlaybackBudget.Decide(plan, (ulong)(Now + 2000), Now, passive: true, baseSpeed: BattlePresenter.AutoBattleSpeed);
-            Assert.IsFalse(d.Skip);
-            Assert.AreEqual(2f - PlaybackBudget.PassiveReserveSeconds, d.BudgetSeconds, Eps);
-            Assert.AreEqual(plan / 1.7f, d.Speed, Eps);
-            Assert.LessOrEqual(d.Speed, PlaybackBudget.MaxSpeed);
+            // 一次出手 = 攻击 0.9 秒 + 反击或倒下 0.3 秒
+            var plan = Plan(3, (0.9f, true), (0.3f, false), (0.9f, true));
+
+            Assert.AreEqual(1f, Pace(plan, 0, 0).Value, Eps);
+            Assert.AreEqual(0.9f, plan.Beats[0].DurationSeconds, Eps);
+            Assert.AreEqual(0.6f, plan.Beats[1].DurationSeconds, Eps);
+            Assert.IsNull(Pace(plan, 1, 900));
         }
 
         [Test]
-        public void Auto_10v10_In2sWindow_ExceedsMaxSpeed_Skips()
+        public void LateResult_CatchesUp_ButNeverFasterThanMaxSpeed()
         {
-            // 20 拍 ≈ 18s 塞不进 1.7s(需要 10.6x > 6x):直接跳过只落终态,而不是播一半被下一回合抢占
-            float plan = 20 * TurnPlan.AttackSeconds;
-            var d = PlaybackBudget.Decide(plan, (ulong)(Now + 2000), Now, passive: true, baseSpeed: BattlePresenter.AutoBattleSpeed);
-            Assert.IsTrue(d.Skip);
-            Assert.AreEqual(PlaybackBudget.MaxSpeed, d.Speed, Eps);
+            // 晚到 2 秒:剩 1 秒两次出手平分
+            Assert.AreEqual(1.8f, Pace(Plan(2, (0.9f, true), (0.9f, true)), 0, 2_000).Value, Eps);
+            Assert.AreEqual(PlaybackBudget.MaxSpeed, Pace(Plan(1, (0.9f, true)), 0, 2_900).Value, Eps);
+            Assert.AreEqual(PlaybackBudget.MaxSpeed, Pace(Plan(1, (0.9f, true)), 0, 3_500).Value, Eps);
         }
 
         [Test]
-        public void PlentyOfBudget_KeepsBaseSpeed()
+        public void RoundEndSettlement_OnlySpeedsUp_AndTakesNoTimeFromActions()
         {
-            var manual = PlaybackBudget.Decide(2f, (ulong)(Now + 6000), Now, passive: false, baseSpeed: 1f);
-            Assert.IsFalse(manual.Skip);
-            Assert.AreEqual(1f, manual.Speed, Eps);
+            var plan = Plan(1, (0.9f, true), (0.6f, true), (0.6f, false));
+            Assert.AreEqual(1f, Pace(plan, 0, 0).Value, Eps);
+            Assert.AreEqual(3f, plan.Beats[0].DurationSeconds, Eps, "唯一一次出手独占整段战斗时间");
+            Assert.AreEqual(1f, Pace(plan, 1, 3_000).Value, Eps);
+            Assert.AreEqual(0.6f, plan.Beats[2].DurationSeconds, Eps, "结算不等满:剩下的时间显示倒计时");
 
-            var auto = PlaybackBudget.Decide(1f, (ulong)(Now + 6000), Now, passive: true, baseSpeed: BattlePresenter.AutoBattleSpeed);
-            Assert.AreEqual(BattlePresenter.AutoBattleSpeed, auto.Speed, Eps);
+            float available = (CollectStartMs - RoundEndStartMs) / 1000f - PlaybackBudget.RoundEndReserveSeconds;
+            Assert.AreEqual(5f / available, Pace(Plan(0, (5f, true)), 0, 3_000).Value, Eps);
         }
 
         [Test]
-        public void NoDeadline_OrBattleEnded_IsUnbounded()
+        public void ServerClock_KeepsTheMostTimelySample()
         {
-            var old = PlaybackBudget.Decide(30f, 0UL, Now, passive: false, baseSpeed: 1f);
-            Assert.IsTrue(old.Unbounded);
-            Assert.IsFalse(old.Skip);
-            Assert.AreEqual(1f, old.Speed, Eps);
-            Assert.IsTrue(float.IsPositiveInfinity(old.BudgetSeconds));
+            var clock = new BattleServerClock();
+            clock.Observe(battleId: 7, serverTimeMs: 10_000, localNowMs: 1_000);
+            Assert.AreEqual(13_000L, clock.NowMs(4_000, fallbackMs: -1));
 
-            // 终局回合:窗口已无意义,末回合演出(含死亡)完整播完再弹结算
-            var ended = PlaybackBudget.Decide(30f, (ulong)(Now + 100), Now, passive: true, baseSpeed: BattlePresenter.AutoBattleSpeed, unbounded: true);
-            Assert.IsTrue(ended.Unbounded);
-            Assert.AreEqual(BattlePresenter.AutoBattleSpeed, ended.Speed, Eps);
+            clock.Observe(7, 12_000, 3_500); // 路上多花了半秒,估得更差
+            Assert.AreEqual(13_000L, clock.NowMs(4_000, -1));
+            clock.Observe(7, 14_000, 4_900); // 更及时
+            Assert.AreEqual(14_100L, clock.NowMs(5_000, -1));
         }
 
         [Test]
-        public void DeadlineAlreadyPassed_OrTinyBudget_Skips()
+        public void ServerClock_RecalibratesPerBattle_AndFallsBackWithoutServerTime()
         {
-            var late = PlaybackBudget.Decide(3f, (ulong)(Now - 500), Now, passive: false, baseSpeed: 1f);
-            Assert.IsTrue(late.Skip);
-            Assert.Less(late.BudgetSeconds, 0f);
+            var clock = new BattleServerClock();
+            Assert.AreEqual(-1L, clock.NowMs(1_000, fallbackMs: -1));
 
-            var tiny = PlaybackBudget.DecideWithBudget(3f, PlaybackBudget.MinPlayableSeconds - 0.1f, 1f);
-            Assert.IsTrue(tiny.Skip);
-
-            var justEnough = PlaybackBudget.DecideWithBudget(3f, PlaybackBudget.MinPlayableSeconds, 1f);
-            Assert.IsFalse(justEnough.Skip);
-            Assert.AreEqual(3f / PlaybackBudget.MinPlayableSeconds, justEnough.Speed, Eps);
-        }
-
-        [Test]
-        public void EmptyPlan_NeverSkips_AndBaseSpeedIsAtLeastOne()
-        {
-            var d = PlaybackBudget.DecideWithBudget(0f, -5f, 0.2f);
-            Assert.IsFalse(d.Skip);
-            Assert.AreEqual(1f, d.Speed, Eps);
+            clock.Observe(7, 10_000, 1_000);
+            clock.Observe(8, 0, 2_000); // 换了一场,这一帧没带服务端时间
+            Assert.AreEqual(-1L, clock.NowMs(2_000, -1));
+            clock.Observe(8, 5_000, 2_000);
+            clock.Observe(8, 0, 3_000);
+            Assert.AreEqual(5_500L, clock.NowMs(2_500, -1));
         }
     }
 }

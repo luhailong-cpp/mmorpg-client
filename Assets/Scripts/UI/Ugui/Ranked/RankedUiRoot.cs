@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.Rank;
 using MmorpgClient.Game.Ranked;
 using MmorpgClient.Game.Team;
@@ -195,11 +197,14 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _drawer.CosmeticUpdateRequested += loadout => _ranked?.UpdateCosmetic(loadout);
             _drawer.WatchFeaturedReplayRequested += HandleWatchFeaturedReplay;
             _drawer.ApplyFeaturedBuildRequested += HandleApplyFeaturedBuild;
+            _drawer.ApplyUnderdogBattleBuildRequested += HandleApplyUnderdogBattleBuild;
             _drawer.RefreshLiveRankedRequested += RequestLiveRankedMatches;
             _drawer.WatchLiveRankedRequested += HandleWatchLiveRanked;
 
             _settlement.BackRequested += DismissSettlementToCityOrLobby;
             _settlement.RematchRequested += HandleRematchRequested;
+            _settlement.WatchReplayRequested += HandleSettlementWatchReplay;
+            _settlement.ShareReportRequested += HandleSettlementShareReport;
             _settlement.RefreshRatingRequested += () =>
             {
                 var active = _ranked?.ActiveSettlement;
@@ -498,6 +503,81 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.UI_RANKED_0176) + plan.SummaryMessage, isError: true);
             else
                 _drawer?.SetFeaturedBuildStatus(plan.SummaryMessage, isError: plan.MissingSeal || plan.MissingPet);
+        }
+
+        private void HandleApplyUnderdogBattleBuild(global::Match.RankedUnderdogBattleView entry)
+        {
+            if (entry == null) return;
+            var season = _game?.Season;
+            var pets = _game?.Pets;
+            var applied = new List<string>(3);
+
+            if (entry.FormationId >= 1u && entry.FormationId <= WuxingExpansionModels.MaxFormationId && season != null)
+            {
+                if (season.EquipFormation(entry.FormationId))
+                    applied.Add(WuxingExpansionModels.FormationName(entry.FormationId));
+            }
+            if (entry.SeasonSealId != 0u && season != null)
+            {
+                if (season.Snapshot == null) season.RequestState();
+                else if (season.Snapshot.UnlockedSealIds != null && season.Snapshot.UnlockedSealIds.Contains(entry.SeasonSealId)
+                    && season.EquipSeal(entry.SeasonSealId))
+                {
+                    string sealName = SeasonSealTableManager.Instance?.FindById(entry.SeasonSealId)?.Name
+                        ?? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0057, entry.SeasonSealId);
+                    applied.Add(sealName);
+                }
+            }
+            if (entry.StarterPetTableId != 0u && pets != null)
+            {
+                if (!pets.HasList) pets.RequestList();
+                else if (!pets.Busy && pets.Pets?.Pets != null)
+                {
+                    for (int i = 0; i < pets.Pets.Pets.Count; i++)
+                    {
+                        var p = pets.Pets.Pets[i];
+                        if (p != null && p.PetTableId == entry.StarterPetTableId && p.PetId != 0UL)
+                        {
+                            pets.Summon(p.PetId);
+                            string petName = PetTableManager.Instance?.FindById(entry.StarterPetTableId)?.Name
+                                ?? UiText.Format(UiTextIds.GAME_CORELOOP_0389, entry.StarterPetTableId);
+                            applied.Add(petName);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (applied.Count > 0)
+            {
+                string sep = UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR);
+                _drawer?.SetFeaturedBuildStatus(
+                    UiText.Format(UiTextIds.GAME_UNDERDOG_APPLY_DONE_FMT, string.Join(sep, applied)), isError: false);
+            }
+            else
+            {
+                _drawer?.SetFeaturedBuildStatus(UiText.Get(UiTextIds.GAME_UNDERDOG_APPLY_NONE), isError: true);
+            }
+        }
+
+        private void HandleSettlementWatchReplay(ulong battleId)
+        {
+            if (battleId == 0UL) return;
+            var reports = BattleReportClient.Instance;
+            if (reports == null)
+            {
+                BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_RANKED_0173));
+                return;
+            }
+            DismissSettlementToCityOrLobby();
+            if (!reports.FetchReplay(battleId))
+                BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_RANKED_0174));
+        }
+
+        private void HandleSettlementShareReport(ulong battleId)
+        {
+            if (battleId == 0UL) return;
+            BattleUiRoot.Instance?.ShareBattleReplay(battleId);
         }
 
         private void HideLobbyOnly()

@@ -51,7 +51,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             snapshot.Missions.Add(new PlayerMissionInfo
             {
                 MissionId = id, Scope = 2, Status = PlayerMissionStatus.PlayerMissionActive,
-                Name = "受控任务", Configured = true,
+                Configured = true,
             });
             return snapshot;
         }

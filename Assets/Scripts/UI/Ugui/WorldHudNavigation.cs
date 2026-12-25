@@ -671,7 +671,7 @@ namespace MmorpgClient.UI.Ugui
                 if (slot.Id == WorldHudEntry.Role) roleAvailable = true;
                 if (slot.Id == WorldHudEntry.Map || slot.Id == WorldHudEntry.Channel) locationAvailable = true;
                 if (!IsQuick(slot.Id)) _categoryAvailable[(int)Category(slot.Id)] = true;
-                if ((slot.Id == WorldHudEntry.Team || slot.Id == WorldHudEntry.Mail) &&
+                if ((slot.Id == WorldHudEntry.Team || slot.Id == WorldHudEntry.Mail || slot.Id == WorldHudEntry.Social) &&
                     slot.Label != null && slot.Label.text.Contains("·")) socialNotice = true;
             }
             if (roleAvailable)

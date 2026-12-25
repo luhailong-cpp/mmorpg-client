@@ -156,6 +156,48 @@ namespace MmorpgClient.Game.Tournament
             _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0140),
         };
 
+        /// <summary>
+        /// 观战顶部横幅方括号里的赛程标签：热身、季军战、BO3 局分，或单局的赛程名。
+        /// 战斗里的赛事上下文不带「海选还是淘汰赛」，单局时到总览里按 match_id 找这一场；
+        /// 找不到（别队的海选、总览还没拉到）只说「激战中」，不猜成淘汰赛。
+        /// </summary>
+        public static string FormatBattleTag(TournamentBattleContext context, TournamentOverviewSnapshot overview)
+        {
+            if (context == null) return string.Empty;
+            if (context.IsWarmup) return MatchPhaseDisplayName(TournamentMatchPhase.Warmup);
+            if (context.IsThirdPlace)
+                return context.BestOf >= 3u
+                    ? UiText.Format(UiTextIds.UI_TOURNAMENT_0019, context.BestOf, context.WinsA, context.WinsB)
+                    : UiText.Get(UiTextIds.GAME_TOURNAMENT_0175);
+            if (context.BestOf >= 3u)
+                return UiText.Format(UiTextIds.UI_TOURNAMENT_0020, context.BestOf, context.WinsA, context.WinsB, Math.Max(1u, context.GameIndex));
+            var match = overview?.FindMatch(context.MatchId);
+            return match != null ? MatchPhaseDisplayName(match.Phase) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0107);
+        }
+
+        /// <summary>总览主视觉卡上的阶段标签；countdown 是已经排好的倒计时文字。整页重画和每半秒的倒计时都用它，两处不会各写一份。</summary>
+        public static string FormatStageTag(TournamentOverviewSnapshot overview, string countdown)
+        {
+            var season = overview?.Season;
+            if (season == null) return string.Empty;
+            switch (season.Stage)
+            {
+                case TournamentStage.Qualifier:
+                    return overview.HasSquad
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0061, overview.MySquad.QualifierPlayed,
+                            season.QualifierMaxMatches == 0u ? 6u : season.QualifierMaxMatches)
+                        : UiText.Format(UiTextIds.UI_TOURNAMENT_0062, countdown);
+                case TournamentStage.Knockout:
+                    return season.KnockoutTeamCount > 0u
+                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0066, season.KnockoutTeamCount, countdown)
+                        : UiText.Format(UiTextIds.UI_TOURNAMENT_0067, countdown);
+                case TournamentStage.Settled:
+                    return UiText.Format(UiTextIds.UI_TOURNAMENT_0071, countdown);
+                default:
+                    return UiText.Format(UiTextIds.UI_TOURNAMENT_0044, countdown);
+            }
+        }
+
         /// <summary>V3 官方预设 8 枚道家战队纹章元数据（严格白名单 1..8，零玩家自由上传图片）。</summary>
         public readonly struct TournamentEmblemInfo
         {
@@ -265,6 +307,45 @@ namespace MmorpgClient.Game.Tournament
             TournamentRewardTierKind.TournamentRewardTierPrediction => UiText.Get(UiTextIds.GAME_TOURNAMENT_0186),
             _ => UiText.Get(UiTextIds.GAME_TOURNAMENT_0187),
         };
+
+        /// <summary>
+        /// 奖励的称号与徽章一行，两样都没有时返回空串。title_code / badge_code 是服务端的稳定代码（如 tournament_champion），
+        /// 不是给玩家看的字：这里只用它们判断有没有，名字按奖励档位取。
+        /// </summary>
+        public static string FormatHonorLine(TournamentRewardTierKind tier, string titleCode, string badgeCode)
+        {
+            bool hasTitle = !string.IsNullOrEmpty(titleCode);
+            bool hasBadge = !string.IsNullOrEmpty(badgeCode);
+            string name = RewardTierDisplayName(tier);
+            if (hasTitle && hasBadge) return UiText.Format(UiTextIds.UI_TOURNAMENT_0314, name, name);
+            if (hasTitle) return UiText.Format(UiTextIds.UI_TOURNAMENT_0315, name);
+            return hasBadge ? UiText.Format(UiTextIds.UI_TOURNAMENT_0316, name) : string.Empty;
+        }
+
+        /// <summary>冠军战队的队长，城里冠军玉座上站的就是这一位；名单里没标队长时取第一名成员，没有名单返回 null。</summary>
+        public static TournamentMemberView FindChampionCaptain(TournamentSeasonView season)
+        {
+            if (season == null || season.ChampionMembers.Count == 0) return null;
+            for (int i = 0; i < season.ChampionMembers.Count; i++)
+            {
+                if (season.ChampionMembers[i].Role == TournamentMemberRole.Captain) return season.ChampionMembers[i];
+            }
+            return season.ChampionMembers[0];
+        }
+
+        /// <summary>城里冠军玉座的名牌：届数、战旗、队名，决赛问鼎之星有名字时另起一行。</summary>
+        public static string FormatChampionNameplate(TournamentSeasonView season)
+        {
+            if (season == null) return string.Empty;
+            string squadName = !string.IsNullOrEmpty(season.ChampionSquadName)
+                ? season.ChampionSquadName
+                : UiText.Format(UiTextIds.UI_TOURNAMENT_0006, season.ChampionSquadId);
+            string mvpLine = season.FinalMvpPlayerId != 0UL && !string.IsNullOrEmpty(season.FinalMvpPlayerName)
+                ? "\n" + UiText.Format(UiTextIds.UI_TOURNAMENT_0007, season.FinalMvpPlayerName).Trim()
+                : string.Empty;
+            return UiText.Format(UiTextIds.UI_TOURNAMENT_0008, season.SeasonId,
+                GetEmblemInfo(season.ChampionEmblemId).Name, squadName, mvpLine);
+        }
 
         public static string RewardDeliveryDisplayName(TournamentRewardDeliveryState state) => state switch
         {
@@ -414,6 +495,18 @@ namespace MmorpgClient.Game.Tournament
             if (match == null || match.IntermissionDeadlineMs == 0UL) return 0UL;
             ulong nowMs = EstimateServerNowMs(nowLocalSeconds);
             return match.IntermissionDeadlineMs > nowMs ? match.IntermissionDeadlineMs - nowMs : 0UL;
+        }
+
+        /// <summary>总览里带着的某一场：本队的活跃场次或公开对局；没有返回 null。</summary>
+        public TournamentMatchView FindMatch(ulong matchId)
+        {
+            if (matchId == 0UL) return null;
+            if (MyActiveMatch != null && MyActiveMatch.MatchId == matchId) return MyActiveMatch;
+            for (int i = 0; i < FeaturedMatches.Count; i++)
+            {
+                if (FeaturedMatches[i].MatchId == matchId) return FeaturedMatches[i];
+            }
+            return null;
         }
 
         /// <summary>V2：查找最近一届已诞生总冠军的赛季视图（优先本季，其次历届冠军殿堂首项）。</summary>
@@ -691,6 +784,40 @@ namespace MmorpgClient.Game.Tournament
         }
     }
 
+    /// <summary>
+    /// 观战喝彩飘字的读取位置：进场后的第一份快照只记到哪一条，历史喝彩不一次全弹出来；之后每份快照只给出更新的几条。
+    /// 「对齐过没有」单独记一个标志，不能用序号 0 代表：空房间的第一份快照序号就是 0，
+    /// 那样写会把第一声喝彩当成历史吞掉，冷清的场次永远看不到飘字。
+    /// </summary>
+    public sealed class TournamentCheerFloatCursor
+    {
+        private bool _aligned;
+        private ulong _seq;
+
+        /// <summary>换了一场或离开观战时调用。</summary>
+        public void Reset()
+        {
+            _aligned = false;
+            _seq = 0UL;
+        }
+
+        public List<TournamentSpectateCheerItem> TakeNew(TournamentSpectateCheerSnapshot snapshot)
+        {
+            var fresh = new List<TournamentSpectateCheerItem>();
+            if (snapshot == null) return fresh;
+            if (_aligned)
+            {
+                for (int i = 0; i < snapshot.RecentCheers.Count; i++)
+                {
+                    if (snapshot.RecentCheers[i].Seq > _seq) fresh.Add(snapshot.RecentCheers[i]);
+                }
+            }
+            _aligned = true;
+            _seq = Math.Max(_seq, snapshot.LatestSeq);
+            return fresh;
+        }
+    }
+
     /// <summary>RPC 472 ListTournamentStandings 的不可变只读快照（海选积分榜 + 淘汰赛对阵树）。</summary>
     public sealed class TournamentStandingsSnapshot
     {
@@ -745,6 +872,16 @@ namespace MmorpgClient.Game.Tournament
 
         /// <summary>是不是这一季的榜单。换赛季的请求没回来或失败时，手上还是上一份，画之前要认清是哪一季的。</summary>
         public bool IsOfSeason(uint seasonId) => (Season?.SeasonId ?? 0u) == seasonId;
+
+        /// <summary>对阵树里的某一场；没有返回 null。</summary>
+        public TournamentMatchView FindMatch(ulong matchId)
+        {
+            for (int i = 0; i < KnockoutBracket.Count; i++)
+            {
+                if (KnockoutBracket[i].MatchId == matchId) return KnockoutBracket[i];
+            }
+            return null;
+        }
 
         /// <summary>按淘汰赛轮次（1起）分列，方便 UI 动态渲染 2 / 4 / 8 / 16 强列数。</summary>
         public IReadOnlyList<IReadOnlyList<TournamentMatchView>> GroupKnockoutByRound()

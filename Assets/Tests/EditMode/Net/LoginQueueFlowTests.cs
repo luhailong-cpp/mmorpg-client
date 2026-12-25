@@ -345,6 +345,224 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.That(_requests[1].Path, Is.EqualTo("/api/refresh-token"));
         }
 
+        // ── 换令牌的口径(服务端 docs/design/dual-token-authentication.md「轮换重试的宽限窗口」)──
+
+        /// <summary>
+        /// 结果未知时的重发要落在服务端 30 秒的重放窗口里:从第一次发出算起,每次最多等 5 秒超时、再等退避。
+        /// 退到 60 秒一次之后再发会被当成令牌被盗,整条登录被吊销。
+        /// </summary>
+        [Test]
+        public void TokenRefreshRetries_StayInsideTheServerReplayWindow()
+        {
+            const double requestTimeout = 5, serverWindow = 30;
+            double sentAt = 0;
+            for (int failures = 1; GameClient.TokenRefreshRetrySeconds(failures) < 60; failures++)
+                sentAt += requestTimeout + GameClient.TokenRefreshRetrySeconds(failures);
+            Assert.That(sentAt, Is.EqualTo(22), "三次重发:1、2、4 秒");
+            Assert.That(sentAt + requestTimeout, Is.LessThan(serverWindow), "最后一次重发连同它的超时都在窗口内");
+            Assert.That(GameClient.TokenRefreshRetrySeconds(4), Is.EqualTo(60));
+            Assert.That(GameClient.TokenRefreshRetrySeconds(1000), Is.EqualTo(60), "失败再多次也不溢出");
+        }
+
+        /// <summary>免登进区:回包丢了(断线、502、业务 500)就拿同一枚旧令牌尽快重发,换到新的一对后用它登录、进区。</summary>
+        [UnityTest]
+        public IEnumerator RememberedSession_LostRefreshReplyIsResentWithTheSameTokenThenEnters()
+        {
+            var rotated = new List<(string replaced, string token)>();
+            _game.OnRefreshTokenRotated += (replaced, token) => rotated.Add((replaced, token));
+            StartGateway(
+                HttpReply.Drop(),
+                HttpReply.HttpError(502, "Bad Gateway"),
+                HttpReply.Json("{\"code\":500,\"message\":\"login_unavailable\"}"),
+                RefreshedReply(),
+                HttpReply.Json("{\"code\":0}"), // 凭 access token 登录不签新令牌
+                AdmittedReply(42002));
+
+            yield return RunEnterZoneWithRefreshToken();
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_error, Is.Null);
+            Assert.That(_admittedGate, Is.EqualTo("127.0.0.1:42002"));
+            Assert.That(_requests.Count, Is.EqualTo(6));
+            for (int i = 0; i < 4; i++)
+            {
+                Assert.That(_requests[i].Path, Is.EqualTo("/api/refresh-token"));
+                Assert.That(JsonUtility.FromJson<GatewayRefreshTokenRequest>(_requests[i].Body).refresh_token, Is.EqualTo("rt-saved"));
+            }
+            Assert.That(_waitsMs, Is.EqualTo(new long[] { 1000, 2000, 4000 }));
+            Assert.That(JsonUtility.FromJson<GatewayLoginRequest>(_requests[4].Body).auth_token, Is.EqualTo("at-2"));
+            Assert.That(rotated, Is.EqualTo(new[] { ("rt-saved", "rt-2") }), "存着的旧令牌要立刻换成新的");
+        }
+
+        /// <summary>限流、网关故障、连不上都不是登录失效:存着的登录留着,玩家稍后点一下就能再进。早先一次 429 就会清掉它。</summary>
+        [UnityTest]
+        public IEnumerator RememberedSession_TemporaryFailureKeepsTheSession(
+            [Values("429", "500", "drop")] string failure)
+        {
+            int invalidated = 0, expired = 0;
+            _game.OnSessionInvalidated += _ => invalidated++;
+            HttpReply Fail() => failure == "drop" ? HttpReply.Drop() : HttpReply.Json("{\"code\":" + failure + ",\"message\":\"x\"}");
+            StartGateway(Fail(), Fail(), Fail(), Fail());
+
+            yield return RunEnterZoneWithRefreshToken(() => expired++);
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_error, Is.EqualTo(failure switch
+            {
+                "429" => "操作过于频繁,请稍后重试",
+                "500" => "登录服务暂时繁忙，请稍后重试",
+                _ => "连接登录服务失败，请稍后重试",
+            }));
+            Assert.That(_requests.Count, Is.EqualTo(failure == "429" ? 1 : 4), "限流没有转发到 login,不急着重发");
+            Assert.That(invalidated + expired, Is.Zero);
+            Assert.That(_game.RefreshToken, Is.EqualTo("rt-saved"));
+        }
+
+        /// <summary>只有 401 算登录失效:清令牌,并告诉外层失效的是哪一枚。</summary>
+        [UnityTest]
+        public IEnumerator RememberedSession_401InvalidatesThatToken()
+        {
+            var invalidated = new List<string>();
+            int expired = 0;
+            _game.OnSessionInvalidated += invalidated.Add;
+            StartGateway(HttpReply.Json("{\"code\":401,\"message\":\"refresh token expired\"}"));
+
+            yield return RunEnterZoneWithRefreshToken(() => expired++);
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_error, Is.Not.Null.And.Not.Empty);
+            Assert.That(_requests.Count, Is.EqualTo(1));
+            Assert.That(invalidated, Is.EqualTo(new[] { "rt-saved" }));
+            Assert.That(expired, Is.EqualTo(1));
+            Assert.That(_game.RefreshToken, Is.Null);
+        }
+
+        /// <summary>请求在途时玩家取消了进区:换出来的新令牌照样记下,否则手里只剩已作废的旧令牌,下次一用就被当成重用。</summary>
+        [UnityTest]
+        public IEnumerator RotatedTokenIsKeptWhenTheEntryIsCancelledMeanwhile()
+        {
+            string rotated = null;
+            _game.OnRefreshTokenRotated += (_, token) => rotated = token;
+            StartGateway(RefreshedReply(onServed: () => Set("_pipelineGen", 1000))); // 等同取消:管线世代翻掉
+
+            yield return RunEnterZoneWithRefreshToken();
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_requests.Count, Is.EqualTo(1), "已取消的进区不再往下登录");
+            Assert.That(_game.RefreshToken, Is.EqualTo("rt-2"));
+            Assert.That(rotated, Is.EqualTo("rt-2"));
+        }
+
+        /// <summary>请求在途时玩家退出了登录:迟到的回包不能把登录又带回来。</summary>
+        [UnityTest]
+        public IEnumerator SignedOutMeanwhile_LateRefreshReplyIsIgnored()
+        {
+            bool rotated = false;
+            _game.OnRefreshTokenRotated += (_, _) => rotated = true;
+            StartGateway(RefreshedReply(onServed: () => _game.SetTokens(null, null, 0)));
+
+            yield return RunEnterZoneWithRefreshToken();
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_requests.Count, Is.EqualTo(1));
+            Assert.That(_game.RefreshToken, Is.Null);
+            Assert.That(rotated, Is.False);
+        }
+
+        /// <summary>新登录签发令牌不算轮换(外层存着的可能是另一个账号);排队中续期才是。</summary>
+        [UnityTest]
+        public IEnumerator FreshLoginIsNotARotationButTheQueueRefreshIs()
+        {
+            var rotated = new List<(string replaced, string token)>();
+            _game.OnRefreshTokenRotated += (replaced, token) => rotated.Add((replaced, token));
+            _game.SetTokens("at-old", "rt-old", 0); // 上一个账号留在内存里的
+            StartGateway(
+                LoginOkReply(accessExpire: DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 60),
+                RefreshedReply(),
+                AdmittedReply(42003));
+
+            yield return RunEnterZone();
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_admittedGate, Is.EqualTo("127.0.0.1:42003"));
+            Assert.That(rotated, Is.EqualTo(new[] { ("rt-1", "rt-2") }));
+        }
+
+        /// <summary>退出登录:请服务端作废不要了的那一次,正用着的不动;没作废成只记日志,本机照样算退出了。</summary>
+        [UnityTest]
+        public IEnumerator RevokeLogin_AsksTheServerButNeverForTheLoginInUse()
+        {
+            _game.SetTokens("at-1", "rt-1", 0);
+            StartGateway(
+                HttpReply.Json("{\"code\":0}"),
+                HttpReply.Json("{\"code\":500,\"message\":\"login_unavailable\"}"),
+                HttpReply.HttpError(404, "Not Found"));
+
+            yield return PumpRoutine(_game.RevokeLogin("rt-1"));
+            yield return PumpRoutine(_game.RevokeLogin(null));
+            Assert.That(_requests, Is.Empty);
+
+            yield return PumpRoutine(_game.RevokeLogin("rt-old"));
+            Assert.That(_requests.Count, Is.EqualTo(1));
+            Assert.That(_requests[0].Path, Is.EqualTo("/api/logout"));
+            Assert.That(JsonUtility.FromJson<GatewayRefreshTokenRequest>(_requests[0].Body).refresh_token, Is.EqualTo("rt-old"));
+            Assert.That(_logs, Is.Empty);
+
+            yield return PumpRoutine(_game.RevokeLogin("rt-old"));
+            yield return PumpRoutine(_game.RevokeLogin("rt-old"));
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_logs.Count, Is.EqualTo(2));
+            Assert.That(_logs[0], Does.Contain("logout").And.Contain("code=500"));
+            Assert.That(_logs[1], Does.Contain("logout").And.Contain("404"));
+            Assert.That(_game.RefreshToken, Is.EqualTo("rt-1"));
+        }
+
+        // ── 取消排队 ──
+
+        /// <summary>等待期间界面据 IsWaitingInQueue 显示「取消排队」,放行后收起;排位文案由界面写在 Status 之后。</summary>
+        [UnityTest]
+        public IEnumerator WaitingInQueue_IsReportedUntilAdmitted()
+        {
+            var waiting = new List<bool>();
+            string statusBeforeUpdate = null;
+            _game.OnQueueUpdate += _ => statusBeforeUpdate = _statuses[_statuses.Count - 1];
+            Set("_queueWaitOverride", (Func<long, IEnumerator>)(_ => { waiting.Add(_game.IsWaitingInQueue); return EmptyRoutine(); }));
+            StartGateway(
+                HttpReply.Json("{\"code\":100,\"queue_pos\":7,\"retry_after_ms\":2000}"), // 登录这一步也会排
+                LoginOkReply(),
+                HttpReply.Json("{\"code\":100,\"queue_source\":\"login\",\"queue_token\":\"T1\",\"queue_rank\":2,\"queue_total\":5,\"retry_after_ms\":2000}"),
+                AdmittedReply(42004));
+
+            yield return RunEnterZone();
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_admittedGate, Is.EqualTo("127.0.0.1:42004"));
+            Assert.That(waiting, Is.EqualTo(new[] { true, true }));
+            Assert.That(statusBeforeUpdate, Is.EqualTo("排队中… 3/5"), "OnQueueUpdate 在后,界面写的「第几位 / 共几人」不被盖掉");
+            Assert.That(_game.IsWaitingInQueue, Is.False);
+        }
+
+        /// <summary>取消排队 = Disconnect:管线当场停下,不再发请求,不报错,也不当成断线通知。</summary>
+        [UnityTest]
+        public IEnumerator CancellingTheQueue_StopsQuietly()
+        {
+            int disconnected = 0;
+            _game.OnDisconnected += () => disconnected++;
+            Set("_queueWaitOverride", (Func<long, IEnumerator>)(_ => { _game.Disconnect(); return EmptyRoutine(); }));
+            StartGateway(
+                LoginOkReply(),
+                HttpReply.Json("{\"code\":100,\"queue_source\":\"login\",\"queue_token\":\"T1\",\"queue_rank\":2,\"queue_total\":5,\"retry_after_ms\":2000}"));
+
+            yield return RunEnterZone();
+
+            Assert.That(_serverError, Is.Null);
+            Assert.That(_error, Is.Null);
+            Assert.That(_requests.Count, Is.EqualTo(2));
+            Assert.That(_game.IsWaitingInQueue, Is.False);
+            Assert.That(disconnected, Is.Zero);
+            Assert.That(_game.RefreshToken, Is.EqualTo("rt-1"), "登录还在,再点一次「进入」接着排");
+        }
+
         /// <summary>§11.5 第 3 条:HTTP 500 缺省 JSON(无 code 字段)按 HTTP 错误处理,绝不当 code=0 放行。</summary>
         [UnityTest]
         public IEnumerator Non200SpringErrorJsonWithoutCode_IsTreatedAsErrorNeverAdmitted()
@@ -467,6 +685,10 @@ namespace MmorpgClient.Tests.EditMode.Net
                 "{\"code\":0,\"access_token\":\"at-1\",\"refresh_token\":\"rt-1\",\"access_token_expire\":" + exp + "}");
         }
 
+        private static HttpReply RefreshedReply(Action onServed = null) => HttpReply.Json(
+            "{\"code\":0,\"access_token\":\"at-2\",\"refresh_token\":\"rt-2\",\"access_token_expire\":" +
+            (DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 7200) + "}", onServed);
+
         private static HttpReply AdmittedReply(int gatePort) =>
             HttpReply.Json(
                 "{\"code\":0,\"gate_ip\":\"127.0.0.1\",\"gate_port\":" + gatePort +
@@ -483,6 +705,9 @@ namespace MmorpgClient.Tests.EditMode.Net
             var routine = _game.EnterZone(1u, TestCred, "dev-1", () => { }, e => _error = e);
             yield return PumpRoutine(routine);
         }
+
+        private IEnumerator RunEnterZoneWithRefreshToken(Action onExpired = null) => PumpRoutine(
+            _game.EnterZoneWithRefreshToken(1u, "rt-saved", "dev-1", () => { }, e => _error = e, onExpired));
 
         private static IEnumerator PumpRoutine(IEnumerator routine)
         {

@@ -25,6 +25,46 @@ CLIENT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BUILD_DIR = CLIENT_ROOT / "Builds" / "WebGL"
 
 
+def build_legal_html(title: str, body_html: str) -> bytes:
+    html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} · 问道 MMORPG</title>
+  <style>
+    body {{ margin: 0; padding: 32px 20px; background: #131c1a; color: #f3e8ce; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.8; }}
+    main {{ max-width: 760px; margin: 0 auto; padding: 24px 28px; border-radius: 12px; background: #192622; border: 1px solid #b88d44; }}
+    h1 {{ margin: 0 0 12px; color: #ffe4a0; font-size: 22px; }}
+    p {{ margin: 10px 0; color: #dce6e0; font-size: 14px; }}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{title}（本地开发联调版）</h1>
+    {body_html}
+  </main>
+</body>
+</html>"""
+    return html.encode("utf-8")
+
+
+LEGAL_PAGES = {
+    "/legal/terms": build_legal_html(
+        "用户协议",
+        "<p>本页面为本地 10 开 5v5 WebGL 联调环境内置的《用户协议》占位页。</p>"
+        "<p>测试账号（如 dev_pvp01 ~ dev_pvp10）仅用于本机联调与功能验证，所有数据保存在本机测试库中。</p>"
+        "<p>返回游戏标签页点击「同意并进入」即可继续体验。</p>",
+    ),
+    "/legal/privacy": build_legal_html(
+        "隐私政策",
+        "<p>本页面为本地 10 开 5v5 WebGL 联调环境内置的《隐私政策》占位页。</p>"
+        "<p>本地联调包不向任何外部第三方上报个人信息，仅在当前浏览器端口的本地存储中保存同意版本与调试会话配置。</p>"
+        "<p>返回游戏标签页点击「同意并进入」即可继续体验。</p>",
+    ),
+}
+
+
 def build_slots(prefix: str, count: int = 10):
     slots = []
     for i in range(1, count + 1):
@@ -125,6 +165,20 @@ class WebGLProxyHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path == "/favicon.ico":
+            self.send_response(204)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        legal_body = LEGAL_PAGES.get(path)
+        if legal_body is not None:
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(legal_body)))
+            self.end_headers()
+            self.wfile.write(legal_body)
+            return
         if self._is_api_path():
             self._proxy_request("GET")
             return
@@ -203,7 +257,7 @@ def build_portal_html(host: str, base_port: int, slots: list, password: str, gat
     team_a_urls = []
     team_b_urls = []
     for item in slots:
-        port = base_port + item["port_offset"]
+        port = item.get("port", base_port + item["port_offset"])
         url = client_url(host, port, item, password)
         card = f"""
         <div class="card">
@@ -339,14 +393,28 @@ def make_portal_handler(host: str, base_port: int, build_dir: Path, slots: list,
     class PortalHandler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
             path = self.path.split("?", 1)[0]
+            if path == "/favicon.ico":
+                self.send_response(204)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            legal_body = LEGAL_PAGES.get(path)
+            if legal_body is not None:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(legal_body)))
+                self.end_headers()
+                self.wfile.write(legal_body)
+                return
             if path == "/healthz":
                 clients = [
                     {
                         "slot": item["slot"],
                         "account": item["account"],
                         "team": item["team_code"],
-                        "port": base_port + item["port_offset"],
-                        "url": client_url(host, base_port + item["port_offset"], item, password),
+                        "port": item.get("port", base_port + item["port_offset"]),
+                        "url": client_url(host, item.get("port", base_port + item["port_offset"]), item, password),
                     }
                     for item in slots
                 ]
@@ -401,19 +469,34 @@ def main():
 
     slots = build_slots(args.account_prefix, count=10)
     servers = []
-    portal_srv = ThreadingHTTPServer(
-        (args.host, args.base_port),
-        make_portal_handler(args.host, args.base_port, build_dir, slots, args.password, args.gateway_url),
-    )
-    servers.append(portal_srv)
 
     class BoundClientHandler(WebGLProxyHandler):
         gateway_url = args.gateway_url
 
     client_handler = functools.partial(BoundClientHandler, directory=str(build_dir))
+    next_fallback = args.base_port + len(slots) + 1
     for item in slots:
-        port = args.base_port + item["port_offset"]
-        servers.append(ThreadingHTTPServer((args.host, port), client_handler))
+        preferred = args.base_port + item["port_offset"]
+        bound_srv = None
+        for candidate in [preferred] + list(range(next_fallback, next_fallback + 200)):
+            try:
+                bound_srv = ThreadingHTTPServer((args.host, candidate), client_handler)
+                item["port"] = candidate
+                if candidate >= next_fallback:
+                    next_fallback = candidate + 1
+                break
+            except OSError:
+                if candidate >= next_fallback:
+                    next_fallback = candidate + 1
+        if bound_srv is None:
+            raise RuntimeError(f"Failed to bind client port for slot {item['slot']}")
+        servers.append(bound_srv)
+
+    portal_srv = ThreadingHTTPServer(
+        (args.host, args.base_port),
+        make_portal_handler(args.host, args.base_port, build_dir, slots, args.password, args.gateway_url),
+    )
+    servers.insert(0, portal_srv)
 
     stop_event = threading.Event()
 
@@ -431,7 +514,7 @@ def main():
 
     print(f"Portal (10-Account 5v5): http://{args.host}:{args.base_port}/", flush=True)
     for item in slots:
-        port = args.base_port + item["port_offset"]
+        port = item["port"]
         print(f"P{item['slot']:02d} ({item['account']}): {client_url(args.host, port, item, args.password)}", flush=True)
 
     try:

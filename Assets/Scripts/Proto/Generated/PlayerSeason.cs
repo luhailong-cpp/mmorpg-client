@@ -88,31 +88,32 @@ public static partial class PlayerSeasonReflection {
           "igEKHEVxdWlwV3V4aW5nRm9ybWF0aW9uUmVzcG9uc2USJgoNZXJyb3JfbWVz",
           "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEh0KFWVxdWlwcGVkX2Zvcm1h",
           "dGlvbl9pZBgCIAEoDRIjCgVzdGF0ZRgDIAEoCzIULlNlYXNvblN0YXRlU25h",
-          "cHNob3Qi2QEKG1d1eGluZ1Rvd2VyTGVhZGVyYm9hcmRFbnRyeRIMCgRyYW5r",
+          "cHNob3Qi7gEKG1d1eGluZ1Rvd2VyTGVhZGVyYm9hcmRFbnRyeRIMCgRyYW5r",
           "GAEgASgNEhEKCXBsYXllcl9pZBgCIAEoBBITCgtwbGF5ZXJfbmFtZRgDIAEo",
           "CRISCgpiZXN0X2Zsb29yGAQgASgNEhMKC2Jlc3Rfcm91bmRzGAUgASgNEhQK",
           "DGZvcm1hdGlvbl9pZBgGIAEoDRIRCglzaWdpbF9pZHMYByADKA0SFwoPdXNl",
           "X2ZyZWVfcHJlc2V0GAggASgIEhkKEXJlc29uYW5jZV9lbGVtZW50GAkgASgN",
-          "IuMGChhXdXhpbmdUb3dlclN0YXRlU25hcHNob3QSEAoId2Vla19rZXkYASAB",
-          "KA0SEgoKcnVuX2FjdGl2ZRgCIAEoCBIOCgZydW5faWQYAyABKAQSFQoNY3Vy",
-          "cmVudF9mbG9vchgEIAEoDRISCgptYXhfZmxvb3JzGAUgASgNEiAKGGN1cnJl",
-          "bnRfZmxvb3JfZHVuZ2Vvbl9pZBgGIAEoDRIlCh1jdXJyZW50X2Zsb29yX2xl",
-          "eWxpbmVfZWxlbWVudBgHIAEoDRIYChBydW5fdG90YWxfcm91bmRzGAggASgN",
-          "EhgKEGFjdGl2ZV9zaWdpbF9pZHMYCSADKA0SHwoXcGVuZGluZ19vZmZlcl9z",
-          "aWdpbF9pZHMYCiADKA0SGwoTd2Vla2x5X2NsZWFyZWRfbWFzaxgLIAEoDRIZ",
-          "ChF3ZWVrbHlfYmVzdF9mbG9vchgMIAEoDRIaChJ3ZWVrbHlfYmVzdF9yb3Vu",
-          "ZHMYDSABKA0SEAoIcmV2aXNpb24YDiABKAQSOAoSd2Vla2x5X2xlYWRlcmJv",
-          "YXJkGA8gAygLMhwuV3V4aW5nVG93ZXJMZWFkZXJib2FyZEVudHJ5EhQKDHJ1",
-          "bl93ZWVrX2tleRgQIAEoDRIVCg1yZWFsbV92ZXJzaW9uGBEgASgNEhcKD3Vz",
-          "ZV9mcmVlX3ByZXNldBgSIAEoCBIbChNjaGFyYWN0ZXJfcHJlc2V0X2lkGBMg",
-          "ASgNEhUKDXBldF9wcmVzZXRfaWQYFCABKA0SGQoRY3VycmVudF9ub2RlX2tp",
-          "bmQYFSABKA0SGgoScGVuZGluZ19ldmVudF9raW5kGBYgASgNEiAKGGFjdGl2",
-          "ZV9yZXNvbmFuY2VfZWxlbWVudBgXIAEoDRIZChFyb3V0ZV9jaG9pY2VfbWFz",
-          "axgYIAEoDRIYChBiZXN0X3JvdW5kc19zZWxmGBkgASgNEhoKEmJlc3Rfcm91",
-          "bmRzX3ByZXNldBgaIAEoDRIgChh3ZWVrbHlfYmVzdF9mbG9vcl9wcmVzZXQY",
-          "GyABKA0SIQoZd2Vla2x5X2Jlc3Rfcm91bmRzX3ByZXNldBgcIAEoDRI/Chl3",
-          "ZWVrbHlfbGVhZGVyYm9hcmRfcHJlc2V0GB0gAygLMhwuV3V4aW5nVG93ZXJM",
-          "ZWFkZXJib2FyZEVudHJ5IhwKGkdldFd1eGluZ1Rvd2VyU3RhdGVSZXF1ZXN0",
+          "EhMKC2FjaGlldmVkX21zGAogASgEIvsGChhXdXhpbmdUb3dlclN0YXRlU25h",
+          "cHNob3QSEAoId2Vla19rZXkYASABKA0SEgoKcnVuX2FjdGl2ZRgCIAEoCBIO",
+          "CgZydW5faWQYAyABKAQSFQoNY3VycmVudF9mbG9vchgEIAEoDRISCgptYXhf",
+          "Zmxvb3JzGAUgASgNEiAKGGN1cnJlbnRfZmxvb3JfZHVuZ2Vvbl9pZBgGIAEo",
+          "DRIlCh1jdXJyZW50X2Zsb29yX2xleWxpbmVfZWxlbWVudBgHIAEoDRIYChBy",
+          "dW5fdG90YWxfcm91bmRzGAggASgNEhgKEGFjdGl2ZV9zaWdpbF9pZHMYCSAD",
+          "KA0SHwoXcGVuZGluZ19vZmZlcl9zaWdpbF9pZHMYCiADKA0SGwoTd2Vla2x5",
+          "X2NsZWFyZWRfbWFzaxgLIAEoDRIZChF3ZWVrbHlfYmVzdF9mbG9vchgMIAEo",
+          "DRIaChJ3ZWVrbHlfYmVzdF9yb3VuZHMYDSABKA0SEAoIcmV2aXNpb24YDiAB",
+          "KAQSOAoSd2Vla2x5X2xlYWRlcmJvYXJkGA8gAygLMhwuV3V4aW5nVG93ZXJM",
+          "ZWFkZXJib2FyZEVudHJ5EhQKDHJ1bl93ZWVrX2tleRgQIAEoDRIVCg1yZWFs",
+          "bV92ZXJzaW9uGBEgASgNEhcKD3VzZV9mcmVlX3ByZXNldBgSIAEoCBIbChNj",
+          "aGFyYWN0ZXJfcHJlc2V0X2lkGBMgASgNEhUKDXBldF9wcmVzZXRfaWQYFCAB",
+          "KA0SGQoRY3VycmVudF9ub2RlX2tpbmQYFSABKA0SGgoScGVuZGluZ19ldmVu",
+          "dF9raW5kGBYgASgNEiAKGGFjdGl2ZV9yZXNvbmFuY2VfZWxlbWVudBgXIAEo",
+          "DRIZChFyb3V0ZV9jaG9pY2VfbWFzaxgYIAEoDRIYChBiZXN0X3JvdW5kc19z",
+          "ZWxmGBkgASgNEhoKEmJlc3Rfcm91bmRzX3ByZXNldBgaIAEoDRIgChh3ZWVr",
+          "bHlfYmVzdF9mbG9vcl9wcmVzZXQYGyABKA0SIQoZd2Vla2x5X2Jlc3Rfcm91",
+          "bmRzX3ByZXNldBgcIAEoDRI/Chl3ZWVrbHlfbGVhZGVyYm9hcmRfcHJlc2V0",
+          "GB0gAygLMhwuV3V4aW5nVG93ZXJMZWFkZXJib2FyZEVudHJ5EhYKDmFkX3Jl",
+          "cm9sbF91c2VkGB4gASgIIhwKGkdldFd1eGluZ1Rvd2VyU3RhdGVSZXF1ZXN0",
           "Im8KG0dldFd1eGluZ1Rvd2VyU3RhdGVSZXNwb25zZRImCg1lcnJvcl9tZXNz",
           "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiABKAsyGS5X",
           "dXhpbmdUb3dlclN0YXRlU25hcHNob3QiaQoaU3RhcnRXdXhpbmdUb3dlclJ1",
@@ -212,8 +213,8 @@ public static partial class PlayerSeasonReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::SavedBattleBuildBookmarkView), global::SavedBattleBuildBookmarkView.Parser, new[]{ "BookmarkId", "Title", "SourceBattleId", "SourcePlayerId", "SourcePlayerName", "ClassId", "FormationId", "SeasonSealId", "ActivePetTableId", "ActivePetName", "SkillTableIds", "WuxingSigilIds", "SavedAtMs", "PinReplay" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipWuxingFormationRequest), global::EquipWuxingFormationRequest.Parser, new[]{ "FormationId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipWuxingFormationResponse), global::EquipWuxingFormationResponse.Parser, new[]{ "ErrorMessage", "EquippedFormationId", "State" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::WuxingTowerLeaderboardEntry), global::WuxingTowerLeaderboardEntry.Parser, new[]{ "Rank", "PlayerId", "PlayerName", "BestFloor", "BestRounds", "FormationId", "SigilIds", "UseFreePreset", "ResonanceElement" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::WuxingTowerStateSnapshot), global::WuxingTowerStateSnapshot.Parser, new[]{ "WeekKey", "RunActive", "RunId", "CurrentFloor", "MaxFloors", "CurrentFloorDungeonId", "CurrentFloorLeylineElement", "RunTotalRounds", "ActiveSigilIds", "PendingOfferSigilIds", "WeeklyClearedMask", "WeeklyBestFloor", "WeeklyBestRounds", "Revision", "WeeklyLeaderboard", "RunWeekKey", "RealmVersion", "UseFreePreset", "CharacterPresetId", "PetPresetId", "CurrentNodeKind", "PendingEventKind", "ActiveResonanceElement", "RouteChoiceMask", "BestRoundsSelf", "BestRoundsPreset", "WeeklyBestFloorPreset", "WeeklyBestRoundsPreset", "WeeklyLeaderboardPreset" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::WuxingTowerLeaderboardEntry), global::WuxingTowerLeaderboardEntry.Parser, new[]{ "Rank", "PlayerId", "PlayerName", "BestFloor", "BestRounds", "FormationId", "SigilIds", "UseFreePreset", "ResonanceElement", "AchievedMs" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::WuxingTowerStateSnapshot), global::WuxingTowerStateSnapshot.Parser, new[]{ "WeekKey", "RunActive", "RunId", "CurrentFloor", "MaxFloors", "CurrentFloorDungeonId", "CurrentFloorLeylineElement", "RunTotalRounds", "ActiveSigilIds", "PendingOfferSigilIds", "WeeklyClearedMask", "WeeklyBestFloor", "WeeklyBestRounds", "Revision", "WeeklyLeaderboard", "RunWeekKey", "RealmVersion", "UseFreePreset", "CharacterPresetId", "PetPresetId", "CurrentNodeKind", "PendingEventKind", "ActiveResonanceElement", "RouteChoiceMask", "BestRoundsSelf", "BestRoundsPreset", "WeeklyBestFloorPreset", "WeeklyBestRoundsPreset", "WeeklyLeaderboardPreset", "AdRerollUsed" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetWuxingTowerStateRequest), global::GetWuxingTowerStateRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetWuxingTowerStateResponse), global::GetWuxingTowerStateResponse.Parser, new[]{ "ErrorMessage", "State" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::StartWuxingTowerRunRequest), global::StartWuxingTowerRunRequest.Parser, new[]{ "UseFreePreset", "CharacterPresetId", "PetPresetId" }, null, null, null, null),
@@ -5112,6 +5113,7 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
     sigilIds_ = other.sigilIds_.Clone();
     useFreePreset_ = other.useFreePreset_;
     resonanceElement_ = other.resonanceElement_;
+    achievedMs_ = other.achievedMs_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -5228,6 +5230,21 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
     }
   }
 
+  /// <summary>Field number for the "achieved_ms" field.</summary>
+  public const int AchievedMsFieldNumber = 10;
+  private ulong achievedMs_;
+  /// <summary>
+  /// 达成时刻：关数与总回合都相同时，先达成的在前
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong AchievedMs {
+    get { return achievedMs_; }
+    set {
+      achievedMs_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -5252,6 +5269,7 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
     if(!sigilIds_.Equals(other.sigilIds_)) return false;
     if (UseFreePreset != other.UseFreePreset) return false;
     if (ResonanceElement != other.ResonanceElement) return false;
+    if (AchievedMs != other.AchievedMs) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -5268,6 +5286,7 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
     hash ^= sigilIds_.GetHashCode();
     if (UseFreePreset != false) hash ^= UseFreePreset.GetHashCode();
     if (ResonanceElement != 0) hash ^= ResonanceElement.GetHashCode();
+    if (AchievedMs != 0UL) hash ^= AchievedMs.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -5319,6 +5338,10 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
       output.WriteRawTag(72);
       output.WriteUInt32(ResonanceElement);
     }
+    if (AchievedMs != 0UL) {
+      output.WriteRawTag(80);
+      output.WriteUInt64(AchievedMs);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -5362,6 +5385,10 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
       output.WriteRawTag(72);
       output.WriteUInt32(ResonanceElement);
     }
+    if (AchievedMs != 0UL) {
+      output.WriteRawTag(80);
+      output.WriteUInt64(AchievedMs);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -5396,6 +5423,9 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
     }
     if (ResonanceElement != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ResonanceElement);
+    }
+    if (AchievedMs != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(AchievedMs);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -5433,6 +5463,9 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
     }
     if (other.ResonanceElement != 0) {
       ResonanceElement = other.ResonanceElement;
+    }
+    if (other.AchievedMs != 0UL) {
+      AchievedMs = other.AchievedMs;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -5490,6 +5523,10 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
           ResonanceElement = input.ReadUInt32();
           break;
         }
+        case 80: {
+          AchievedMs = input.ReadUInt64();
+          break;
+        }
       }
     }
   #endif
@@ -5544,6 +5581,10 @@ public sealed partial class WuxingTowerLeaderboardEntry : pb::IMessage<WuxingTow
         }
         case 72: {
           ResonanceElement = input.ReadUInt32();
+          break;
+        }
+        case 80: {
+          AchievedMs = input.ReadUInt64();
           break;
         }
       }
@@ -5617,6 +5658,7 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
     weeklyBestFloorPreset_ = other.weeklyBestFloorPreset_;
     weeklyBestRoundsPreset_ = other.weeklyBestRoundsPreset_;
     weeklyLeaderboardPreset_ = other.weeklyLeaderboardPreset_.Clone();
+    adRerollUsed_ = other.adRerollUsed_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -5666,7 +5708,7 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
   public const int CurrentFloorFieldNumber = 4;
   private uint currentFloor_;
   /// <summary>
-  /// 当前待推进关（V2 为 1..6）
+  /// 当前待推进关（1..6）
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -5681,7 +5723,7 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
   public const int MaxFloorsFieldNumber = 5;
   private uint maxFloors_;
   /// <summary>
-  /// V2 为 6 关
+  /// 总关数（6）
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -5834,7 +5876,7 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
   public const int RealmVersionFieldNumber = 17;
   private uint realmVersion_;
   /// <summary>
-  /// 2=V2 6 关奇策秘境
+  /// 玩法规则版本（当前 2）
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -6024,6 +6066,21 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
     get { return weeklyLeaderboardPreset_; }
   }
 
+  /// <summary>Field number for the "ad_reroll_used" field.</summary>
+  public const int AdRerollUsedFieldNumber = 30;
+  private bool adRerollUsed_;
+  /// <summary>
+  /// 本轮看广告换一批奇策的机会已用掉（每局 1 次）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool AdRerollUsed {
+    get { return adRerollUsed_; }
+    set {
+      adRerollUsed_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -6068,6 +6125,7 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
     if (WeeklyBestFloorPreset != other.WeeklyBestFloorPreset) return false;
     if (WeeklyBestRoundsPreset != other.WeeklyBestRoundsPreset) return false;
     if(!weeklyLeaderboardPreset_.Equals(other.weeklyLeaderboardPreset_)) return false;
+    if (AdRerollUsed != other.AdRerollUsed) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -6104,6 +6162,7 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
     if (WeeklyBestFloorPreset != 0) hash ^= WeeklyBestFloorPreset.GetHashCode();
     if (WeeklyBestRoundsPreset != 0) hash ^= WeeklyBestRoundsPreset.GetHashCode();
     hash ^= weeklyLeaderboardPreset_.GetHashCode();
+    if (AdRerollUsed != false) hash ^= AdRerollUsed.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -6226,6 +6285,10 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
       output.WriteUInt32(WeeklyBestRoundsPreset);
     }
     weeklyLeaderboardPreset_.WriteTo(output, _repeated_weeklyLeaderboardPreset_codec);
+    if (AdRerollUsed != false) {
+      output.WriteRawTag(240, 1);
+      output.WriteBool(AdRerollUsed);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -6340,6 +6403,10 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
       output.WriteUInt32(WeeklyBestRoundsPreset);
     }
     weeklyLeaderboardPreset_.WriteTo(ref output, _repeated_weeklyLeaderboardPreset_codec);
+    if (AdRerollUsed != false) {
+      output.WriteRawTag(240, 1);
+      output.WriteBool(AdRerollUsed);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -6429,6 +6496,9 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
       size += 2 + pb::CodedOutputStream.ComputeUInt32Size(WeeklyBestRoundsPreset);
     }
     size += weeklyLeaderboardPreset_.CalculateSize(_repeated_weeklyLeaderboardPreset_codec);
+    if (AdRerollUsed != false) {
+      size += 2 + 1;
+    }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
     }
@@ -6520,6 +6590,9 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
       WeeklyBestRoundsPreset = other.WeeklyBestRoundsPreset;
     }
     weeklyLeaderboardPreset_.Add(other.weeklyLeaderboardPreset_);
+    if (other.AdRerollUsed != false) {
+      AdRerollUsed = other.AdRerollUsed;
+    }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
 
@@ -6657,6 +6730,10 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
           weeklyLeaderboardPreset_.AddEntriesFrom(input, _repeated_weeklyLeaderboardPreset_codec);
           break;
         }
+        case 240: {
+          AdRerollUsed = input.ReadBool();
+          break;
+        }
       }
     }
   #endif
@@ -6792,6 +6869,10 @@ public sealed partial class WuxingTowerStateSnapshot : pb::IMessage<WuxingTowerS
         }
         case 234: {
           weeklyLeaderboardPreset_.AddEntriesFrom(ref input, _repeated_weeklyLeaderboardPreset_codec);
+          break;
+        }
+        case 240: {
+          AdRerollUsed = input.ReadBool();
           break;
         }
       }

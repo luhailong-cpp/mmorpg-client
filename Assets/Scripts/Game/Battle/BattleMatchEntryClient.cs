@@ -85,7 +85,9 @@ namespace MmorpgClient.Game.Battle
         /// (TeamClient.PvpPartySizeForbidden)。界面用它置灰人数档,服务端仍会复核。
         /// </summary>
         public bool PvpSizeAllowed(uint targetSize) =>
-            targetSize >= CurrentSize && targetSize <= 5 && !TeamClient.PvpPartySizeForbidden(targetSize, CurrentSize);
+            (targetSize == 1u || targetSize == 3u)
+            && targetSize >= CurrentSize
+            && !TeamClient.PvpPartySizeForbidden(targetSize, CurrentSize);
 
         public void StartPvp(uint targetSize)
         {
@@ -157,8 +159,8 @@ namespace MmorpgClient.Game.Battle
             return _battle.Phase != BattlePhase.None;
         }
 
-        /// <summary>发起指定首领试炼或护卫救援（Dungeon 101–115，支持单人 PveSolo 或队长整队 PveTeam；常驻首领试炼可附带 trialVowMask）。</summary>
-        public bool StartBossTrial(uint dungeonConfigId, uint characterPresetId = 0, uint petPresetId = 0, uint trialVowMask = 0)
+        /// <summary>发起指定首领试炼或护卫救援（Dungeon 101–115，支持单人 PveSolo 或队长整队 PveTeam；常驻首领试炼可附带 trialVowMask 与 trialRestraintTier）。</summary>
+        public bool StartBossTrial(uint dungeonConfigId, uint characterPresetId = 0, uint petPresetId = 0, uint trialVowMask = 0, uint trialRestraintTier = 0)
         {
             if (!CanStart()) return false;
             if (dungeonConfigId == 0)
@@ -166,22 +168,23 @@ namespace MmorpgClient.Game.Battle
                 ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0071));
                 return false;
             }
-            if (!TrialJournalModels.IsValidVowMask(trialVowMask))
+            if (!TrialJournalModels.IsValidVowMask(trialVowMask) || !TrialJournalModels.IsValidRestraintTier(trialRestraintTier))
             {
                 ShowStatus(UiText.Get(UiTextIds.GAME_BATTLE_0072));
                 return false;
             }
             if (_team.HasTeam)
             {
-                bool sent = _team.StartMatch(dungeonConfigId, 0u, Match.MatchMode.PveTeam, 0u, trialVowMask);
+                bool sent = _team.StartMatch(dungeonConfigId, 0u, Match.MatchMode.PveTeam, 0u, trialVowMask, trialRestraintTier);
                 ShowStatus(_team.Status);
                 return sent;
             }
             if (!ConsumeLocalQuota(MessageIds.JoinQueue)) return false;
             _battle.JoinQueue(Match.MatchMode.PveSolo, dungeonConfigId, 0u, characterPresetId, petPresetId, 0u,
-                isWuxingTower: false, trialVowMask: trialVowMask);
+                isWuxingTower: false, trialVowMask: trialVowMask, trialRestraintTier: trialRestraintTier);
             ShowSoloStatus(dungeonConfigId == 109u ? UiText.Get(UiTextIds.GAME_BATTLE_0073)
                 : trialVowMask != 0u ? UiText.Format(UiTextIds.GAME_BATTLE_0074,TrialJournalModels.FormatVowSummary(trialVowMask))
+                : trialRestraintTier != 0u ? TrialJournalModels.RestraintTierLabel(trialRestraintTier)
                 : UiText.Get(UiTextIds.GAME_BATTLE_0075));
             return _battle.Phase != BattlePhase.None;
         }
@@ -292,7 +295,7 @@ namespace MmorpgClient.Game.Battle
         }
 
         /// <summary>按五行试炼志解析出的跳转目标发起匹配（论剑排位需切到排位页选档位，不在此处盲排）。</summary>
-        public bool StartFromTrialJump(TrialJumpTarget target, uint trialVowMask = 0)
+        public bool StartFromTrialJump(TrialJumpTarget target, uint trialVowMask = 0, uint trialRestraintTier = 0)
         {
             if (!target.IsValid)
             {
@@ -302,7 +305,7 @@ namespace MmorpgClient.Game.Battle
             switch (target.Kind)
             {
                 case TrialJumpKind.BossTrial:
-                    return StartBossTrial(target.DungeonConfigId, 0u, 0u, trialVowMask);
+                    return StartBossTrial(target.DungeonConfigId, 0u, 0u, trialVowMask, trialRestraintTier);
                 case TrialJumpKind.Polarity5v5:
                     return StartPolarity5v5(target.DungeonConfigId);
                 case TrialJumpKind.RankedPvp:

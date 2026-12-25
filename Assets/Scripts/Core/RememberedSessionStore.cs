@@ -28,7 +28,8 @@ namespace MmorpgClient.Core
     /// 防盗号「保持登录」纯 C# 存储模型(零 UnityEngine 依赖,可单测):
     ///   - 同一设备最多只保存当前 1 个活跃账号的可吊销 RefreshToken,且只写入 <see cref="ISecureStringStore"/>(系统加密库),绝不落盘密码或明文令牌;
     ///   - 每次令牌轮换必须同步覆盖新 RefreshToken(旧令牌已被服务端一次性消费,保留旧值会触发家族重用吊销);
-    ///   - 关闭「保持登录」、主动退出登录、切号失败或服务端 401/改密踢线时立即清空本地密文与元数据。
+    ///   - 关闭「保持登录」、主动退出登录或服务端 401/改密踢线时立即清空本地密文与元数据;服务端那边的作废由界面调
+    ///     GameClient.RevokeLogin,这里只管本机。
     /// </summary>
     public sealed class RememberedSessionStore
     {
@@ -120,18 +121,13 @@ namespace MmorpgClient.Core
         }
 
         /// <summary>
-        /// 服务端轮换 RefreshToken 后立即同步密文。若写入失败则清空本地会话,防止残留已失效旧令牌导致下次触发重用吊销。
+        /// 服务端轮换 RefreshToken 后立即同步密文,只换掉本机存着的那一枚:玩家正用另一个账号登录(还在排队、没存下来)时,
+        /// 轮换的是那个账号的令牌,写进来就成了「显示旧账号、进的是新账号」。
+        /// 若写入失败则清空本地会话,防止残留已失效旧令牌导致下次触发重用吊销。
         /// </summary>
-        public bool UpdateRotatedRefreshToken(string newRefreshToken, long nowUnixSec)
+        public bool UpdateRotatedRefreshToken(string replacedRefreshToken, string newRefreshToken, long nowUnixSec)
         {
-            if (string.IsNullOrEmpty(newRefreshToken))
-            {
-                Clear();
-                return false;
-            }
-            if (!_canPersist() || !KeepSignedIn) return false;
-            if (!TryDeserializeMetadata(_readMetadata(), out var meta) || !meta.IsValid) return false;
-
+            if (!_canPersist() || !TryGetSavedSession(out var meta, out string saved) || saved != replacedRefreshToken) return false;
             if (!_secureStore.TrySave(RefreshTokenSecureKey, newRefreshToken))
             {
                 Clear();
@@ -142,10 +138,15 @@ namespace MmorpgClient.Core
             return true;
         }
 
-        /// <summary>退出登录 / 401 失效 / 改密被踢 / 关闭保持登录时清空本地密文与元数据。</summary>
+        /// <summary>服务端判这一枚已失效(401 / 改密被踢):本机存的正是它才清,存着的是另一个账号就不动。</summary>
+        public void ClearIfSaved(string refreshToken)
+        {
+            if (TryGetSavedSession(out _, out string saved) && saved == refreshToken) Clear();
+        }
+
+        /// <summary>退出登录 / 关闭保持登录时清空本地密文与元数据。</summary>
         public void Clear()
         {
-            // shortcut: logout clears local SecureStore only without server-side family revoke RPC; add /api/logout when gateway exposes token revocation
             _secureStore.Delete(RefreshTokenSecureKey);
             _writeMetadata(string.Empty);
         }

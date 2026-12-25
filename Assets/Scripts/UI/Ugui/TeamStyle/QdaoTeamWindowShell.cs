@@ -69,6 +69,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
                 ? Image.Type.Sliced : Image.Type.Simple;
             frameImg.color = frameSprite != null ? Color.white : QdaoUguiTheme.Html("#FCF8EF");
             frameImg.raycastTarget = true;
+            AttachContactShadow(frameImg, -6f, 0.24f, jadeShadow: true);
 
             var grainSprite = LoadCommon("win_paper_grain_tile");
             if (grainSprite != null && bodyWidth > 40f && bodyHeight > 40f)
@@ -79,7 +80,21 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
                 grainImg.color = Color.white;
             }
 
-            // 2. 底部淡墨远山装饰带（清透克制，不压正文）
+            // 1b. 内腔微沉暖宣分区底槽（形成「外框亮宣 → 微沉内腔 → 浮起白金卡片」三级原画明度层次，告别平纸贴平纸）
+            var wellSprite = LoadCommon("win_card_9slice");
+            if (wellSprite != null && bodyWidth > 180f && bodyHeight > 140f)
+            {
+                const float wellInsetX = 24f;
+                const float wellInsetTop = 36f;
+                const float wellInsetBot = 24f;
+                var wellImg = QdaoUguiFactory.CreateImage("InnerChamberWell", frameRect,
+                    wellInsetX, wellInsetTop, bodyWidth - wellInsetX * 2f, bodyHeight - wellInsetTop - wellInsetBot,
+                    wellSprite, raycastTarget: false);
+                wellImg.type = wellSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                wellImg.color = new Color(0.945f, 0.914f, 0.848f, 0.56f);
+            }
+
+            // 2. 底部淡墨远山装饰带（校准至原画 0.62 水墨浓度，烘托空间感且不压正文）
             if (showMountain)
             {
                 var mtnSprite = LoadCommon("win_mountain_strip");
@@ -87,7 +102,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
                 {
                     var mtn = QdaoUguiFactory.CreateImage("BottomMountain", frameRect,
                         24f, bodyHeight - 74f, Mathf.Max(120f, bodyWidth - 48f), 64f, mtnSprite, raycastTarget: false);
-                    mtn.color = new Color(1f, 1f, 1f, 0.45f);
+                    mtn.color = new Color(1f, 1f, 1f, 0.62f);
                 }
             }
 
@@ -150,6 +165,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
                 (bodyWidth - plaqueW) * 0.5f, -80f, plaqueW, plaqueH, plaqueSprite, raycastTarget: false);
             plaqueImg.preserveAspect = true;
             if (plaqueSprite == null) plaqueImg.color = QdaoUguiTheme.Html("#2E6650");
+            AttachContactShadow(plaqueImg, -3.5f, 0.24f, jadeShadow: true);
 
             var titleText = QdaoUguiFactory.CreateText("TitleText", plaqueImg.rectTransform,
                 plaqueW * 0.17f, plaqueH * 0.34f, plaqueW * 0.66f, plaqueH * 0.44f,
@@ -166,6 +182,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
             var closeBtn = QdaoUguiFactory.CreateArtButton("CloseButton", frameRect,
                 bodyWidth - 76f, -61f, 108f, 112f, closeSprite, out var closeImg);
             closeImg.preserveAspect = true;
+            AttachContactShadow(closeImg, -3f, 0.22f, jadeShadow: true);
             if (closeSprite == null)
             {
                 closeImg.color = QdaoUguiTheme.Html("#2E6650");
@@ -200,6 +217,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
             {
                 img.color = QdaoUguiTheme.Html(highlighted ? "#EFF6EA" : "#FCF8EF");
             }
+            AttachContactShadow(img, -2.5f, highlighted ? 0.18f : 0.14f, jadeShadow: highlighted);
             return img;
         }
 
@@ -209,6 +227,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
             var img = QdaoUguiFactory.CreateImage(name, parent, x, y, w, h, sprite, raycastTarget: false);
             img.type = sprite != null && sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             img.color = sprite != null ? Color.white : QdaoUguiTheme.Html("#2E6650");
+            AttachContactShadow(img, -2.5f, 0.20f, jadeShadow: true);
             var txt = QdaoUguiFactory.CreateText(name + "Title", img.rectTransform,
                 w * 0.14f, 0f, w * 0.72f, h, title ?? string.Empty, 24f, Ivory, TextAlignmentOptions.Center);
             txt.fontStyle = FontStyles.Normal;
@@ -240,6 +259,7 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
             var btn = QdaoUguiFactory.CreateArtButton(name, parent, x, y, w, h, sprite, out var art);
             art.type = sprite != null && sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             art.color = sprite != null ? Color.white : (primary ? QdaoUguiTheme.Html("#2E6650") : QdaoUguiTheme.Html("#FAF4E6"));
+            AttachContactShadow(art, -2.5f, primary ? 0.22f : 0.14f, jadeShadow: primary);
             ConfigureButtonFeedback(btn);
             if (onClick != null) btn.onClick.AddListener(() => onClick());
 
@@ -261,7 +281,23 @@ namespace MmorpgClient.UI.Ugui.TeamStyle
             var img = QdaoUguiFactory.CreateImage(name, parent, x, y, size, size, sprite, raycastTarget: false);
             img.type = sprite != null && sprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
             img.color = sprite != null ? Color.white : QdaoUguiTheme.Html("#F6EFE0");
+            AttachContactShadow(img, -2f, selected ? 0.17f : 0.12f, jadeShadow: selected);
             return img;
+        }
+
+        /// <summary>
+        /// 为卡片、匾额或按钮挂载零额外 GameObject、不打断 SpriteAtlas 合批的原画级柔和接触投影。
+        /// </summary>
+        public static Shadow AttachContactShadow(Graphic graphic, float offsetY = -2.5f, float alpha = 0.14f, bool jadeShadow = false)
+        {
+            if (graphic == null) return null;
+            var shadow = graphic.GetComponent<Shadow>() ?? graphic.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = jadeShadow
+                ? new Color(0.03f, 0.14f, 0.09f, alpha)
+                : new Color(0.24f, 0.16f, 0.07f, alpha);
+            shadow.effectDistance = new Vector2(0f, offsetY);
+            shadow.useGraphicAlpha = true;
+            return shadow;
         }
 
         public static void CreateCloudDivider(UnityEngine.Transform parent, string name, float x, float y, float width)

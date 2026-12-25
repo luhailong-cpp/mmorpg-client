@@ -183,6 +183,63 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 "补发瞬时失败不抹掉跨场挂机记忆(§11.2 连续挂机语义)");
         }
 
+        // ── 保存的自动指令 ──────────────────────────────────
+
+        private static BattleAutoCommand SavedSkill(uint skillId) => new BattleAutoCommand
+        {
+            ActorType = eBattleActorType.BattleActorTypePlayer,
+            Action = new BattleAction { ActionType = eBattleActionType.BattleActionSkill, SkillTableId = skillId },
+        };
+
+        private SetAutoBattleRequest SentSetAuto(int index)
+            => (SetAutoBattleRequest)_net.CallsOf(MessageIds.SetAutoBattle)[index].Request;
+
+        private void ConfirmSetAuto(int index, params BattleAutoCommand[] saved)
+        {
+            var resp = new SetAutoBattleResponse { ActionDeadlineMs = 35_000 };
+            resp.AutoCommands.AddRange(saved);
+            _net.CallsOf(MessageIds.SetAutoBattle)[index].Respond(resp);
+        }
+
+        [Test]
+        public void SavedAutoCommand_IsShown_CarriedIntoTheNextBattle_AndGoneAfterCancel()
+        {
+            PushBattleStart();
+            _client.SetAutoBattle(true);
+            Assert.That(SentSetAuto(0).CarriedCommands, Is.Empty, "第一次开自动没有可带的");
+            ConfirmSetAuto(0, SavedSkill(1201));
+            Assert.That(_client.State.SelfAutoCommands, Is.EqualTo(new[] { SavedSkill(1201) }));
+
+            PushBattleEnd();
+            _client.AckBattleEnd();
+            PushBattleStart(); // 下一场:记忆开着 → 自动补发,带上保存的指令
+            Assert.That(SentSetAuto(1).CarriedCommands, Is.EqualTo(new[] { SavedSkill(1201) }));
+            ConfirmSetAuto(1, SavedSkill(1201));
+
+            _client.SetAutoBattle(false);
+            Assert.That(SentSetAuto(2).CarriedCommands, Is.Empty);
+            ConfirmSetAuto(2);
+            Assert.That(_client.State.SelfAutoCommands, Is.Empty);
+
+            _client.SetAutoBattle(true);
+            Assert.That(SentSetAuto(3).CarriedCommands, Is.Empty, "取消就是删掉,不会再带回来");
+        }
+
+        [Test]
+        public void SavedAutoCommand_IsForgottenOnRelogin()
+        {
+            PushBattleStart();
+            _client.SetAutoBattle(true);
+            ConfirmSetAuto(0, SavedSkill(1201));
+
+            _net.RaiseDisconnected(); // 要重新登录,可能换了账号
+            _client.SetAutoBattle(true);
+            PushBattleStart();
+
+            var calls = _net.CallsOf(MessageIds.SetAutoBattle);
+            Assert.That(SentSetAuto(calls.Count - 1).CarriedCommands, Is.Empty);
+        }
+
         [Test]
         public void SetAutoBattle_Success_FlipsImmediately_AndAppliesEchoedCommandWindow()
         {
@@ -193,14 +250,14 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _net.CallsOf(MessageIds.SetAutoBattle)[0].Respond(new SetAutoBattleResponse
             {
                 ActionWindowStartMs = 10_000,
-                ActionDeadlineMs = 13_000,
+                ActionDeadlineMs = 35_000,
             });
             Assert.That(_client.IsMyActorAuto, Is.True, "成功回执即切换,不等下一帧回合结果");
             Assert.That(_autoChanges, Is.EqualTo(new[] { true }));
             Assert.That(_client.State.PendingActorIds, Has.No.Member(MyId), "开启自动立即移出待行动名单");
             Assert.That(_client.State.ActionWindowStartMs, Is.EqualTo(10_000UL));
-            Assert.That(_client.State.ActionDeadlineMs, Is.EqualTo(13_000UL));
-            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "响应已回填新截止,无需额外补拉");
+            Assert.That(_client.State.ActionDeadlineMs, Is.EqualTo(35_000UL), "开关自动都不改截止时刻");
+            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "响应带着截止,无需额外补拉");
 
             _client.SetAutoBattle(false);
             _net.CallsOf(MessageIds.SetAutoBattle)[1].Respond(new SetAutoBattleResponse
@@ -213,7 +270,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(_client.State.PendingActorIds, Has.Member(MyId), "取消自动立即回到待行动名单,命令环可马上手动出招");
             Assert.That(_client.State.ActionWindowStartMs, Is.EqualTo(10_000UL));
             Assert.That(_client.State.ActionDeadlineMs, Is.EqualTo(35_000UL));
-            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "响应带回完整 25s 截止时免补拉");
+            Assert.That(_net.CallsOf(MessageIds.GetBattleState), Has.Count.EqualTo(pulls), "响应带着截止,无需额外补拉");
         }
 
         [Test]
@@ -527,10 +584,12 @@ namespace MmorpgClient.Tests.EditMode.Battle
             r13.RoundLimit = 20;
             r13.EscalationStartRound = 13;
             r13.EscalationStacks = 1;
+            r13.EscalationStepPct = 10;
             r13.SurrenderUnlockRound = 5;
             _net.PushNotify(MessageIds.NotifyTurnResult, new TurnResultS2C { BattleId = TheBattleId, RoundIndex = 12, State = r13 });
             _client.AckTurnPlayed();
             Assert.That(_client.EscalationStacks, Is.EqualTo(1u));
+            Assert.That(_client.EscalationStepPct, Is.EqualTo(10u));
             Assert.That(_client.CanSurrenderNow, Is.True);
 
             bool? rpcOk = null;

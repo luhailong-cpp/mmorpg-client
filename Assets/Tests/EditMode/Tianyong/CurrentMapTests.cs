@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using MmorpgClient.World;
 using MmorpgClient.World.CurrentMaps;
@@ -488,7 +489,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 runtime.Initialize(null, null, null, null);
                 GameObject previous = null;
-                foreach (uint scene in new[] { 1u, 30u, 9000u, 34u, 18000u, 20000u, 1u })
+                foreach (uint scene in CurrentMapCatalog.All.Select(map => map.SceneConfigId).Append(1u))
                 {
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
                     Invoke(runtime, "EnterScene", scene);

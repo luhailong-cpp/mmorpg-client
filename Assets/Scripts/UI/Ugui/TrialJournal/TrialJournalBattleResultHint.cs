@@ -177,11 +177,21 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
                 card =>
                 {
                     var snap = AppBootstrap.Instance?.GameClient?.TrialJournal?.Snapshot;
+                    var entry = TrialJournalModels.FindEntry(snap, card.JournalEntryId);
+                    string title = MmorpgClient.Game.Share.MiniGameDeepLinkModels.FormatTrialCardShareTitle(
+                        entry?.DisplayName, card.TotalRounds);
+                    string query = MmorpgClient.Game.Share.MiniGameDeepLinkModels.BuildQueryString(
+                        MmorpgClient.Game.Share.DeepLinkShareKind.TrialChallengeCard, card.CardId);
                     string draft = TrialJournalModels.FormatChallengeCardChatDraft(card, snap);
+                    bool sharedViaHost = MmorpgClient.Net.MiniGameShareBridge.ShareOrCopy(title, query, draft, out string shareToast);
                     BattleUiRoot.Instance?.FinishCoreSettlementForMaterialClaim();
-                    if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTrialChallengeCard(draft))
+                    if (sharedViaHost)
                     {
-                        CoreGameplayUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.UI_TRIALJOURNAL_0012));
+                        CoreGameplayUiRoot.Instance?.ShowToast(shareToast);
+                    }
+                    else if (SocialUiRoot.Instance == null || !SocialUiRoot.Instance.TryComposeTrialChallengeCard(draft))
+                    {
+                        CoreGameplayUiRoot.Instance?.ShowToast(shareToast);
                     }
                 },
                 err =>

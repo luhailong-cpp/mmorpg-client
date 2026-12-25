@@ -74,10 +74,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private readonly RectTransform _floatLayer;
 
         private readonly List<ActiveFloatItem> _floats = new List<ActiveFloatItem>(MaxActiveFloats);
+        private readonly TournamentCheerFloatCursor _floatCursor = new TournamentCheerFloatCursor();
 
         private TournamentClient _client;
         private ulong _activeBattleId;
-        private ulong _lastRenderedFloatSeq;
         private uint _selectedSide; // 0=A队(玉绿), 1=B队(朱砂)
         private uint _lastClickedPhraseId;
         private bool _floatsEnabled = true;
@@ -302,7 +302,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
         public void ResetAndHide()
         {
             _activeBattleId = 0UL;
-            _lastRenderedFloatSeq = 0UL;
+            _floatCursor.Reset();
             _lastClickedPhraseId = 0u;
             _leylineTooltipOpen = false;
             _lastContext = null;
@@ -341,7 +341,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (!IsVisible || _activeBattleId != state.BattleId)
             {
                 _activeBattleId = state.BattleId;
-                _lastRenderedFloatSeq = 0UL;
+                _floatCursor.Reset();
                 _lastClickedPhraseId = 0u;
                 _leylineTooltipOpen = false;
                 if (_leylineTooltip != null) _leylineTooltip.gameObject.SetActive(false);
@@ -349,11 +349,10 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 _client.ClearSpectateCheer();
                 _canvas.gameObject.SetActive(true);
                 _nextPollAt = 0f;
+                _nextUiRefreshAt = 0f;
             }
 
             _lastContext = ctx;
-            RefreshTopBanner(ctx);
-            RefreshSideToggleText(ctx);
 
             if (nowRealtimeSeconds >= _nextPollAt)
             {
@@ -366,6 +365,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (nowRealtimeSeconds >= _nextUiRefreshAt)
             {
                 _nextUiRefreshAt = nowRealtimeSeconds + 0.25f;
+                RefreshTopBanner(ctx);
+                RefreshSideToggleText(ctx);
                 RefreshCheerBarState(nowRealtimeSeconds);
             }
 
@@ -437,14 +438,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             if (ctx == null) return;
             string a = !string.IsNullOrEmpty(ctx.SquadAName) ? ctx.SquadAName : UiText.Get(UiTextIds.UI_TOURNAMENT_0017);
             string b = !string.IsNullOrEmpty(ctx.SquadBName) ? ctx.SquadBName : UiText.Get(UiTextIds.UI_TOURNAMENT_0018);
-            string boTag = ctx.IsWarmup
-                ? UiText.Get(UiTextIds.GAME_TOURNAMENT_0139)
-                : (ctx.IsThirdPlace
-                    ? (ctx.BestOf >= 3 ? UiText.Format(UiTextIds.UI_TOURNAMENT_0019,ctx.BestOf,ctx.WinsA,ctx.WinsB) : UiText.Get(UiTextIds.GAME_TOURNAMENT_0175))
-                    : (ctx.BestOf >= 3
-                        ? UiText.Format(UiTextIds.UI_TOURNAMENT_0020,ctx.BestOf,ctx.WinsA,ctx.WinsB,Math.Max(1u, ctx.GameIndex))
-                        : UiText.Get(UiTextIds.GAME_TOURNAMENT_0138)));
-            _topScoreLabel.text = $"{a}  [{boTag}]  {b}";
+            _topScoreLabel.text = $"{a}  [{TournamentFormatting.FormatBattleTag(ctx, _client?.Overview)}]  {b}";
 
             var embA = ctx.SquadAEmblemId > 0u ? TournamentArtCatalog.Load(TournamentFormatting.GetEmblemInfo(ctx.SquadAEmblemId).SpriteKey) : null;
             _topEmblemA.sprite = embA;
@@ -518,20 +512,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private void SpawnNewFloats(float nowRealtimeSeconds)
         {
             var snap = _client?.SpectateCheer;
-            if (snap == null || snap.BattleId != _activeBattleId || snap.RecentCheers.Count == 0) return;
-
-            if (_lastRenderedFloatSeq == 0UL)
+            if (snap == null || snap.BattleId != _activeBattleId) return;
+            foreach (var item in _floatCursor.TakeNew(snap)) // 关掉飘字也要往前走，再打开时不把这段时间的一次全弹出来
             {
-                // 首次进入只对齐水位，不把历史积压一次全弹出来
-                _lastRenderedFloatSeq = snap.LatestSeq;
-                return;
-            }
-
-            for (int i = 0; i < snap.RecentCheers.Count; i++)
-            {
-                var item = snap.RecentCheers[i];
-                if (item == null || item.Seq <= _lastRenderedFloatSeq) continue;
-                _lastRenderedFloatSeq = item.Seq;
                 if (_floatsEnabled) SpawnSingleFloat(item, nowRealtimeSeconds);
             }
         }

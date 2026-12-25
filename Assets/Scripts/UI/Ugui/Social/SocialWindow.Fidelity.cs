@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using MmorpgClient.Game.Share;
 using MmorpgClient.Game.Social;
 using MmorpgClient.Game.TacticalPuzzle;
 using MmorpgClient.Game.TrialJournal;
@@ -18,7 +19,8 @@ namespace MmorpgClient.UI.Ugui.Social
         private RectTransform _fidelityRoot, _fidelityContent;
         private CanvasGroup _fidelityControls;
         private Image _fidelitySkin;
-        private TMP_Text _fidelityStatus;
+        private TMP_Text _fidelityStatus, _friendsLabel;
+        private int _friendRequestCount;
         private TMP_Text _measureText;
         private readonly Dictionary<SocialPage,Button> _fidelityTabs = new();
         private readonly Dictionary<string,float> _messageHeightCache = new();
@@ -44,6 +46,10 @@ namespace MmorpgClient.UI.Ugui.Social
             public ulong TrialCardId;
             public bool HasPuzzleCard;
             public ulong PuzzleCardId;
+            public bool HasBattleReportCard;
+            public ulong BattleReportShareId;
+            public bool HasOpenDuelCard;
+            public ulong OpenDuelChallengeId;
             public float BubbleWidth;
             public float TextHeight;
             public float CardHeight;
@@ -180,8 +186,8 @@ namespace MmorpgClient.UI.Ugui.Social
             {
                 FHit(_fidelityContent, "SocialClose", "", 1753, 51, 75, 73, Hide);
             }
-            FPillButton(_fidelityContent, "SocialFriendRequests", UiText.Get(UiTextIds.UI_GUILD_0281), 1590, 94, 172, 44,
-                () => FriendRequestsRequested?.Invoke(), primary: false, enabled: !State.IsPreview, size: 22f);
+            _friendsLabel = FPillButton(_fidelityContent, "SocialFriends", FriendsLabel, 1590, 94, 172, 44,
+                () => FriendsRequested?.Invoke(), primary: false, enabled: !State.IsPreview, size: 22f).GetComponentInChildren<TMP_Text>();
             FHairline(_fidelityContent, "SocialTopHeaderRule", 154f, 145f, 1622f);
             if(State.Page==SocialPage.World)RenderFidelityWorld();
             else if(State.Page==SocialPage.Groups)RenderFidelityGroups();
@@ -189,6 +195,13 @@ namespace MmorpgClient.UI.Ugui.Social
             _fidelityStatus=FText(_fidelityContent,"SocialStatus",State.Status,164,96,480,40,16,Muted);
         }
 
+        private string FriendsLabel => FriendWindow.RequestsLabel(FriendClient.ListName(FriendLists.Friends), _friendRequestCount);
+        /// <summary>好友按钮上的待处理申请数。聊天页只做局部刷新，不会重画页头，所以数变了直接改字。</summary>
+        public void ShowFriendRequestCount(int count)
+        {
+            _friendRequestCount = count;
+            if (_friendsLabel != null) _friendsLabel.text = FriendsLabel;
+        }
         private Button ActivePageTab(SocialPage page) => _fidelityTabs.TryGetValue(page,out var tab) ? tab : _tabs[page];
         private static Sprite FSprite(string key)
         {
@@ -341,16 +354,27 @@ namespace MmorpgClient.UI.Ugui.Social
                 bool hasTrialCard = TrialJournalModels.TryParseChallengeCardId(message.Text, out ulong trialCardId);
                 ulong puzzleCardId = 0ul;
                 bool hasPuzzleCard = !hasTrialCard && TacticalPuzzleModels.TryParsePuzzleCardId(message.Text, out puzzleCardId);
+                ulong brShareId = 0ul;
+                bool hasBrCard = !hasTrialCard && !hasPuzzleCard && MiniGameDeepLinkModels.TryParseBattleReportShareId(message.Text, out brShareId);
+                ulong openDuelId = 0ul;
+                bool hasDuelCard = !hasTrialCard && !hasPuzzleCard && !hasBrCard && MiniGameDeepLinkModels.TryParseOpenDuelChallengeId(message.Text, out openDuelId);
                 string displayText = hasTrialCard
                     ? TrialJournalModels.StripChallengeCardTag(message.Text)
-                    : (hasPuzzleCard ? TacticalPuzzleModels.StripPuzzleCardTag(message.Text) : message.Text);
+                    : hasPuzzleCard
+                        ? TacticalPuzzleModels.StripPuzzleCardTag(message.Text)
+                        : (hasBrCard || hasDuelCard)
+                            ? MiniGameDeepLinkModels.StripShareToken(message.Text)
+                            : message.Text;
                 if (hasTrialCard && string.IsNullOrEmpty(displayText)) displayText = UiText.Get(UiTextIds.UI_SOCIAL_0048);
                 else if (hasPuzzleCard && string.IsNullOrEmpty(displayText)) displayText = UiText.Get(UiTextIds.UI_SOCIAL_0153);
+                else if (hasBrCard && string.IsNullOrEmpty(displayText)) displayText = UiText.Get(UiTextIds.GAME_SHARE_CHAT_REPLAY_BTN);
+                else if (hasDuelCard && string.IsNullOrEmpty(displayText)) displayText = UiText.Get(UiTextIds.GAME_SHARE_CHAT_ACCEPT_DUEL_BTN);
+                bool hasActionCard = hasTrialCard || hasPuzzleCard || hasBrCard || hasDuelCard;
                 float bubble = Mathf.Min(width - 126f, Mathf.Max(220f, SocialState.TextLength(displayText) * 23f + 36f));
-                if (hasTrialCard || hasPuzzleCard) bubble = Mathf.Max(bubble, 430f);
+                if (hasActionCard) bubble = Mathf.Max(bubble, 430f);
                 else if (!string.IsNullOrEmpty(message.Card)) bubble = Mathf.Max(bubble, 350f);
                 float textHeight = MeasureFidelityTextHeight(displayText, bubble - 32f);
-                float cardHeight = (hasTrialCard || hasPuzzleCard) ? 72f : (string.IsNullOrEmpty(message.Card) ? 0f : message.Card == "bamboo" ? 61f : 86f);
+                float cardHeight = hasActionCard ? 72f : (string.IsNullOrEmpty(message.Card) ? 0f : message.Card == "bamboo" ? 61f : 86f);
                 float rowHeight = Mathf.Max(98f, 39f + textHeight + cardHeight + 18f);
                 items[i] = new FidelityMessageItem
                 {
@@ -360,6 +384,10 @@ namespace MmorpgClient.UI.Ugui.Social
                     TrialCardId = trialCardId,
                     HasPuzzleCard = hasPuzzleCard,
                     PuzzleCardId = puzzleCardId,
+                    HasBattleReportCard = hasBrCard,
+                    BattleReportShareId = brShareId,
+                    HasOpenDuelCard = hasDuelCard,
+                    OpenDuelChallengeId = openDuelId,
                     BubbleWidth = bubble,
                     TextHeight = textHeight,
                     CardHeight = cardHeight,
@@ -504,6 +532,33 @@ namespace MmorpgClient.UI.Ugui.Social
                     () => HandleChallengeTacticalPuzzleCard(capturedPuzzleId), !State.IsPreview, size: 19, color: Cream);
                 chalBtn.targetGraphic = chalBg;
             }
+            else if (item.HasBattleReportCard || item.HasOpenDuelCard)
+            {
+                bool isReport = item.HasBattleReportCard;
+                ulong capturedId = isReport ? item.BattleReportShareId : item.OpenDuelChallengeId;
+                float cardY = 43 + textHeight;
+                var v3Panel = shareCardSkin ?? _cachedTrialCardBg;
+                if (v3Panel != null)
+                {
+                    var cardBg = QdaoUguiFactory.CreateImage("SocialShareCardBg_" + message.Id, row, bubbleX + 14, cardY, bubble - 28, 56, v3Panel);
+                    cardBg.type = v3Panel.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+                }
+                else
+                {
+                    FImage(row, "exact_location_card", bubbleX + 14, cardY, bubble - 28, 56);
+                }
+                var btnSprite = isReport ? _cachedTrialReplay : _cachedTrialAccept;
+                var btnBg = QdaoUguiFactory.CreateImage("SocialShareActionBg_" + message.Id, row, bubbleX + 24, cardY + 6, 200, 44, btnSprite);
+                btnBg.type = btnSprite != null && btnSprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+                string btnLabel = UiText.Get(isReport ? UiTextIds.GAME_SHARE_CHAT_REPLAY_BTN : UiTextIds.GAME_SHARE_CHAT_ACCEPT_DUEL_BTN);
+                var actionBtn = FHit(row, "SocialShareAction_" + message.Id, btnLabel, bubbleX + 24, cardY + 6, 200, 44,
+                    () =>
+                    {
+                        if (isReport) HandleWatchSharedBattleReportCard(capturedId);
+                        else HandleAcceptOpenDuelShareCard(capturedId);
+                    }, !State.IsPreview, size: 20, color: isReport ? Ink : Cream);
+                actionBtn.targetGraphic = btnBg;
+            }
             else if (cardHeight > 0)
             {
                 var card = message.Card;
@@ -567,7 +622,7 @@ namespace MmorpgClient.UI.Ugui.Social
             mtnWatermark.color = new Color(1f, 1f, 1f, 0.34f);
 
             FText(_fidelityContent,"WorldHeading",UiText.Format(UiTextIds.UI_SOCIAL_0158,SocialState.ChannelName(State.Channel)),504,161,168,40,27,Jade);
-            FText(_fidelityContent,"WorldDescription",UiText.Get(UiTextIds.UI_SOCIAL_0159),674,163,680,36,20,Muted);
+            FText(_fidelityContent,"WorldDescription",UiText.Get(UiTextIds.UI_SOCIAL_0159),674,163,676,36,20,Muted);
 
             if(!State.Supports(State.Channel))
             {
@@ -581,6 +636,10 @@ namespace MmorpgClient.UI.Ugui.Social
             _worldEmptyText=null;
             BindFidelityMessages(_chatScroll,content,State.Messages(State.Channel),1224f,ref _worldEmptyText,allowPreserve:false);
             _chatScroll.onValueChanged.AddListener(_=>UpdateLatest());
+
+            FPillButton(_fidelityContent, "SocialPasteCode", UiText.Get(UiTextIds.GAME_SHARE_PASTE_CODE_BTN),
+                1360f, 162f, 120f, 36f, HandlePasteDeepLinkCode,
+                primary: false, enabled: !State.IsPreview, size: 18f);
 
             var latest = FPillButton(_fidelityContent, "SocialLatest", UiText.Get(UiTextIds.UI_SOCIAL_0042),
                 1488f, 162f, 158f, 36f, () =>

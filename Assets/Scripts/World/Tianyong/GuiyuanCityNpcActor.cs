@@ -136,8 +136,6 @@ namespace MmorpgClient.World.Tianyong
             textGo.transform.SetParent(_bubbleRoot.transform, false);
             textGo.transform.localPosition = new Vector3(0f, bgSprite != null ? 0.14f : 0f, -0.02f);
             _bubbleText = textGo.AddComponent<TextMeshPro>();
-            var bubbleFont = QdaoUguiTheme.ResolveFont();
-            if (bubbleFont != null) _bubbleText.font = bubbleFont;
             _bubbleText.fontSize = 2.6f;
             _bubbleText.alignment = TextAlignmentOptions.Center;
             _bubbleText.textWrappingMode = TextWrappingModes.Normal;
@@ -147,13 +145,12 @@ namespace MmorpgClient.World.Tianyong
             if (bgSprite != null)
             {
                 _bubbleText.color = new Color(0.15f, 0.23f, 0.19f, 1f);
-                _bubbleText.outlineWidth = 0f;
+                QdaoUguiTheme.ApplyWorldTextStyle(_bubbleText, 0f, Color.clear);
             }
             else
             {
                 _bubbleText.color = new Color(1f, 0.96f, 0.82f, 1f);
-                _bubbleText.outlineWidth = 0.2f;
-                _bubbleText.outlineColor = new Color(0.11f, 0.19f, 0.16f, 0.95f);
+                QdaoUguiTheme.ApplyWorldTextStyle(_bubbleText, 0.2f, new Color(0.11f, 0.19f, 0.16f, 0.95f));
             }
             _bubbleText.text = "";
             _bubbleRoot.SetActive(false);

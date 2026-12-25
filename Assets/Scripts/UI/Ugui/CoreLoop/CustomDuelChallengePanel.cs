@@ -2,6 +2,9 @@ using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.Ranked;
+using MmorpgClient.Game.Share;
+using MmorpgClient.Net;
+using MmorpgClient.UI.Share;
 using MmorpgClient.UI.Ugui.Gameplay;
 using TMPro;
 using UnityEngine;
@@ -200,8 +203,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 UiText.Get(UiTextIds.UI_CORELOOP_0136) + WuxingExpansionModels.FormatCustomDuelRulesSummary(previewRules),
                 22f, CoreLoopUiArt.Warning, true, false, TextAlignmentOptions.Center);
 
-            CoreLoopUiArt.Button("SendCustomDuel", transform, 1020f, 836f, 520f, 68f,
+            CoreLoopUiArt.Button("OpenDuelShareBtn", transform, 520f, 836f, 410f, 68f,
+                UiText.Get(UiTextIds.GAME_SHARE_OPEN_DUEL_BTN), SubmitOpenDuelShareCard, true, false, 23f);
+            CoreLoopUiArt.Button("SendCustomDuel", transform, 960f, 836f, 500f, 68f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0137), SubmitChallenge, true, true, 26f);
+            CoreLoopUiArt.Button("PasteShareCodeBtn", transform, 1490f, 836f, 380f, 68f,
+                UiText.Get(UiTextIds.GAME_SHARE_PASTE_CODE_BTN), DispatchPasteShareCode, true, false, 23f);
         }
 
         private void DrawRuleToggle(string key, float x, float y, string label, bool enabled, string iconKey, System.Action onClick)
@@ -402,8 +409,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 1206f, 96f, 502f, 74f, 36f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Title,
                 TextAlignmentOptions.Center, autoSize: true, minFontSize: 20f);
             QdaoMaster1to1.CreateStyledText(frame, "DuelSubtitle", UiText.Get(UiTextIds.UI_CORELOOP_0120),
-                1394f, 174f, 124f, 38f, 15f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
-                TextAlignmentOptions.Center, autoSize: true, minFontSize: 11f);
+                1174f, 174f, 260f, 38f, 15f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 11f);
+            CoreLoopUiArt.Button("OpenDuelShareBtn", frame, 1442f, 174f, 168f, 40f,
+                UiText.Get(UiTextIds.GAME_SHARE_OPEN_DUEL_BTN), SubmitOpenDuelShareCard, true, false, 15f);
+            CoreLoopUiArt.Button("PasteShareCodeBtn", frame, 1618f, 174f, 118f, 40f,
+                UiText.Get(UiTextIds.GAME_SHARE_PASTE_CODE_BTN), DispatchPasteShareCode, true, false, 15f);
             var closeBtn = QdaoUguiFactory.CreateHitButton("CloseCustomDuel", frame, 1744f, 102f, 88f, 88f);
             closeBtn.onClick.AddListener(_root.CloseCurrent);
 
@@ -493,6 +504,37 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _game.Battle?.ChallengePlayer(targetId, BuildRules());
             _root.ShowToast(UiText.Format(UiTextIds.UI_CORELOOP_0142,targetId));
             _root.CloseCurrent();
+        }
+
+        private void SubmitOpenDuelShareCard()
+        {
+            var battle = _game?.Battle;
+            if (battle == null) return;
+            var rules = BuildRules();
+            string challengerName = _game.ResolveRoleName(_game.PlayerId);
+            string rulesSummary = WuxingExpansionModels.FormatCustomDuelRulesSummary(rules);
+            battle.CreateOpenDuelShareTicket(rules,
+                challengeId =>
+                {
+                    string title = MiniGameDeepLinkModels.FormatOpenDuelShareTitle(challengerName);
+                    string query = MiniGameDeepLinkModels.BuildQueryString(DeepLinkShareKind.OpenDuelInvite, challengeId);
+                    string chatDraft = MiniGameDeepLinkModels.FormatOpenDuelChatDraft(challengeId, challengerName, rulesSummary);
+                    MiniGameShareBridge.ShareOrCopy(title, query, chatDraft, out string toast);
+                    _root?.ShowToast(toast);
+                },
+                err =>
+                {
+                    if (!string.IsNullOrEmpty(err)) _root?.ShowToast(err);
+                });
+        }
+
+        private void DispatchPasteShareCode()
+        {
+            string raw = (_targetInput != null ? _targetInput.text : _targetIdDraft)?.Trim();
+            string explicitCode = (!string.IsNullOrEmpty(raw) && MiniGameDeepLinkModels.TryParseAny(raw, out _)) ? raw : null;
+            var coord = MiniGameDeepLinkCoordinator.Instance;
+            if (coord != null && coord.TryDispatchFromTextOrClipboard(explicitCode))
+                _root?.CloseCurrent();
         }
     }
 }

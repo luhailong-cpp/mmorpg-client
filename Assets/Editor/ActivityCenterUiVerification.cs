@@ -62,7 +62,7 @@ public static class ActivityCenterUiVerification
                 key => storage.TryGetValue(key, out var value) ? value : string.Empty, (key, value) => storage[key] = value));
             window.SetActivityContext(9900001);
             var missions = new GetMissionListResponse();
-            missions.Missions.Add(new PlayerMissionInfo { MissionId = 980001, Scope = 5, Name = "布局样例·任务", Status = (PlayerMissionStatus)1 });
+            missions.Missions.Add(TableText.Describe(new PlayerMissionInfo { MissionId = 980001, Scope = 5, Status = (PlayerMissionStatus)1 }, new MissionTable { Id = 980001, Name = "布局样例·任务" }));
             window.SetMissions(missions, false, null);
             window.ActivityRewardClaimRequested += (_, _, _, _) => { };
             QdaoUguiFactory.CreateText("ActivityFixtureDisclosure", root, 64, 1040, 2400, 30,

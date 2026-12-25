@@ -46,8 +46,8 @@ namespace MmorpgClient.UI.Ugui
         private string _pendingAuthType;
         private string _pendingAuthRawLabel;
         private RememberedSessionInfo _pendingRememberedInfo;
-        private Action<string> _refreshTokenUpdatedHandler;
-        private Action _sessionInvalidatedHandler;
+        private Action<string, string> _refreshTokenRotatedHandler;
+        private Action<string> _sessionInvalidatedHandler;
 
         private void EnsureAccountSessionUi()
         {
@@ -217,14 +217,14 @@ namespace MmorpgClient.UI.Ugui
         private void BindAccountSessionClientEvents(GameClient client)
         {
             if (client == null) return;
-            _refreshTokenUpdatedHandler = token =>
+            _refreshTokenRotatedHandler = (replaced, token) =>
             {
-                // 服务端每次签发/轮换 RefreshToken 立刻覆盖系统安全存储,避免旧令牌残留触发重用吊销。
-                ClientAuthStorage.RememberedSession.UpdateRotatedRefreshToken(token, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                // 服务端每次轮换 RefreshToken 立刻覆盖系统安全存储里的那一枚,避免旧令牌残留触发重用吊销。
+                ClientAuthStorage.RememberedSession.UpdateRotatedRefreshToken(replaced, token, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             };
-            _sessionInvalidatedHandler = () =>
+            _sessionInvalidatedHandler = rejected =>
             {
-                ClientAuthStorage.RememberedSession.Clear();
+                ClientAuthStorage.RememberedSession.ClearIfSaved(rejected);
                 if (_app?.Session != null)
                 {
                     _app.Session.AccessToken = null;
@@ -232,16 +232,16 @@ namespace MmorpgClient.UI.Ugui
                 }
                 if (this != null) RefreshVisualState();
             };
-            client.OnRefreshTokenUpdated += _refreshTokenUpdatedHandler;
+            client.OnRefreshTokenRotated += _refreshTokenRotatedHandler;
             client.OnSessionInvalidated += _sessionInvalidatedHandler;
         }
 
         private void UnbindAccountSessionClientEvents(GameClient client)
         {
             if (client == null) return;
-            if (_refreshTokenUpdatedHandler != null) client.OnRefreshTokenUpdated -= _refreshTokenUpdatedHandler;
+            if (_refreshTokenRotatedHandler != null) client.OnRefreshTokenRotated -= _refreshTokenRotatedHandler;
             if (_sessionInvalidatedHandler != null) client.OnSessionInvalidated -= _sessionInvalidatedHandler;
-            _refreshTokenUpdatedHandler = null;
+            _refreshTokenRotatedHandler = null;
             _sessionInvalidatedHandler = null;
         }
 
@@ -319,10 +319,12 @@ namespace MmorpgClient.UI.Ugui
         private void OnKeepSignedInChanged(bool enabled)
         {
             if (_busy) return;
+            ClientAuthStorage.RememberedSession.TryGetSavedSession(out _, out string saved);
             ClientAuthStorage.RememberedSession.KeepSignedIn = enabled;
             RefreshVisualState();
-            if (!enabled)
-                SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0007));
+            if (enabled) return;
+            RevokeLogin(saved);
+            SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0007));
         }
 
         private void OnSignOutClicked()
@@ -338,7 +340,7 @@ namespace MmorpgClient.UI.Ugui
         private void SignOutRememberedSession()
         {
             string prevMethod = ClientSettings.LastLoginMethod;
-            ClientAuthStorage.RememberedSession.Clear();
+            ForgetLocalLogin();
             var session = _app?.Session;
             if (session != null)
             {
@@ -348,9 +350,27 @@ namespace MmorpgClient.UI.Ugui
             }
             if (_passwordInput != null)
                 _passwordInput.SetTextWithoutNotify(string.Empty);
-            _app?.GameClient?.SetTokens(null, null, 0);
             if (prevMethod == LoginAuthTypes.Google)
                 PlatformSignIn.ClearGoogleCredentialState();
+        }
+
+        /// <summary>
+        /// 忘掉本机的登录:清掉存着的密文与内存里的令牌,再请服务端作废它们——只清本机的话,公用电脑上事先被抄走的密文,
+        /// 玩家退出之后还能拿去登录。
+        /// </summary>
+        private void ForgetLocalLogin()
+        {
+            ClientAuthStorage.RememberedSession.TryGetSavedSession(out _, out string saved);
+            string current = _app?.GameClient?.RefreshToken;
+            ClientAuthStorage.RememberedSession.Clear();
+            _app?.GameClient?.SetTokens(null, null, 0);
+            RevokeLogin(saved);
+            if (current != saved) RevokeLogin(current);
+        }
+
+        private void RevokeLogin(string refreshToken)
+        {
+            if (_app?.GameClient != null) _app.Run(_app.GameClient.RevokeLogin(refreshToken));
         }
 
         private void OnHistoryEntryClicked(int index)
@@ -367,9 +387,7 @@ namespace MmorpgClient.UI.Ugui
                 return;
             }
 
-            if (entry.AuthType == LoginAuthTypes.Passport ||
-                entry.AuthType == LoginAuthTypes.Apple ||
-                entry.AuthType == LoginAuthTypes.Google)
+            if (LoginAuthTypes.IsChannel(entry.AuthType))
             {
                 BeginChannelSignIn(entry.AuthType);
                 return;
@@ -393,10 +411,7 @@ namespace MmorpgClient.UI.Ugui
             ClientAuthStorage.History.Remove(entry.EntryKey);
             if (ClientAuthStorage.RememberedSession.TryGetSavedMetadata(out var saved) &&
                 string.Equals(saved.EntryKey, entry.EntryKey, StringComparison.Ordinal))
-            {
-                ClientAuthStorage.RememberedSession.Clear();
-                _app?.GameClient?.SetTokens(null, null, 0);
-            }
+                ForgetLocalLogin();
             RefreshVisualState();
             SetStatus(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0010));
         }

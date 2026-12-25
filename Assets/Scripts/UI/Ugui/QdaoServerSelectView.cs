@@ -249,6 +249,7 @@ namespace MmorpgClient.UI.Ugui
         public void Tick(float deltaTime)
         {
             if (_passportWaitingOpen) { TickPassportWaiting(deltaTime); return; }
+            SyncQueueDialog();
             if (LoginUtilityOpen && Input.GetKeyDown(KeyCode.Escape)) CloseLoginUtilities();
         }
 
@@ -1110,6 +1111,8 @@ namespace MmorpgClient.UI.Ugui
             // feedback is mirrored into the dialog itself.
             if (_credentialStatusText != null)
                 _credentialStatusText.text = value ?? string.Empty;
+            if (_queueDialogOpen)
+                _accountDialogBody.text = value ?? string.Empty;
         }
 
         private void ValidatePrefabReferences()

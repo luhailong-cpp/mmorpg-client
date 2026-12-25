@@ -105,8 +105,6 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         // HUD
         private readonly BattleRoundCounter _roundCounter;
-        private readonly RectTransform _guildWarFrenzyRoot;
-        private readonly TMP_Text _guildWarFrenzyText;
         private readonly RectTransform _tacticalPuzzleBadgeRoot;
         private readonly TMP_Text _tacticalPuzzleBadgeText;
         private readonly BattleLogPanel _logPanel;
@@ -176,7 +174,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         private const float SkillPanelListBottom = 376f;  // 技能列表视口下沿(面板高 400)
         private const float SkillPanelRowPitch = 100f;    // 技能键 / 只读行的行距
 
-        // 战斗道具背包 1:1 弹窗（接入 BattleStateS2C.SelfItems，支持对友方角色与友方灵宠直接使用或战场点选）
+        // 战斗道具背包 1:1 弹窗（独立 1920×1080 scale=1.000 窗口画布，接入 BattleStateS2C.SelfItems，支持对友方角色与友方灵宠直接使用或战场点选）
+        private readonly GameObject _itemBagModalCanvas;
         private readonly BattleItemBagPanel _itemBagPanel;
         private uint _pvpItemsUsedThisBattle;
 
@@ -330,7 +329,11 @@ namespace MmorpgClient.UI.Ugui.Battle
         private uint _lastRound;
         private ulong _deadlineMs;
         private long _deadlineStartMs;
+        private long _roundEndStartMs;   // 「回合结束」阶段的开始时刻;0 = 没有(终局)
         private ulong _resyncedExpiredDeadlineMs;
+        private readonly BattleServerClock _serverClock = new BattleServerClock();
+        private TurnPlan _pacedPlan;     // 正对着服务端时间表播的回合;战报回放和终局回合原速播,为空
+        private bool _roundEndShown;
         private BattlePhase _phase = BattlePhase.None;
         private PendingKind _pending = PendingKind.None;
         private uint _pendingSkillId;
@@ -361,6 +364,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         private bool IsReadOnly => _spectate || _replay;
 
         public bool IsOpen => _root != null && _root.gameObject.activeSelf;
+        /// <summary>本回合的动作还没播完、结果还没落到屏上;之后等「回合结束」走完的那几秒不算。</summary>
+        public bool IsPresentingTurn { get; private set; }
         public uint MyTeamIndex => _myTeam;
         /// <summary>
         /// 屏上正显示的权威状态(最近一次 <see cref="ApplyState"/> 的入参对象)。BattleUiRoot 按引用
@@ -402,27 +407,13 @@ namespace MmorpgClient.UI.Ugui.Battle
                 id => _viewById.TryGetValue(id, out var v) ? v : null, () => _views, ResolveName, _world);
             _presenter.OnFinished += () => _playDone = true;
             _presenter.OnAborted += () => _playDone = true;
-            _presenter.OnBeatStarted += (beat, index) => _orderBar.Highlight(beat.ActorId);
+            _presenter.OnBeatStarted += OnBeatStarted;
             _presenter.OnLog += line => _logPanel.Append(line);
             _presenter.OnHealthChanged += (id, hp) => _partyCards.SetHealth(id, hp);
             _presenter.OnManaChanged += (id, mp) => _partyCards.SetMana(id, mp);
 
             // ── 左上:回合 + 战斗记录 + 相位/未行动(左列,避开顶部预告条与敌方后排的头顶条) ──
             _roundCounter = new BattleRoundCounter(_hudRoot, RoundCounterX, RoundCounterY);
-            _guildWarFrenzyRoot = QdaoUguiFactory.CreateRect("GuildWarFrenzyBadge", _hudRoot,
-                RoundCounterX + BattleRoundCounter.Width + 14f, RoundCounterY + 4f, 340f, 62f);
-            var frenzyBg = _guildWarFrenzyRoot.gameObject.AddComponent<Image>();
-            frenzyBg.color = new Color(0.38f, 0.09f, 0.07f, 0.88f);
-            frenzyBg.raycastTarget = false;
-            var frenzyIcon = QdaoUguiFactory.CreateImage("Icon", _guildWarFrenzyRoot, 6f, 5f, 52f, 52f,
-                Guild.GuildWarUiArt.Load("badge_frenzy_round12"));
-            frenzyIcon.preserveAspect = true;
-            frenzyIcon.raycastTarget = false;
-            _guildWarFrenzyText = QdaoUguiFactory.CreateText("Text", _guildWarFrenzyRoot, 64f, 0f, 270f, 62f,
-                string.Empty, 20f, Guild.GuildWarUiArt.LightText, TextAlignmentOptions.MidlineLeft);
-            _guildWarFrenzyText.raycastTarget = false;
-            _guildWarFrenzyRoot.gameObject.SetActive(false);
-
             _tacticalPuzzleBadgeRoot = QdaoUguiFactory.CreateRect("TacticalPuzzleBadge", _hudRoot,
                 RoundCounterX + BattleRoundCounter.Width + 14f, RoundCounterY + 4f, 440f, 62f);
             var puzzleBg = _tacticalPuzzleBadgeRoot.gameObject.AddComponent<Image>();
@@ -1254,7 +1245,13 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             BattleFidelityArt.ApplyHud(_hudRoot);
             _skillDetailCard = new BattleSkillDetailCard(_hudRoot, OnCancelActionClicked, OnSkillPicked);
-            _itemBagPanel = new BattleItemBagPanel(_hudRoot, OnItemUseConfirmedFromBag, OnItemPickOnFieldRequested);
+            _itemBagModalCanvas = _owner != null
+                ? QdaoMaster1to1.CreateWindowCanvas(_owner.transform, "BattleItemBagModalCanvas", 201, _ => _itemBagPanel?.ApplyOrientation())
+                : null;
+            _itemBagPanel = new BattleItemBagPanel(
+                _itemBagModalCanvas != null ? _itemBagModalCanvas.transform : _hudRoot,
+                OnItemUseConfirmedFromBag,
+                OnItemPickOnFieldRequested);
             _statusPopup = QdaoUguiFactory.CreateStretch("UnitStatusPopup", _hudRoot, Vector4.zero);
             var statusDismiss = QdaoUguiFactory.CreateHitButton("DismissStatus", _statusPopup,
                 0f, 0f, QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
@@ -1440,10 +1437,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             _submittedActors.Clear();
             _pvpItemsUsedThisBattle = 0u;
             _playing = false;
+            IsPresentingTurn = false;
             _playDone = true;
             _lastRound = 0;
             _deadlineMs = 0;
             _deadlineStartMs = 0;
+            _roundEndStartMs = 0;
             _resyncedExpiredDeadlineMs = 0;
             _pending = PendingKind.None;
             _selectedTargetId = 0;
@@ -1509,7 +1508,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             _surrenderRequestPending = false;
             _surrenderButton?.SetVisible(false);
             _spectateChatPanel?.ResetAndHide();
-            if (_guildWarFrenzyRoot != null) _guildWarFrenzyRoot.gameObject.SetActive(false);
             if (_showcaseBannerRoot != null) _showcaseBannerRoot.gameObject.SetActive(false);
             _showcaseBannerHideAt = 0f;
             if (_tacticalPuzzleBadgeRoot != null) _tacticalPuzzleBadgeRoot.gameObject.SetActive(false);
@@ -1545,6 +1543,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _prepPanel.gameObject.SetActive(false);
             }
             if (_spectatorPrepBanner != null) _spectatorPrepBanner.gameObject.SetActive(false);
+            _itemBagPanel?.Hide();
             HideUnitStatusPopup();
             _orderBar.Clear();
             _partyCards.Clear();
@@ -1564,6 +1563,12 @@ namespace MmorpgClient.UI.Ugui.Battle
         /// <summary>Scene teardown may destroy the canvas without the normal CloseBattle path.</summary>
         public void Dispose()
         {
+            _itemBagPanel?.Hide();
+            if (_itemBagModalCanvas != null)
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(_itemBagModalCanvas);
+                else UnityEngine.Object.DestroyImmediate(_itemBagModalCanvas);
+            }
             _spectateChatPanel?.Dispose();
             _presenter.Dispose();
             foreach (var view in _views) view.Destroy();
@@ -1633,7 +1638,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_state?.TacticalPuzzleContext?.Spec != null && _state.TacticalPuzzleContext.Spec.RoundLimit > 0u)
                 return _state.TacticalPuzzleContext.Spec.RoundLimit;
             if (_state != null && _state.RoundLimit > 0u) return _state.RoundLimit;
-            if (_state != null && (Guild.GuildUiRoot.Instance?.IsActiveGuildWarBattle(_state.BattleId) ?? false)) return 20u;
             if (!(FestivalBeast.FestivalBeastUiRoot.Instance?.IsActiveFestivalBeastBattle ?? false)) return 0u;
             uint configured = Game.FestivalBeast.FestivalBeastClient.Instance?.Detail?.RoundLimit ?? 0u;
             return configured == 0u ? 12u : configured;
@@ -1654,21 +1658,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             _tacticalPuzzleBadgeRoot.gameObject.SetActive(true);
         }
 
-        private void UpdateGuildWarFrenzyBadge(BattleStateS2C state)
-        {
-            if (_guildWarFrenzyRoot == null) return;
-            bool isWar = state != null && (Guild.GuildUiRoot.Instance?.IsActiveGuildWarBattle(state.BattleId) ?? false);
-            if (!isWar || state.RoundIndex < 12u)
-            {
-                _guildWarFrenzyRoot.gameObject.SetActive(false);
-                return;
-            }
-            uint stacks = state.RoundIndex - 11u;
-            uint pct = stacks * 15u;
-            _guildWarFrenzyText.text = UiText.Format(UiTextIds.UI_BATTLE_0234,stacks,pct,pct);
-            _guildWarFrenzyRoot.gameObject.SetActive(true);
-        }
-
         public void OnPhaseChanged(BattlePhase phase)
         {
             _phase = phase;
@@ -1680,7 +1669,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             _presenter.Abort();
             _playing = false;
+            IsPresentingTurn = false;
             _playDone = true;
+            _pacedPlan = null;
             _orderBar.ResetHighlight();
         }
 
@@ -1726,9 +1717,10 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
             }
 
-            _roundCounter.SetRound(state.RoundIndex, state.RoundIndex != _roundCounter.Round && _roundCounter.Round != 0,
-                roundLimit: CurrentRoundLimit());
-            UpdateGuildWarFrenzyBadge(state);
+            // 播放中先不翻:下一回合的数字等开始收集指令那一刻才换(见 CoPlayTurnInternal 结尾)
+            if (!_playing)
+                _roundCounter.SetRound(state.RoundIndex, state.RoundIndex != _roundCounter.Round && _roundCounter.Round != 0,
+                    roundLimit: CurrentRoundLimit());
             UpdateTacticalPuzzleBadge(state);
             _partyCards.Refresh(BattleHudLogic.PartyCardOrder(state.Actors, _myId, _myTeam, BattlePartyCards.MaxCards), ResolveTile);
 
@@ -1738,7 +1730,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 _lastRound = state.RoundIndex;
                 _submittedActors.Clear();
-            _pvpItemsUsedThisBattle = 0u;
                 ExitTargetMode();
             }
             SelectNextActorIfNeeded();
@@ -1842,9 +1833,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _spectateChatPanel?.Tick();
             if (_playing)
             {
-                // 问道式两段独立计时:攻击演出单独计时,期间隐藏顶部倒计时、不倒扣下一回合的 25s/3s 指令时间
-                _phaseText.text = UiText.Get(UiTextIds.UI_BATTLE_0235);
-                SetTimer(-1, 0f);
+                ShowRoundPhase();
                 return;
             }
             if (_spectate)
@@ -1852,7 +1841,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 // 观众没有本地相位,顶部信息完全由权威状态推导
                 if (_prepState != null && _prepState.Active)
                 {
-                    long prepRemainMs = (long)_prepState.DeadlineMs - BattleUiWidgets.NowUnixMs();
+                    long prepRemainMs = (long)_prepState.DeadlineMs - ServerNowMs();
                     float totalMs = System.Math.Max(1000f, (_prepState.DurationSeconds > 0 ? _prepState.DurationSeconds : 15u) * 1000f);
                     string specCaption = prepRemainMs > 0 ? UiText.Get(UiTextIds.UI_BATTLE_0218) : UiText.Get(UiTextIds.UI_BATTLE_0236);
                     _phaseText.text = specCaption;
@@ -1862,19 +1851,18 @@ namespace MmorpgClient.UI.Ugui.Battle
                 }
                 else if (_state != null && _state.Outcome == eBattleOutcome.BattleOutcomeOngoing)
                 {
-                    long nowMs = BattleUiWidgets.NowUnixMs();
-                    if (_state.ActionWindowStartMs != 0 && nowMs < (long)_state.ActionWindowStartMs)
+                    if (IsPreviousRoundOnShow())
                     {
-                        _phaseText.text = UiText.Get(UiTextIds.UI_BATTLE_0235);
-                        SetTimer(-1, 0f);
+                        ShowRoundPhase();
                     }
                     else
                     {
-                        long remainMs = ClampedRemainMs((long)_deadlineMs - nowMs);
-                        _phaseText.text = remainMs > 0
+                        long remainMs = ClampedRemainMs((long)_deadlineMs - ServerNowMs());
+                        bool nobodyPending = _state.PendingActorIds.Count == 0; // 全员自动,服务端马上开打
+                        _phaseText.text = remainMs > 0 && !nobodyPending
                             ? UiText.Get(UiTextIds.UI_BATTLE_0237)
                             : UiText.Get(UiTextIds.UI_BATTLE_0238);
-                        SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
+                        SetTimer(_deadlineMs != 0 && !nobodyPending ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
                     }
                 }
                 else
@@ -1886,7 +1874,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             if (_prepState != null && _prepState.Active)
             {
-                long prepRemainMs = (long)_prepState.DeadlineMs - BattleUiWidgets.NowUnixMs();
+                long prepRemainMs = (long)_prepState.DeadlineMs - ServerNowMs();
                 float totalMs = System.Math.Max(1000f, (_prepState.DurationSeconds > 0 ? _prepState.DurationSeconds : 15u) * 1000f);
                 int sec = prepRemainMs > 0 ? (int)((prepRemainMs + 999L) / 1000L) : 0;
                 float ratio = prepRemainMs > 0 ? Mathf.Clamp01(prepRemainMs / totalMs) : 0f;
@@ -1903,26 +1891,34 @@ namespace MmorpgClient.UI.Ugui.Battle
                 UpdatePrepCountdownLabel(sec, ratio);
                 return;
             }
+            // 断线重连赶上上一回合还在放:照样提示阶段,但已经可以提前下指令
+            if ((_phase == BattlePhase.WaitingAction || _phase == BattlePhase.Resolving) && IsPreviousRoundOnShow() && IsChannelReady())
+            {
+                ShowRoundPhase();
+                return;
+            }
             switch (_phase)
             {
                 case BattlePhase.WaitingAction:
                 {
-                    long rawRemainMs = (long)_deadlineMs - BattleUiWidgets.NowUnixMs();
-                    // 队友在 3s 自动缓冲期内取消自动把房间重装为 25s 时:本端旧 3s 到点后单次补拉即可同步新截止
+                    long rawRemainMs = (long)_deadlineMs - ServerNowMs();
+                    // 到点 1.2 秒还没等到回合结果(那一帧可能丢了):补拉一次
                     if (_deadlineMs != 0 && rawRemainMs < -1200 && _resyncedExpiredDeadlineMs != _deadlineMs && IsChannelReady())
                     {
                         _resyncedExpiredDeadlineMs = _deadlineMs;
                         _owner?.Client?.RequestState();
                     }
                     long remainMs = ClampedRemainMs(rawRemainMs);
+                    // 全员自动:服务端马上开打,不催玩家选行动,也不闪一下 25 秒
+                    bool nobodyPending = _state != null && _state.PendingActorIds.Count == 0 && _owner?.Client?.IsMyActorAuto == true;
                     // 已判定连不上:链路不会自己恢复,回合结果也到不了,「等待…」类文案都与横幅矛盾,排最前;
                     // 窗口已过(服务端正按默认行动结算,回合结果在路上):不再提示「请选择行动」;
                     // 直连未就绪时出手按钮是灰的,已提交的回合结果也要等直连就绪补拉才到,排在「已提交」之前
                     _phaseText.text = IsChannelFailed() ? ChannelFailedPhaseText
-                        : rawRemainMs < 0 && _deadlineMs != 0 ? UiText.Get(UiTextIds.UI_BATTLE_0238)
+                        : rawRemainMs < 0 && _deadlineMs != 0 || nobodyPending ? UiText.Get(UiTextIds.UI_BATTLE_0238)
                         : !IsChannelReady() ? UiText.Get(UiTextIds.UI_BATTLE_0239)
                         : _submitted ? UiText.Get(UiTextIds.UI_BATTLE_0240) : UiText.Get(UiTextIds.UI_BATTLE_0241);
-                    SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
+                    SetTimer(_deadlineMs != 0 && !nobodyPending ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
                     break;
                 }
                 case BattlePhase.Resolving:
@@ -1933,7 +1929,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     _phaseText.text = IsChannelFailed() ? ChannelFailedPhaseText
                         : battle != null && battle.IsBattleDecided ? BattleSettlingPhaseText
                         : UiText.Get(UiTextIds.UI_BATTLE_0242);
-                    long remainMs = ClampedRemainMs((long)_deadlineMs - BattleUiWidgets.NowUnixMs());
+                    long remainMs = ClampedRemainMs((long)_deadlineMs - ServerNowMs());
                     SetTimer(_deadlineMs != 0 ? System.Math.Max(0, remainMs) : -1, TimerRatio(remainMs));
                     break;
                 }
@@ -1990,14 +1986,42 @@ namespace MmorpgClient.UI.Ugui.Battle
             _partyCards.SetTopOffset(partyOffset);
         }
 
+        /// <summary>上一回合的战斗和回合结束还没放完,还没轮到收集指令。第一回合之前没有战斗。</summary>
+        private bool IsPreviousRoundOnShow()
+            => _state != null && _state.RoundIndex > 1u && _roundEndStartMs != 0 && ServerNowMs() < _deadlineStartMs;
+
+        /// <summary>战斗阶段只写阶段名;回合结束阶段另外倒数到开始收集指令。</summary>
+        private void ShowRoundPhase()
+        {
+            long nowMs = ServerNowMs();
+            bool roundEnd = _roundEndStartMs != 0 && nowMs >= _roundEndStartMs;
+            if (roundEnd != _roundEndShown)
+            {
+                _roundEndShown = roundEnd;
+                RefreshActionBar();
+            }
+            _phaseText.text = RoundPhaseText;
+            long remainMs = System.Math.Max(0L, _deadlineStartMs - nowMs);
+            SetTimer(roundEnd ? remainMs : -1, roundEnd ? Mathf.Clamp01((float)remainMs / (_deadlineStartMs - _roundEndStartMs)) : 0f);
+        }
+
+        private string RoundPhaseText => UiText.Get(_roundEndShown ? UiTextIds.UI_BATTLE_0576 : UiTextIds.UI_BATTLE_0235);
+
+        private static long LocalNowMs() => (long)(Time.realtimeSinceStartupAsDouble * 1000.0);
+
+        /// <summary>服务端下发的时刻都拿它比;没收到过服务端时间的离线画面退回系统时间。</summary>
+        private long ServerNowMs() => _serverClock.NowMs(LocalNowMs(), BattleUiWidgets.NowUnixMs());
+
         private void SyncDeadlineFromState(BattleStateS2C state)
         {
             if (state == null) return;
+            _serverClock.Observe(state.BattleId, state.ServerTimeMs, LocalNowMs());
             long startMs = state.ActionWindowStartMs != 0UL
                 ? (long)state.ActionWindowStartMs
-                : (state.ActionDeadlineMs != _deadlineMs ? BattleUiWidgets.NowUnixMs() : _deadlineStartMs);
+                : (state.ActionDeadlineMs != _deadlineMs ? ServerNowMs() : _deadlineStartMs);
             _deadlineMs = state.ActionDeadlineMs;
             _deadlineStartMs = startMs;
+            _roundEndStartMs = (long)state.RoundEndStartMs;
         }
 
         private long ClampedRemainMs(long rawRemainMs)
@@ -2763,18 +2787,16 @@ namespace MmorpgClient.UI.Ugui.Battle
         // ── 回合播放 ────────────────────────────────────────
 
         /// <summary>
-        /// 按 TurnPlan 播放回合表现(BattlePresenter 驱动),播完全量应用 state。
+        /// 按 TurnPlan 播放回合表现(BattlePresenter 驱动),播完全量应用 state,再等「回合结束」走完才返回。
         /// 由 BattleUiRoot 以协程驱动;协程被 StopCoroutine 抢占后需再调 AbortPlayback 复位表现。
         ///
-        /// 演出预算:服务端在广播本回合结果前已把下一回合 action_deadline_ms 挂上(手动 25s / 全员自动 2s 起),
-        /// 不等客户端 Ack。按 <see cref="PlaybackBudget"/> 用 deadline − now − 输入余量 决定倍率:
-        /// 够就原速(自动 1.5x),不够就压缩到上限 6x,仍塞不下则 Skip 只落终态 —— 保证命令环在
-        /// 窗口内至少留出 2.5s 给玩家手动出招,自动/观战也不再每回合被下一回合抢占。
+        /// 时间全听服务端的:战斗按出手次数给时间,之后停 3 秒,再开始收集指令。每次出手开始时按
+        /// <see cref="PlaybackBudget.PaceSlot"/> 对一次表,所以各端播得一样快,演出也不占玩家下指令的时间。
         /// </summary>
         public IEnumerator CoPlayTurn(TurnResultS2C result)
             => CoPlayTurnInternal(result, fixedReplaySpeed: null);
 
-        /// <summary>战报回放专用回合播放:不走实时行动截止预算压缩,严格按玩家所选倍速播放。</summary>
+        /// <summary>战报回放专用回合播放:没有服务端时间表,严格按玩家所选倍速播放。</summary>
         public IEnumerator CoPlayReplayTurn(TurnResultS2C result, float speedScale)
             => CoPlayTurnInternal(result, fixedReplaySpeed: speedScale);
 
@@ -2785,7 +2807,13 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_presenter.IsPlaying) _presenter.Abort();
 
             _playing = true;
+            IsPresentingTurn = true;
             _playDone = false;
+            _roundEndShown = false;
+            // 终局回合没有下一回合的时间表(时刻全为 0),和回放一样原速播完就收
+            bool live = !fixedReplaySpeed.HasValue && (result.State?.RoundEndStartMs ?? 0UL) != 0UL;
+            if (live) SyncDeadlineFromState(result.State);
+            else _roundEndStartMs = 0;
             ExitTargetMode();
             RefreshActionBar();
             _roundCounter.SetRound(result.RoundIndex, true, fixedReplaySpeed.HasValue ? UiText.Get(UiTextIds.UI_BATTLE_0292) : UiText.Get(UiTextIds.UI_BATTLE_0293), CurrentRoundLimit());
@@ -2820,35 +2848,41 @@ namespace MmorpgClient.UI.Ugui.Battle
                 _logPanel.Append(UiText.Format(UiTextIds.UI_BATTLE_0296,ResolveName(ev.SourceId),summonPetName));
             }
 
-            if (fixedReplaySpeed.HasValue)
+            _pacedPlan = live ? plan : null;
+            _presenter.SpeedScale = fixedReplaySpeed ?? 1f;
+            _presenter.Play(plan);
+            while (!_playDone)
             {
-                _presenter.SpeedScale = fixedReplaySpeed.Value;
-                _presenter.Play(plan);
-            }
-            else
-            {
-                // 问道式两段独立计时(2026-12-24 负责人定):攻击演出拥有单独时间,前台全程 1.0x 原速完整播放
-                // (手动与自动同速,组队画面同步,不快进不跳帧);仅当客户端曾挂起后台、收到时连下一回合整个指令窗口都已过期,
-                // 才跳过陈旧积压帧追回实时回合。
-                bool ended = result.State != null && result.State.Outcome != eBattleOutcome.BattleOutcomeOngoing;
-                ulong nextDeadlineMs = result.State?.ActionDeadlineMs ?? 0UL;
-                bool staleAfterSuspend = !ended && nextDeadlineMs != 0UL && BattleUiWidgets.NowUnixMs() >= (long)nextDeadlineMs;
-                _presenter.SpeedScale = 1f;
-                _presenter.Play(plan);
-                if (staleAfterSuspend && _presenter.IsPlaying)
+                // 该收集指令了还没播完(多半是刚从后台切回来):剩下的直接落终态
+                if (live && ServerNowMs() >= _deadlineStartMs)
                 {
                     _logPanel.Append(UiText.Get(UiTextIds.UI_BATTLE_0298));
+                    _pacedPlan = null;
                     _presenter.Skip();
                 }
+                yield return null;
             }
-
-            while (!_playDone) yield return null;
+            _pacedPlan = null;
+            if (live) _presenter.SpeedScale = 1f;
 
             _orderBar.ResetHighlight();
             if (result.State != null) ApplyState(result.State);
-            _roundCounter.SetRound(result.State?.RoundIndex ?? result.RoundIndex, false, roundLimit: CurrentRoundLimit());
+            IsPresentingTurn = false;
+            // 对手这时投降就不用等了
+            while (live && _phase != BattlePhase.Ended && ServerNowMs() < _deadlineStartMs) yield return null;
+
+            uint nextRound = result.State?.RoundIndex ?? result.RoundIndex;
+            _roundCounter.SetRound(nextRound, nextRound != result.RoundIndex, roundLimit: CurrentRoundLimit());
             _playing = false;
             RefreshActionBar();
+        }
+
+        private void OnBeatStarted(Beat beat, int index)
+        {
+            _orderBar.Highlight(beat.ActorId);
+            if (_pacedPlan == null) return;
+            float? speed = PlaybackBudget.PaceSlot(_pacedPlan, index, ServerNowMs(), _roundEndStartMs, _deadlineStartMs);
+            if (speed.HasValue) _presenter.SpeedScale = speed.Value;
         }
 
         /// <summary>回放中即时切换播放倍速。</summary>
@@ -3135,7 +3169,6 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 参战取 BattleClient 的权威值:SetAutoBattle 成功回执即切换,播回合期间屏上的旧帧不拖后腿
             var autoClient = _spectate ? null : _owner?.Client;
             bool myAuto = autoClient != null ? autoClient.IsMyActorAuto : me?.IsAuto == true;
-            bool alive = me != null && !me.IsDead && !me.Fled;
             // 直连未就绪时出手按钮置灰(turn-based §22 D74);记下这次看到的值,Tick 据此判断要不要重刷
             bool channelReady = IsChannelReady();
             bool channelFailed = IsChannelFailed();
@@ -3145,11 +3178,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 一期规则:PVP 不可逃跑(客户端以「敌方含玩家」近似判定,见 open_issues)
             bool petCommand = me?.ActorType == eBattleActorType.BattleActorTypePet;
             bool canFlee = IsPveBattle() && !petCommand;
-            // 「自动」不受已提交/播放中限制:战斗内活着随时可切(Resolving 切换下回合生效)
+            // 「自动」不受已提交/播放中限制:战斗内随时可切(播放中切换下回合生效)
             bool inRound = _phase == BattlePhase.WaitingAction || _phase == BattlePhase.Resolving;
-            bool autoInteractable = alive && inRound;
+            bool autoInteractable = inRound && HasCommandedUnitInBattle();
 
             _commandRing.SetAutoMode(myAuto);
+            RefreshAutoCommandNames(autoClient?.State ?? _state);
             _commandRing.SetState(canAct, canFlee, autoInteractable, myAuto, HasCaptureTarget(), !petCommand, FindRecallablePet() != null);
             _commandRing.SetAutoKeysInteractable(true);
             RefreshQuickParryUi(channelReady);
@@ -3160,7 +3194,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             else if (me.IsDead) SetHint(UiText.Get(UiTextIds.UI_BATTLE_0318));
             else if (me.Fled) SetHint(UiText.Get(UiTextIds.UI_BATTLE_0319));
             else if (myAuto) SetHint(UiText.Get(UiTextIds.UI_BATTLE_0320));
-            else if (_playing) SetHint(UiText.Get(UiTextIds.UI_BATTLE_0235));
+            else if (_playing) SetHint(RoundPhaseText);
             // 排在「已提交」之前:已提交但直连断了,回合结果也要等重连后补拉才到,连接状态更要紧
             else if (!channelReady && _phase == BattlePhase.WaitingAction)
                 SetHint(channelFailed ? ChannelFailedHintText : BattleClient.BattleChannelConnectingText);
@@ -3374,7 +3408,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             ulong selectedPet = selfState?.SelectedPetId ?? 0ul;
             bool locked = selfState?.Ready == true;
             bool channelReady = IsChannelReady();
-            long remainMs = (long)_prepState.DeadlineMs - BattleUiWidgets.NowUnixMs();
+            long remainMs = (long)_prepState.DeadlineMs - ServerNowMs();
             float totalMs = System.Math.Max(1000f, (_prepState.DurationSeconds > 0 ? _prepState.DurationSeconds : 15u) * 1000f);
             int sec = remainMs > 0 ? (int)((remainMs + 999L) / 1000L) : 0;
             float ratio = remainMs > 0 ? Mathf.Clamp01(remainMs / totalMs) : 0f;
@@ -3689,7 +3723,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             var selfState = FindPrepPlayerState(_prepState, _myId);
             bool locked = selfState?.Ready == true;
-            long remainMs = (long)_prepState.DeadlineMs - BattleUiWidgets.NowUnixMs();
+            long remainMs = (long)_prepState.DeadlineMs - ServerNowMs();
             bool expired = _prepState.DeadlineMs != 0 && remainMs <= 0;
             bool canEdit = IsChannelReady() && !locked && !expired && !_prepRequestPending;
             uint maxSlots = _prepState.SkillBanSlotsPerTeam;
@@ -3875,7 +3909,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             var selfState = FindPrepPlayerState(_prepState, _myId);
             bool locked = selfState?.Ready == true;
-            long remainMs = (long)_prepState.DeadlineMs - BattleUiWidgets.NowUnixMs();
+            long remainMs = (long)_prepState.DeadlineMs - ServerNowMs();
             bool expired = _prepState.DeadlineMs != 0 && remainMs <= 0;
             bool canEdit = IsChannelReady() && !locked && !expired && !_prepRequestPending;
             uint maxSlots = _prepState.CloneVoteSlotsPerPlayer;
@@ -5053,6 +5087,55 @@ namespace MmorpgClient.UI.Ugui.Battle
         private bool IsControlled(BattleActorState actor) => actor != null && _myId != 0 &&
             (actor.ActorId == _myId || actor.ActorType == eBattleActorType.BattleActorTypePet && actor.OwnerPlayerId == _myId);
 
+        /// <summary>归玩家指挥的单位:角色,和带技能的宝宝(没技能的宝宝一直由系统出手)。与服务端 SetActorAuto 同口径。</summary>
+        private bool IsCommanded(BattleActorState actor)
+            => IsControlled(actor) && (actor.ActorId == _myId || actor.SkillRanks.Count > 0);
+
+        /// <summary>角色倒下而宝宝还在场时,自动照样能开关。</summary>
+        private bool HasCommandedUnitInBattle()
+        {
+            if (_state == null) return false;
+            foreach (var actor in _state.Actors)
+                if (IsCommanded(actor) && !actor.IsDead && !actor.Fled) return true;
+            return false;
+        }
+
+        /// <summary>「角色」「宠物」键上写出保存着的自动指令。</summary>
+        private void RefreshAutoCommandNames(BattleStateS2C state)
+        {
+            string character = null, pet = null;
+            if (state != null)
+            {
+                foreach (var actor in state.Actors)
+                {
+                    if (!IsCommanded(actor)) continue;
+                    if (actor.ActorId == _myId) character = AutoCommandName(state, actor);
+                    else pet ??= AutoCommandName(state, actor);
+                }
+            }
+            _commandRing.SetAutoCommandNames(character, pet);
+        }
+
+        /// <summary>这个单位保存着的自动指令叫什么;没存就是系统选技能。</summary>
+        private static string AutoCommandName(BattleStateS2C state, BattleActorState actor)
+        {
+            foreach (var command in state.SelfAutoCommands)
+            {
+                if (command.ActorType != actor.ActorType || command.PetId != actor.PetId || command.Action == null) continue;
+                switch (command.Action.ActionType)
+                {
+                    case eBattleActionType.BattleActionAttack: return UiText.Get(UiTextIds.UI_BATTLE_0001);
+                    case eBattleActionType.BattleActionDefend: return UiText.Get(UiTextIds.UI_ATTRIBUTE_0100);
+                    case eBattleActionType.BattleActionSkill:
+                    {
+                        uint skillId = command.Action.SkillTableId;
+                        return Skills.SkillUiRoot.FindPresentation(skillId)?.name ?? Skills.SkillCatalog.Name(skillId);
+                    }
+                }
+            }
+            return UiText.Get(UiTextIds.UI_BATTLE_0577);
+        }
+
         private bool IsSubmitted(ulong id) => _submittedActors.Contains(id) ||
             _state != null && _state.PendingActorIds.Count > 0 && !_state.PendingActorIds.Contains(id);
 
@@ -5140,7 +5223,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _skillDetailCard?.ApplyOrientation(portrait, topOffset, bottomLift);
 
             // 战斗已打开且非播片态时，立即按新方向重排全员 10v10 阵位与深度缩放
-            if (_state != null && !_playing)
+            if (_state != null && !IsPresentingTurn)
                 ApplyState(_state);
         }
 

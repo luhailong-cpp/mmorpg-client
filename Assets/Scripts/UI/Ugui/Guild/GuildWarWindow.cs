@@ -29,6 +29,8 @@ namespace MmorpgClient.UI.Ugui.Guild
         public GuildWarPage Page { get; private set; } = GuildWarPage.Main;
 
         public event Action<ulong> WatchBattleRequested;
+        /// <summary>回到本人还没打完的那一局。不能走观战:人在局里,服务端一定拒绝。</summary>
+        public event Action ReturnToBattleRequested;
         public event Action<ulong> ReplayBattleRequested;
         public event Action<uint, ulong> TravelToSceneRequested;
         public event Action OpenGuildShopRequested;
@@ -257,8 +259,10 @@ namespace MmorpgClient.UI.Ugui.Guild
             Label(_alertRoot, "AlertText", GuildWarText.FormatAlert(alert), 130f, 24f, 1116f, 72f, 26f, LightText, wrap: true);
             if (alert.Kind == GuildWarAlertKind.LeylineUnderSiege)
             {
+                // 踢馆预警只发给守方帮。自家灵脉打不了(服务端以同帮拒绝),驰援就是去现场迎战。
                 ActionButton(_alertRoot, "AlertActionSiege", UiText.Get(UiTextIds.UI_GUILD_0050), 1262f, 32f, 168f, 56f,
-                    () => { DismissAlert(); _client?.StartLeylineSiege(alert.LeylineId); }, danger: true, fontSize: 22f);
+                    () => { DismissAlert(); TravelToSceneRequested?.Invoke(alert.SceneConfigId, RecommendedSceneId(alert.LeylineId)); },
+                    danger: true, enabled: alert.SceneConfigId != 0, fontSize: 22f);
             }
             else if (IsBountyAlert(alert.Kind))
             {
@@ -288,6 +292,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         public void ShowConflictSpectateModal(ulong offenderBattleId)
         {
             if (offenderBattleId == 0) return;
+            if (!IsVisible) Show(GuildWarPage.Main); // 从野外动作条开战时窗口关着,弹窗挂在窗口里,不先打开就看不见
             CloseModal();
             var frame = OpenModal(UiText.Get(UiTextIds.UI_GUILD_0056), UiText.Get(UiTextIds.UI_GUILD_0057));
             Art(frame, "ConflictSwords", "badge_spectate_swords", 480f, 180f, 120f, 120f, true);
@@ -424,12 +429,11 @@ namespace MmorpgClient.UI.Ugui.Guild
             Label(_body, "MyStreakText", myStreak > 0 ? UiText.Format(UiTextIds.UI_GUILD_0082,myStreak) : UiText.Get(UiTextIds.UI_GUILD_0083), 1474f, 24f, 150f, 36f, 21f, TitleJade);
             if (ov.ActiveBattleId != 0)
             {
-                ulong activeBid = ov.ActiveBattleId;
                 ActionButton(_body, "ResumeActiveWarBtn", UiText.Get(UiTextIds.UI_GUILD_0084), 1388f, 68f, 232f, 46f,
-                    () => WatchBattleRequested?.Invoke(activeBid), danger: true, fontSize: 20f);
+                    () => ReturnToBattleRequested?.Invoke(), danger: true, fontSize: 20f);
             }
 
-            // ── 中栏：沧澜港 / 青岚镇 / 月汐湾 三座灵脉卡 ──
+            // ── 中栏：三座灵脉卡（名字与所在地图由服务端下发的灵脉决定） ──
             for (int i = 0; i < Math.Min(3, ov.Leylines.Count); i++)
             {
                 var ley = ov.Leylines[i];
@@ -487,11 +491,21 @@ namespace MmorpgClient.UI.Ugui.Guild
                         lx + 390f, 308f, 128f, 44f, () => _client.IssueFeud(ownerGid),
                         primary: feudReady, enabled: feudReady, fontSize: 19f);
                 }
+                else if (ally)
+                {
+                    // 自家灵脉打不了,驰援就是去现场。
+                    ActionButton(_body, "TravelLeyline_" + lid, UiText.Get(UiTextIds.UI_GUILD_0034),
+                        lx + 18f, 308f, 322f, 44f, () => TravelToSceneRequested?.Invoke(sceneConf, recSceneId),
+                        primary: true, enabled: sceneConf != 0, fontSize: 20f);
+                    ActionButton(_body, "WatchLeyline_" + lid, watchId != 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0179) : UiText.Get(UiTextIds.UI_GUILD_0093),
+                        lx + 350f, 308f, 164f, 44f, () => WatchBattleRequested?.Invoke(watchId),
+                        enabled: watchId != 0, fontSize: 20f);
+                }
                 else
                 {
-                    ActionButton(_body, "AttackLeyline_" + lid, ally ? UiText.Get(UiTextIds.UI_GUILD_0034) : UiText.Get(UiTextIds.UI_GUILD_0035),
+                    ActionButton(_body, "AttackLeyline_" + lid, UiText.Get(UiTextIds.UI_GUILD_0035),
                         lx + 18f, 308f, 166f, 44f, () => _client.StartLeylineSiege(lid),
-                        danger: !ally, primary: ally, enabled: !busy, fontSize: 20f);
+                        danger: true, enabled: !busy, fontSize: 20f);
                     ActionButton(_body, "WatchLeyline_" + lid, watchId != 0 ? UiText.Get(UiTextIds.GAME_BATTLE_0179) : UiText.Get(UiTextIds.UI_GUILD_0093),
                         lx + 194f, 308f, 146f, 44f, () => WatchBattleRequested?.Invoke(watchId),
                         enabled: watchId != 0, fontSize: 20f);
@@ -536,7 +550,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                         + UiText.Format(UiTextIds.UI_GUILD_0103,feud.IssuerMerit,feud.TargetMerit,GuildWarText.FormatCountdown(feud.EndsAtMs, nowMs));
                     Label(_body, "ActiveFeudText", activeText, 68f, 388f, 996f, 34f, 19f, CrimsonText);
                     ActionButton(_body, "FeudFightNowBtn", UiText.Get(UiTextIds.UI_GUILD_0104), 1078f, 385f, 166f, 40f,
-                        () => _client.StartQuickBattle(ov.GoldLeylineId), danger: true, enabled: !busy, fontSize: 19f);
+                        () => _client.StartFeudBattle(), danger: true, enabled: !busy, fontSize: 19f);
                 }
             }
 
@@ -576,7 +590,7 @@ namespace MmorpgClient.UI.Ugui.Guild
                         bool rival = t.IsRivalGuild || IsRivalGuild(ov.BannerHonor, t.GuildId);
                         if (rival)
                             Art(_body, "LiveTargetRivalBadge_" + i, "badge_rival_guild", 24f, ry + 4f, 34f, 34f, true);
-                        string rowText = UiText.Format(UiTextIds.UI_GUILD_0109,t.GuildName,t.PlayerName,t.PartySize)
+                        string rowText = UiText.Format(UiTextIds.UI_GUILD_0109,t.GuildName,t.PlayerName,t.PartySize == 0 ? (object)"?" : t.PartySize) // 0 = 服务端没读到
                             + (t.Streak >= 3 ? UiText.Format(UiTextIds.UI_GUILD_0110,t.Streak) : string.Empty)
                             + (rival ? UiText.Get(UiTextIds.UI_GUILD_0111) : string.Empty);
                         Label(_body, "LiveTargetRow_" + i, rowText, rival ? 64f : 24f, ry + 4f, rival ? 940f : 980f, 38f, 21f, BodyInk);
@@ -803,10 +817,10 @@ namespace MmorpgClient.UI.Ugui.Guild
             }
 
             Card(_body, "SettlementMainCard", 120f, 18f, 1396f, 548f);
-            string outcomeText = s.Outcome == 1 ? UiText.Get(UiTextIds.GAME_BATTLE_0144) : s.Outcome == 2 ? UiText.Get(UiTextIds.UI_GUILD_0150) : s.Outcome == 3 ? UiText.Get(UiTextIds.GAME_BATTLE_0143) : UiText.Get(UiTextIds.UI_GUILD_0151);
+            string outcomeText = s.ViewerWon ? UiText.Get(UiTextIds.GAME_BATTLE_0144) : s.ViewerLost ? UiText.Get(UiTextIds.UI_GUILD_0150) : s.Outcome == 3 ? UiText.Get(UiTextIds.GAME_BATTLE_0143) : UiText.Get(UiTextIds.UI_GUILD_0151);
             Label(_body, "SettlementTitle",
                 UiText.Format(UiTextIds.UI_BATTLE_0103,outcomeText,GuildWarText.BattleKindLabel(s.WarBattleKind),s.Rounds) + (s.Settled ? "" : UiText.Get(UiTextIds.UI_GUILD_0152)),
-                160f, 40f, 1316f, 52f, 34f, s.Outcome == 1 ? TitleJade : CrimsonText, align: TextAlignmentOptions.Center);
+                160f, 40f, 1316f, 52f, 34f, s.ViewerWon ? TitleJade : CrimsonText, align: TextAlignmentOptions.Center);
 
             if (s.BountyOutcomeTag != 0)
             {
@@ -977,6 +991,16 @@ namespace MmorpgClient.UI.Ugui.Guild
             if (Application.isPlaying) UnityEngine.Object.Destroy(_modal.gameObject);
             else UnityEngine.Object.DestroyImmediate(_modal.gameObject);
             _modal = null;
+        }
+
+        /// <summary>灵脉所在图里推荐去的那条线;总览还没拉到就给 0,由服务端分配。</summary>
+        private ulong RecommendedSceneId(uint leylineId)
+        {
+            var leylines = _client?.Overview?.Leylines;
+            if (leylines == null) return 0UL;
+            foreach (var leyline in leylines)
+                if (leyline.LeylineId == leylineId) return leyline.RecommendedSceneId;
+            return 0UL;
         }
 
         private static bool IsRivalGuild(GuildWarBannerHonorSnapshot honor, ulong guildId)

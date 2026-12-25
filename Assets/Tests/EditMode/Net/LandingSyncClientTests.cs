@@ -154,7 +154,7 @@ namespace MmorpgClient.Tests.EditMode.Net
             using var binding = LandingSyncBindings.BindFriendRequests(_sync, friends);
 
             // 摘要到达之前就发出的拉取:它读到的数据可能早于摘要,不能拿来确认。
-            friends.RefreshPending();
+            friends.Refresh(FriendLists.Requests);
             Assert.That(_net.Calls.Count, Is.EqualTo(1));
 
             _sync.Tick();
@@ -172,7 +172,7 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.That(_sync.IsDirty(SyncDomain.FriendRequest), Is.True, "拉取失败保留脏标");
             Assert.That(CachedCount(SyncDomain.FriendRequest), Is.EqualTo(1UL), "拉取失败不推进版本");
 
-            friends.RefreshPending(); // 玩家打开申请窗口
+            friends.Refresh(FriendLists.Requests); // 玩家打开好友窗口
             _net.Reply(2, PendingRequests(501));
             Assert.That(_sync.IsDirty(SyncDomain.FriendRequest), Is.False);
             Assert.That(CachedCount(SyncDomain.FriendRequest), Is.EqualTo(2UL), "成功后才写成摘要里的值");

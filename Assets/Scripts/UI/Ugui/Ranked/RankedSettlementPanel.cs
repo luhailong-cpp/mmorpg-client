@@ -30,6 +30,8 @@ namespace MmorpgClient.UI.Ugui.Ranked
         public event Action OpenMaterialClaimRequested;
         public event Action<uint> OpenTrialJournalRequested;
         public event Action<ulong, ulong, string> RematchRequested;
+        public event Action<ulong> WatchReplayRequested;
+        public event Action<ulong> ShareReportRequested;
 
         private readonly RectTransform _root;
         private readonly TMP_Text _outcomeTitle, _metaLine, _confirmBadge;
@@ -46,6 +48,9 @@ namespace MmorpgClient.UI.Ugui.Ranked
         private readonly TMP_Text _streakBreakText;
         private readonly Image _revengeStampPlate;
         private readonly TMP_Text _revengeStampText;
+        private readonly Image _underdogStampPlate;
+        private readonly TMP_Text _underdogStampText;
+        private readonly Button _watchReplayBtn, _shareReportBtn;
 
         // 底部三卡（panel-paper：150 / 705 / 1260, y=570, 510x259）
         private readonly TMP_Text _card1Main, _card1Sub;
@@ -59,6 +64,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
         private uint _lastTeamSize = RankedFormatting.DefaultTeamSize;
         private uint _trialJournalEntryId;
+        private ulong _activeBattleId;
         private ulong _rematchBattleId;
         private ulong _rematchOpponentId;
         private string _rematchOpponentName = string.Empty;
@@ -96,6 +102,23 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 UiText.Get(UiTextIds.UI_RANKED_0003), 18f, SeasonEconomyUiArt.BattleArenaJade, TextAlignmentOptions.Center, bold: true);
             _surrenderBadgePlate.gameObject.SetActive(false);
 
+            // 右上角战报回放与分享卡快捷入口（非作废有效对局展示）
+            _watchReplayBtn = CreateGuildButton("SettlementWatchReplayBtn", _root, 1392f, 150f, 186f, 46f,
+                "guild_button_secondary", UiText.Get(UiTextIds.GAME_UNDERDOG_WATCH_REPLAY_BTN), 19f, JadeDark, out _, out _);
+            _watchReplayBtn.onClick.AddListener(() =>
+            {
+                if (_activeBattleId != 0UL) WatchReplayRequested?.Invoke(_activeBattleId);
+            });
+            _watchReplayBtn.gameObject.SetActive(false);
+
+            _shareReportBtn = CreateGuildButton("SettlementShareReportBtn", _root, 1590f, 150f, 198f, 46f,
+                "guild_button_primary", UiText.Get(UiTextIds.GAME_UNDERDOG_SHARE_REPORT_BTN), 19f, ButtonGoldText, out _, out _);
+            _shareReportBtn.onClick.AddListener(() =>
+            {
+                if (_activeBattleId != 0UL) ShareReportRequested?.Invoke(_activeBattleId);
+            });
+            _shareReportBtn.gameObject.SetActive(false);
+
             // 中部权威段位与分值变化区（采用已验收帮会宣纸高亮底 + 暖金描边，低光污高可读）
             var rankBorder = QdaoUguiFactory.CreateImage("SettlementRankBorder", _root, 488f, 290f, 944f, 254f, null, false);
             rankBorder.color = SeasonEconomyUiArt.BattleArenaWarmGold;
@@ -109,6 +132,19 @@ namespace MmorpgClient.UI.Ugui.Ranked
             _refreshRatingBtn = CreateGuildButton("RefreshRatingBtn", rankPanel.transform, 738f, 192f, 170f, 44f,
                 "guild_button_secondary", UiText.Get(UiTextIds.UI_RANKED_0006), 19f, JadeDark, out _, out _);
             _refreshRatingBtn.onClick.AddListener(() => RefreshRatingRequested?.Invoke());
+
+            // 论剑以弱胜强金印（原尺寸 280×68，跨 >=12% 修为反杀获胜时展示）
+            _underdogStampPlate = QdaoUguiFactory.CreateImage("UnderdogReversalStamp", _root, 172f, 304f, 280f, 68f, null, false);
+            var underdogStampSprite = SeasonEconomyUiArt.LoadRankedPlayV4Asset("streak_break_stamp");
+            bool hasUnderdogArt = underdogStampSprite != null;
+            if (hasUnderdogArt) SeasonEconomyUiArt.ApplyFixedControlSprite(_underdogStampPlate, underdogStampSprite, SeasonEconomyUiArt.BattleArenaWarmGold);
+            else _underdogStampPlate.color = SeasonEconomyUiArt.BattleArenaWarmGold;
+            _underdogStampText = CreateLabel("UnderdogReversalText", _underdogStampPlate.transform, 14f, 0f, 252f, 68f,
+                string.Empty, 19f, hasUnderdogArt ? JadeDark : GoldCream, TextAlignmentOptions.Center, bold: true);
+            _underdogStampText.enableAutoSizing = true;
+            _underdogStampText.fontSizeMin = 14f;
+            _underdogStampText.fontSizeMax = 19f;
+            _underdogStampPlate.gameObject.SetActive(false);
 
             // 论剑 V4 左侧破势终结印章（原尺寸 280×68 宣纸金框底图，高对比深墨叠字，终结对手 >=3 连胜时显示）
             _streakBreakPlate = QdaoUguiFactory.CreateImage("StreakBreakStamp", _root, 172f, 382f, 280f, 68f, null, false);
@@ -291,6 +327,10 @@ namespace MmorpgClient.UI.Ugui.Ranked
         public void Render(RankedBattleSettlementState state, RankedProfileSnapshot profile = null)
         {
             if (state == null) return;
+            _activeBattleId = state.BattleId;
+            bool canReplayActions = !state.IsVoid && !state.IsZeroRound && state.BattleId != 0UL;
+            if (_watchReplayBtn != null) _watchReplayBtn.gameObject.SetActive(canReplayActions);
+            if (_shareReportBtn != null) _shareReportBtn.gameObject.SetActive(canReplayActions);
             if (state.BattleId != _rematchBattleId)
             {
                 _rematchBattleId = state.BattleId;
@@ -321,7 +361,16 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (_surrenderBadgePlate != null)
                 _surrenderBadgePlate.gameObject.SetActive(state.Surrendered && !state.IsVoid);
 
-            // 论剑 V4 破势终结印章、V6 雪耻复仇印章与战术复盘高光卡（纯荣誉，不改分、不改材料）
+            // 论剑以弱胜强金印、V4 破势终结印章、V6 雪耻复仇印章与战术复盘高光卡（纯荣誉，不改分、不改材料）
+            if (_underdogStampPlate != null && _underdogStampText != null)
+            {
+                string underdogText = !state.IsVoid
+                    ? RankedFormatting.UnderdogReversalStampText(state.EffectiveUnderdogDeficitPct)
+                    : string.Empty;
+                bool showUnderdog = !string.IsNullOrEmpty(underdogText);
+                _underdogStampPlate.gameObject.SetActive(showUnderdog);
+                if (showUnderdog) _underdogStampText.text = underdogText;
+            }
             bool showBreak = false;
             if (_streakBreakPlate != null && _streakBreakText != null)
             {

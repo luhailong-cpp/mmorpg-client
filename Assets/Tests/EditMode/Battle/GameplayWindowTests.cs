@@ -223,7 +223,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var missions = MakeMissions(1);
             missions.Missions[0].Objectives.Clear();
             for (uint i = 0; i < 7; ++i)
-                missions.Missions[0].Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = i, Description = "目标内容" + (i + 1), Progress = i, Target = 10 });
+                missions.Missions[0].Objectives.Add(TableText.Describe(new MissionObjectiveInfo { ObjectiveIndex = i, ConditionId = 9001 + i, Progress = i, Target = 10 },
+                    new ConditionTable { Id = 9001 + i, Description = "目标内容" + (i + 1) }));
             _window.SetMissions(missions, false, null); _window.Show(GameplayPage.Missions);
             for (int i = 1; i <= 7; ++i) AssertText("目标内容" + i);
             var scroll = Scroll("MissionObjectivesScroll");
@@ -279,30 +280,28 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var missions = MakeMissions(1);
             var scoped = missions.Missions[0].Clone();
             scoped.Scope = 5;
-            scoped.Name = "副本任务";
-            scoped.Description = "副本中的独立进度";
             scoped.Objectives[0].Progress = 2;
             missions.Missions.Add(scoped);
             _window.SetMissions(missions, false, null);
             _window.Show(GameplayPage.Missions);
-            AssertText("任务说明1");
-            Click("副本任务");
-            AssertText("副本中的独立进度");
-            Assert.That(HasText("任务说明1"), Is.False);
+            AssertText("1/3");
+            ClickNamed("Mission_5_1");
+            AssertText("2/3");
+            Assert.That(HasText("1/3"), Is.False);
             ClickNamed("TrackMission");
             Assert.That(_tracking.Last().MissionId, Is.EqualTo(1));
             Assert.That(_tracking.Last().Scope, Is.EqualTo(5));
-            Click("任务一");
-            AssertText("任务说明1");
+            ClickNamed("Mission_0_1");
+            AssertText("1/3");
             Assert.That(SelectedMissionTracked(), Is.False, "同配置不同scope不能共享追踪按钮状态");
-            Click("副本任务");
+            ClickNamed("Mission_5_1");
             Assert.That(SelectedMissionTracked(), Is.True);
 
             var onlyBaseScope = new GetMissionListResponse();
             onlyBaseScope.Missions.Add(missions.Missions[0].Clone());
             _window.SetMissions(onlyBaseScope, false, null);
             Assert.That(_tracking.Last(), Is.Null, "移除被追踪scope时，同ID的另一scope不能替代它");
-            AssertText("任务说明1");
+            AssertText("1/3");
             Assert.That(SelectedMissionTracked(), Is.False);
         }
         [Test]
@@ -393,6 +392,18 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _window.SetMissions(missions, false, "领取奖励失败（错误码 7）");
             AssertText("领取奖励失败（错误码 7）");
             Assert.That(FindButton("领取奖励").interactable, Is.True);
+        }
+
+        [Test]
+        public void MissionRewardsListItemNamesAndCounts()
+        {
+            var missions = MakeMissions(1);
+            missions.Missions[0].RewardId = 9001;
+            TableText.Add(new ItemTable { Id = 9101, Name = "残页" }, new ItemTable { Id = 9102, Name = "灵砂" }, new RewardTable { Id = 9001,
+                Reward = { new Rewardreward { RewardItem = 9101, RewardCount = 5 }, new Rewardreward { RewardItem = 9102, RewardCount = 3 } } });
+            _window.SetMissions(missions, false, null);
+            _window.Show(GameplayPage.Missions);
+            AssertText("残页×5、灵砂×3");
         }
 
         [Test]
@@ -514,7 +525,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var missions = MakeMissions(1);
             missions.Missions[0].Objectives[0].Completed = true;
             for (uint i = 1; i < 5; ++i)
-                missions.Missions[0].Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = i, Description = "目标" + i, Target = 3, Progress = 1 });
+                missions.Missions[0].Objectives.Add(TableText.Describe(new MissionObjectiveInfo { ObjectiveIndex = i, ConditionId = 9001 + i, Target = 3, Progress = 1 },
+                    new ConditionTable { Id = 9001 + i, Description = "目标" + i }));
             _window.SetMissions(missions, false, null); _window.Show(GameplayPage.Missions);
             var check = _fixture.GetComponentsInChildren<Image>().Single(i => i.name == "MissionObjectiveState_0");
             Assert.That(check.sprite, Is.SameAs(EquipUiSkin.Load("checkbox_on")));
@@ -844,11 +856,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             var response = new GetMissionListResponse();
             for (int i = 0; i < count; ++i)
             {
-                var mission = new PlayerMissionInfo
-                {
-                    MissionId = (uint)(i + 1), Name = "任务" + Numbers[i], Description = "任务说明" + (i + 1),
-                    Status = (PlayerMissionStatus)1, Configured = true,
-                };
+                var mission = TableText.Describe(new PlayerMissionInfo { MissionId = (uint)(i + 1), Status = (PlayerMissionStatus)1, Configured = true },
+                    new MissionTable { Id = (uint)(i + 1), Name = "任务" + Numbers[i], Description = "任务说明" + (i + 1) });
                 mission.Objectives.Add(new MissionObjectiveInfo { ObjectiveIndex = 0, Target = 3, Progress = 1 });
                 response.Missions.Add(mission);
             }

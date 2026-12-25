@@ -447,7 +447,7 @@ namespace MmorpgClient.App
                 BattleId = ShowcaseBattleId,
                 RoundIndex = _round,
                 Outcome = outcome,
-                ActionDeadlineMs = 0,   // 0 = 无窗口 → PlaybackBudget 判 Unbounded,原速播全套演出
+                ActionDeadlineMs = 0,   // 0 = 没有服务端时间表,原速播全套演出
             };
             foreach (var actor in _actors) state.Actors.Add(actor.Clone());
             if (outcome == eBattleOutcome.BattleOutcomeOngoing)

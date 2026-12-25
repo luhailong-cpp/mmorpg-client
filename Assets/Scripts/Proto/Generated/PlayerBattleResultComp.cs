@@ -26,7 +26,7 @@ public static partial class PlayerBattleResultCompReflection {
           "X2NvbXAucHJvdG8iQwoaUGxheWVyQmF0dGxlUmVzdWx0Q3VycmVuY3kSFQoN",
           "Y3VycmVuY3lfdHlwZRgBIAEoDRIOCgZhbW91bnQYAiABKAQiPgoWUGxheWVy",
           "QmF0dGxlUmVzdWx0SXRlbRIVCg1pdGVtX3RhYmxlX2lkGAEgASgNEg0KBWNv",
-          "dW50GAIgASgEIssMChJQbGF5ZXJCYXR0bGVSZXN1bHQSEgoKcmVzdWx0X3Nl",
+          "dW50GAIgASgEIsQNChJQbGF5ZXJCYXR0bGVSZXN1bHQSEgoKcmVzdWx0X3Nl",
           "cRgBIAEoBBIRCgliYXR0bGVfaWQYAiABKAQSDwoHb3V0Y29tZRgDIAEoDRIS",
           "Cgp0ZWFtX2luZGV4GAQgASgNEg8KB2lzX2RlYWQYBSABKAgSDAoEZmxlZBgG",
           "IAEoCBIUCgx0b3RhbF9yb3VuZHMYByABKA0SFgoOZmluaXNoZWRfYXRfbXMY",
@@ -60,17 +60,20 @@ public static partial class PlayerBattleResultCompReflection {
           "b25vcl9zZWFzb25faWQYMiABKA0SIAoYcmV0cm9faG9ub3JfcG9pbnRzX2Fk",
           "ZGVkGDMgASgNEiIKGnJldHJvX2hvbm9yX3Byb2dyZXNzX2FmdGVyGDQgASgN",
           "Eh4KFnJldHJvX2hvbm9yX21heF9wb2ludHMYNSABKA0SIgoacmV0cm9faG9u",
-          "b3JfbmV3bHlfdW5sb2NrZWQYNiABKAhKBAgsEC1KBAgtEC5SGWJhdHRsZV9z",
-          "aWx2ZXJfd2Vla2x5X3VzZWRSHWJhdHRsZV9zaWx2ZXJfd2Vla2x5X3NvZnRf",
-          "Y2FwIlcKFlBsYXllckJhdHRsZVJlc3VsdENvbXASFwoPbGFzdF9yZXN1bHRf",
-          "c2VxGAEgASgEEiQKB2VudHJpZXMYAiADKAsyEy5QbGF5ZXJCYXR0bGVSZXN1",
-          "bHRCEloQY29tbW9uL2NvbXBvbmVudGIGcHJvdG8z"));
+          "b3JfbmV3bHlfdW5sb2NrZWQYNiABKAgSHAoUdHJpYWxfcmVzdHJhaW50X3Rp",
+          "ZXIYNyABKA0SGQoRZW50cnlfcG93ZXJfc2NvcmUYOCABKA0SIAoYb3Bwb25l",
+          "bnRfYXZnX3Bvd2VyX3Njb3JlGDkgASgNEhwKFHVuZGVyZG9nX2RlZmljaXRf",
+          "cGN0GDogASgNSgQILBAtSgQILRAuUhliYXR0bGVfc2lsdmVyX3dlZWtseV91",
+          "c2VkUh1iYXR0bGVfc2lsdmVyX3dlZWtseV9zb2Z0X2NhcCJXChZQbGF5ZXJC",
+          "YXR0bGVSZXN1bHRDb21wEhcKD2xhc3RfcmVzdWx0X3NlcRgBIAEoBBIkCgdl",
+          "bnRyaWVzGAIgAygLMhMuUGxheWVyQmF0dGxlUmVzdWx0QhJaEGNvbW1vbi9j",
+          "b21wb25lbnRiBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResultCurrency), global::PlayerBattleResultCurrency.Parser, new[]{ "CurrencyType", "Amount" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResultItem), global::PlayerBattleResultItem.Parser, new[]{ "ItemTableId", "Count" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResult), global::PlayerBattleResult.Parser, new[]{ "ResultSeq", "BattleId", "Outcome", "TeamIndex", "IsDead", "Fled", "TotalRounds", "FinishedAtMs", "SettledAtMs", "Currencies", "ItemsGained", "ItemsConsumed", "LinesTruncated", "Seen", "MatchMode", "BattleConfigId", "ItemsMailed", "ExpGain", "MaterialCreditUnitsAdded", "SeasonId", "TrialJournalEntryId", "TrialNewlyLitSealIds", "TrialNewSoloBest", "TrialNewCoopBest", "MaterialTradableUnitsAdded", "MaterialPvpLossIneligible", "FestivalActivityInstanceId", "FestivalRewardIdentity", "FestivalWinsBefore", "FestivalWinsAfter", "FestivalRequiredWins", "FestivalNewlyEligible", "MaterialAvailableUnitsAfter", "MaterialEarnableRemainingAfter", "SeasonSealPointsAdded", "SeasonSealProgressAfter", "SeasonSealMaxPoints", "SeasonHonorNewlyUnlocked", "Surrendered", "LevelBefore", "LevelAfter", "TotalExpAfter", "NextLevelTotalExp", "BattleSilverDiminished", "TrialVowMask", "TrialNewVowBest", "TrialBattleId", "RetroHonorSeasonId", "RetroHonorPointsAdded", "RetroHonorProgressAfter", "RetroHonorMaxPoints", "RetroHonorNewlyUnlocked" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResult), global::PlayerBattleResult.Parser, new[]{ "ResultSeq", "BattleId", "Outcome", "TeamIndex", "IsDead", "Fled", "TotalRounds", "FinishedAtMs", "SettledAtMs", "Currencies", "ItemsGained", "ItemsConsumed", "LinesTruncated", "Seen", "MatchMode", "BattleConfigId", "ItemsMailed", "ExpGain", "MaterialCreditUnitsAdded", "SeasonId", "TrialJournalEntryId", "TrialNewlyLitSealIds", "TrialNewSoloBest", "TrialNewCoopBest", "MaterialTradableUnitsAdded", "MaterialPvpLossIneligible", "FestivalActivityInstanceId", "FestivalRewardIdentity", "FestivalWinsBefore", "FestivalWinsAfter", "FestivalRequiredWins", "FestivalNewlyEligible", "MaterialAvailableUnitsAfter", "MaterialEarnableRemainingAfter", "SeasonSealPointsAdded", "SeasonSealProgressAfter", "SeasonSealMaxPoints", "SeasonHonorNewlyUnlocked", "Surrendered", "LevelBefore", "LevelAfter", "TotalExpAfter", "NextLevelTotalExp", "BattleSilverDiminished", "TrialVowMask", "TrialNewVowBest", "TrialBattleId", "RetroHonorSeasonId", "RetroHonorPointsAdded", "RetroHonorProgressAfter", "RetroHonorMaxPoints", "RetroHonorNewlyUnlocked", "TrialRestraintTier", "EntryPowerScore", "OpponentAvgPowerScore", "UnderdogDeficitPct" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerBattleResultComp), global::PlayerBattleResultComp.Parser, new[]{ "LastResultSeq", "Entries" }, null, null, null, null)
         }));
   }
@@ -650,6 +653,10 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     retroHonorProgressAfter_ = other.retroHonorProgressAfter_;
     retroHonorMaxPoints_ = other.retroHonorMaxPoints_;
     retroHonorNewlyUnlocked_ = other.retroHonorNewlyUnlocked_;
+    trialRestraintTier_ = other.trialRestraintTier_;
+    entryPowerScore_ = other.entryPowerScore_;
+    opponentAvgPowerScore_ = other.opponentAvgPowerScore_;
+    underdogDeficitPct_ = other.underdogDeficitPct_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -1379,6 +1386,57 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     }
   }
 
+  /// <summary>Field number for the "trial_restraint_tier" field.</summary>
+  public const int TrialRestraintTierFieldNumber = 55;
+  private uint trialRestraintTier_;
+  /// <summary>
+  /// 以弱胜强 V1：断线补弹与现场结算同口径保留束修档位与跨修为反杀标尺。
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint TrialRestraintTier {
+    get { return trialRestraintTier_; }
+    set {
+      trialRestraintTier_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "entry_power_score" field.</summary>
+  public const int EntryPowerScoreFieldNumber = 56;
+  private uint entryPowerScore_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint EntryPowerScore {
+    get { return entryPowerScore_; }
+    set {
+      entryPowerScore_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "opponent_avg_power_score" field.</summary>
+  public const int OpponentAvgPowerScoreFieldNumber = 57;
+  private uint opponentAvgPowerScore_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint OpponentAvgPowerScore {
+    get { return opponentAvgPowerScore_; }
+    set {
+      opponentAvgPowerScore_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "underdog_deficit_pct" field.</summary>
+  public const int UnderdogDeficitPctFieldNumber = 58;
+  private uint underdogDeficitPct_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint UnderdogDeficitPct {
+    get { return underdogDeficitPct_; }
+    set {
+      underdogDeficitPct_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -1446,6 +1504,10 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     if (RetroHonorProgressAfter != other.RetroHonorProgressAfter) return false;
     if (RetroHonorMaxPoints != other.RetroHonorMaxPoints) return false;
     if (RetroHonorNewlyUnlocked != other.RetroHonorNewlyUnlocked) return false;
+    if (TrialRestraintTier != other.TrialRestraintTier) return false;
+    if (EntryPowerScore != other.EntryPowerScore) return false;
+    if (OpponentAvgPowerScore != other.OpponentAvgPowerScore) return false;
+    if (UnderdogDeficitPct != other.UnderdogDeficitPct) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -1505,6 +1567,10 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     if (RetroHonorProgressAfter != 0) hash ^= RetroHonorProgressAfter.GetHashCode();
     if (RetroHonorMaxPoints != 0) hash ^= RetroHonorMaxPoints.GetHashCode();
     if (RetroHonorNewlyUnlocked != false) hash ^= RetroHonorNewlyUnlocked.GetHashCode();
+    if (TrialRestraintTier != 0) hash ^= TrialRestraintTier.GetHashCode();
+    if (EntryPowerScore != 0) hash ^= EntryPowerScore.GetHashCode();
+    if (OpponentAvgPowerScore != 0) hash ^= OpponentAvgPowerScore.GetHashCode();
+    if (UnderdogDeficitPct != 0) hash ^= UnderdogDeficitPct.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -1719,6 +1785,22 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
       output.WriteRawTag(176, 3);
       output.WriteBool(RetroHonorNewlyUnlocked);
     }
+    if (TrialRestraintTier != 0) {
+      output.WriteRawTag(184, 3);
+      output.WriteUInt32(TrialRestraintTier);
+    }
+    if (EntryPowerScore != 0) {
+      output.WriteRawTag(192, 3);
+      output.WriteUInt32(EntryPowerScore);
+    }
+    if (OpponentAvgPowerScore != 0) {
+      output.WriteRawTag(200, 3);
+      output.WriteUInt32(OpponentAvgPowerScore);
+    }
+    if (UnderdogDeficitPct != 0) {
+      output.WriteRawTag(208, 3);
+      output.WriteUInt32(UnderdogDeficitPct);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -1925,6 +2007,22 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
       output.WriteRawTag(176, 3);
       output.WriteBool(RetroHonorNewlyUnlocked);
     }
+    if (TrialRestraintTier != 0) {
+      output.WriteRawTag(184, 3);
+      output.WriteUInt32(TrialRestraintTier);
+    }
+    if (EntryPowerScore != 0) {
+      output.WriteRawTag(192, 3);
+      output.WriteUInt32(EntryPowerScore);
+    }
+    if (OpponentAvgPowerScore != 0) {
+      output.WriteRawTag(200, 3);
+      output.WriteUInt32(OpponentAvgPowerScore);
+    }
+    if (UnderdogDeficitPct != 0) {
+      output.WriteRawTag(208, 3);
+      output.WriteUInt32(UnderdogDeficitPct);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -2082,6 +2180,18 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     }
     if (RetroHonorNewlyUnlocked != false) {
       size += 2 + 1;
+    }
+    if (TrialRestraintTier != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(TrialRestraintTier);
+    }
+    if (EntryPowerScore != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(EntryPowerScore);
+    }
+    if (OpponentAvgPowerScore != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(OpponentAvgPowerScore);
+    }
+    if (UnderdogDeficitPct != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(UnderdogDeficitPct);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -2242,6 +2352,18 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
     }
     if (other.RetroHonorNewlyUnlocked != false) {
       RetroHonorNewlyUnlocked = other.RetroHonorNewlyUnlocked;
+    }
+    if (other.TrialRestraintTier != 0) {
+      TrialRestraintTier = other.TrialRestraintTier;
+    }
+    if (other.EntryPowerScore != 0) {
+      EntryPowerScore = other.EntryPowerScore;
+    }
+    if (other.OpponentAvgPowerScore != 0) {
+      OpponentAvgPowerScore = other.OpponentAvgPowerScore;
+    }
+    if (other.UnderdogDeficitPct != 0) {
+      UnderdogDeficitPct = other.UnderdogDeficitPct;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -2471,6 +2593,22 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
           RetroHonorNewlyUnlocked = input.ReadBool();
           break;
         }
+        case 440: {
+          TrialRestraintTier = input.ReadUInt32();
+          break;
+        }
+        case 448: {
+          EntryPowerScore = input.ReadUInt32();
+          break;
+        }
+        case 456: {
+          OpponentAvgPowerScore = input.ReadUInt32();
+          break;
+        }
+        case 464: {
+          UnderdogDeficitPct = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -2697,6 +2835,22 @@ public sealed partial class PlayerBattleResult : pb::IMessage<PlayerBattleResult
         }
         case 432: {
           RetroHonorNewlyUnlocked = input.ReadBool();
+          break;
+        }
+        case 440: {
+          TrialRestraintTier = input.ReadUInt32();
+          break;
+        }
+        case 448: {
+          EntryPowerScore = input.ReadUInt32();
+          break;
+        }
+        case 456: {
+          OpponentAvgPowerScore = input.ReadUInt32();
+          break;
+        }
+        case 464: {
+          UnderdogDeficitPct = input.ReadUInt32();
           break;
         }
       }

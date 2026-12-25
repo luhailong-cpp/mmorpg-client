@@ -127,7 +127,7 @@ namespace MmorpgClient.Game.Guild
         public bool MyApplicationsQueued { get; private set; }
 
         // ── 经济(B5,服务端 docs/design/guild-phase2/05-economy.md §5.34)──────────
-        /// <summary>捐献页快照:选项与本人今日用量、结算中与 10 分钟内的最近结果;null = 未加载。换帮即作废。</summary>
+        /// <summary>捐献页快照:选项与本人本周用量、结算中与 10 分钟内的最近结果;null = 未加载。换帮即作废。</summary>
         public GetGuildDonateOptionsResponse Donations { get; private set; }
         /// <summary>商店页快照:商品、可用帮贡、待发放与最近结果;null = 未加载。换帮即作废。</summary>
         public GetGuildShopResponse Shop { get; private set; }
@@ -165,13 +165,13 @@ namespace MmorpgClient.Game.Guild
         private bool _donationsStale, _shopStale;
 
         /// <summary>
-        /// 捐献页快照该不该重拉:没有快照、已知过时(帮会等级 / 本人帮贡变了),或已过服务端给的下一个日切点
-        /// ("今日 x/y" 不再可信)。窗口进页时据此自动拉一次。nowMs 取本地时钟:偏差只让重拉早一点或晚一点,
+        /// 捐献页快照该不该重拉:没有快照、已知过时(帮会等级 / 本人帮贡变了),或已过服务端给的下一个周切点
+        /// ("本周 x/y" 不再可信)。窗口进页时据此自动拉一次。nowMs 取本地时钟:偏差只让重拉早一点或晚一点,
         /// 次数仍由服务端在事务里复核。
         /// </summary>
         public bool DonationsNeedReload(ulong nowMs) =>
-            Donations == null || _donationsStale || Passed(Donations.NextDailyResetMs, nowMs);
-        /// <summary>商店页同上,另看每周切点(周限购)。</summary>
+            Donations == null || _donationsStale || Passed(Donations.NextWeeklyResetMs, nowMs);
+        /// <summary>商店页同上,另看每日切点(日限购)。</summary>
         public bool ShopNeedsReload(ulong nowMs) =>
             Shop == null || _shopStale || Passed(Shop.NextDailyResetMs, nowMs) || Passed(Shop.NextWeeklyResetMs, nowMs);
         // 0 = 回包里没有切点(样例 / 测试替身),不按时间判过期。
@@ -910,7 +910,7 @@ namespace MmorpgClient.Game.Guild
                 }, GuildSyncRead.Donations);
         }
 
-        /// <summary>按配表选项捐一次。今日次数、余额、帮会等级都由服务端在事务里判,本地不预拦。</summary>
+        /// <summary>按配表选项捐一次。本周次数、余额、帮会等级都由服务端在事务里判,本地不预拦。</summary>
         public void Donate(uint donateId)
         {
             if (!EconomyReady()) return;

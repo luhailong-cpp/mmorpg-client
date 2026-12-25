@@ -24,14 +24,12 @@ namespace MmorpgClient.UI.Ugui.Battle
     ///  - 暴击:数字放大 1.3(DamageNumberLayout.CritScale)+ 顿帧 0.08s(BattleHitStop)+ 震屏 6px(BattleCameraFx);
     ///  - BuffTick:无 buff 表可查,按 target_health_after 与单位当前 HP 比较决定回血(heal_ring + 绿 "+N")还是掉血;
     ///  - SpeedScale 同步写入 <see cref="BattleTempo"/>:拍时长、单位动作、多段错拍、特效帧率、数字寿命同倍率缩放;
-    ///  - Skip():剩余拍只落终态(HP/MP/死亡),供 BattleScreen 在演出预算不足(PlaybackBudget)时调用;
+    ///  - Skip():剩余拍只落终态(HP/MP/死亡),供 BattleScreen 在到点还没播完时调用;
     ///    Abort():复位所有 tween/飘字/特效/残影/舞台位移(观战抢占/断线)。
     /// 播完 OnFinished(由 BattleScreen 转给 BattleUiRoot → AckTurnPlayed);本类不碰 BattleClient。
     /// </summary>
     public sealed class BattlePresenter
     {
-        /// <summary>自动战斗时的基础播放倍率(2026-12-24 负责人定:全程 1.0 倍正常速度,与手动一致,组队画面完全同步不快进)。</summary>
-        public const float AutoBattleSpeed = 1.0f;
         public const float SingleTargetFxSize = 300f;
         public const float MultiTargetFxSize = 380f;
         /// <summary>多段攻击每段错开的秒数。</summary>
@@ -148,7 +146,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
         }
 
-        /// <summary>Include authored clip lengths before the screen computes its deadline budget.</summary>
+        /// <summary>Include authored clip lengths before the screen paces each action against the server timeline.</summary>
         public void PreparePlan(TurnPlan plan)
         {
             if (plan == null) return;

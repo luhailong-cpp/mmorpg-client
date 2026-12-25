@@ -296,6 +296,19 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void ModeName_CoversEveryMode()
+        {
+            // 观战列表、战报、回放都用这一份；新增玩法忘了起名时会落到「模式N」
+            foreach (Match.MatchMode mode in System.Enum.GetValues(typeof(Match.MatchMode)))
+            {
+                if (mode == Match.MatchMode.Unspecified) continue;
+                Assert.AreNotEqual(
+                    MmorpgClient.Localization.UiText.Format(MmorpgClient.Localization.UiTextIds.GAME_BATTLE_0130, (int)mode),
+                    BattleReportClient.ModeName(mode), mode.ToString());
+            }
+        }
+
+        [Test]
         public void MismatchedReplayBattleId_IsRejectedWithoutCaching()
         {
             Assert.IsTrue(_client.FetchReplay(701));

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Match;
+using MmorpgClient.Game.CoreLoop;
 using MmorpgClient.Game.Rank;
 using MmorpgClient.Game.Ranked;
 using MmorpgClient.Table;
@@ -60,6 +61,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             public Button ReplayBtn;
             public Button CopyBtn;
             public RankedFeaturedBuildView BoundBuild;
+            public RankedUnderdogBattleView BoundUnderdog;
         }
 
         public bool IsVisible => _root != null && _root.gameObject.activeSelf;
@@ -73,6 +75,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
         public event Action<RankedCosmeticLoadout> CosmeticUpdateRequested;
         public event Action<ulong> WatchFeaturedReplayRequested;
         public event Action<RankedFeaturedBuildView> ApplyFeaturedBuildRequested;
+        public event Action<RankedUnderdogBattleView> ApplyUnderdogBattleBuildRequested;
         public event Action RefreshLiveRankedRequested;
         public event Action<ulong> WatchLiveRankedRequested;
 
@@ -124,6 +127,10 @@ namespace MmorpgClient.UI.Ugui.Ranked
         private Button _featuredNextBtn;
         private TMP_Text _featuredPageText;
         private int _featuredPageIndex;
+        private bool _underdogSubMode;
+        private Button _subTabMetaBtn, _subTabUnderdogBtn;
+        private Image _subTabMetaImg, _subTabUnderdogImg;
+        private TMP_Text _subTabMetaLabel, _subTabUnderdogLabel;
 
         private RankedProfileSnapshot _profile;
         private string _playerName = UiText.Get(UiTextIds.UI_ATTRIBUTE_0050);
@@ -696,11 +703,33 @@ namespace MmorpgClient.UI.Ugui.Ranked
             var body = QdaoUguiFactory.CreateRect("TabFeaturedBuilds", _root, 0f, 0f, DesignWidth, DesignHeight);
             _tabBodies[3] = body.gameObject;
 
-            _featuredStatusText = CreateLabel("FeaturedStatus", body, 954f, 416f, 778f, 28f,
-                DefaultFeaturedStatus, 16f, BronzeHint);
+            _subTabMetaBtn = CreateGuildButton("FeaturedSubTabMeta", body, 963f, 412f, 168f, 32f,
+                "guild_tab_selected", UiText.Get(UiTextIds.GAME_UNDERDOG_RANKED_TAB_META), 15f, ButtonGoldText,
+                out _subTabMetaImg, out _subTabMetaLabel);
+            _subTabMetaBtn.onClick.AddListener(() =>
+            {
+                if (!_underdogSubMode) return;
+                _underdogSubMode = false;
+                _featuredPageIndex = 0;
+                RenderFeaturedBuilds();
+            });
+
+            _subTabUnderdogBtn = CreateGuildButton("FeaturedSubTabUnderdog", body, 1139f, 412f, 168f, 32f,
+                "guild_tab_normal", UiText.Get(UiTextIds.GAME_UNDERDOG_RANKED_TAB_UNDERDOG), 15f, InkSecondary,
+                out _subTabUnderdogImg, out _subTabUnderdogLabel);
+            _subTabUnderdogBtn.onClick.AddListener(() =>
+            {
+                if (_underdogSubMode) return;
+                _underdogSubMode = true;
+                _featuredPageIndex = 0;
+                RenderFeaturedBuilds();
+            });
+
+            _featuredStatusText = CreateLabel("FeaturedStatus", body, 1318f, 414f, 405f, 28f,
+                DefaultFeaturedStatus, 15f, BronzeHint);
             _featuredStatusText.enableAutoSizing = true;
-            _featuredStatusText.fontSizeMin = 12f;
-            _featuredStatusText.fontSizeMax = 16f;
+            _featuredStatusText.fontSizeMin = 11f;
+            _featuredStatusText.fontSizeMax = 15f;
 
             // V7 擂台直播横幅（760×76 三段 [50,50] 纯净玉绿底板，无烘焙按钮槽；图标 (42,20,36×36)、文字 (92,16,340×44)、右侧三独立按钮 x=440..706）
             var liveBannerSprite = SeasonEconomyUiArt.LoadRankedPlayV7Asset("live_ranked_spectate_banner");
@@ -837,12 +866,16 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 };
                 replayBtn.onClick.AddListener(() =>
                 {
-                    if (row.BoundBuild != null && row.BoundBuild.FeaturedBattleId != 0UL)
+                    if (row.BoundUnderdog != null && row.BoundUnderdog.BattleId != 0UL)
+                        WatchFeaturedReplayRequested?.Invoke(row.BoundUnderdog.BattleId);
+                    else if (row.BoundBuild != null && row.BoundBuild.FeaturedBattleId != 0UL)
                         WatchFeaturedReplayRequested?.Invoke(row.BoundBuild.FeaturedBattleId);
                 });
                 copyBtn.onClick.AddListener(() =>
                 {
-                    if (row.BoundBuild != null)
+                    if (row.BoundUnderdog != null)
+                        ApplyUnderdogBattleBuildRequested?.Invoke(row.BoundUnderdog);
+                    else if (row.BoundBuild != null)
                         ApplyFeaturedBuildRequested?.Invoke(row.BoundBuild);
                 });
                 bg.gameObject.SetActive(false);
@@ -864,7 +897,9 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 "guild_button_secondary", UiText.Get(UiTextIds.UI_CORELOOP_0297), 16f, JadeDark, out _, out _);
             _featuredNextBtn.onClick.AddListener(() =>
             {
-                int total = _profile?.FeaturedBuilds?.Count ?? 0;
+                int total = _underdogSubMode
+                    ? (_profile?.UnderdogBattles?.Count ?? 0)
+                    : (_profile?.FeaturedBuilds?.Count ?? 0);
                 int maxPage = Math.Max(0, (total - 1) / FeaturedCardsPerPage);
                 if (_featuredPageIndex < maxPage) { _featuredPageIndex++; RenderFeaturedBuilds(); }
             });
@@ -946,9 +981,28 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
         private void RenderFeaturedBuilds()
         {
+            if (_subTabMetaImg != null)
+                _subTabMetaImg.sprite = LoadGuildApproved(!_underdogSubMode ? "guild_tab_selected" : "guild_tab_normal");
+            if (_subTabMetaLabel != null)
+                _subTabMetaLabel.color = !_underdogSubMode ? ButtonGoldText : InkSecondary;
+            if (_subTabUnderdogImg != null)
+                _subTabUnderdogImg.sprite = LoadGuildApproved(_underdogSubMode ? "guild_tab_selected" : "guild_tab_normal");
+            if (_subTabUnderdogLabel != null)
+                _subTabUnderdogLabel.color = _underdogSubMode ? ButtonGoldText : InkSecondary;
+
+            if (_underdogSubMode)
+            {
+                RenderUnderdogBattles();
+                return;
+            }
+
             var builds = _profile?.FeaturedBuilds;
             int total = builds != null ? builds.Count : 0;
-            if (_featuredEmptyText != null) _featuredEmptyText.gameObject.SetActive(total == 0);
+            if (_featuredEmptyText != null)
+            {
+                _featuredEmptyText.text = UiText.Get(UiTextIds.UI_RANKED_0151);
+                _featuredEmptyText.gameObject.SetActive(total == 0);
+            }
 
             int pageCount = total > 0 ? ((total + FeaturedCardsPerPage - 1) / FeaturedCardsPerPage) : 1;
             if (_featuredPageIndex >= pageCount) _featuredPageIndex = Math.Max(0, pageCount - 1);
@@ -970,12 +1024,14 @@ namespace MmorpgClient.UI.Ugui.Ranked
                 if (dataIdx >= total || builds[dataIdx] == null)
                 {
                     row.BoundBuild = null;
+                    row.BoundUnderdog = null;
                     row.Root.SetActive(false);
                     continue;
                 }
 
                 var b = builds[dataIdx];
                 row.BoundBuild = b;
+                row.BoundUnderdog = null;
                 row.Root.SetActive(true);
 
                 string playerLabel = !string.IsNullOrEmpty(b.FeaturedPlayerName)
@@ -1016,6 +1072,87 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
                 row.ReplayBtn.interactable = b.FeaturedBattleId != 0UL;
                 row.CopyBtn.interactable = b.SeasonSealId != 0u || b.StarterPetTableId != 0u;
+            }
+        }
+
+        private void RenderUnderdogBattles()
+        {
+            var list = _profile?.UnderdogBattles;
+            int total = list != null ? list.Count : 0;
+            if (_featuredEmptyText != null)
+            {
+                _featuredEmptyText.text = UiText.Get(UiTextIds.GAME_UNDERDOG_RANKED_EMPTY);
+                _featuredEmptyText.gameObject.SetActive(total == 0);
+            }
+
+            int pageCount = total > 0 ? ((total + FeaturedCardsPerPage - 1) / FeaturedCardsPerPage) : 1;
+            if (_featuredPageIndex >= pageCount) _featuredPageIndex = Math.Max(0, pageCount - 1);
+            int startIdx = _featuredPageIndex * FeaturedCardsPerPage;
+
+            if (_featuredPagerRoot != null)
+            {
+                _featuredPagerRoot.SetActive(total > FeaturedCardsPerPage);
+                if (_featuredPageText != null) _featuredPageText.text = UiText.Format(UiTextIds.UI_RANKED_0158, _featuredPageIndex + 1, pageCount, total);
+                if (_featuredPrevBtn != null) _featuredPrevBtn.interactable = _featuredPageIndex > 0;
+                if (_featuredNextBtn != null) _featuredNextBtn.interactable = _featuredPageIndex + 1 < pageCount;
+            }
+
+            for (int i = 0; i < FeaturedCardsPerPage; i++)
+            {
+                var row = _featuredRows[i];
+                if (row == null) continue;
+                int dataIdx = startIdx + i;
+                if (dataIdx >= total || list[dataIdx] == null)
+                {
+                    row.BoundBuild = null;
+                    row.BoundUnderdog = null;
+                    row.Root.SetActive(false);
+                    continue;
+                }
+
+                var u = list[dataIdx];
+                row.BoundBuild = null;
+                row.BoundUnderdog = u;
+                row.Root.SetActive(true);
+
+                string playerLabel = !string.IsNullOrEmpty(u.WinnerPlayerName)
+                    ? u.WinnerPlayerName
+                    : (u.WinnerPlayerId != 0UL ? UiText.Format(UiTextIds.UI_BATTLE_0228, u.WinnerPlayerId) : UiText.Get(UiTextIds.UI_RANKED_0159));
+                uint size = u.TeamSize >= 1u && u.TeamSize <= 5u ? u.TeamSize : 1u;
+                string head = UiText.Format(UiTextIds.GAME_UNDERDOG_RANKED_CARD_FMT, u.UnderdogDeficitPct, size, u.TotalRounds);
+                row.TitleText.text = "#" + (dataIdx + 1).ToString(CultureInfo.InvariantCulture) + " " + head + " · " + playerLabel
+                    + " (" + RankedFormatting.FormatRating(u.WinnerRatingCenti) + ")";
+
+                string formationName = WuxingExpansionModels.FormationName(u.FormationId);
+                string sealName = u.SeasonSealId != 0u
+                    ? (SeasonSealTableManager.Instance?.FindById(u.SeasonSealId)?.Name ?? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0057, u.SeasonSealId))
+                    : UiText.Get(UiTextIds.UI_RANKED_0162);
+                string petName = u.StarterPetTableId != 0u
+                    ? (PetTableManager.Instance?.FindById(u.StarterPetTableId)?.Name ?? UiText.Format(UiTextIds.GAME_CORELOOP_0389, u.StarterPetTableId))
+                    : UiText.Get(UiTextIds.UI_RANKED_0163);
+                row.LoadoutText.text = formationName + " · " + UiText.Format(UiTextIds.UI_RANKED_0164, sealName, petName);
+
+                if (u.CoreSkillIds.Count > 0)
+                {
+                    var skillNames = new List<string>(u.CoreSkillIds.Count);
+                    for (int s = 0; s < u.CoreSkillIds.Count && s < 4; s++)
+                    {
+                        uint sid = u.CoreSkillIds[s];
+                        if (sid == 0u) continue;
+                        string sn = SkillTableManager.Instance?.FindById(sid)?.Name;
+                        skillNames.Add(string.IsNullOrWhiteSpace(sn) ? UiText.Format(UiTextIds.GAME_BATTLE_0169, sid) : sn);
+                    }
+                    row.SkillsText.text = skillNames.Count > 0
+                        ? UiText.Get(UiTextIds.UI_RANKED_0165) + string.Join(" / ", skillNames)
+                        : UiText.Get(UiTextIds.UI_RANKED_0166);
+                }
+                else
+                {
+                    row.SkillsText.text = UiText.Get(UiTextIds.UI_RANKED_0166);
+                }
+
+                row.ReplayBtn.interactable = u.BattleId != 0UL;
+                row.CopyBtn.interactable = u.FormationId != 0u || u.SeasonSealId != 0u || u.StarterPetTableId != 0u;
             }
         }
 

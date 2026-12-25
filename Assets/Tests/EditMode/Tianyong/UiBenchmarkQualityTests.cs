@@ -260,6 +260,55 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
         }
 
+        [Test]
+        public void V4FidelityFoundations_LayeredShellChamber_OutlinedSdfTypography_And1to1SettingsCanvasWork()
+        {
+            var host = CreateCanvasHost("V4FidelityHost");
+
+            // 1. 病根 ① 防回退：公共窗壳自动挂载内腔微沉分区底槽，卡片与主次按钮自动挂载零额外子节点接触投影
+            var win = MmorpgClient.UI.Ugui.TeamStyle.QdaoTeamWindowShell.CreateWindow(
+                host.transform, "V4Sample", 1280f, 760f, "精装总览", () => { });
+            var well = win.FrameRoot.Find("InnerChamberWell")?.GetComponent<Image>();
+            Assert.That(well, Is.Not.Null);
+            Assert.That(well.raycastTarget, Is.False);
+            var card = MmorpgClient.UI.Ugui.TeamStyle.QdaoTeamWindowShell.CreateCard(
+                win.ContentRoot, "SampleCard", 36f, 48f, 420f, 120f);
+            Assert.That(card.GetComponent<Shadow>(), Is.Not.Null);
+            var primaryBtn = MmorpgClient.UI.Ugui.TeamStyle.QdaoTeamWindowShell.CreateButton(
+                win.ContentRoot, "SampleBtn", 36f, 188f, 180f, 56f, "确认", null, primary: true);
+            Assert.That(primaryBtn.GetComponent<Shadow>(), Is.Not.Null);
+
+            // 2. 病根 ② 防回退：顶匾与主钮浅字启用 OUTLINE_ON + UNDERLAY_ON，且自动剥离会导致楷书双影发糊的 FontStyles.Bold
+            Assert.That(win.TitleText.fontSharedMaterial, Is.Not.Null);
+            Assert.That(win.TitleText.fontSharedMaterial.IsKeywordEnabled("OUTLINE_ON"), Is.True);
+            Assert.That(win.TitleText.fontSharedMaterial.IsKeywordEnabled("UNDERLAY_ON"), Is.True);
+
+            var primaryLabel = primaryBtn.GetComponentInChildren<TMP_Text>();
+            Assert.That(primaryLabel.fontSharedMaterial.IsKeywordEnabled("OUTLINE_ON"), Is.True);
+            Assert.That(primaryLabel.fontSharedMaterial.IsKeywordEnabled("UNDERLAY_ON"), Is.True);
+
+            var boldText = QdaoUguiFactory.CreateText("BoldTest", win.ContentRoot, 0f, 0f, 200f, 40f, "测试楷体", 30f, QdaoUguiTheme.GuildRichInk);
+            boldText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypography(boldText, QdaoUiTypographyRole.Body);
+            Assert.That((boldText.fontStyle & FontStyles.Bold) == 0, Is.True, "楷体伪粗体必须被自动剥离");
+            Assert.That(boldText.fontSharedMaterial.IsKeywordEnabled("UNDERLAY_ON"), Is.True, "Body+Bold 应自动升档为带纸衬的 Heading 材质");
+
+            // 3. 病根 ③ 防回退：系统设置窗横屏锁定 1920×1080（scale=1.000 零 0.75x 缩图模糊）
+            ViewportProfileService.SetEditorPreviewOverride(UiOrientationMode.Landscape);
+            var settingsGo = new GameObject("[V4SettingsTest]");
+            _created.Add(settingsGo);
+            var settings = settingsGo.AddComponent<CitySettingsUiRoot>();
+            settings.ShowPanel();
+            var settingsCanvas = settingsGo.transform.Find("CitySettingsCanvas");
+            var settingsDesign = settingsGo.transform.Find("CitySettingsCanvas/DesignRoot") as RectTransform;
+            Assert.That(settingsCanvas, Is.Not.Null);
+            Assert.That(settingsCanvas.GetComponent<CanvasScaler>().referenceResolution, Is.EqualTo(new Vector2(1920f, 1080f)));
+            Assert.That(settingsDesign, Is.Not.Null);
+            Assert.That(settingsDesign.sizeDelta, Is.EqualTo(new Vector2(1920f, 1080f)));
+            Assert.That(settingsDesign.localScale, Is.EqualTo(UnityEngine.Vector3.one));
+            ViewportProfileService.ResetForTests();
+        }
+
         private GameObject CreateCanvasHost(string name)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

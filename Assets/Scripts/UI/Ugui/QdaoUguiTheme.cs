@@ -48,6 +48,7 @@ namespace MmorpgClient.UI.Ugui
         private static Material _matPrimarySmall;
         private static Material _matPrimary;
         private static Material _matTitle;
+        private static readonly Dictionary<(Material Source, float Width, Color Color), Material> WorldOutlineMaterials = new();
 
         public static readonly Color DarkBrown = Html("#3D2914");
         public static readonly Color Brown = Html("#5A4025");
@@ -299,6 +300,7 @@ namespace MmorpgClient.UI.Ugui
             _matPrimarySmall = null;
             _matPrimary = null;
             _matTitle = null;
+            WorldOutlineMaterials.Clear();
         }
 
         public static Material ResolveTypographyMaterial(TMP_FontAsset font, QdaoUiTypographyRole role, float fontSize = 26f)
@@ -311,44 +313,68 @@ namespace MmorpgClient.UI.Ugui
                 _matBase = font.material;
                 bool isWenKai = font.name != null && font.name.IndexOf("WenKai", StringComparison.OrdinalIgnoreCase) >= 0;
 
-                // 霞鹜文楷 Medium 自带清秀宋楷笔锋，轻度润笔与克制投影（对齐 team-ui-v2 原画字形，避免糊团）
+                // 霞鹜文楷 Medium 对齐 team-ui-v2 与 previews/01~12 原画手写立体笔锋：
+                // 1) 宣纸深墨字（Small/Body/Heading）饱满润笔，Heading 叠加极柔暖褐纸面衬底；
+                // 2) 顶匾与翠玉主钮浅字（PrimarySmall/Primary/Title）同时启用 OUTLINE_ON 深墨翠微描边 + UNDERLAY_ON 柔和玉影，
+                //    解决 Mobile/Distance Field 着色器未开 OUTLINE_ON 导致白字“裸奔发飘”的病根。
                 _matSmall = new Material(_matBase) { name = "QdaoKaiSmall", hideFlags = SharedTypographyMaterialHideFlags };
-                _matSmall.SetFloat("_FaceDilate", isWenKai ? 0.0f : 0.02f);
+                _matSmall.SetFloat("_FaceDilate", isWenKai ? 0.012f : 0.024f);
                 _matSmall.SetFloat("_OutlineSoftness", 0.01f);
 
                 _matBody = new Material(_matBase) { name = "QdaoKaiBody", hideFlags = SharedTypographyMaterialHideFlags };
-                _matBody.SetFloat("_FaceDilate", isWenKai ? 0.016f : 0.045f);
+                _matBody.SetFloat("_FaceDilate", isWenKai ? 0.032f : 0.050f);
                 _matBody.SetFloat("_OutlineSoftness", isWenKai ? 0.01f : 0.014f);
 
                 _matHeading = new Material(_matBase) { name = "QdaoKaiHeading", hideFlags = SharedTypographyMaterialHideFlags };
-                _matHeading.SetFloat("_FaceDilate", isWenKai ? 0.052f : 0.095f);
+                _matHeading.SetFloat("_FaceDilate", isWenKai ? 0.074f : 0.102f);
                 _matHeading.SetFloat("_OutlineSoftness", isWenKai ? 0.012f : 0.018f);
+                _matHeading.EnableKeyword("UNDERLAY_ON");
+                _matHeading.SetColor("_UnderlayColor", new Color(0.38f, 0.27f, 0.13f, 0.20f));
+                _matHeading.SetFloat("_UnderlayOffsetX", 0f);
+                _matHeading.SetFloat("_UnderlayOffsetY", -0.18f);
+                _matHeading.SetFloat("_UnderlayDilate", 0.02f);
+                _matHeading.SetFloat("_UnderlaySoftness", 0.20f);
+
+                var jadeOutline = new Color(0.024f, 0.155f, 0.098f, 0.88f);
+                var plaqueOutline = new Color(0.020f, 0.145f, 0.090f, 0.92f);
 
                 _matPrimarySmall = new Material(_matBase) { name = "QdaoKaiPrimarySmall", hideFlags = SharedTypographyMaterialHideFlags };
-                _matPrimarySmall.SetFloat("_FaceDilate", isWenKai ? 0.015f : 0.035f);
+                _matPrimarySmall.SetFloat("_FaceDilate", isWenKai ? 0.032f : 0.045f);
+                _matPrimarySmall.EnableKeyword("OUTLINE_ON");
+                _matPrimarySmall.SetColor("_OutlineColor", jadeOutline);
+                _matPrimarySmall.SetFloat("_OutlineWidth", isWenKai ? 0.050f : 0.044f);
+                _matPrimarySmall.SetFloat("_OutlineSoftness", 0.018f);
                 _matPrimarySmall.EnableKeyword("UNDERLAY_ON");
-                _matPrimarySmall.SetColor("_UnderlayColor", new Color(0.02f, 0.12f, 0.07f, 0.68f));
+                _matPrimarySmall.SetColor("_UnderlayColor", new Color(0.015f, 0.10f, 0.055f, 0.72f));
                 _matPrimarySmall.SetFloat("_UnderlayOffsetX", 0f);
-                _matPrimarySmall.SetFloat("_UnderlayOffsetY", isWenKai ? -0.22f : -0.24f);
-                _matPrimarySmall.SetFloat("_UnderlayDilate", isWenKai ? 0.02f : 0.03f);
-                _matPrimarySmall.SetFloat("_UnderlaySoftness", 0.14f);
+                _matPrimarySmall.SetFloat("_UnderlayOffsetY", isWenKai ? -0.24f : -0.26f);
+                _matPrimarySmall.SetFloat("_UnderlayDilate", isWenKai ? 0.03f : 0.04f);
+                _matPrimarySmall.SetFloat("_UnderlaySoftness", 0.15f);
 
                 _matPrimary = new Material(_matBase) { name = "QdaoKaiPrimary", hideFlags = SharedTypographyMaterialHideFlags };
-                _matPrimary.SetFloat("_FaceDilate", isWenKai ? 0.038f : 0.095f);
+                _matPrimary.SetFloat("_FaceDilate", isWenKai ? 0.058f : 0.095f);
+                _matPrimary.EnableKeyword("OUTLINE_ON");
+                _matPrimary.SetColor("_OutlineColor", jadeOutline);
+                _matPrimary.SetFloat("_OutlineWidth", isWenKai ? 0.068f : 0.060f);
+                _matPrimary.SetFloat("_OutlineSoftness", 0.020f);
                 _matPrimary.EnableKeyword("UNDERLAY_ON");
-                _matPrimary.SetColor("_UnderlayColor", new Color(0.02f, 0.12f, 0.07f, 0.74f));
+                _matPrimary.SetColor("_UnderlayColor", new Color(0.015f, 0.10f, 0.055f, 0.78f));
                 _matPrimary.SetFloat("_UnderlayOffsetX", 0f);
-                _matPrimary.SetFloat("_UnderlayOffsetY", isWenKai ? -0.28f : -0.30f);
-                _matPrimary.SetFloat("_UnderlayDilate", isWenKai ? 0.04f : 0.06f);
+                _matPrimary.SetFloat("_UnderlayOffsetY", isWenKai ? -0.30f : -0.32f);
+                _matPrimary.SetFloat("_UnderlayDilate", isWenKai ? 0.05f : 0.065f);
                 _matPrimary.SetFloat("_UnderlaySoftness", 0.16f);
 
                 _matTitle = new Material(_matBase) { name = "QdaoKaiTitle", hideFlags = SharedTypographyMaterialHideFlags };
-                _matTitle.SetFloat("_FaceDilate", isWenKai ? 0.062f : 0.125f);
+                _matTitle.SetFloat("_FaceDilate", isWenKai ? 0.082f : 0.125f);
+                _matTitle.EnableKeyword("OUTLINE_ON");
+                _matTitle.SetColor("_OutlineColor", plaqueOutline);
+                _matTitle.SetFloat("_OutlineWidth", isWenKai ? 0.082f : 0.072f);
+                _matTitle.SetFloat("_OutlineSoftness", 0.022f);
                 _matTitle.EnableKeyword("UNDERLAY_ON");
-                _matTitle.SetColor("_UnderlayColor", new Color(0.02f, 0.11f, 0.06f, 0.78f));
+                _matTitle.SetColor("_UnderlayColor", new Color(0.010f, 0.09f, 0.048f, 0.84f));
                 _matTitle.SetFloat("_UnderlayOffsetX", 0f);
-                _matTitle.SetFloat("_UnderlayOffsetY", isWenKai ? -0.34f : -0.38f);
-                _matTitle.SetFloat("_UnderlayDilate", isWenKai ? 0.06f : 0.08f);
+                _matTitle.SetFloat("_UnderlayOffsetY", isWenKai ? -0.36f : -0.40f);
+                _matTitle.SetFloat("_UnderlayDilate", isWenKai ? 0.075f : 0.09f);
                 _matTitle.SetFloat("_UnderlaySoftness", 0.18f);
             }
 
@@ -367,10 +393,46 @@ namespace MmorpgClient.UI.Ugui
             if (text == null) return;
             var font = ResolveFont();
             if (font == null) return;
+            if ((text.fontStyle & FontStyles.Bold) != 0 && IsPrimaryCalligraphyFont(font))
+            {
+                // 剥离 TMP 顶点水平错位伪粗体（会导致手写楷书笔画双影糊团），改用 SDF _FaceDilate 润笔分档表达字重。
+                text.fontStyle &= ~FontStyles.Bold;
+                if (role == QdaoUiTypographyRole.Body)
+                    role = QdaoUiTypographyRole.Heading;
+            }
             text.font = font;
             float size = text.enableAutoSizing && text.fontSizeMax > 0f ? text.fontSizeMax : text.fontSize;
             var mat = ResolveTypographyMaterial(font, role, size);
             if (mat != null) text.fontSharedMaterial = mat;
+        }
+
+        /// <summary>
+        /// 为大世界 3D TextMeshPro（NPC 气泡、传送路牌等）统一绑定主字库并开启 Mobile/Distance Field 的 OUTLINE_ON 描边。
+        /// 同字库、同描边的文字共用一份材质。不走 outlineWidth / fontMaterial：它们给每个文字各建一份实例，
+        /// 换一次地图就丢下一批没人回收的材质，在编辑器里（含 EditMode 测试）还会报错。
+        /// </summary>
+        public static void ApplyWorldTextStyle(TMP_Text text, float outlineWidth, Color outlineColor)
+        {
+            if (text == null) return;
+            var font = ResolveFont();
+            if (font != null) text.font = font;
+            var source = text.font != null ? text.font.material : null;
+            if (source == null) return;
+            if (outlineWidth <= 0.001f)
+            {
+                text.fontSharedMaterial = source;
+                return;
+            }
+            var key = (source, outlineWidth, outlineColor);
+            if (!WorldOutlineMaterials.TryGetValue(key, out var outlined) || outlined == null)
+            {
+                outlined = new Material(source) { name = "QdaoWorldOutline", hideFlags = SharedTypographyMaterialHideFlags };
+                outlined.EnableKeyword("OUTLINE_ON");
+                outlined.SetFloat("_OutlineWidth", outlineWidth);
+                outlined.SetColor("_OutlineColor", outlineColor);
+                WorldOutlineMaterials[key] = outlined;
+            }
+            text.fontSharedMaterial = outlined;
         }
 
         /// <summary>按字号与色相亮度自动匹配防糊厚楷材质，让全量 uGUI 文本零改动即获帮会原图笔意。</summary>

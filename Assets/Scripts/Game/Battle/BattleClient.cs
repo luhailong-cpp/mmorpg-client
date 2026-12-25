@@ -159,7 +159,9 @@ namespace MmorpgClient.Game.Battle
 
         // 战斗直连(turn-based §22 D74)
         private bool _autoResendPending;     // 自动战斗意愿待直连就绪后补发(值取 AutoBattleLatched)
-        private bool _pullStateAfterTurn;    // 取消挂机成功时正在播回合:播完回到 WaitingAction 再补拉(拿服务端重装的手动截止)
+        private bool _pullStateAfterTurn;    // 取消挂机的回执没带截止时刻、又正在播回合:播完回到 WaitingAction 再补拉
+        // 服务端最近一次替我保存的自动指令(角色和每只灵宠各一条),下一场开自动时带过去:每场的战斗服不一定是同一台,服务端不留。
+        private readonly System.Collections.Generic.List<BattleAutoCommand> _carriedAutoCommands = new();
         // 本局按单位记忆最近一次成功施放的技能 ID（用于「记忆上回合技能」，战局结束/换局/断线清空）
         private readonly System.Collections.Generic.Dictionary<ulong, uint> _lastUsedSkillByActor = new();
         private bool _channelFailed;         // 本局直连已判定连不上(Unreachable),等就绪 / 手动重连 / 收尾
@@ -210,8 +212,11 @@ namespace MmorpgClient.Game.Battle
         /// <summary>本局逻辑回合上限（BattleStateS2C.round_limit）。</summary>
         public uint RoundLimit => State?.RoundLimit ?? 0u;
 
-        /// <summary>当前战意渐盛层数（竞技 PVP 末 7 回合每回合 +1 层：伤 +10%/层，疗与新盾 -10%/层）。</summary>
+        /// <summary>当前战意渐盛层数（对人战后期每回合 +1 层；0 = 未开启）。</summary>
         public uint EscalationStacks => State?.EscalationStacks ?? 0u;
+
+        /// <summary>战意渐盛每层的百分点：增伤与疗盾削减同幅，各模式不同（帮战 15，其余 10）。</summary>
+        public uint EscalationStepPct => State?.EscalationStepPct ?? 0u;
 
         /// <summary>战意渐盛启动回合号（0 = 本局不启用）。</summary>
         public uint EscalationStartRound => State?.EscalationStartRound ?? 0u;
@@ -541,7 +546,7 @@ namespace MmorpgClient.Game.Battle
         /// </param>
         public void JoinQueue(Match.MatchMode mode, uint battleConfigId, uint teamSize = 0,
                               uint characterPresetId = 0, uint petPresetId = 0, uint rankedRuleVersion = 0,
-                              bool isWuxingTower = false, uint trialVowMask = 0)
+                              bool isWuxingTower = false, uint trialVowMask = 0, uint trialRestraintTier = 0)
         {
             RestoreQueueIntent();
             if (Phase != BattlePhase.None)
@@ -558,7 +563,7 @@ namespace MmorpgClient.Game.Battle
             _lastQueuePetPresetId = petPresetId;
             _lastQueueRankedRuleVersion = rankedRuleVersion;
             _lastQueueStatus = null;
-            _hasQueueMemory = !isWuxingTower && trialVowMask == 0u;
+            _hasQueueMemory = !isWuxingTower && trialVowMask == 0u && trialRestraintTier == 0u;
             _endAckPending = false;
 
             // 先进 Queued 再发请求:失败响应回退 None;若开战抢先到达
@@ -579,6 +584,7 @@ namespace MmorpgClient.Game.Battle
                 RankedRuleVersion = rankedRuleVersion,
                 IsWuxingTower = isWuxingTower,
                 TrialVowMask = trialVowMask,
+                TrialRestraintTier = trialRestraintTier,
                 RequestId = Guid.NewGuid().ToString("D"),
             };
             int generation = ++_queueGeneration;
@@ -966,6 +972,102 @@ namespace MmorpgClient.Game.Battle
                     // 成功只表示邀约已挂出:等待 NotifyChallengeResult(接受→Preparing)
                 },
                 err => OnError?.Invoke(UiText.Format(UiTextIds.GAME_BATTLE_0019,err)));
+        }
+
+        /// <summary>生成不限特定目标的 10 分钟 1V1 好友切磋分享票（#DUEL:challenge_id# / ?share=duel&amp;id=challenge_id）。</summary>
+        public void CreateOpenDuelShareTicket(global::CustomDuelRules customRules, Action<ulong> onCreated, Action<string> onError = null)
+        {
+            if (RegionProbe != null)
+            {
+                RegionProbe.Prepare(
+                    plan =>
+                    {
+                        _globalQueue = plan.Length > 0;
+                        SendOpenDuelShareTicket(customRules, onCreated, onError);
+                    },
+                    error =>
+                    {
+                        onError?.Invoke(error);
+                        OnError?.Invoke(error);
+                    });
+                return;
+            }
+            SendOpenDuelShareTicket(customRules, onCreated, onError);
+        }
+
+        private void SendOpenDuelShareTicket(global::CustomDuelRules customRules, Action<ulong> onCreated, Action<string> onError)
+        {
+            var req = new Match.ChallengePlayerRequest
+            {
+                PlayerId = MyPlayerId,
+                TargetPlayerId = 0ul,
+                BattleConfigId = 0u,
+                CustomRules = customRules?.Clone(),
+                OpenShareTicket = true,
+            };
+            _net.Call(MessageIds.ChallengePlayer, req, Match.ChallengePlayerResponse.Parser,
+                resp =>
+                {
+                    if (HasTip(resp?.ErrorMessage))
+                    {
+                        string msg = DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0018), resp.ErrorMessage);
+                        onError?.Invoke(msg);
+                        OnError?.Invoke(msg);
+                        return;
+                    }
+                    ulong cid = resp?.ChallengeId ?? 0ul;
+                    if (cid == 0ul)
+                    {
+                        string msg = UiText.Get(UiTextIds.COMMON_RETRY_LATER);
+                        onError?.Invoke(msg);
+                        OnError?.Invoke(msg);
+                        return;
+                    }
+                    onCreated?.Invoke(cid);
+                },
+                err =>
+                {
+                    string msg = UiText.Format(UiTextIds.GAME_BATTLE_0019, err);
+                    onError?.Invoke(msg);
+                    OnError?.Invoke(msg);
+                });
+        }
+
+        /// <summary>凭 #DUEL:challenge_id# 或小游戏直达 query 只读预览开放式 1V1 切磋邀请。</summary>
+        public void FetchOpenChallengeInvite(ulong challengeId, Action<Match.ChallengeInviteS2C> onLoaded, Action<string> onError = null)
+        {
+            if (challengeId == 0ul)
+            {
+                onError?.Invoke(UiText.Get(UiTextIds.GAME_SHARE_CODE_INVALID));
+                return;
+            }
+            _net.Call(Net.Generated.MatchServiceRpc.GetOpenChallengeInviteMessageId,
+                new Match.GetOpenChallengeInviteRequest { ChallengeId = challengeId },
+                Match.GetOpenChallengeInviteResponse.Parser,
+                resp =>
+                {
+                    if (HasTip(resp?.ErrorMessage))
+                    {
+                        string msg = DescribeTip(UiText.Get(UiTextIds.GAME_BATTLE_0020), resp.ErrorMessage);
+                        onError?.Invoke(msg);
+                        OnError?.Invoke(msg);
+                        return;
+                    }
+                    if (resp?.Invite == null || resp.Invite.ChallengeId == 0ul)
+                    {
+                        string msg = UiText.Get(UiTextIds.GAME_SHARE_CODE_INVALID);
+                        onError?.Invoke(msg);
+                        OnError?.Invoke(msg);
+                        return;
+                    }
+                    onLoaded?.Invoke(resp.Invite.Clone());
+                },
+                err =>
+                {
+                    string msg = UiText.Format(UiTextIds.GAME_BATTLE_0021, err);
+                    onError?.Invoke(msg);
+                    OnError?.Invoke(msg);
+                });
         }
 
         public void RespondChallenge(ulong challengeId, bool accept,
@@ -1645,6 +1747,8 @@ namespace MmorpgClient.Game.Battle
 
         private void HandleDisconnected()
         {
+            // 短线重连由 GameClient 静默恢复,不发这个事件;走到这里就要重新登录(可能换了账号)
+            _carriedAutoCommands.Clear();
             ForgetQueueMemory();
             SessionEnded?.Invoke();
             ClearJoinDiagnostics();
@@ -1827,6 +1931,7 @@ namespace MmorpgClient.Game.Battle
                 BattleId = battleId,
                 Enabled = enabled,
             };
+            if (enabled) req.CarriedCommands.AddRange(_carriedAutoCommands);
             _net.Call(MessageIds.SetAutoBattle, req, SetAutoBattleResponse.Parser,
                 resp =>
                 {
@@ -1863,13 +1968,17 @@ namespace MmorpgClient.Game.Battle
 
         /// <summary>
         /// SetAutoBattle 成功回执即生效:服务端已落 is_auto(本人 + 带技能的灵宠,同 TurnBattleEngine::SetActorAuto),
-        /// 直接同步本地权威副本(含待行动名单与新回填的指令起算/截止时刻)让 UI 立刻切换并刷新倒计时。
+        /// 直接同步本地权威副本(含待行动名单、保存的自动指令与本回合指令的起算/截止时刻)让 UI 立刻切换。
         /// 响应未携带截止(兼容旧服)时,取消自动仍补拉一次(播放中则播完再拉)。
         /// </summary>
         private void ApplyConfirmedAuto(bool enabled, SetAutoBattleResponse resp)
         {
+            _carriedAutoCommands.Clear();
+            _carriedAutoCommands.AddRange(resp.AutoCommands); // 取消自动时服务端已删掉,回的是空表
             if (State != null)
             {
+                State.SelfAutoCommands.Clear();
+                State.SelfAutoCommands.AddRange(resp.AutoCommands);
                 foreach (var actor in State.Actors)
                 {
                     bool mine = actor.ActorId == MyPlayerId

@@ -210,10 +210,9 @@ namespace MmorpgClient.UI.Ugui.Tournament
         {
             if (_client == null) return;
             _autoRefreshArmed = true;
-            if (action())
-            {
-                _awaitingMutationResult = true;
-            }
+            // 断线、熔断、限流时请求在本地就同步失败，出错提示已经由 Changed 给过了，不会再来第二次。
+            // 只有真的在途才等结果：否则这个标记一直留着，下一次查询回来会被当成它的结果，弹窗被关、旧状态当成功提示弹出来。
+            if (action()) _awaitingMutationResult = _client.IsMutating;
         }
 
         private void Update()
@@ -432,8 +431,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
         private void HandleMatchBattleLaunched(ulong battleId)
         {
             if (battleId == 0UL) return;
-            _window?.ShowToast(UiText.Get(UiTextIds.GAME_TOURNAMENT_0036), isError: false, Time.realtimeSinceStartup);
             Hide();
+            BattleUiRoot.Instance?.ShowToast(UiText.Get(UiTextIds.GAME_TOURNAMENT_0036)); // 窗口马上要关，提示交给战斗层
         }
 
         private void HandleWatchBattle(ulong battleId)
@@ -661,7 +660,8 @@ namespace MmorpgClient.UI.Ugui.Tournament
         // 可开局时多数队员不在操作:对方队长一就绪就开打,BO3 局间到点自动开下一局。所以本队可能被拉进一局时
         // (TournamentOverviewSnapshot.SquadMayStartMatch:海选或淘汰赛期间、报名期人数够约热身,还没出局)后台续探测,同组队(TeamClient 每 25 秒);
         // RegionProbe 提交成功后缓存 30 秒,缓存期内的调用不发包,实际约 50 秒探测一次。
-        // 不开赛事界面的队员没有总览,不知道自己在战队里:进游戏后先拉一次(不带历届),拉失败一分钟后再拉。
+        // 不开赛事界面的队员没有总览,不知道自己在战队里:进游戏后先拉一次,拉失败一分钟后再拉。
+        // 要带历届:城里的冠军玉座显示的是历届冠军,入口上的「可领奖」也要看往届没领的奖,不带的话不开界面就都看不到。
         // 报名期本队人数不够时,队长把人拉满本人收不到通知(总览只靠拉取):界面没开就每分钟重拉一次总览,拉满以后开始续探测。
         private void KeepSquadRegionProbeFresh(float now, bool battleVisible)
         {
@@ -672,16 +672,16 @@ namespace MmorpgClient.UI.Ugui.Tournament
                 // 先排下一次:请求被熔断或限流拒绝时也不能每帧重试。
                 if (now < _nextOverviewRequestAt) return;
                 _nextOverviewRequestAt = now + 60f;
-                _client.RequestOverview(includeHistory: false);
+                _client.RequestOverview(includeHistory: true);
                 return;
             }
             if (!overview.SquadMayStartMatch(now))
             {
-                // 界面开着时由界面自己的刷新去拉,这里不动它的加载状态与报错。沿用快照带不带历届,不改城里冠军像的显示。
+                // 界面开着时由界面自己的刷新去拉,这里不动它的加载状态与报错。
                 if (overview.SquadShortOfMembers && !IsWindowVisible && now >= _nextOverviewRequestAt)
                 {
                     _nextOverviewRequestAt = now + 60f;
-                    _client.RequestOverview(includeHistory: overview.HallOfFame.Count > 0);
+                    _client.RequestOverview(includeHistory: true);
                 }
                 return;
             }

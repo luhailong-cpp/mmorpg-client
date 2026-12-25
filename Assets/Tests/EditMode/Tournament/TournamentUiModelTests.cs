@@ -1,5 +1,6 @@
 using Match;
 using MmorpgClient.Game.Tournament;
+using MmorpgClient.Localization;
 using NUnit.Framework;
 
 namespace MmorpgClient.Tests.EditMode.Tournament
@@ -155,6 +156,239 @@ namespace MmorpgClient.Tests.EditMode.Tournament
                 MakeOverview(TournamentStage.Settled, MakeSquad(TournamentSquadState.Eliminated), claimed: true), 1001UL, false);
             Assert.That(cClaimed.Interactable, Is.False);
             Assert.That(cClaimed.Label, Does.Contain("已发至邮箱"));
+        }
+
+        [Test]
+        public void QualifierCta_LocksWhileMyMatchIsReadyOrInBattle()
+        {
+            foreach (var state in new[] { TournamentMatchState.Ready, TournamentMatchState.InBattle })
+            {
+                var match = new TournamentMatchView { MatchId = 7701UL, Phase = TournamentMatchPhase.Qualifier, State = state };
+                var ov = MakeOverview(TournamentStage.Qualifier, MakeSquad(TournamentSquadState.Registered, played: 2), match);
+                foreach (ulong player in new[] { 1001UL, 1002UL }) // 队长与队员看到的一样
+                {
+                    var cta = TournamentUiModel.DerivePrimaryCta(ov, player, false);
+                    Assert.That(cta.Kind, Is.EqualTo(TournamentPrimaryCtaKind.None), state.ToString());
+                    Assert.That(cta.Interactable, Is.False, state.ToString());
+                    Assert.That(cta.Label, Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0107)));
+                    Assert.That(cta.MatchId, Is.EqualTo(7701UL));
+                }
+            }
+
+            // 这一场打完了就能再约下一场；热身局不占海选按钮
+            var finished = new TournamentMatchView { MatchId = 7702UL, Phase = TournamentMatchPhase.Qualifier, State = TournamentMatchState.Finished };
+            var warmup = new TournamentMatchView { MatchId = 7703UL, Phase = TournamentMatchPhase.Warmup, State = TournamentMatchState.InBattle };
+            foreach (var match in new[] { finished, warmup })
+            {
+                var ov = MakeOverview(TournamentStage.Qualifier, MakeSquad(TournamentSquadState.Registered, played: 2), match);
+                Assert.That(TournamentUiModel.DerivePrimaryCta(ov, 1001UL, false).Kind, Is.EqualTo(TournamentPrimaryCtaKind.StartQualifierMatch));
+            }
+        }
+
+        [Test]
+        public void KnockoutCta_OffersPreparationOnlyWhenBothSidesAreKnown()
+        {
+            var match = new TournamentMatchView
+            {
+                MatchId = 8803UL,
+                Phase = TournamentMatchPhase.Knockout,
+                State = TournamentMatchState.WaitingOpponent,
+                SquadAId = 5001UL,
+            };
+            var cta = TournamentUiModel.DerivePrimaryCta(
+                MakeOverview(TournamentStage.Knockout, MakeSquad(TournamentSquadState.Registered), match), 1001UL, false);
+            Assert.That(cta.Kind, Is.EqualTo(TournamentPrimaryCtaKind.None), "上一轮的对手还没决出，备战会被服务端拒");
+            Assert.That(cta.Interactable, Is.False);
+            Assert.That(cta.Label, Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0239)));
+
+            match.SquadBId = 6001UL;
+            cta = TournamentUiModel.DerivePrimaryCta(
+                MakeOverview(TournamentStage.Knockout, MakeSquad(TournamentSquadState.Registered), match), 1001UL, false);
+            Assert.That(cta.Kind, Is.EqualTo(TournamentPrimaryCtaKind.StartKnockoutMatch));
+        }
+
+        private static TournamentMatchView MakeIntermission(ulong matchId, uint winsA, bool readyA = false) => new TournamentMatchView
+        {
+            MatchId = matchId,
+            Phase = TournamentMatchPhase.Knockout,
+            State = TournamentMatchState.Intermission,
+            BestOf = 3u,
+            WinsA = winsA,
+            ReadyA = readyA,
+            SquadAId = 5001UL,
+            SquadBId = 6001UL,
+        };
+
+        private static TournamentStandingsSnapshot MakeBracket(params TournamentMatchView[] matches)
+        {
+            var resp = new ListTournamentStandingsResponse { Season = new TournamentSeasonView { SeasonId = 2u } };
+            resp.KnockoutBracket.AddRange(matches);
+            return TournamentStandingsSnapshot.FromResponse(resp, 1u, TournamentUiModel.DefaultPageSize);
+        }
+
+        [Test]
+        public void IntermissionModal_FollowsItsOwnMatchAndOnlyNewSnapshots()
+        {
+            var model = new TournamentUiModel();
+            var squad = MakeSquad(TournamentSquadState.Registered);
+            // 总览还停在进淘汰赛之前，活跃场次是空的；从对阵树点开局间换阵
+            var staleOverview = MakeOverview(TournamentStage.Knockout, squad);
+            var bracket = MakeBracket(MakeIntermission(8804UL, winsA: 1u));
+            model.ObserveIntermission(staleOverview, bracket);
+            model.OpenIntermissionModal(squad, 3u, bracket.KnockoutBracket[0]);
+            model.ObserveIntermission(staleOverview, bracket);
+            Assert.That(model.IntermissionMatch.MatchId, Is.EqualTo(8804UL), "弹窗要显示点开的那一场，不是总览里的空场次");
+
+            // 总览拉到了同一场，而且本方已就绪：跟着换；榜单没变，不能把旧的未就绪状态盖回来
+            var readyOverview = MakeOverview(TournamentStage.Knockout, squad, MakeIntermission(8804UL, winsA: 1u, readyA: true));
+            model.ObserveIntermission(readyOverview, bracket);
+            Assert.That(model.IntermissionMatch.ReadyA, Is.True);
+            model.ObserveIntermission(readyOverview, bracket);
+            Assert.That(model.IntermissionMatch.ReadyA, Is.True);
+
+            // 别的场次不顶替；新榜单里的同一场顶替
+            model.ObserveIntermission(MakeOverview(TournamentStage.Knockout, squad, MakeIntermission(8899UL, winsA: 0u)), bracket);
+            Assert.That(model.IntermissionMatch.MatchId, Is.EqualTo(8804UL));
+            model.ObserveIntermission(readyOverview, MakeBracket(MakeIntermission(8804UL, winsA: 2u)));
+            Assert.That(model.IntermissionMatch.ReadyA, Is.True, "总览与榜单同时新到时以总览为准");
+            model.ObserveIntermission(readyOverview, MakeBracket(MakeIntermission(8804UL, winsA: 2u)));
+            Assert.That(model.IntermissionMatch.WinsA, Is.EqualTo(2u));
+
+            model.CloseModal();
+            Assert.That(model.IntermissionMatch, Is.Null);
+            model.ObserveIntermission(readyOverview, bracket);
+            Assert.That(model.IntermissionMatch, Is.Null, "弹窗关着时不自己长出一场来");
+        }
+
+        [Test]
+        public void BattleTag_NamesTheStageOnlyWhenKnown()
+        {
+            var qualifier = new TournamentMatchView { MatchId = 7704UL, Phase = TournamentMatchPhase.Qualifier };
+            var ov = MakeOverview(TournamentStage.Qualifier, MakeSquad(TournamentSquadState.Registered), qualifier);
+            Assert.That(TournamentFormatting.FormatBattleTag(new TournamentBattleContext { MatchId = 7704UL, BestOf = 1u }, ov),
+                Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0137)), "海选单局不能写成淘汰赛");
+
+            var resp = new GetTournamentOverviewResponse { CurrentSeason = new TournamentSeasonView { SeasonId = 2u } };
+            resp.FeaturedMatches.Add(new TournamentMatchView { MatchId = 8805UL, Phase = TournamentMatchPhase.Knockout });
+            var featured = TournamentOverviewSnapshot.FromResponse(resp, 0f);
+            Assert.That(TournamentFormatting.FormatBattleTag(new TournamentBattleContext { MatchId = 8805UL, BestOf = 1u }, featured),
+                Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0138)));
+
+            var unknown = new TournamentBattleContext { MatchId = 9999UL, BestOf = 1u };
+            Assert.That(TournamentFormatting.FormatBattleTag(unknown, ov), Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0107)));
+            Assert.That(TournamentFormatting.FormatBattleTag(unknown, null), Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0107)), "总览还没拉到");
+
+            Assert.That(TournamentFormatting.FormatBattleTag(new TournamentBattleContext { MatchId = 7705UL, IsWarmup = true, BestOf = 1u }, ov),
+                Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0139)));
+            Assert.That(TournamentFormatting.FormatBattleTag(new TournamentBattleContext { MatchId = 8806UL, IsThirdPlace = true, BestOf = 1u }, ov),
+                Is.EqualTo(UiText.Get(UiTextIds.GAME_TOURNAMENT_0175)));
+            Assert.That(TournamentFormatting.FormatBattleTag(new TournamentBattleContext { MatchId = 8806UL, IsThirdPlace = true, BestOf = 3u, WinsA = 1u }, ov),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0019, 3u, 1u, 0u)));
+            Assert.That(TournamentFormatting.FormatBattleTag(new TournamentBattleContext { MatchId = 8807UL, BestOf = 3u, WinsB = 1u }, ov),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0020, 3u, 0u, 1u, 1u)), "局号没给时按第 1 局显示");
+            Assert.That(TournamentFormatting.FormatBattleTag(null, ov), Is.Empty);
+        }
+
+        [Test]
+        public void StageTag_CoversEveryStage()
+        {
+            const string cd = "09:59";
+            Assert.That(TournamentFormatting.FormatStageTag(MakeOverview(TournamentStage.Registration), cd),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0044, cd)));
+            Assert.That(TournamentFormatting.FormatStageTag(MakeOverview(TournamentStage.Qualifier), cd),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0062, cd)));
+            Assert.That(TournamentFormatting.FormatStageTag(MakeOverview(TournamentStage.Qualifier, MakeSquad(TournamentSquadState.Registered, played: 2)), cd),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0061, 2u, 6u)));
+            Assert.That(TournamentFormatting.FormatStageTag(MakeOverview(TournamentStage.Knockout), cd),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0066, 4u, cd)));
+            Assert.That(TournamentFormatting.FormatStageTag(MakeOverview(TournamentStage.Settled), cd),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0071, cd)));
+            Assert.That(TournamentFormatting.FormatStageTag(null, cd), Is.Empty);
+        }
+
+        [Test]
+        public void HonorLine_ShowsTierNamesNotServerCodes()
+        {
+            const TournamentRewardTierKind champion = TournamentRewardTierKind.TournamentRewardTierChampion;
+            string name = TournamentFormatting.RewardTierDisplayName(champion);
+            string both = TournamentFormatting.FormatHonorLine(champion, "tournament_champion", "badge_tournament_champion");
+            Assert.That(both, Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0314, name, name)));
+            Assert.That(both, Does.Not.Contain("tournament"));
+            Assert.That(TournamentFormatting.FormatHonorLine(champion, "tournament_champion", ""), Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0315, name)));
+            Assert.That(TournamentFormatting.FormatHonorLine(champion, null, "badge_tournament_champion"), Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0316, name)));
+            Assert.That(TournamentFormatting.FormatHonorLine(champion, "", null), Is.Empty);
+        }
+
+        [Test]
+        public void ChampionStage_PicksCaptainAndComposesNameplate()
+        {
+            var season = new TournamentSeasonView { SeasonId = 3u, ChampionSquadId = 5001UL, ChampionSquadName = "云上问道", ChampionEmblemId = 2u };
+            Assert.That(TournamentFormatting.FindChampionCaptain(season), Is.Null, "没有名单就只立玉座与牌匾，不拿别人顶");
+            Assert.That(TournamentFormatting.FindChampionCaptain(null), Is.Null);
+            season.ChampionMembers.Add(new TournamentMemberView { PlayerId = 1002UL, Role = TournamentMemberRole.Starter });
+            Assert.That(TournamentFormatting.FindChampionCaptain(season).PlayerId, Is.EqualTo(1002UL), "没标队长时取第一名");
+            season.ChampionMembers.Add(new TournamentMemberView { PlayerId = 1001UL, Role = TournamentMemberRole.Captain });
+            Assert.That(TournamentFormatting.FindChampionCaptain(season).PlayerId, Is.EqualTo(1001UL));
+
+            string emblem = TournamentFormatting.GetEmblemInfo(2u).Name;
+            Assert.That(TournamentFormatting.FormatChampionNameplate(season),
+                Is.EqualTo(UiText.Format(UiTextIds.UI_TOURNAMENT_0008, 3u, emblem, "云上问道", string.Empty)));
+            season.FinalMvpPlayerId = 1001UL;
+            season.FinalMvpPlayerName = "问鼎剑仙";
+            string[] lines = TournamentFormatting.FormatChampionNameplate(season).Split('\n');
+            Assert.That(lines.Length, Is.EqualTo(2), "问鼎之星另起一行，一行排完会比旁边的名字长好几倍");
+            Assert.That(lines[1], Does.Contain("问鼎剑仙"));
+            season.ChampionSquadName = string.Empty;
+            Assert.That(TournamentFormatting.FormatChampionNameplate(season), Does.Contain("5001"), "队名缺了用战队编号");
+        }
+
+        private static TournamentSpectateCheerSnapshot MakeCheers(params ulong[] seqs)
+        {
+            var items = new System.Collections.Generic.List<TournamentSpectateCheerItem>();
+            foreach (ulong seq in seqs) items.Add(new TournamentSpectateCheerItem { Seq = seq, PhraseId = 1u });
+            return new TournamentSpectateCheerSnapshot(9001UL, 0UL, 0UL, 0UL, items, 1UL, 0f);
+        }
+
+        [Test]
+        public void CheerFloatCursor_SkipsHistoryButNotTheFirstCheerOfAnEmptyRoom()
+        {
+            var cursor = new TournamentCheerFloatCursor();
+            Assert.That(cursor.TakeNew(null), Is.Empty);
+            Assert.That(cursor.TakeNew(MakeCheers()), Is.Empty);
+            Assert.That(cursor.TakeNew(MakeCheers(1UL)).Count, Is.EqualTo(1), "空房间里的第一声喝彩要飘出来");
+            Assert.That(cursor.TakeNew(MakeCheers(1UL)), Is.Empty, "同一条不飘第二次");
+            var fresh = cursor.TakeNew(MakeCheers(1UL, 2UL, 3UL));
+            Assert.That(fresh.Count, Is.EqualTo(2));
+            Assert.That(fresh[0].Seq, Is.EqualTo(2UL));
+
+            // 换一场：进场时已有的喝彩只对齐，不一次全弹出来
+            cursor.Reset();
+            Assert.That(cursor.TakeNew(MakeCheers(41UL, 42UL)), Is.Empty);
+            Assert.That(cursor.TakeNew(MakeCheers(41UL, 42UL, 43UL)).Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void PredictionBoardAndHighlights_ServeOnlyTheSelectedSeason()
+        {
+            var ov = MakeOverview(TournamentStage.Knockout); // 本季是第 2 季
+            TournamentPredictionBoardSnapshot Board(uint season) =>
+                TournamentPredictionBoardSnapshot.FromResponse(new GetTournamentPredictionBoardResponse { SeasonId = season });
+            TournamentHighlightsSnapshot Highlights(uint season) =>
+                TournamentHighlightsSnapshot.FromResponse(new GetTournamentHighlightsResponse { SeasonId = season });
+
+            var model = new TournamentUiModel();
+            Assert.That(model.SelectedPredictionBoard(ov, Board(2u)), Is.Not.Null);
+            Assert.That(model.SelectedHighlights(ov, Highlights(2u)), Is.Not.Null);
+            Assert.That(model.SelectedPredictionBoard(ov, Board(1u)), Is.Null, "看过往届再切回本季：上一份不能当成本季的");
+            Assert.That(model.SelectedHighlights(ov, Highlights(1u)), Is.Null);
+            Assert.That(model.SelectedPredictionBoard(ov, Board(3u)), Is.Not.Null, "刚换季、总览还没重拉时，本季的榜已经是下一季的");
+
+            model.SelectedStandingsSeasonId = 1u;
+            Assert.That(model.SelectedPredictionBoard(ov, Board(1u)), Is.Not.Null);
+            Assert.That(model.SelectedPredictionBoard(ov, Board(2u)), Is.Null);
+            Assert.That(model.SelectedHighlights(ov, Highlights(2u)), Is.Null);
+            Assert.That(model.SelectedPredictionBoard(ov, null), Is.Null);
+            Assert.That(model.SelectedHighlights(ov, null), Is.Null);
         }
 
         [Test]

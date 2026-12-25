@@ -972,7 +972,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (escape && _lastEscapeHandledFrame != Time.frameCount)
             {
                 _lastEscapeHandledFrame = Time.frameCount;
-                if (_state.HasOverlay) HandleDismissOverlay();
+                if (_giftOverlay != null && _giftOverlay.activeSelf) CloseCosmeticGiftModal();
+                else if (_state.HasOverlay) HandleDismissOverlay();
                 else if (TryHandleCosmeticsEscape()) { }
                 else if (_compactLayout && _compactDetail)
                 {

@@ -26,11 +26,11 @@ namespace MmorpgClient.UI.Ugui.Social
         public SocialWindow Window{get;private set;}
         public SocialClient Client{get;private set;}
         public FriendClient Friends{get;private set;}
-        public FriendRequestsWindow FriendRequests{get;private set;}
+        public FriendWindow FriendWindow{get;private set;}
         public event Action Opened;
         private TMP_Text _entryText;
-        private GameClient _game;private ulong _player;private object _connection;private RectTransform _hud;private bool _available;
-        private bool HasView => State != null && Window?.Root != null && FriendRequests?.Root != null && _hud != null;
+        private GameClient _game;private ulong _player;private object _connection;private RectTransform _hud;private bool _available;private int _shownRequests;
+        private bool HasView => State != null && Window?.Root != null && FriendWindow?.Root != null && _hud != null;
         // 落地恢复的好友申请接线(LandingSyncBindings.BindFriendRequests):随 Friends 一起建、在它销毁之前解除;
         // Toggle / HidePanel / OnDisable / 会话复位都不碰它(FriendClient.Reset 不清钩子)。
         private IDisposable _friendSync;
@@ -49,8 +49,15 @@ namespace MmorpgClient.UI.Ugui.Social
             var windowCanvas=QdaoMaster1to1.CreateWindowCanvas(transform,"SocialWindowCanvas",190);
             Window=new SocialWindow(windowCanvas.transform,State);Window.RefreshRequested+=channel=>{if(_available)Client?.Refresh(channel);};Window.SendRequested+=(channel,text)=>{if(_available)Client?.Send(channel,text);};Window.ReportRequested+=(channel,msg,reason,detail)=>{if(_available&&msg!=null)Client?.Report(channel,msg.Sender,msg.TimeMs,reason,detail);};_hud.gameObject.SetActive(false);
             Window.TeamInviteRequested += id => { if (_available) Team.TeamUiRoot.Instance?.OpenInviteForPlayer(id); };
-            FriendRequests = new FriendRequestsWindow(windowCanvas.transform);
-            Window.FriendRequestsRequested += OpenFriendRequests;
+            Window.FriendsRequested += OpenFriends;
+            BuildFriendWindow();
+        }
+        /// <summary>好友窗的标题和固定按钮只在构造时取文案，换语种时整个重建。</summary>
+        private void BuildFriendWindow()
+        {
+            FriendWindow?.Dispose();
+            if(FriendWindow?.Root!=null){if(Application.isPlaying)Destroy(FriendWindow.Root.gameObject);else DestroyImmediate(FriendWindow.Root.gameObject);}
+            FriendWindow=new FriendWindow(Window.Root.parent);FriendWindow.Bind(Friends);
         }
         private void Update()
         {
@@ -67,25 +74,25 @@ namespace MmorpgClient.UI.Ugui.Social
                         ()=>game.InGame&&game.IsGateReady);
                     if(game.LandingSync!=null)_friendSync=LandingSyncBindings.BindFriendRequests(game.LandingSync,Friends);
                 }
-                FriendRequests.Bind(Friends);
+                FriendWindow.Bind(Friends);
             }
             // Commit all observed identity fields together. Never reset one field inside the comparison of another.
-            if(differentGame||differentSession){Client?.ObserveConnection();Client?.Reset();Friends?.ObserveConnection();Friends?.Reset();Window.ResetSession();FriendRequests.ResetSession();_player=player;_connection=connection;}
-            Friends?.ObserveConnection();
+            if(differentGame||differentSession){Client?.ObserveConnection();Client?.Reset();Friends?.ObserveConnection();Friends?.Reset();Window.ResetSession();FriendWindow.ResetSession();_player=player;_connection=connection;}
+            Friends?.ObserveConnection();ShowRequestCount();
             Client?.ObserveConnection();_available=ready&&!(BattleUiRoot.Instance?.IsBattleLayerVisible??false);_hud.gameObject.SetActive(_available);
             if(!_available){HidePanel();return;}Window.Tick(Time.unscaledTime);
-            if(!Window.IsVisible&&!FriendRequests.IsVisible&&GameplayInputGate.IsKeyboardBlocked)return;
+            if(!Window.IsVisible&&!FriendWindow.IsVisible&&GameplayInputGate.IsKeyboardBlocked)return;
 #if ENABLE_INPUT_SYSTEM
             var keys=Keyboard.current;if(keys==null)return;
-            if(keys.escapeKey.wasPressedThisFrame){if(FriendRequests.IsVisible)FriendRequests.Hide();else Window.Back();}else if(!IsTyping()&&keys.cKey.wasPressedThisFrame)Toggle();
+            if(keys.escapeKey.wasPressedThisFrame){if(FriendWindow.IsVisible)FriendWindow.Hide();else Window.Back();}else if(!IsTyping()&&keys.cKey.wasPressedThisFrame)Toggle();
 #elif ENABLE_LEGACY_INPUT_MANAGER
-            if(Input.GetKeyDown(KeyCode.Escape)){if(FriendRequests.IsVisible)FriendRequests.Hide();else Window.Back();}else if(!IsTyping()&&Input.GetKeyDown(KeyCode.C))Toggle();
+            if(Input.GetKeyDown(KeyCode.Escape)){if(FriendWindow.IsVisible)FriendWindow.Hide();else Window.Back();}else if(!IsTyping()&&Input.GetKeyDown(KeyCode.C))Toggle();
 #endif
         }
         public void Toggle()
         {
             if(!HasView)return;
-            if(Window.IsVisible||FriendRequests.IsVisible){HidePanel();return;}
+            if(Window.IsVisible||FriendWindow.IsVisible){HidePanel();return;}
             if(!_available)return;
             OpenPanel(State.Page);
         }
@@ -179,16 +186,24 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             if(!HasView||!_available)return;
             CityPanelRegistry.HideOthers(this);
-            FriendRequests.Hide();
+            FriendWindow.Hide();
             Window.Show(page,refreshHistory);Opened?.Invoke();
         }
-        private void OpenFriendRequests()
+        /// <summary>有没处理的申请时直接翻到申请页，否则看好友。</summary>
+        private void OpenFriends()
         {
             if(!HasView||!_available||Friends==null)return;
             CityPanelRegistry.HideOthers(this);
-            Window.Hide();FriendRequests.Show();Opened?.Invoke();
+            Window.Hide();FriendWindow.Show(Friends.RequestNotice>0?FriendLists.Requests:FriendLists.Friends);Opened?.Invoke();
         }
-        public void HidePanel(){if(Window?.Root!=null)Window.Hide();if(FriendRequests?.Root!=null)FriendRequests.Hide();}
+        /// <summary>仙友会入口和窗口里的好友按钮带上待处理申请数；主界面社交分类的红点认的就是入口名后面的「·」。</summary>
+        private void ShowRequestCount()
+        {
+            int count=Friends?.RequestNotice??0;if(_shownRequests==count)return;
+            _shownRequests=count;Window.ShowFriendRequestCount(count);
+            _entryText.text=FriendWindow.RequestsLabel(UiText.Get(UiTextIds.UI_SOCIAL_0012),count);
+        }
+        public void HidePanel(){if(Window?.Root!=null)Window.Hide();if(FriendWindow?.Root!=null)FriendWindow.Hide();}
         public static bool IsTyping()=>CityPanelRegistry.IsTyping();
         private void DisposeClients()
         {
@@ -201,9 +216,10 @@ namespace MmorpgClient.UI.Ugui.Social
         private void HandleLanguageChanged(string _)
         {
             if(this==null)return;
-            if(_entryText!=null)_entryText.text=UiText.Get(UiTextIds.UI_SOCIAL_0012);
+            if(_entryText!=null)_entryText.text=FriendWindow.RequestsLabel(UiText.Get(UiTextIds.UI_SOCIAL_0012),_shownRequests);
             State?.RefreshLocalizedMessages();
+            if(HasView)BuildFriendWindow();
         }
-        private void OnDestroy(){CityPanelRegistry.Unregister(this);DisposeClients();FriendRequests?.Dispose();FriendRequests=null;Window?.Dispose();Window=null;if(Instance==this)Instance=null;}
+        private void OnDestroy(){CityPanelRegistry.Unregister(this);DisposeClients();FriendWindow?.Dispose();FriendWindow=null;Window?.Dispose();Window=null;if(Instance==this)Instance=null;}
     }
 }

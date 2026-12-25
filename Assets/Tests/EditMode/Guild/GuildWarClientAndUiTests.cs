@@ -261,12 +261,196 @@ namespace MmorpgClient.Tests.EditMode.Guild
             Assert.That(new GuildWarBattleSettlementSnapshot(resp).HasMaterialFacts, Is.False);
         }
 
+        // 帮会服务的胜负从进攻方算,结算页要对看的人说:守方打赢了不能写成惜败。
+        [TestCase(1u, false, true, false)]
+        [TestCase(1u, true, false, true)]
+        [TestCase(2u, false, false, true)]
+        [TestCase(2u, true, true, false)]
+        [TestCase(3u, false, false, false)]
+        [TestCase(3u, true, false, false)]
+        [TestCase(0u, true, false, false)]
+        public void SettlementIsWonOrLostFromTheViewersSide(uint outcome, bool defended, bool won, bool lost)
+        {
+            var snap = new GuildWarBattleSettlementSnapshot(
+                new GetGuildWarBattleResultResponse { BattleId = 5UL, Settled = true, Outcome = outcome }, WarBattleEnd(5UL, defended));
+            Assert.That(snap.ViewerWon, Is.EqualTo(won));
+            Assert.That(snap.ViewerLost, Is.EqualTo(lost));
+        }
+
+        // 结算页给每个上场的人:被打的一方和队员没有发起过开战,输了的人要在这一页对赢家发追杀令。
+        [Test]
+        public void EveryWarFighterIsTakenToTheSettlementPageOncePerBattle()
+        {
+            _client.RefreshOverview();
+            _net.Reply(OverviewFixture());
+            int calls = _net.CallCount;
+            var host = new GameObject("GuildWarSettlementTestHost", typeof(RectTransform), typeof(Canvas));
+            try
+            {
+                var window = new GuildWarWindow(host.transform);
+                window.SetContext(_client, 10002UL, false);
+
+                _client.ObserveFinishedBattle();
+                _lastBattleEnd = WarBattleEnd(1UL);
+                _lastBattleEnd.Settlement.MatchMode = (uint)Match.MatchMode.PveSolo;
+                _client.ObserveFinishedBattle();
+                _lastBattleEnd = WarBattleEnd(2UL);
+                _lastBattleEnd.Settlement.Outcome = eBattleOutcome.BattleOutcomeVoid;
+                _client.ObserveFinishedBattle();
+                Assert.That(_net.CallCount, Is.EqualTo(calls), "没打过、不是帮战、这一局作废:都没有结算可取");
+
+                _lastBattleEnd = WarBattleEnd(3UL, defended: true);
+                _client.ObserveFinishedBattle();
+                _net.Reply(new GetGuildWarBattleResultResponse { BattleId = 3UL, Settled = true, Outcome = 2, WarBattleKind = GuildWarBattleKind.LeylinePvp });
+                Assert.That(window.IsVisible, Is.True);
+                Assert.That(window.Page, Is.EqualTo(GuildWarPage.Settlement));
+                Assert.That(window.Root.GetComponentsInChildren<TMP_Text>(true).Single(t => t.name == "SettlementTitle").text,
+                    Does.Contain(UiText.Get(UiTextIds.GAME_BATTLE_0144)), "守方打赢了");
+
+                window.Hide();
+                _client.ObserveFinishedBattle();
+                Assert.That(_net.CallCount, Is.EqualTo(calls + 1), "界面每帧都来问,同一局只取一次");
+                Assert.That(window.IsVisible, Is.False);
+
+                _lastBattleEnd = WarBattleEnd(4UL);
+                _lastBattleEnd.Settlement.MatchMode = (uint)Match.MatchMode.GuildWarSiege;
+                _client.ObserveFinishedBattle();
+                Assert.That(_net.CallCount, Is.EqualTo(calls + 2), "攻守旗阵也是帮战");
+
+                window.Dispose();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        // 野外动作条开战时帮战窗口是关着的:被拒要说出来,撞上对方正在战斗要看得见观战弹窗。
+        [Test]
+        public void FieldActionsAreAnsweredWhileTheWarWindowIsClosed()
+        {
+            _client.RefreshOverview();
+            _net.Reply(OverviewFixture());
+            var host = new GameObject("GuildWarFieldAnswerTestHost", typeof(RectTransform), typeof(Canvas));
+            try
+            {
+                var refused = new List<string>();
+                _client.ActionRefused += refused.Add;
+                var window = new GuildWarWindow(host.transform);
+                window.SetContext(_client, 10002UL, false);
+
+                var error = new TipInfoMessage { Id = (uint)guild_error.KGuildWarTeamInvalid };
+                _client.AttackFieldPlayer(4001UL);
+                _net.Reply(new StartGuildWarBattleResponse { ErrorMessage = error });
+                _client.SetPeaceMode(true);
+                _net.Reply(new SetGuildWarStanceResponse { ErrorMessage = error });
+                Assert.That(refused, Is.EqualTo(new[] { _client.LastError, _client.LastError }));
+                Assert.That(_client.LastError, Is.Not.Empty);
+
+                // 后台重拉总览失败不是玩家点的,不飘字。
+                _client.RefreshOverview();
+                _net.Reply(new GetGuildWarOverviewResponse { ErrorMessage = error });
+                Assert.That(refused.Count, Is.EqualTo(2));
+                Assert.That(window.IsVisible, Is.False);
+
+                _client.AttackFieldPlayer(4001UL);
+                _net.Reply(new StartGuildWarBattleResponse
+                {
+                    ErrorMessage = new TipInfoMessage { Id = (uint)guild_error.KGuildWarTargetInBattle }, OffenderBattleId = 900777UL,
+                });
+                Assert.That(FindButton(window.Root, "ConflictWatchNow").gameObject.activeInHierarchy, Is.True);
+                window.Dispose();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        // 人在局里,观战自己的对局一定被服务端拒绝:回去走战斗入口的那条路。
+        [Test]
+        public void ReturningToTheOwnWarBattleDoesNotAskToSpectateIt()
+        {
+            var overview = OverviewFixture();
+            overview.ActiveBattleId = 900500UL;
+            _client.RefreshOverview();
+            _net.Reply(overview);
+            var host = new GameObject("GuildWarReturnTestHost", typeof(RectTransform), typeof(Canvas));
+            try
+            {
+                int returned = 0, watched = 0;
+                var window = new GuildWarWindow(host.transform);
+                window.ReturnToBattleRequested += () => returned++;
+                window.WatchBattleRequested += _ => watched++;
+                window.SetContext(_client, 10002UL, false);
+                window.Show(GuildWarPage.Main);
+                FindButton(window.Root, "ResumeActiveWarBtn").onClick.Invoke();
+                Assert.That(returned, Is.EqualTo(1));
+                Assert.That(watched, Is.EqualTo(0));
+                window.Dispose();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        // 自家灵脉打不了,服务端以同帮拒绝:三处驰援都不能发开战请求。横幅和灵脉卡带人去现场,人在现场时的按钮开守旗阵。
+        [Test]
+        public void ReinforcingTheOwnLeylineNeverStartsABattle()
+        {
+            var overview = OverviewFixture();
+            overview.Leylines[1].RecommendedSceneId = 3402UL; // 灵脉 2 归 10002(本帮),在 34 号图
+            _client.RefreshOverview();
+            _net.Reply(overview);
+            int calls = _net.CallCount;
+            var host = new GameObject("GuildWarReinforceTestHost", typeof(RectTransform), typeof(Canvas));
+            try
+            {
+                var trips = new List<string>();
+                var window = new GuildWarWindow(host.transform);
+                window.TravelToSceneRequested += (sceneConfigId, sceneId) => trips.Add(sceneConfigId + "/" + sceneId);
+                window.SetContext(_client, 10002UL, true);
+                window.Show(GuildWarPage.Main);
+                Assert.That(FindButton(window.Root, "AttackLeyline_2"), Is.Null);
+                FindButton(window.Root, "TravelLeyline_2").onClick.Invoke();
+
+                _net.Push(GuildServiceRpc.NotifyGuildWarAlertMessageId, new GuildWarAlertS2C
+                {
+                    Kind = GuildWarAlertKind.LeylineUnderSiege, LeylineId = 2, SceneConfigId = 34, AttackerGuildName = "青云阁",
+                });
+                FindButton(window.AlertRoot, "AlertActionSiege").onClick.Invoke();
+                Assert.That(trips, Is.EqualTo(new[] { "34/3402", "34/3402" }));
+                Assert.That(window.AlertRoot.gameObject.activeSelf, Is.False);
+
+                GuildWarPage? opened = null;
+                var hud = new GuildWarFieldHud(host.transform);
+                hud.OpenWarWindowRequested += page => opened = page;
+                hud.SetContext(_client, 10002UL, 34u);
+                hud.SelectLeylineBanner(2u);
+                FindButton(hud.Root, "PickedLeylineSiegeBtn").onClick.Invoke();
+                Assert.That(opened, Is.EqualTo(GuildWarPage.Garrison));
+
+                Assert.That(_net.CallCount, Is.EqualTo(calls), "没有一处发请求");
+                hud.Dispose();
+                window.Dispose();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
         [Test]
         public void SettlementPollingBackoffAlertPushFieldInspectAndFeatureUnavailableDegradeCleanly()
         {
             GuildWarBattleSettlementSnapshot latest = null;
             _client.SettlementOpened += s => latest = s;
-            _client.QueryBattleResult(900188UL);
+            // 660 材料由 scene 结算:结算页取客户端收到的本局 BattleEndS2C,帮会回包里没有
+            _lastBattleEnd = WarBattleEnd(900188UL);
+            _lastBattleEnd.MaterialCreditUnitsAdded = 15;
+            _lastBattleEnd.MaterialTradableUnitsAdded = 1;
+            _client.ObserveFinishedBattle();
             Assert.That(_net.LastMessageId, Is.EqualTo(GuildServiceRpc.GetGuildWarBattleResultMessageId));
             _net.Reply(new GetGuildWarBattleResultResponse { BattleId = 900188UL, Settled = false, WarBattleKind = GuildWarBattleKind.LeylinePvp, Outcome = 1, Rounds = 8 });
             Assert.That(_client.SettlementPolling, Is.True);
@@ -282,8 +466,8 @@ namespace MmorpgClient.Tests.EditMode.Guild
             _monoMs += 1_500;
             _client.Tick();
             Assert.That(_net.CallCount, Is.EqualTo(2));
-            // 660 材料由 scene 结算:结算页取客户端收到的本局 BattleEndS2C,帮会回包里没有
-            _lastBattleEnd = new BattleEndS2C { BattleId = 900188UL, MaterialCreditUnitsAdded = 15, MaterialTradableUnitsAdded = 1 };
+            // 等结算时又打完了别的一局:这一局的材料与攻守方照旧取自它自己的终局包
+            _lastBattleEnd = new BattleEndS2C { BattleId = 900189UL, MaterialCreditUnitsAdded = 99 };
             _net.Reply(new GetGuildWarBattleResultResponse
             {
                 BattleId = 900188UL,
@@ -466,7 +650,8 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 window.ShowPage(GuildWarPage.FieldHud);
                 // 没有帮会的人只显示名字,前面不留一对空括号。
                 Assert.That(window.Root.GetComponentsInChildren<TMP_Text>(true).Single(t => t.name == "FieldTargetText_0").text, Does.StartWith("散修"));
-                _client.QueryBattleResult(900188UL);
+                _lastBattleEnd = WarBattleEnd(900188UL);
+                _client.ObserveFinishedBattle();
                 _net.Reply(new GetGuildWarBattleResultResponse
                 {
                     BattleId = 900188UL, Settled = true, Outcome = 1, Rounds = 6,
@@ -610,7 +795,10 @@ namespace MmorpgClient.Tests.EditMode.Guild
                     },
                 });
                 Assert.That(_client.Overview.ActiveFeud.Status, Is.EqualTo(GuildWarFeudStatus.Active));
-                Assert.That(FindButton(win.Root, "FeudFightNowBtn"), Is.Not.Null);
+                // 约战直打只打约战对手,不是随便开一局。
+                FindButton(win.Root, "FeudFightNowBtn").onClick.Invoke();
+                Assert.That(((StartGuildWarBattleRequest)_net.LastRequest).TargetKind, Is.EqualTo(GuildWarTargetKind.FeudOpponent));
+                _net.Reply(new StartGuildWarBattleResponse { BattleId = 905554UL, WarBattleKind = GuildWarBattleKind.PanelPvp });
 
                 // 高连胜悬赏与宿敌战书实时捷报横幅
                 _net.Push(GuildServiceRpc.NotifyGuildWarAlertMessageId, new GuildWarAlertS2C
@@ -842,6 +1030,19 @@ namespace MmorpgClient.Tests.EditMode.Guild
         private static Image FindImage(UnityEngine.Transform root, string name) =>
             root.GetComponentsInChildren<Image>(true).FirstOrDefault(i => i.name == name);
 
+        /// <summary>本人打完一局帮战时 scene 推来的终局包:进攻方编 0 队,防守方编 1 队。</summary>
+        private static BattleEndS2C WarBattleEnd(ulong battleId, bool defended = false) => new BattleEndS2C
+        {
+            BattleId = battleId,
+            Settlement = new BattleSettlementData
+            {
+                BattleId = battleId,
+                Outcome = eBattleOutcome.BattleOutcomeSideAWin,
+                MatchMode = (uint)Match.MatchMode.GuildWarPvp,
+                PlayerTeamIndex = defended ? 1u : 0u,
+            },
+        };
+
         private static GetGuildWarOverviewResponse OverviewFixture()
         {
             var resp = new GetGuildWarOverviewResponse
@@ -884,6 +1085,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
             public ulong PlayerId { get; set; }
             public bool IsReady { get; set; }
             public uint LastMessageId { get; private set; }
+            public IMessage LastRequest { get; private set; }
             public int CallCount { get; private set; }
             public event Action Disconnected;
 
@@ -893,6 +1095,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Action<TResp> onResponse, Action<string> onError) where TResp : IMessage<TResp>
             {
                 LastMessageId = messageId;
+                LastRequest = request;
                 CallCount++;
                 _pendingReply = msg => onResponse((TResp)msg);
             }

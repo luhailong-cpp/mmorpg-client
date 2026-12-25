@@ -22,7 +22,9 @@ namespace MmorpgClient.World.Tianyong
     /// 3. 玩家踩进出口触发圈时，拉起极淡云雾过渡层并调用权威切图（或离线无缝切换），落地后
     ///    自动对准目标对称入口安全落点、沿入图方向缓步前行并武装防乒乓滞回锁；
     /// 4. 承载 <see cref="CrossMapAutoNavigator"/> 跨图自动寻路（BFS/Dijkstra），中途手动操作、进战、
-    ///    组队跟随或断线立即干净停止。
+    ///    组队跟随或断线立即干净停止；
+    /// 5. 联网时只认服务端的结论：切图没成就停在原图、飘字说明原因（<see cref="OnPortalTravelFailed"/>），
+    ///    本地直接换图只给离线预览用。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ScenePortalRuntimePresenter : MonoBehaviour
@@ -43,6 +45,13 @@ namespace MmorpgClient.World.Tianyong
             public string TargetDisplayName;
             public double ExpiresAtSeconds;
         }
+
+        /// <summary>
+        /// 联网踩门的兜底计时。成与不成由 <see cref="CityTravelUiRoot"/> 下结论，它的等待上限从受理那一刻才起算；
+        /// 这里从发请求起算，必须把受理前那一段也盖住。比它先到期，就会抢先报“没等到”，真正的失败原因到达时已无人接。
+        /// </summary>
+        private const double OnlineTravelFallbackSeconds =
+            CityTravelRequest.TimeoutSeconds + CityTravelRequest.AcceptedHandoffBudgetSeconds;
 
         private readonly SeamlessPortalTriggerModel _triggerModel = new();
         private readonly CrossMapAutoNavigator _navigator = new();
@@ -330,6 +339,22 @@ namespace MmorpgClient.World.Tianyong
             _navigator.Cancel(reason);
         }
 
+        /// <summary>
+        /// 踩门切图没成（请求没发出去、服务端拒绝、受理后补推失败提示、等不到入场通知）：立刻收场，跨图寻路随之结束，
+        /// 不等交接预算到期。人还站在触发圈里，所以这个出口要走出去再回来才重新触发。
+        /// <paramref name="reason"/> 飘字告诉玩家；空串不飘（没有原因可说）。没有在途切图时什么都不做。
+        /// </summary>
+        public void OnPortalTravelFailed(string reason)
+        {
+            if (!_transitionInFlight && _pendingLanding == null) return;
+            _triggerModel.SuppressUntilExit(_pendingLanding?.ForwardPortal.PortalId ?? 0u);
+            _transitionInFlight = false;
+            _pendingLanding = null;
+            _overlay?.CancelVeilImmediate();
+            _navigator.OnTransitionFailed();
+            UiDomainEvents.PublishToast(reason, isError: true);
+        }
+
         /// <summary>在 LateUpdate 相机步进后同帧同步边沿羽化进度，零 1 帧滞后，结束瞬间立即卸载旧图。</summary>
         public void SyncEdgeCrossingVisuals()
         {
@@ -350,11 +375,7 @@ namespace MmorpgClient.World.Tianyong
 
             double now = Time.realtimeSinceStartupAsDouble;
             if (_transitionInFlight && now >= _transitionInFlightUntilSeconds)
-            {
-                _transitionInFlight = false;
-                _overlay?.CancelVeilImmediate();
-                _navigator.OnTransitionFailed();
-            }
+                OnPortalTravelFailed(UiText.Get(UiTextIds.UI_GAMEPLAY_1107));
 
             bool blocked = controller.ServerDriven || IsCombatOrOverlayBlocking();
             if (_navigator.IsActive)
@@ -510,22 +531,26 @@ namespace MmorpgClient.World.Tianyong
                 LandingFeet = new Vector3((float)edge.ToLandingUnityX, 0f, (float)edge.ToLandingUnityZ),
                 EntryStepDirection = DirectionToInwardVector(edge.EntryDirection),
                 TargetDisplayName = targetName,
-                ExpiresAtSeconds = Time.realtimeSinceStartupAsDouble + CityTravelRequest.AcceptedHandoffBudgetSeconds,
+                ExpiresAtSeconds = Time.realtimeSinceStartupAsDouble + OnlineTravelFallbackSeconds,
             };
 
             _transitionInFlight = true;
             _transitionInFlightUntilSeconds = Time.realtimeSinceStartupAsDouble + 12d;
             // 边沿过界走世界空间真双图无缝拼接，绝不启用全屏模糊/马赛克遮罩！
 
-            // 联网态：经 CityTravelUiRoot 复用正式 EnterScene 权威切图（不弹阻塞大地图窗）
-            if (client != null && client.InGame && client.IsGateReady && CityTravelUiRoot.Instance != null)
+            // 联网态：经 CityTravelUiRoot 复用正式 EnterScene 权威切图（不弹阻塞大地图窗）。
+            // 请求没被接受就是没成，绝不能落到下面的本地热切：那样画面换了图，服务端却还把人留在原图。
+            if (client != null && client.InGame)
             {
-                string appearance = ResolvePreferredAppearance(targetDef, _runtime?.Appearance);
-                if (CityTravelUiRoot.Instance.RequestSeamlessPortalTravel(edge.ToSceneId, appearance, out _))
+                string blockedReason = UiText.Get(UiTextIds.UI_GAMEPLAY_1120);
+                if (CityTravelUiRoot.Instance != null && CityTravelUiRoot.Instance.RequestSeamlessPortalTravel(
+                        edge.ToSceneId, ResolvePreferredAppearance(targetDef, _runtime?.Appearance), out blockedReason))
                 {
-                    _transitionInFlightUntilSeconds = Time.realtimeSinceStartupAsDouble + CityTravelRequest.AcceptedHandoffBudgetSeconds;
+                    _transitionInFlightUntilSeconds = Time.realtimeSinceStartupAsDouble + OnlineTravelFallbackSeconds;
                     return;
                 }
+                OnPortalTravelFailed(blockedReason);
+                return;
             }
 
             // 离线/本地预览态：直接在 TianyongMapRuntime 上无缝热切目标地图
@@ -534,10 +559,7 @@ namespace MmorpgClient.World.Tianyong
                 return;
             }
 
-            _transitionInFlight = false;
-            _pendingLanding = null;
-            _overlay?.CancelVeilImmediate();
-            _navigator.OnTransitionFailed();
+            OnPortalTravelFailed("");
         }
 
         private void PrewarmTargetMapAsync(uint targetSceneId)
@@ -611,15 +633,12 @@ namespace MmorpgClient.World.Tianyong
                 labelGo.transform.localPosition = new Vector3(0f, 0.6f, 0.8f);
                 labelGo.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
                 var tmp = labelGo.AddComponent<TextMeshPro>();
-                var font = QdaoUguiTheme.ResolveFont();
-                if (font != null) tmp.font = font;
                 tmp.text = UiText.Format(UiTextIds.WORLD_TIANYONG_0048,
                     WorldPortalCatalog.ResolveFriendlyName(edge.ToSceneId, edge.ToSceneId.ToString()));
                 tmp.fontSize = 11f;
                 tmp.alignment = TextAlignmentOptions.Center;
                 tmp.color = new Color(1f, 0.96f, 0.82f, 0.95f);
-                tmp.outlineWidth = 0.22f;
-                tmp.outlineColor = new Color(0.08f, 0.22f, 0.17f, 0.92f);
+                QdaoUguiTheme.ApplyWorldTextStyle(tmp, 0.22f, new Color(0.08f, 0.22f, 0.17f, 0.92f));
                 tmp.sortingOrder = 15;
 
                 root.SetActive(!(BattleUiRoot.Instance?.IsBattleLayerVisible ?? false));

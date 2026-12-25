@@ -92,6 +92,38 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.That(results[1].IsOk, Is.True);
         }
 
+        // 局内换令牌:一次只有一个在途;失败(这里是 1003,可能已经轮换)拿同一枚旧令牌很快重发,换成后通知外层改存。
+        // 早先失败要等 60 秒,出了服务端 30 秒的重放窗口,再发会被当成令牌被盗、吊销整条登录。
+        [Test]
+        public void InGameTokenRefreshRetriesSoonWithTheSameTokenAndReportsTheRotation()
+        {
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            var rotated = new List<(string, string)>();
+            _game.OnRefreshTokenRotated += (replaced, token) => rotated.Add((replaced, token));
+            _game.SetTokens("at-1", "rt-1", now + 60);
+            var refresh = typeof(GameClient).GetMethod("MaybeRefreshToken", Hidden);
+
+            refresh.Invoke(_game, null);
+            var first = ReadRequest();
+            Assert.That(first.MessageId, Is.EqualTo(MessageIds.RefreshToken));
+            Assert.That(Loginpb.RefreshTokenRequest.Parser.ParseFrom(first.Body).RefreshToken, Is.EqualTo("rt-1"));
+            refresh.Invoke(_game, null);
+            Thread.Sleep(50);
+            Assert.That(_peer.Available, Is.Zero, "上一次还没有结论就不再发");
+
+            PeerSend(Envelope(first.Id, first.MessageId, ServiceUnavailable));
+            PollUntil(() => _logs.Exists(line => line.Contains("access_token refresh failed") && line.Contains("retrying in 1s")), "first failure");
+            Set("_nextTokenRefreshAt", 0d); // 不睡墙钟
+            refresh.Invoke(_game, null);
+            var second = ReadRequest();
+            Assert.That(Loginpb.RefreshTokenRequest.Parser.ParseFrom(second.Body).RefreshToken, Is.EqualTo("rt-1"));
+            PeerSend(new MessageContent { Id = second.Id, MessageId = second.MessageId, SerializedMessage = new Loginpb.RefreshTokenResponse
+                { AccessToken = "at-2", RefreshToken = "rt-2", AccessTokenExpire = now + 7200 }.ToByteString() });
+            PollUntil(() => _game.RefreshToken == "rt-2", "rotated tokens");
+            Assert.That(rotated, Is.EqualTo(new[] { ("rt-1", "rt-2") }));
+            Assert.That(Get("_tokenRefreshFailures"), Is.Zero);
+        }
+
         [Test]
         public void EnvelopeForUnregisteredCallIdIsDroppedAndNeverReachesPushHandlers()
         {

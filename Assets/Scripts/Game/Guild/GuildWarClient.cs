@@ -23,17 +23,19 @@ namespace MmorpgClient.Game.Guild
 
         public static readonly double[] SettlementBackoffSeconds = { 2d, 3d, 5d, 8d, 10d, 12d };
         public const int MaxFieldInspectPlayers = 30;
+        /// <summary>附近还是那些人时,隔这么久才重问一次他们的状态(战斗中、和平、追杀令会变)。</summary>
+        public const long FieldRefreshIntervalMs = 15_000;
 
         private readonly IBattleTransport _net;
         private readonly Func<object> _connectionIdentity;
         private readonly Func<long> _monotonicMs;
         private readonly Func<global::BattleEndS2C> _lastBattleEnd;
+        private readonly Func<ulong, string> _guildMateName;
 
         private object _observedConnection;
         private ulong _observedPlayer;
         private int _generation;
         private bool _disposed;
-        private ulong _nextRequestSeq = 1;
 
         private ulong _serverAnchorMs;
         private long _serverAnchorMonoMs;
@@ -42,6 +44,11 @@ namespace MmorpgClient.Game.Guild
         private int _pollAttemptIndex;
         private long _nextPollMonoMs;
         private bool _pollRequestInFlight;
+        // 最近一局帮战的终局包(见 ObserveFinishedBattle)。留着它,结算晚到时不会被后面的对局盖掉;Reset 也不清,清了会把同一局再取一遍。
+        private global::BattleEndS2C _warBattleEnd;
+        // 已经问过的附近玩家,和下一次该重问的时刻(见 ObserveFieldPlayers)。
+        private readonly HashSet<ulong> _askedFieldPlayers = new HashSet<ulong>();
+        private long _nextFieldRefreshMonoMs;
         // 重拉总览期间要留住的提示(重拉开始与成功时都会改 Status):追杀令托管的后台结局。
         private string _pendingNotice;
 
@@ -50,7 +57,6 @@ namespace MmorpgClient.Game.Guild
         public GuildWarBattleSettlementSnapshot ActiveSettlement { get; private set; }
         public IReadOnlyList<GuildWarFieldTargetSnapshot> FieldTargets { get; private set; } = Array.Empty<GuildWarFieldTargetSnapshot>();
         public ulong LastConflictBattleId { get; private set; }
-        public ulong LastLaunchedBattleId { get; private set; }
         public bool OverviewLoading { get; private set; }
         /// <summary>
         /// 缓存的总览可能已过时:帮战变动推送到了而当时没有重拉(窗口关着,省掉不看的人的请求;或者正有一次在拉,
@@ -80,17 +86,20 @@ namespace MmorpgClient.Game.Guild
         public event Action<GuildWarAlertSnapshot> AlertReceived;
         public event Action<GuildWarBattleSettlementSnapshot> SettlementOpened;
         public event Action<ulong> TargetAlreadyInBattle;
-        public event Action<ulong, GuildWarBattleKind> BattleLaunched;
+        /// <summary>野外动作条上也能点的动作(开战、切换和平)没做成,参数是原因:帮战窗口关着就看不到 Status,由界面层飘字。</summary>
+        public event Action<string> ActionRefused;
 
-        /// <param name="lastBattleEnd">客户端收到的最近一局 BattleEndS2C(结算页的 660 材料取它);不给则结算页不显示材料行。</param>
+        /// <param name="lastBattleEnd">客户端收到的最近一局 BattleEndS2C:是帮战就去取结算,本人打哪一方、拿到多少 660 材料也取自它。</param>
         public GuildWarClient(
             IBattleTransport net,
             Func<object> connectionIdentity = null,
             Func<long> monotonicMs = null,
-            Func<global::BattleEndS2C> lastBattleEnd = null)
+            Func<global::BattleEndS2C> lastBattleEnd = null,
+            Func<ulong, string> guildMateName = null)
         {
             _net = net ?? throw new ArgumentNullException(nameof(net));
             _lastBattleEnd = lastBattleEnd;
+            _guildMateName = guildMateName ?? (id => GuildClient.DisplayName(id, null));
             _connectionIdentity = connectionIdentity ?? (() => _net);
             if (monotonicMs == null)
             {
@@ -127,8 +136,9 @@ namespace MmorpgClient.Game.Guild
             Overview = null;
             ActiveSettlement = null;
             FieldTargets = Array.Empty<GuildWarFieldTargetSnapshot>();
+            _askedFieldPlayers.Clear();
+            _nextFieldRefreshMonoMs = 0;
             LastConflictBattleId = 0;
-            LastLaunchedBattleId = 0;
             OverviewLoading = false;
             OverviewStale = false;
             _pendingNotice = null;
@@ -274,7 +284,7 @@ namespace MmorpgClient.Game.Guild
                 {
                     if (!IsCurrent(gen, player, conn)) return;
                     ActionInFlight = false;
-                    if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); return; }
+                    if (HasError(resp?.ErrorMessage)) { ApplyError(resp.ErrorMessage); ActionRefused?.Invoke(LastError); return; }
                     AnchorServerTime(resp.ServerTimeMs);
                     if (Overview != null && resp.MyStance != null)
                         Overview = Overview.WithStance(resp.MyStance);
@@ -286,6 +296,7 @@ namespace MmorpgClient.Game.Guild
                     if (!IsCurrent(gen, player, conn)) return;
                     ActionInFlight = false;
                     ApplyTransportError(err);
+                    ActionRefused?.Invoke(LastError);
                 });
         }
 
@@ -330,8 +341,11 @@ namespace MmorpgClient.Game.Guild
             {
                 TargetKind = GuildWarTargetKind.QuickAuto,
                 LeylineId = preferredLeylineId,
-                ClientRequestId = NextClientRequestId(),
             });
+
+        /// <summary>约战直打:只打正在约战的那个帮。先打他们挂牌的人,没有就攻他们占着的灵脉,都没有就不开。</summary>
+        public void StartFeudBattle() =>
+            StartBattle(new StartGuildWarBattleRequest { TargetKind = GuildWarTargetKind.FeudOpponent });
 
         public void StartLivePvpBattle(ulong targetPlayerId, uint leylineId = 0) =>
             StartBattle(new StartGuildWarBattleRequest
@@ -339,7 +353,6 @@ namespace MmorpgClient.Game.Guild
                 TargetKind = GuildWarTargetKind.LivePlayer,
                 TargetPlayerId = targetPlayerId,
                 LeylineId = leylineId,
-                ClientRequestId = NextClientRequestId(),
             });
 
         public void StartLeylineSiege(uint leylineId) =>
@@ -347,7 +360,6 @@ namespace MmorpgClient.Game.Guild
             {
                 TargetKind = GuildWarTargetKind.LeylineGarrison,
                 LeylineId = leylineId,
-                ClientRequestId = NextClientRequestId(),
             });
 
         public void StartBountyBattle(ulong bountyId, ulong targetPlayerId) =>
@@ -356,7 +368,6 @@ namespace MmorpgClient.Game.Guild
                 TargetKind = GuildWarTargetKind.Bounty,
                 BountyId = bountyId,
                 TargetPlayerId = targetPlayerId,
-                ClientRequestId = NextClientRequestId(),
             });
 
         public void AttackFieldPlayer(ulong targetPlayerId, ulong bountyId = 0) =>
@@ -365,7 +376,6 @@ namespace MmorpgClient.Game.Guild
                 TargetKind = GuildWarTargetKind.FieldPlayer,
                 TargetPlayerId = targetPlayerId,
                 BountyId = bountyId,
-                ClientRequestId = NextClientRequestId(),
             });
 
         private void StartBattle(StartGuildWarBattleRequest req)
@@ -397,19 +407,19 @@ namespace MmorpgClient.Game.Guild
                             TargetAlreadyInBattle?.Invoke(resp.OffenderBattleId);
                             return;
                         }
-                        ApplyError(resp.ErrorMessage);
+                        ApplyError(resp.ErrorMessage, resp.OffenderPlayerId);
+                        ActionRefused?.Invoke(LastError);
                         return;
                     }
-                    LastLaunchedBattleId = resp.BattleId;
                     Status = UiText.Format(UiTextIds.GAME_GUILD_0340, GuildWarText.BattleKindLabel(resp.WarBattleKind));
                     Changed?.Invoke();
-                    if (resp.BattleId != 0) BattleLaunched?.Invoke(resp.BattleId, resp.WarBattleKind);
                 },
                 err =>
                 {
                     if (!IsCurrent(gen, player, conn)) return;
                     ActionInFlight = false;
                     ApplyTransportError(err);
+                    ActionRefused?.Invoke(LastError);
                 });
         }
 
@@ -426,7 +436,7 @@ namespace MmorpgClient.Game.Guild
             int gen = _generation;
             ulong player = PlayerId;
             object conn = _connectionIdentity();
-            var req = new ClaimGuildWarMilestoneRequest { MilestoneId = milestoneId, ClientRequestId = NextClientRequestId() };
+            var req = new ClaimGuildWarMilestoneRequest { MilestoneId = milestoneId };
             _net.Call(GuildServiceRpc.ClaimGuildWarMilestoneMessageId, req, ClaimGuildWarMilestoneResponse.Parser,
                 resp =>
                 {
@@ -460,7 +470,7 @@ namespace MmorpgClient.Game.Guild
             int gen = _generation;
             ulong player = PlayerId;
             object conn = _connectionIdentity();
-            var req = new ClaimGuildWarDividendRequest { ClientRequestId = NextClientRequestId() };
+            var req = new ClaimGuildWarDividendRequest();
             _net.Call(GuildServiceRpc.ClaimGuildWarDividendMessageId, req, ClaimGuildWarDividendResponse.Parser,
                 resp =>
                 {
@@ -499,7 +509,6 @@ namespace MmorpgClient.Game.Guild
                 TargetPlayerId = targetPlayerId,
                 Tier = tier,
                 PublicBoard = publicBoard,
-                ClientRequestId = NextClientRequestId(),
             };
             _net.Call(GuildServiceRpc.PostGuildWarBountyMessageId, req, PostGuildWarBountyResponse.Parser,
                 resp =>
@@ -572,17 +581,50 @@ namespace MmorpgClient.Game.Guild
                 });
         }
 
-        public void QueryBattleResult(ulong battleId)
+        /// <summary>
+        /// 刚打完的一局若是帮战就去取结算。看终局包里的模式,不看是谁发起的:被打的一方和同队的人也有结算页,
+        /// 输的人要在那里发追杀令。终局包可能晚到,所以界面每帧来问;同一局只取一次。
+        /// </summary>
+        public void ObserveFinishedBattle()
         {
             ObserveConnection();
-            if (!EnsureReady(UiText.Get(UiTextIds.GAME_GUILD_0235))) return;
-            if (battleId == 0) return;
-            _pollingBattleId = battleId;
+            var end = _lastBattleEnd?.Invoke();
+            if (end == null || end.BattleId == 0 || end.BattleId == _warBattleEnd?.BattleId) return;
+            if (!_net.IsReady || PlayerId == 0 || BattleClient.IsVoidEnd(end)) return;
+            var mode = (Match.MatchMode)(end.Settlement?.MatchMode ?? 0u);
+            if (mode != Match.MatchMode.GuildWarPvp && mode != Match.MatchMode.GuildWarSiege) return;
+            _warBattleEnd = end;
+            _pollingBattleId = end.BattleId;
             _pollAttemptIndex = 0;
             _nextPollMonoMs = _monotonicMs();
             _pollRequestInFlight = false;
-            SendBattleResultQuery(battleId);
+            SendBattleResultQuery(end.BattleId);
         }
+
+        /// <summary>
+        /// 界面每隔几秒报一次附近有哪些人。走开的人当场从 FieldTargets 去掉;只有来了没问过的人、刚点选了人
+        /// (MarkFieldTargetsStale)或隔满 FieldRefreshIntervalMs 才去问帮会服务 —— 站在野外的每个人都在报,
+        /// 人没变也次次都问,帮会服务收到的几乎全是重复请求。没问成也等下一轮:服务端忙的时候不加倍地问。
+        /// </summary>
+        public void ObserveFieldPlayers(IReadOnlyList<ulong> nearby)
+        {
+            ObserveConnection();
+            var present = new HashSet<ulong>(nearby);
+            _askedFieldPlayers.IntersectWith(present); // 走开又回来的算新来的
+            var remaining = new List<GuildWarFieldTargetSnapshot>(FieldTargets.Count);
+            foreach (var target in FieldTargets)
+                if (present.Contains(target.PlayerId)) remaining.Add(target);
+            if (remaining.Count != FieldTargets.Count)
+            {
+                FieldTargets = remaining.AsReadOnly();
+                Changed?.Invoke();
+            }
+            if (_monotonicMs() >= _nextFieldRefreshMonoMs || !present.IsSubsetOf(_askedFieldPlayers))
+                InspectFieldWarTargets(nearby);
+        }
+
+        /// <summary>刚点选了野外的一个人:下一次 ObserveFieldPlayers 就重问,挑战 / 观战按钮按最新状态给。</summary>
+        public void MarkFieldTargetsStale() => _nextFieldRefreshMonoMs = 0;
 
         public void InspectFieldWarTargets(IReadOnlyList<ulong> playerIds)
         {
@@ -593,6 +635,9 @@ namespace MmorpgClient.Game.Guild
             for (int i = 0; i < count; i++)
                 if (playerIds[i] != 0) req.PlayerIds.Add(playerIds[i]);
             if (req.PlayerIds.Count == 0) return;
+            _askedFieldPlayers.Clear();
+            _askedFieldPlayers.UnionWith(req.PlayerIds);
+            _nextFieldRefreshMonoMs = _monotonicMs() + FieldRefreshIntervalMs;
 
             int gen = _generation;
             ulong player = PlayerId;
@@ -624,7 +669,7 @@ namespace MmorpgClient.Game.Guild
             int gen = _generation;
             ulong player = PlayerId;
             object conn = _connectionIdentity();
-            var req = new IssueGuildWarFeudRequest { TargetGuildId = targetGuildId, ClientRequestId = NextClientRequestId() };
+            var req = new IssueGuildWarFeudRequest { TargetGuildId = targetGuildId };
             _net.Call(GuildServiceRpc.IssueGuildWarFeudMessageId, req, IssueGuildWarFeudResponse.Parser,
                 resp =>
                 {
@@ -705,7 +750,7 @@ namespace MmorpgClient.Game.Guild
                         ApplyError(resp.ErrorMessage);
                         return;
                     }
-                    var snap = new GuildWarBattleSettlementSnapshot(resp, _lastBattleEnd?.Invoke());
+                    var snap = new GuildWarBattleSettlementSnapshot(resp, _warBattleEnd);
                     ActiveSettlement = snap;
                     if (snap.Settled)
                     {
@@ -777,14 +822,6 @@ namespace MmorpgClient.Game.Guild
             _serverAnchorMonoMs = _monotonicMs();
         }
 
-        private ulong NextClientRequestId()
-        {
-            ulong seq = _nextRequestSeq++;
-            ulong now = (ulong)Math.Max(1L, _monotonicMs());
-            ulong id = (now << 16) ^ (seq & 0xFFFFUL);
-            return id == 0 ? 1UL : id;
-        }
-
         private bool EnsureReady(string notReadyMessage)
         {
             if (_disposed) return false;
@@ -807,14 +844,24 @@ namespace MmorpgClient.Game.Guild
 
         private static bool HasError(TipInfoMessage tip) => tip != null && tip.Id != 0;
 
-        private void ApplyError(TipInfoMessage tip)
+        private void ApplyError(TipInfoMessage tip, ulong offenderPlayerId = 0)
         {
             LastErrorTipId = tip.Id;
             FeatureUnavailable = tip.Id == (uint)common_error.KFeatureUnavailable
                 || tip.Id == (uint)guild_error.KGuildWarNotOpen;
             LastError = GuildWarText.DescribeError(tip);
+            // 队里有人不合格:只说原因,队长不知道该找谁。
+            if (tip.Id == (uint)guild_error.KGuildWarTeamInvalid && offenderPlayerId != 0)
+                LastError += $" ({NearbyOrGuildMateName(offenderPlayerId)})";
             Status = LastError;
             Changed?.Invoke();
+        }
+
+        private string NearbyOrGuildMateName(ulong playerId)
+        {
+            foreach (var target in FieldTargets)
+                if (target.PlayerId == playerId) return target.PlayerName;
+            return _guildMateName(playerId);
         }
 
         private void ApplyTransportError(string error)

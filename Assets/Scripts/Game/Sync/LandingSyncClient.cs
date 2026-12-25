@@ -573,7 +573,8 @@ namespace MmorpgClient.Game.Sync
         /// <summary>
         /// FRIEND_REQUEST:标脏时排队拉一次 GetPendingRequests,任何一次发出晚于摘要的拉取成功后确认。
         /// 只拉取,不据标脏本身给任何提示(被动方隐私,设计 §3.5 第 4 条)。
-        /// FRIEND_LIST / FRIEND_BLOCK 暂无落地消费者(好友列表只在组队邀请窗按需拉),每次落地都会是脏的,没人拉,代价为零。
+        /// FRIEND_LIST / FRIEND_BLOCK 不接落地消费者:这两份名单断线即清,翻到好友窗的那一页、打开组队邀请或赠礼选人时必拉,
+        /// 不会拿旧的给玩家看。每次落地它们都会是脏的,没人拉,代价为零。
         /// </summary>
         public static IDisposable BindFriendRequests(LandingSyncClient sync, FriendClient friends)
         {

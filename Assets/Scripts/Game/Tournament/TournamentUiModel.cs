@@ -168,6 +168,8 @@ namespace MmorpgClient.Game.Tournament
         public TournamentLeylineElement WarmupLeylineDraft { get; set; } = TournamentLeylineElement.TournamentLeylineUnspecified;
         public TournamentMatchView InspectedMvpMatch { get; private set; }
         public TournamentMatchView BanTargetMatch { get; private set; }
+        /// <summary>局间换阵弹窗正在编排的那一场。</summary>
+        public TournamentMatchView IntermissionMatch { get; private set; }
 
         public string CreateNameDraft { get; set; } = string.Empty;
         public string InvitePlayerIdDraft { get; set; } = string.Empty;
@@ -178,6 +180,8 @@ namespace MmorpgClient.Game.Tournament
         private TournamentOverviewSnapshot _observedOverview;
         private float _overviewObservedRealtime;
         private TournamentOverviewSnapshot _topStandingsPulledFor;
+        private TournamentOverviewSnapshot _intermissionOverview;
+        private TournamentStandingsSnapshot _intermissionStandings;
 
         public IReadOnlyList<ulong> LineupDraft => _lineupDraft;
 
@@ -232,6 +236,22 @@ namespace MmorpgClient.Game.Tournament
             return standings != null && standings.IsOfSeason(seasonId) ? standings : null;
         }
 
+        /// <summary>《神机问道榜》弹窗用的数据：换赛季之后手上还留着上一份，不是所选赛季的返回 null，弹窗显示「正在同步」。</summary>
+        public TournamentPredictionBoardSnapshot SelectedPredictionBoard(
+            TournamentOverviewSnapshot overview, TournamentPredictionBoardSnapshot board) =>
+            board != null && IsSelectedSeason(overview, board.SeasonId) ? board : null;
+
+        /// <summary>《本季名局录》弹窗用的数据，规则同上。</summary>
+        public TournamentHighlightsSnapshot SelectedHighlights(
+            TournamentOverviewSnapshot overview, TournamentHighlightsSnapshot highlights) =>
+            highlights != null && IsSelectedSeason(overview, highlights.SeasonId) ? highlights : null;
+
+        // 没选往届时看的是本季：刚换季、总览还没重拉时，「本季」答回来的是更新的一季，也算对得上。
+        private bool IsSelectedSeason(TournamentOverviewSnapshot overview, uint seasonId) =>
+            SelectedStandingsSeasonId != 0u
+                ? seasonId == SelectedStandingsSeasonId
+                : seasonId >= (overview?.Season?.SeasonId ?? 0u);
+
         /// <summary>按 UNITY-HANDOFF §11 校准计算当前阶段剩余毫秒数。</summary>
         public ulong ComputeStageRemainingMs(TournamentOverviewSnapshot overview, float nowRealtimeSeconds)
         {
@@ -256,6 +276,7 @@ namespace MmorpgClient.Game.Tournament
         public void OpenIntermissionModal(TournamentSquadView squad, uint battleTeamSize, TournamentMatchView match)
         {
             ActiveModal = TournamentModalKind.IntermissionSwap;
+            IntermissionMatch = match;
             PendingMatchId = match?.MatchId ?? 0UL;
             LineupModalIsForMatchStart = true;
             SelectedLeylineInspect = match != null && match.CurrentLeylineElement != TournamentLeylineElement.TournamentLeylineUnspecified
@@ -263,6 +284,25 @@ namespace MmorpgClient.Game.Tournament
                 : TournamentLeylineElement.TournamentLeylineMetal;
             ModalInlineError = string.Empty;
             SeedLineupDraft(squad, battleTeamSize);
+        }
+
+        /// <summary>
+        /// 界面每次刷新时调用：新到的总览或榜单里有弹窗里的那一场，就换成新的那份。
+        /// 弹窗认的是打开时的那一场，不是总览里的活跃场次：从对阵树打开时总览可能还停在上一次拉取，那时它是空的或者还是上一轮。
+        /// 只看这次新到的快照；没变的不动它，否则更早拉的榜单会把刚更新的就绪状态盖回去。
+        /// </summary>
+        public void ObserveIntermission(TournamentOverviewSnapshot overview, TournamentStandingsSnapshot standings)
+        {
+            bool overviewArrived = !ReferenceEquals(overview, _intermissionOverview);
+            bool standingsArrived = !ReferenceEquals(standings, _intermissionStandings);
+            _intermissionOverview = overview;
+            _intermissionStandings = standings;
+            if (IntermissionMatch == null) return;
+            ulong matchId = IntermissionMatch.MatchId;
+            TournamentMatchView latest = null;
+            if (overviewArrived && overview?.MyActiveMatch?.MatchId == matchId) latest = overview.MyActiveMatch;
+            else if (standingsArrived) latest = standings?.FindMatch(matchId);
+            if (latest != null) IntermissionMatch = latest;
         }
 
         public void OpenCreateModal()
@@ -399,6 +439,7 @@ namespace MmorpgClient.Game.Tournament
             LineupModalIsForMatchStart = false;
             InspectedMvpMatch = null;
             BanTargetMatch = null;
+            IntermissionMatch = null;
             ModalInlineError = string.Empty;
         }
 
@@ -486,6 +527,11 @@ namespace MmorpgClient.Game.Tournament
                         && activeMatch.State == TournamentMatchState.WaitingOpponent)
                         return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0222),
                             UiText.Get(UiTextIds.GAME_TOURNAMENT_0223), false);
+                    // 已配上对手或已开打：再点「发起海选匹配」服务端也只会把这一场原样答回来，不给一个点了没变化的按钮
+                    if (activeMatch != null && activeMatch.Phase == TournamentMatchPhase.Qualifier
+                        && (activeMatch.State == TournamentMatchState.Ready || activeMatch.State == TournamentMatchState.InBattle))
+                        return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0107),
+                            UiText.Get(UiTextIds.GAME_TOURNAMENT_0229), false, activeMatch.MatchId);
                     if (!isCaptain)
                         return new TournamentPrimaryCta(TournamentPrimaryCtaKind.PreviewSquad, UiText.Get(UiTextIds.GAME_TOURNAMENT_0224),
                             UiText.Format(UiTextIds.GAME_TOURNAMENT_0225,remaining), true);
@@ -496,7 +542,9 @@ namespace MmorpgClient.Game.Tournament
                 case TournamentStage.Knockout:
                 {
                     var active = overview.MyActiveMatch;
-                    if (active != null && active.Phase == TournamentMatchPhase.Knockout)
+                    // 各轮的场次开赛时就全建好了：上一轮打完、对手还没决出时，本队的下一场只有自己一方，这时备战服务端一律拒
+                    if (active != null && active.Phase == TournamentMatchPhase.Knockout
+                        && active.SquadAId != 0UL && active.SquadBId != 0UL)
                     {
                         if (active.State == TournamentMatchState.InBattle)
                             return new TournamentPrimaryCta(TournamentPrimaryCtaKind.None, UiText.Get(UiTextIds.GAME_TOURNAMENT_0228),

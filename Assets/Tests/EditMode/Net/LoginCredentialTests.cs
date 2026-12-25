@@ -47,6 +47,22 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.Throws<ArgumentException>(() => LoginCredential.ForThirdParty(authType, "token"));
         }
 
+        // 没有口令的账号只能重新拉起渠道认证:落进口令面板,小游戏玩家就永远注销不了账号。
+        [TestCase(LoginAuthTypes.Passport, true)]
+        [TestCase(LoginAuthTypes.Apple, true)]
+        [TestCase(LoginAuthTypes.Google, true)]
+        [TestCase(LoginAuthTypes.WeChatMiniGame, true)]
+        [TestCase(LoginAuthTypes.DouyinMiniGame, true)]
+        [TestCase("some_future_channel", true)]
+        [TestCase(LoginAuthTypes.Password, false)]
+        [TestCase(LoginAuthTypes.AccessToken, false)]
+        [TestCase("", false)]
+        [TestCase(null, false)]
+        public void IsChannel_IsEveryLoginMethodWithoutPassword(string authType, bool channel)
+        {
+            Assert.That(LoginAuthTypes.IsChannel(authType), Is.EqualTo(channel));
+        }
+
         [TestCase(null)]
         [TestCase("")]
         public void ThirdPartyCredential_RejectsEmptyChannelCredential(string token)

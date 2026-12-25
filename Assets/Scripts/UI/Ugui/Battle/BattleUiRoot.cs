@@ -70,8 +70,8 @@ namespace MmorpgClient.UI.Ugui.Battle
         private Image _modalDim;
         private TMP_Text _toastText;
 
-        /// <summary>播片期间延后方向切换，待当前回合播放完毕再触发，保护 AckTurnPlayed 契约。</summary>
-        public bool IsSwitchDeferred => _playing;
+        /// <summary>播片期间延后方向切换，动作播完再触发；之后等「回合结束」的几秒可以切，否则全员自动时一直没有空档。</summary>
+        public bool IsSwitchDeferred => _playing && _battleScreen != null && _battleScreen.IsPresentingTurn;
 
         private UiTextButton _entryButton;
         private BattleEntryMode _entryMode = BattleEntryMode.Battle;   // 「战斗」入口当前的用途(见 DecideEntryMode)
@@ -560,7 +560,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _resultBanner = new BattleResultBanner(_bannerRoot, OnBannerDismissed, OnBannerOpenDetail,
                 OnBannerQuickAction);
             _resultPanel = new BattleResultPanel(_modalResultRoot, OnResultConfirmed, OnRecoveredWatchReplay,
-                OnOpenTrialJournalFromResult);
+                OnOpenTrialJournalFromResult, ShareBattleReplay);
             _challengePopup = new BattleChallengePopup(this, _modalPopupRoot);
 
             _toastText = QdaoUguiFactory.CreateText("Toast", _toastRoot,
@@ -861,6 +861,42 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void HandleChallengeInvite(Match.ChallengeInviteS2C invite)
         {
             _challengePopup?.Show(invite);
+        }
+
+        /// <summary>供开放式 1V1 切磋分享卡（#DUEL:id# / ?share=duel&amp;id=id）弹出标准应战窗口。</summary>
+        public void ShowOpenChallengeInvite(Match.ChallengeInviteS2C invite)
+        {
+            if (invite == null || _challengePopup == null) return;
+            _challengePopup.Show(invite);
+            RefreshModalDim();
+        }
+
+        /// <summary>将指定 battleId 签发为 14 天可分享战报卡（#BR:share_id#），并在小游戏拉起带 query 分享或复制口令。</summary>
+        public void ShareBattleReplay(ulong battleId)
+        {
+            if (battleId == 0ul) return;
+            var reports = _reports ?? BattleReportClient.Instance;
+            if (reports == null)
+            {
+                ShowToast(UiText.Get(UiTextIds.UI_SOCIAL_0146), true);
+                return;
+            }
+            reports.CreateBattleShareCard(battleId,
+                card =>
+                {
+                    string title = MmorpgClient.Game.Share.MiniGameDeepLinkModels.FormatBattleReportShareTitle(
+                        card.OwnerName, card.TotalRounds, card.UnderdogDeficitPct);
+                    string query = MmorpgClient.Game.Share.MiniGameDeepLinkModels.BuildQueryString(
+                        MmorpgClient.Game.Share.DeepLinkShareKind.BattleReport, card.ShareId);
+                    string draft = MmorpgClient.Game.Share.MiniGameDeepLinkModels.FormatBattleReportChatDraft(card);
+                    MmorpgClient.Net.MiniGameShareBridge.ShareOrCopy(title, query, draft, out string toast);
+                    ShowToast(toast);
+                },
+                err =>
+                {
+                    if (!string.IsNullOrEmpty(err))
+                        ShowToast(err, true);
+                });
         }
 
         private void HandleChallengeResult(Match.ChallengeResultS2C result)
@@ -1648,11 +1684,20 @@ namespace MmorpgClient.UI.Ugui.Battle
         private void OnRecoveredWatchReplay(ulong battleId)
         {
             if (battleId == 0 || _reports == null) return;
+            bool wasLiveEnd = _recoveredShowingId == 0;
             _resultShowing = false;
             _recoveredShowingId = 0;
             CoreGameplayUiRoot.Instance?.HideBattleSettlement();
+            FestivalBeast.FestivalBeastUiRoot.Instance?.HideBattleSettlement();
             _resultPanel?.Hide();
             RefreshModalDim();
+            if (wasLiveEnd)
+            {
+                if (_client != null && _client.ContinuousBattle)
+                    _client.ContinuousBattle = false;
+                CloseBattle();
+                _client?.AckBattleEnd();
+            }
             if (_reports.FetchReplay(battleId))
             {
                 ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0107));
@@ -1709,28 +1754,37 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         private void OnEntryClicked()
         {
+            if (ReturnToOwnBattle()) return; // 还有一局没打完:不开排队面板(排队会被服务端以在战斗中拒绝)
+            if (_queuePanel == null) return;
+            if (!_queuePanel.IsVisible && _client != null)
+                _queuePanel.SetQueueing(_client.Phase == BattlePhase.Queued);
+            _queuePanel.Toggle();
+        }
+
+        /// <summary>回到本人还没打完的那一局(「战斗」入口与帮战窗口的「回到帮战对局」共用)。返回 false = 没有要回的对局。</summary>
+        public bool ReturnToOwnBattle()
+        {
             switch (CurrentEntryMode())
             {
                 case BattleEntryMode.Connecting:
-                    return; // 按钮已不可点;防御性拦截,不开排队面板(排队会被服务端以在战斗中拒绝)
+                    ShowToast(EntryLabel(BattleEntryMode.Connecting)); // 已经在连,等着就行
+                    return true;
                 case BattleEntryMode.Reconnect:
                     // 先弹提示再重连:补签结果可能同步回来,失败 toast 要盖在「正在重新连接」之上,而不是反过来。
                     // 重连发出后 IsBattleChannelFailed 立即清零,入口随之转为不可点的「连接战斗中…」(DecideEntryMode)
                     ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0441));
                     _client.RetryBattleChannel();
-                    return;
+                    return true;
                 case BattleEntryMode.ReturnToBattle:
                     // 同理先弹提示:补拉若以非传输错误失败,会经 OnError 弹「拉取战斗状态失败」,要盖在这条之上。
                     // 同局补拉在途时 RequestState 去重、不叠发(在途的那次最迟到直连调用超时 15s 收尾,之后可再点);
                     // 拉到进行中的权威态 → 相位变为 WaitingAction / Resolving → HandlePhaseChanged 开屏,入口随之隐藏
                     ShowToast(UiText.Get(UiTextIds.UI_BATTLE_0442));
                     _client.RequestState();
-                    return;
+                    return true;
+                default:
+                    return false;
             }
-            if (_queuePanel == null) return;
-            if (!_queuePanel.IsVisible && _client != null)
-                _queuePanel.SetQueueing(_client.Phase == BattlePhase.Queued);
-            _queuePanel.Toggle();
         }
 
         private void OnSpectateEntryClicked()

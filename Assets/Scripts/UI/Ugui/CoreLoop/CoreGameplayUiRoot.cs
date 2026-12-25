@@ -30,7 +30,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
         public CoreGameplayLoopClient Core => _core;
         public GameClient Game => _game;
-        public bool IsFormalPvpVisible => _windowLayer != null && _windowLayer.gameObject.activeSelf &&
+        public bool IsFormalPvpVisible =>
+            ((_windowLayer != null && _windowLayer.gameObject.activeSelf) ||
+             (_masterWindowLayer != null && _masterWindowLayer.gameObject.activeSelf)) &&
             _formalPvp != null && _formalPvp.IsVisible;
 
         private GameClient _game;

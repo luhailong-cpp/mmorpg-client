@@ -482,7 +482,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             objectives.GetComponentInParent<ScrollRect>().verticalNormalizedPosition = _missionObjectiveScroll;
             if (detail.Objectives.Count == 0) NativeText(objectives, UiText.Get(UiTextIds.UI_GAMEPLAY_1013), 20, 0, 820, 55, 27, Muted);
             NativeText(_body, UiText.Get(UiTextIds.UI_GAMEPLAY_1014), 862, 455, 300, 44, 33, letteringTextId: UiTextIds.UI_GAMEPLAY_1014);
-            NativeText(_body, detail.RewardId == 0 ? UiText.Get(UiTextIds.UI_GAMEPLAY_1015) : UiText.Get(UiTextIds.UI_GAMEPLAY_1016), 871, 516, 603, 47, 28, Muted);
+            NativeText(_body, MissionRewardText(detail.RewardId), 871, 516, 860, 47, 28, Muted);
             string reason = !string.IsNullOrWhiteSpace(_missionError) ? _missionError : _missionActionBusy ? UiText.Get(UiTextIds.UI_GAMEPLAY_0880) :
                 !string.IsNullOrWhiteSpace(detail.UnavailableReason) ? UiText.ResolveServerText(detail.UnavailableReason) : detail.CanClaim ? UiText.Get(UiTextIds.UI_GAMEPLAY_1017) : detail.CanAccept ? UiText.Get(UiTextIds.UI_GAMEPLAY_1018) : UiText.Get(UiTextIds.UI_GAMEPLAY_1019);
             NativeParagraph(_body, reason, 873, 573, 603, 79, 25, !string.IsNullOrWhiteSpace(_missionError) ? QdaoUguiTheme.Html("#9A442D") : Muted);
@@ -498,6 +498,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 () => { if (claim) MissionClaimRequested?.Invoke(detail.Scope, detail.MissionId); else MissionAcceptRequested?.Invoke(detail.Scope, detail.MissionId); },
                 action && !_missionActionBusy && !_missionLoading && (claim ? detail.CanClaim : detail.CanAccept), 36, true,
                 letteringTextId: !_missionActionBusy && !claim && !action ? UiTextIds.UI_GAMEPLAY_1024 : UiTextIds.None);
+        }
+
+        // 奖励内容查客户端自己的奖励表；表里没有这一行时只说明完成后发放。
+        private static string MissionRewardText(uint rewardId)
+        {
+            if (rewardId == 0) return UiText.Get(UiTextIds.UI_GAMEPLAY_1015);
+            var reward = MmorpgClient.Table.RewardTableManager.Instance.FindById(rewardId);
+            return reward == null ? UiText.Get(UiTextIds.UI_GAMEPLAY_1016) : string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR),
+                reward.Reward.Where(r => r.RewardCount > 0).Select(r => MmorpgClient.Game.SpiritShop.SpiritShopModels.ResolveItemName(r.RewardItem) + "×" + r.RewardCount));
         }
 
     }

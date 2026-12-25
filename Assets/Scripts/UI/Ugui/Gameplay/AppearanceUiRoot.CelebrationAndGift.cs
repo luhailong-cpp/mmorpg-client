@@ -57,6 +57,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private TMP_Text _giftTitleText;
         private TMP_Text _giftDetailText;
         private TMP_InputField _giftTargetInput;
+        private GiftFriendPicker _giftFriends;
         private TMP_Text _giftStatusText;
         private Button _giftConfirmBtn;
         private global::CosmeticGiftTargetKind _giftTargetKind;
@@ -392,7 +393,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             // 3) 好友赠礼二次确认浮层（挂于 _window 根下，保证游历手记打开赠礼时也可独立可见）
             var overlayRoot = CreateOverlayBackdrop(fittedRoot, "AppearanceCosmeticGiftOverlay");
-            var card = AppearanceUiArt.Frame(overlayRoot, "GiftModalFrame", 590f, 220f, 980f, 560f);
+            var card = AppearanceUiArt.Frame(overlayRoot, "GiftModalFrame", 590f, 130f, 980f, 750f);
             _giftTitleText = QdaoUguiFactory.CreateText("GiftTitle", card.transform,
                 40f, 30f, 900f, 48f, UiText.Get(UiTextIds.UI_GAMEPLAY_0057), 34f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
             _giftTitleText.fontStyle = FontStyles.Bold;
@@ -409,16 +410,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             _giftTargetInput = QdaoUguiFactory.CreateInputField("GiftTargetPlayerIdInput", card.transform,
                 300f, 232f, 624f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0059), 24, null);
+            _giftFriends = new GiftFriendPicker(card.transform, 56f, 304f, _giftTargetInput, () => _client?.ServerNowSec ?? 0ul);
 
             _giftStatusText = QdaoUguiFactory.CreateText("GiftStatus", card.transform,
-                56f, 304f, 868f, 92f, "", 20f, AppearanceUiArt.MutedInk, TextAlignmentOptions.TopLeft);
+                56f, 504f, 868f, 92f, "", 20f, AppearanceUiArt.MutedInk, TextAlignmentOptions.TopLeft);
             _giftStatusText.richText = false;
             _giftStatusText.textWrappingMode = TextWrappingModes.Normal;
 
             AppearanceUiArt.ActionButton(card.transform, "GiftCancelBtn", UiText.Get(UiTextIds.COMMON_CANCEL),
-                210f, 438f, 240f, 74f, CloseCosmeticGiftModal, primary: false, fontSize: 26f);
+                210f, 628f, 240f, 74f, CloseCosmeticGiftModal, primary: false, fontSize: 26f);
             _giftConfirmBtn = AppearanceUiArt.ActionButton(card.transform, "GiftConfirmBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0060),
-                520f, 438f, 260f, 74f, HandleConfirmCosmeticGiftClicked, primary: true, fontSize: 26f);
+                520f, 628f, 260f, 74f, HandleConfirmCosmeticGiftClicked, primary: true, fontSize: 26f);
 
             _giftOverlay = overlayRoot.gameObject;
             _giftOverlay.SetActive(false);
@@ -558,12 +560,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 UiText.Get(UiTextIds.UI_GAMEPLAY_0067) +
                 UiText.Get(UiTextIds.UI_GAMEPLAY_0068);
             _giftStatusText.text = string.Empty;
-            if (_giftTargetInput != null) _giftTargetInput.text = string.Empty;
+            _giftTargetInput.text = string.Empty;
             _giftOverlay.SetActive(true);
+            _giftFriends.Open(Social.SocialUiRoot.Instance?.Friends);
         }
 
         private void CloseCosmeticGiftModal()
         {
+            _giftFriends?.Close();
             if (_giftOverlay != null) _giftOverlay.SetActive(false);
         }
 

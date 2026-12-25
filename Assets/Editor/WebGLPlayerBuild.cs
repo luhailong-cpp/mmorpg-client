@@ -77,15 +77,18 @@ namespace MmorpgClient.Editor
                 }
                 if (string.IsNullOrWhiteSpace(output))
                     throw new ArgumentException("-clientOutputDirectory is required.");
-                var endpoints = gatewayUrl == null && passportOrigin == null && termsUrl == null && privacyUrl == null
-                    ? null
-                    : new ClientEndpoints.Values
+                ClientEndpoints.Values endpoints = null;
+                if (gatewayUrl != null || passportOrigin != null || termsUrl != null || privacyUrl != null)
+                {
+                    var current = ClientEndpointsBuildGuard.ReadProjectEndpoints();
+                    endpoints = new ClientEndpoints.Values
                     {
-                        gatewayBaseUrl = gatewayUrl ?? string.Empty,
-                        passportOrigin = passportOrigin ?? string.Empty,
-                        termsUrl = termsUrl ?? string.Empty,
-                        privacyUrl = privacyUrl ?? string.Empty,
+                        gatewayBaseUrl = gatewayUrl ?? current.gatewayBaseUrl,
+                        passportOrigin = passportOrigin ?? current.passportOrigin,
+                        termsUrl = termsUrl ?? current.termsUrl,
+                        privacyUrl = privacyUrl ?? current.privacyUrl,
                     };
+                }
                 BuildWebGL(output, development, endpoints);
             }
             catch (Exception error)
@@ -191,6 +194,7 @@ namespace MmorpgClient.Editor
                 manifest.compressionFormat = PlayerSettings.WebGL.compressionFormat.ToString();
 
                 Debug.Log($"{Tag} target={Target} options={options} output={outputDirectory}");
+                ClearDontSaveOnResourceFontAtlases();
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = manifest.scenes,
@@ -247,6 +251,25 @@ namespace MmorpgClient.Editor
                 }
             }
             Debug.Log($"{Tag} result={manifest.result} sizeBytes={manifest.sizeBytes} manifest={Path.Combine(outputDirectory, "build-manifest.json")}");
+        }
+
+        private static void ClearDontSaveOnResourceFontAtlases()
+        {
+            bool dirty = false;
+            foreach (string guid in AssetDatabase.FindAssets("t:TMP_FontAsset", new[] { "Assets/Resources/Fonts" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                foreach (var sub in AssetDatabase.LoadAllAssetsAtPath(path))
+                {
+                    if (sub != null && (sub.hideFlags & HideFlags.DontSave) != 0)
+                    {
+                        sub.hideFlags &= ~HideFlags.DontSave;
+                        EditorUtility.SetDirty(sub);
+                        dirty = true;
+                    }
+                }
+            }
+            if (dirty) AssetDatabase.SaveAssets();
         }
 
         private static string Sha256(string path)

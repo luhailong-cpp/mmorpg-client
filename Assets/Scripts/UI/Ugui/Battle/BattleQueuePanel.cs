@@ -40,6 +40,7 @@ namespace MmorpgClient.UI.Ugui.Battle
         private float _queueStartRealtime;
         private uint _serverQueuedSeconds;
         private uint _serverEstimateSeconds;
+        private uint _serverWaitPromptSeconds;
         private float _serverStatusAt = -1f;
 
         public bool IsVisible => _backdrop != null && _backdrop.gameObject.activeSelf;
@@ -205,6 +206,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             {
                 _serverQueuedSeconds = status.QueuedSeconds;
                 _serverEstimateSeconds = status.EstimatedWaitSeconds;
+                _serverWaitPromptSeconds = status.WaitPromptSeconds;
                 _serverStatusAt = Time.realtimeSinceStartup;
             }
         }
@@ -222,6 +224,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             uint waited = _serverStatusAt >= 0f
                 ? _serverQueuedSeconds + (uint)Mathf.Max(0f, Time.realtimeSinceStartup - _serverStatusAt)
                 : (uint)Mathf.Max(0f, Time.realtimeSinceStartup - _queueStartRealtime);
+            uint promptSec = _serverWaitPromptSeconds > 0u ? _serverWaitPromptSeconds : Ranked.RankedFormatting.DefaultWaitPromptSeconds;
+            if (waited >= promptSec)
+            {
+                _queueText.text = UiText.Format(UiTextIds.UI_RANKED_0226, Ranked.RankedFormatting.FormatElapsedClock(waited));
+                return;
+            }
             string estimate = (_serverStatusAt >= 0f && _serverEstimateSeconds > 0)
                 ? UiText.Format(UiTextIds.UI_BATTLE_0050, _serverEstimateSeconds)
                 : "--";

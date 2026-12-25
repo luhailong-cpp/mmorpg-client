@@ -280,11 +280,11 @@ public static class GuildUiVerification
         {
             var response = new GetGuildDonateOptionsResponse { ContributionTotal = 3560, ContributionBalance = 1240 };
             response.Options.Add(TableText.Describe(new GuildDonateOptionView { DonateId = 1, CurrencyType = 0, CostAmount = 10000,
-                ContributionGain = 10, FundsGain = 1000, DailyLimit = 5, UsedToday = 2, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 1, Name = "银两小捐" }));
+                ContributionGain = 10, FundsGain = 1000, WeeklyLimit = 5, UsedThisWeek = 2, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 1, Name = "银两小捐" }));
             response.Options.Add(TableText.Describe(new GuildDonateOptionView { DonateId = 2, CurrencyType = 0, CostAmount = 100000,
-                ContributionGain = 120, FundsGain = 12000, DailyLimit = 2, UsedToday = 2, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 2, Name = "银两大捐" }));
+                ContributionGain = 120, FundsGain = 12000, WeeklyLimit = 2, UsedThisWeek = 2, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 2, Name = "银两大捐" }));
             response.Options.Add(TableText.Describe(new GuildDonateOptionView { DonateId = 3, CurrencyType = 1, CostAmount = 100,
-                ContributionGain = 200, FundsGain = 20000, DailyLimit = 1, UsedToday = 1, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 3, Name = "灵石捐献" }));
+                ContributionGain = 200, FundsGain = 20000, WeeklyLimit = 1, UsedThisWeek = 1, MinGuildLevel = 1, Unlocked = true }, new GuildDonateTable { Id = 3, Name = "灵石捐献" }));
             response.PendingDonations.Add(new GuildDonationView { OpId = 7001, DonateId = 3, Status = GuildAssetOrderStatus.Pending,
                 CurrencyType = 1, CostAmount = 100, ContributionGain = 200, FundsGain = 20000, ReasonTipId = GuildAssetReasons.InBattle });
             return response;

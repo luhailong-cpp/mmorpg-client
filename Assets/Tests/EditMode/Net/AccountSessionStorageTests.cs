@@ -110,13 +110,13 @@ namespace MmorpgClient.Tests.EditMode.Net
             Assert.That(info.MaskedLabel, Is.EqualTo("lh***p"));
 
             // 轮换覆盖旧令牌
-            Assert.That(store.UpdateRotatedRefreshToken(token2, 1100), Is.True);
+            Assert.That(store.UpdateRotatedRefreshToken(token1, token2, 1100), Is.True);
             Assert.That(store.TryGetSavedSession(out _, out loaded), Is.True);
             Assert.That(loaded, Is.EqualTo(token2));
 
             // 轮换写密文失败时清空,绝不留已失效旧令牌触发重用吊销
             secure.FailSave = true;
-            Assert.That(store.UpdateRotatedRefreshToken("arun.token3", 1200), Is.False);
+            Assert.That(store.UpdateRotatedRefreshToken(token2, "arun.token3", 1200), Is.False);
             secure.FailSave = false;
             Assert.That(store.HasSavedSession, Is.False);
             Assert.That(secure.Data, Is.Empty);
@@ -133,6 +133,27 @@ namespace MmorpgClient.Tests.EditMode.Net
             store.KeepSignedIn = true;
             Assert.That(store.KeepSignedIn, Is.False);
             Assert.That(store.Save(token1, "passport:abc", LoginAuthTypes.Passport, "lh***p", 1, 1400), Is.False);
+        }
+
+        // 存着账号甲,玩家改用账号乙登录并在排队:乙的令牌怎么轮换、怎么失效都不能动甲存着的那一枚。
+        // 早先轮换不看换掉的是哪一枚,会把乙的令牌写到甲名下,下次一点「进入」显示的是甲、进去的是乙。
+        [Test]
+        public void RememberedSessionStore_IgnoresRotationAndRejectionOfAnotherAccount()
+        {
+            var secure = new MemorySecureStore();
+            string meta = string.Empty;
+            var store = new RememberedSessionStore(secure, () => true, _ => { }, () => meta, v => meta = v);
+            Assert.That(store.Save("a.token1", "passport:a", LoginAuthTypes.Passport, "a***", 1, 1000), Is.True);
+
+            Assert.That(store.UpdateRotatedRefreshToken("b.token1", "b.token2", 1100), Is.False);
+            store.ClearIfSaved("b.token2");
+            Assert.That(store.TryGetSavedSession(out var info, out string saved), Is.True);
+            Assert.That(saved, Is.EqualTo("a.token1"));
+            Assert.That(info.EntryKey, Is.EqualTo("passport:a"));
+
+            store.ClearIfSaved("a.token1");
+            Assert.That(store.HasSavedSession, Is.False);
+            Assert.That(secure.Data, Is.Empty);
         }
 
         [Test]

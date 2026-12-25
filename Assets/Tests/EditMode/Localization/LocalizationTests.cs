@@ -703,6 +703,33 @@ namespace MmorpgClient.Tests.EditMode.Localization
             Assert.That(copied.originLabel, Is.EqualTo(chineseOrigin));
         }
 
+        [Test]
+        public void FirstPackLoadReplacesPlaceholderIdsOnExistingLabels()
+        {
+            ClientLocalizationBootstrap.ResetForTests(disableAutoProbe: true);
+            string placeholder = UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPRIVACY_0002);
+            Assert.That(placeholder, Is.EqualTo($"#{UiTextIds.UI_QDAOSERVERSELECTVIEWPRIVACY_0002}"));
+
+            var go = new UnityEngine.GameObject("WebGLPlaceholderLabelTest");
+            try
+            {
+                var label = go.AddComponent<TMPro.TextMeshProUGUI>();
+                label.text = placeholder;
+
+                Assert.That(ClientLocalizationBootstrap.TryLoadLanguageFromDirectory(_localizationDir, UiLanguageCatalog.ZhCn), Is.True);
+                Assert.That(label.text, Is.EqualTo(UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPRIVACY_0002)));
+                Assert.That(label.text, Does.Not.StartWith("#"));
+
+                Assert.That(ClientLocalizationBootstrap.TryResolvePlaceholderText("#0", out _), Is.False);
+                Assert.That(ClientLocalizationBootstrap.TryResolvePlaceholderText("#abc", out _), Is.False);
+                Assert.That(ClientLocalizationBootstrap.TryResolvePlaceholderText("plain", out _), Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
         private void LoadEnglishPack()
         {
             byte[] enBytes = File.ReadAllBytes(Path.Combine(_localizationDir, UiLanguageCatalog.BinaryFileName(UiLanguageCatalog.En)));

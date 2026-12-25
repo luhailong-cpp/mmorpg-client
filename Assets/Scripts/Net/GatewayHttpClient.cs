@@ -188,10 +188,19 @@ namespace MmorpgClient.Net
         public GatewayAntiAddiction anti_addiction;
     }
 
+    /// <summary>Request body for POST /api/refresh-token and POST /api/logout.</summary>
     [Serializable]
     public class GatewayRefreshTokenRequest
     {
         public string refresh_token;
+    }
+
+    /// <summary>Response of POST /api/logout. code:0 那次登录的令牌已全部作废(本来就无效也是 0)/ 429 限流 / 500 服务暂时不可用,令牌可能还有效。</summary>
+    [Serializable]
+    public class GatewayLogoutResult
+    {
+        public int code;
+        public string message;
     }
 
     /// <summary>
@@ -352,6 +361,13 @@ namespace MmorpgClient.Net
         public IEnumerator RefreshToken(string refreshToken,
                                         Action<GatewayRefreshTokenResult> onDone, Action<string> onError)
             => PostJson("/api/refresh-token",
+                JsonUtility.ToJson(new GatewayRefreshTokenRequest { refresh_token = refreshToken }),
+                onDone, onError);
+
+        /// <summary>退出登录:作废这枚 refresh token 所在的那次登录(它的 access token 一并失效)。幂等。</summary>
+        public IEnumerator Logout(string refreshToken,
+                                  Action<GatewayLogoutResult> onDone, Action<string> onError)
+            => PostJson("/api/logout",
                 JsonUtility.ToJson(new GatewayRefreshTokenRequest { refresh_token = refreshToken }),
                 onDone, onError);
 

@@ -24,37 +24,37 @@ public static partial class PlayerMissionReflection {
         string.Concat(
           "CiBwcm90by9zY2VuZS9wbGF5ZXJfbWlzc2lvbi5wcm90bxobcHJvdG8vZGIv",
           "cHJvdG9fb3B0aW9uLnByb3RvGhtwcm90by9jb21tb24vYmFzZS90aXAucHJv",
-          "dG8ioQEKFE1pc3Npb25PYmplY3RpdmVJbmZvEhcKD29iamVjdGl2ZV9pbmRl",
+          "dG8inwEKFE1pc3Npb25PYmplY3RpdmVJbmZvEhcKD29iamVjdGl2ZV9pbmRl",
           "eBgBIAEoDRIUCgxjb25kaXRpb25faWQYAiABKA0SEAoIY2F0ZWdvcnkYAyAB",
           "KA0SEAoIcHJvZ3Jlc3MYBCABKA0SDgoGdGFyZ2V0GAUgASgNEhEKCWNvbXBs",
-          "ZXRlZBgGIAEoCBITCgtkZXNjcmlwdGlvbhgHIAEoCSLZAgoRUGxheWVyTWlz",
-          "c2lvbkluZm8SEgoKbWlzc2lvbl9pZBgBIAEoDRINCgVzY29wZRgCIAEoDRIU",
-          "CgxtaXNzaW9uX3R5cGUYAyABKA0SGAoQbWlzc2lvbl9zdWJfdHlwZRgEIAEo",
-          "DRIkCgZzdGF0dXMYBSABKA4yFC5QbGF5ZXJNaXNzaW9uU3RhdHVzEgwKBG5h",
-          "bWUYBiABKAkSEwoLZGVzY3JpcHRpb24YByABKAkSKQoKb2JqZWN0aXZlcxgI",
-          "IAMoCzIVLk1pc3Npb25PYmplY3RpdmVJbmZvEhEKCXJld2FyZF9pZBgJIAEo",
-          "DRITCgthdXRvX3Jld2FyZBgKIAEoCBISCgpjYW5fYWNjZXB0GAsgASgIEhEK",
-          "CWNhbl9jbGFpbRgMIAEoCBIaChJ1bmF2YWlsYWJsZV9yZWFzb24YDSABKAkS",
-          "EgoKY29uZmlndXJlZBgOIAEoCCIXChVHZXRNaXNzaW9uTGlzdFJlcXVlc3Qi",
-          "OQoUTWlzc2lvbkFjdGlvblJlcXVlc3QSDQoFc2NvcGUYASABKA0SEgoKbWlz",
-          "c2lvbl9pZBgCIAEoDSKAAQoWR2V0TWlzc2lvbkxpc3RSZXNwb25zZRImCg1l",
-          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJAoIbWlzc2lv",
-          "bnMYAiADKAsyEi5QbGF5ZXJNaXNzaW9uSW5mbxIYChBzdGF0ZV9wZXJzaXN0",
-          "ZW50GAMgASgIKqgBChNQbGF5ZXJNaXNzaW9uU3RhdHVzEh8KG1BMQVlFUl9N",
-          "SVNTSU9OX05PVF9BQ0NFUFRFRBAAEhkKFVBMQVlFUl9NSVNTSU9OX0FDVElW",
-          "RRABEhwKGFBMQVlFUl9NSVNTSU9OX0NPTVBMRVRFRBACEhwKGFBMQVlFUl9N",
-          "SVNTSU9OX0NMQUlNQUJMRRADEhkKFVBMQVlFUl9NSVNTSU9OX0ZBSUxFRBAE",
-          "MvABChhTY2VuZU1pc3Npb25DbGllbnRQbGF5ZXISQQoOR2V0TWlzc2lvbkxp",
-          "c3QSFi5HZXRNaXNzaW9uTGlzdFJlcXVlc3QaFy5HZXRNaXNzaW9uTGlzdFJl",
-          "c3BvbnNlEj8KDUFjY2VwdE1pc3Npb24SFS5NaXNzaW9uQWN0aW9uUmVxdWVz",
-          "dBoXLkdldE1pc3Npb25MaXN0UmVzcG9uc2USRAoSQ2xhaW1NaXNzaW9uUmV3",
-          "YXJkEhUuTWlzc2lvbkFjdGlvblJlcXVlc3QaFy5HZXRNaXNzaW9uTGlzdFJl",
-          "c3BvbnNlGgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
+          "ZXRlZBgGIAEoCEoECAcQCFILZGVzY3JpcHRpb24i1QIKEVBsYXllck1pc3Np",
+          "b25JbmZvEhIKCm1pc3Npb25faWQYASABKA0SDQoFc2NvcGUYAiABKA0SFAoM",
+          "bWlzc2lvbl90eXBlGAMgASgNEhgKEG1pc3Npb25fc3ViX3R5cGUYBCABKA0S",
+          "JAoGc3RhdHVzGAUgASgOMhQuUGxheWVyTWlzc2lvblN0YXR1cxIpCgpvYmpl",
+          "Y3RpdmVzGAggAygLMhUuTWlzc2lvbk9iamVjdGl2ZUluZm8SEQoJcmV3YXJk",
+          "X2lkGAkgASgNEhMKC2F1dG9fcmV3YXJkGAogASgIEhIKCmNhbl9hY2NlcHQY",
+          "CyABKAgSEQoJY2FuX2NsYWltGAwgASgIEhoKEnVuYXZhaWxhYmxlX3JlYXNv",
+          "bhgNIAEoCRISCgpjb25maWd1cmVkGA4gASgISgQIBhAHSgQIBxAIUgRuYW1l",
+          "UgtkZXNjcmlwdGlvbiIXChVHZXRNaXNzaW9uTGlzdFJlcXVlc3QiOQoUTWlz",
+          "c2lvbkFjdGlvblJlcXVlc3QSDQoFc2NvcGUYASABKA0SEgoKbWlzc2lvbl9p",
+          "ZBgCIAEoDSKAAQoWR2V0TWlzc2lvbkxpc3RSZXNwb25zZRImCg1lcnJvcl9t",
+          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USJAoIbWlzc2lvbnMYAiAD",
+          "KAsyEi5QbGF5ZXJNaXNzaW9uSW5mbxIYChBzdGF0ZV9wZXJzaXN0ZW50GAMg",
+          "ASgIKqgBChNQbGF5ZXJNaXNzaW9uU3RhdHVzEh8KG1BMQVlFUl9NSVNTSU9O",
+          "X05PVF9BQ0NFUFRFRBAAEhkKFVBMQVlFUl9NSVNTSU9OX0FDVElWRRABEhwK",
+          "GFBMQVlFUl9NSVNTSU9OX0NPTVBMRVRFRBACEhwKGFBMQVlFUl9NSVNTSU9O",
+          "X0NMQUlNQUJMRRADEhkKFVBMQVlFUl9NSVNTSU9OX0ZBSUxFRBAEMvABChhT",
+          "Y2VuZU1pc3Npb25DbGllbnRQbGF5ZXISQQoOR2V0TWlzc2lvbkxpc3QSFi5H",
+          "ZXRNaXNzaW9uTGlzdFJlcXVlc3QaFy5HZXRNaXNzaW9uTGlzdFJlc3BvbnNl",
+          "Ej8KDUFjY2VwdE1pc3Npb24SFS5NaXNzaW9uQWN0aW9uUmVxdWVzdBoXLkdl",
+          "dE1pc3Npb25MaXN0UmVzcG9uc2USRAoSQ2xhaW1NaXNzaW9uUmV3YXJkEhUu",
+          "TWlzc2lvbkFjdGlvblJlcXVlc3QaFy5HZXRNaXNzaW9uTGlzdFJlc3BvbnNl",
+          "GgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::PlayerMissionStatus), }, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::MissionObjectiveInfo), global::MissionObjectiveInfo.Parser, new[]{ "ObjectiveIndex", "ConditionId", "Category", "Progress", "Target", "Completed", "Description" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerMissionInfo), global::PlayerMissionInfo.Parser, new[]{ "MissionId", "Scope", "MissionType", "MissionSubType", "Status", "Name", "Description", "Objectives", "RewardId", "AutoReward", "CanAccept", "CanClaim", "UnavailableReason", "Configured" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::MissionObjectiveInfo), global::MissionObjectiveInfo.Parser, new[]{ "ObjectiveIndex", "ConditionId", "Category", "Progress", "Target", "Completed" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::PlayerMissionInfo), global::PlayerMissionInfo.Parser, new[]{ "MissionId", "Scope", "MissionType", "MissionSubType", "Status", "Objectives", "RewardId", "AutoReward", "CanAccept", "CanClaim", "UnavailableReason", "Configured" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetMissionListRequest), global::GetMissionListRequest.Parser, null, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::MissionActionRequest), global::MissionActionRequest.Parser, new[]{ "Scope", "MissionId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetMissionListResponse), global::GetMissionListResponse.Parser, new[]{ "ErrorMessage", "Missions", "StatePersistent" }, null, null, null, null)
@@ -116,7 +116,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
     progress_ = other.progress_;
     target_ = other.target_;
     completed_ = other.completed_;
-    description_ = other.description_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -201,21 +200,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
     }
   }
 
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 7;
-  private string description_ = "";
-  /// <summary>
-  /// 配置没有文案时为空，不伪造 NPC/地图坐标。
-  /// </summary>
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -237,7 +221,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
     if (Progress != other.Progress) return false;
     if (Target != other.Target) return false;
     if (Completed != other.Completed) return false;
-    if (Description != other.Description) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -251,7 +234,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
     if (Progress != 0) hash ^= Progress.GetHashCode();
     if (Target != 0) hash ^= Target.GetHashCode();
     if (Completed != false) hash ^= Completed.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -294,10 +276,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
       output.WriteRawTag(48);
       output.WriteBool(Completed);
     }
-    if (Description.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(Description);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -332,10 +310,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
       output.WriteRawTag(48);
       output.WriteBool(Completed);
     }
-    if (Description.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(Description);
-    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -363,9 +337,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
     }
     if (Completed != false) {
       size += 1 + 1;
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -396,9 +367,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
     }
     if (other.Completed != false) {
       Completed = other.Completed;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -443,10 +411,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
           Completed = input.ReadBool();
           break;
         }
-        case 58: {
-          Description = input.ReadString();
-          break;
-        }
       }
     }
   #endif
@@ -488,10 +452,6 @@ public sealed partial class MissionObjectiveInfo : pb::IMessage<MissionObjective
         }
         case 48: {
           Completed = input.ReadBool();
-          break;
-        }
-        case 58: {
-          Description = input.ReadString();
           break;
         }
       }
@@ -541,8 +501,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     missionType_ = other.missionType_;
     missionSubType_ = other.missionSubType_;
     status_ = other.status_;
-    name_ = other.name_;
-    description_ = other.description_;
     objectives_ = other.objectives_.Clone();
     rewardId_ = other.rewardId_;
     autoReward_ = other.autoReward_;
@@ -616,30 +574,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     get { return status_; }
     set {
       status_ = value;
-    }
-  }
-
-  /// <summary>Field number for the "name" field.</summary>
-  public const int NameFieldNumber = 6;
-  private string name_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Name {
-    get { return name_; }
-    set {
-      name_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-    }
-  }
-
-  /// <summary>Field number for the "description" field.</summary>
-  public const int DescriptionFieldNumber = 7;
-  private string description_ = "";
-  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public string Description {
-    get { return description_; }
-    set {
-      description_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
     }
   }
 
@@ -749,8 +683,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     if (MissionType != other.MissionType) return false;
     if (MissionSubType != other.MissionSubType) return false;
     if (Status != other.Status) return false;
-    if (Name != other.Name) return false;
-    if (Description != other.Description) return false;
     if(!objectives_.Equals(other.objectives_)) return false;
     if (RewardId != other.RewardId) return false;
     if (AutoReward != other.AutoReward) return false;
@@ -770,8 +702,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     if (MissionType != 0) hash ^= MissionType.GetHashCode();
     if (MissionSubType != 0) hash ^= MissionSubType.GetHashCode();
     if (Status != global::PlayerMissionStatus.PlayerMissionNotAccepted) hash ^= Status.GetHashCode();
-    if (Name.Length != 0) hash ^= Name.GetHashCode();
-    if (Description.Length != 0) hash ^= Description.GetHashCode();
     hash ^= objectives_.GetHashCode();
     if (RewardId != 0) hash ^= RewardId.GetHashCode();
     if (AutoReward != false) hash ^= AutoReward.GetHashCode();
@@ -816,14 +746,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     if (Status != global::PlayerMissionStatus.PlayerMissionNotAccepted) {
       output.WriteRawTag(40);
       output.WriteEnum((int) Status);
-    }
-    if (Name.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(Description);
     }
     objectives_.WriteTo(output, _repeated_objectives_codec);
     if (RewardId != 0) {
@@ -880,14 +802,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
       output.WriteRawTag(40);
       output.WriteEnum((int) Status);
     }
-    if (Name.Length != 0) {
-      output.WriteRawTag(50);
-      output.WriteString(Name);
-    }
-    if (Description.Length != 0) {
-      output.WriteRawTag(58);
-      output.WriteString(Description);
-    }
     objectives_.WriteTo(ref output, _repeated_objectives_codec);
     if (RewardId != 0) {
       output.WriteRawTag(72);
@@ -938,12 +852,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     if (Status != global::PlayerMissionStatus.PlayerMissionNotAccepted) {
       size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Status);
     }
-    if (Name.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
-    }
-    if (Description.Length != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeStringSize(Description);
-    }
     size += objectives_.CalculateSize(_repeated_objectives_codec);
     if (RewardId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(RewardId);
@@ -989,12 +897,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
     }
     if (other.Status != global::PlayerMissionStatus.PlayerMissionNotAccepted) {
       Status = other.Status;
-    }
-    if (other.Name.Length != 0) {
-      Name = other.Name;
-    }
-    if (other.Description.Length != 0) {
-      Description = other.Description;
     }
     objectives_.Add(other.objectives_);
     if (other.RewardId != 0) {
@@ -1052,14 +954,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
         }
         case 40: {
           Status = (global::PlayerMissionStatus) input.ReadEnum();
-          break;
-        }
-        case 50: {
-          Name = input.ReadString();
-          break;
-        }
-        case 58: {
-          Description = input.ReadString();
           break;
         }
         case 66: {
@@ -1127,14 +1021,6 @@ public sealed partial class PlayerMissionInfo : pb::IMessage<PlayerMissionInfo>
         }
         case 40: {
           Status = (global::PlayerMissionStatus) input.ReadEnum();
-          break;
-        }
-        case 50: {
-          Name = input.ReadString();
-          break;
-        }
-        case 58: {
-          Description = input.ReadString();
           break;
         }
         case 66: {

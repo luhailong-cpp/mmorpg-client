@@ -169,23 +169,28 @@ namespace MmorpgClient.UI.Ugui.Tournament
             return ResolvePlayerPortrait(resolveCharacterId, playerId);
         }
 
-        /// <summary>V2：优先按成员权威外观快照（AppearanceId / ClassId+Gender）解析真实获批立绘；缺数据时严格返回 null（中性太极占位，绝不用演示图冒充）。</summary>
-        public static Sprite ResolveMemberPortrait(TournamentMemberView member, Func<ulong, string> resolveCharacterId)
+        /// <summary>按成员的外观快照（AppearanceId，其次 ClassId+Gender）解析现役形象的 id；没有快照、形象不在目录里时返回 null。</summary>
+        public static string ResolveMemberCharacterId(TournamentMemberView member)
         {
             if (member == null) return null;
             if (!string.IsNullOrEmpty(member.AppearanceId))
             {
-                string vis = QdaoCharacterCatalog.ResolveVisualId(member.AppearanceId);
-                if (!string.IsNullOrEmpty(vis) && QdaoCharacterCatalog.Find(vis) != null)
-                    return QdaoCharacterCatalog.LoadPortrait(vis);
+                string saved = QdaoCharacterCatalog.ResolveVisualId(member.AppearanceId);
+                if (QdaoCharacterCatalog.Find(saved) != null) return saved;
             }
-            if (member.ClassId >= 1u && member.ClassId <= 4u)
-            {
-                string vis = QdaoCharacterCatalog.ResolveRole(member.ClassId, member.Gender);
-                if (!string.IsNullOrEmpty(vis) && QdaoCharacterCatalog.Find(vis) != null)
-                    return QdaoCharacterCatalog.LoadPortrait(vis);
-            }
-            return ResolvePlayerPortrait(resolveCharacterId, member.PlayerId);
+            if (member.ClassId < 1u || member.ClassId > 4u) return null;
+            string byRole = QdaoCharacterCatalog.ResolveRole(member.ClassId, member.Gender);
+            return QdaoCharacterCatalog.Find(byRole) != null ? byRole : null;
+        }
+
+        /// <summary>V2：优先按成员权威外观快照解析真实获批立绘；缺数据时严格返回 null（中性太极占位，绝不用演示图冒充）。</summary>
+        public static Sprite ResolveMemberPortrait(TournamentMemberView member, Func<ulong, string> resolveCharacterId)
+        {
+            if (member == null) return null;
+            string characterId = ResolveMemberCharacterId(member);
+            return characterId != null
+                ? QdaoCharacterCatalog.LoadPortrait(characterId)
+                : ResolvePlayerPortrait(resolveCharacterId, member.PlayerId);
         }
 
         /// <summary>V2 主操作按钮（使用 v2-a-button-primary 184×44 原图皮肤 + 独立楷体字）。</summary>

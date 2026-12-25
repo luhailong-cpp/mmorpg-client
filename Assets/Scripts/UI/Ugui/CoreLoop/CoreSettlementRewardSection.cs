@@ -296,6 +296,29 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     reviewTextX = iconX + 38f;
                 }
                 float reviewTextW = (reviewSprite != null ? 772f : 810f) - reviewTextX;
+                var endSettlement = _game?.Battle?.LastBattleEnd?.Settlement;
+                uint jumpEntryId = !review.IsVictory && endSettlement != null && CoreGameplayLoopModels.IsBossTrialKind(endSettlement.BossTrialKind)
+                    ? MmorpgClient.Game.TrialJournal.TrialJournalModels.ResolveEntryIdForBossTrial(
+                        endSettlement.TrialFacts?.JournalEntryId ?? 0u,
+                        endSettlement.BossTrialKind,
+                        endSettlement.BattleDifficulty)
+                    : 0u;
+                if (jumpEntryId != 0u)
+                {
+                    reviewTextW = Mathf.Max(260f, reviewTextW - 180f);
+                    uint capturedEntryId = jumpEntryId;
+                    CoreLoopUiArt.Button("ViewUnderdogSolutions", body, 636f, reviewY + 9f, 168f, 34f,
+                        UiText.Get(UiTextIds.GAME_UNDERDOG_VIEW_SOLUTIONS_BTN),
+                        () =>
+                        {
+                            if (_game?.Battle != null && _game.Battle.ContinuousBattle)
+                                _game.Battle.ContinuousBattle = false;
+                            MmorpgClient.UI.Ugui.Battle.BattleUiRoot.Instance?.FinishCoreSettlementForMaterialClaim();
+                            MmorpgClient.UI.Ugui.TrialJournal.TrialJournalUiRoot.EnsureSpawned();
+                            MmorpgClient.UI.Ugui.TrialJournal.TrialJournalUiRoot.Instance?.Open(focusEntryId: capturedEntryId);
+                        },
+                        true, true, 16f);
+                }
                 string reasonLine = string.IsNullOrEmpty(review.ModeTag)
                     ? UiText.Format(UiTextIds.UI_CORELOOP_0116,review.ReasonHeadline)
                     : UiText.Format(UiTextIds.UI_CORELOOP_0117,review.ModeTag,review.ReasonHeadline);
