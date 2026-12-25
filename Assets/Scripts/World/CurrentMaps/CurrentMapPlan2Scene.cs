@@ -91,6 +91,7 @@ namespace MmorpgClient.World.CurrentMaps
             public float worldHeightM;
             public float worldWidthM;
             public string occlusionClass;
+            public string festivalLayer;
             public bool castShadow = true;
         }
 
@@ -389,13 +390,14 @@ namespace MmorpgClient.World.CurrentMaps
                         shSr.sprite = shadowSprite;
                         if (groundOverlayMat != null) shSr.sharedMaterial = groundOverlayMat;
                         float op = pl.shadowOpacity > 0.01f ? Mathf.Clamp(pl.shadowOpacity, 0.05f, 0.65f) : 0.30f;
-                        shSr.color = new Color(0.08f, 0.16f, 0.18f, op);
+                        shSr.color = new Color(0.18f, 0.14f, 0.10f, op * 0.78f);
                         shSr.sortingOrder = minMapOrder - 500;
                     }
 
-                    if (string.Equals(pl.layer, "spring", StringComparison.OrdinalIgnoreCase))
+                    string resolvedLayer = ResolveFestivalLayer(pl.layer, entry.spec.festivalLayer);
+                    if (string.Equals(resolvedLayer, "spring", StringComparison.OrdinalIgnoreCase))
                         _springObjects.Add(go);
-                    else if (string.Equals(pl.layer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
+                    else if (string.Equals(resolvedLayer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
                         _midAutumnObjects.Add(go);
                     SpawnedPropCount++;
                 }
@@ -426,6 +428,17 @@ namespace MmorpgClient.World.CurrentMaps
             mr.sharedMaterial = mat;
             mr.shadowCastingMode = ShadowCastingMode.Off;
             mr.receiveShadows = false;
+        }
+
+        private static string ResolveFestivalLayer(string placementLayer, string specFestivalLayer)
+        {
+            if (string.Equals(placementLayer, "spring", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(placementLayer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
+                return placementLayer;
+            if (string.Equals(specFestivalLayer, "spring", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(specFestivalLayer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
+                return specFestivalLayer;
+            return placementLayer ?? "common";
         }
 
         public void SetAppearance(string appearance)

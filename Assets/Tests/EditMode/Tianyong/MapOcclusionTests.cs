@@ -323,6 +323,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(depthMat.shader.name, Is.EqualTo(MapOcclusionRenderer.DepthMaskShaderName));
             Assert.That(actorMat.shader.name, Is.EqualTo(MapOcclusionRenderer.ActorSpriteShaderName));
             Assert.That(propMat.shader.name, Is.EqualTo(MapOcclusionRenderer.PropSpriteShaderName));
+            Assert.That(propMat.HasProperty("_ForegroundSaturation"), Is.True, "MapPropOcclusionSprite 必须启用与主角一致的前景色彩对齐属性");
+            Assert.That(propMat.HasProperty("_ForegroundContrast"), Is.True);
+            Assert.That(propMat.HasProperty("_ForegroundBrightness"), Is.True);
             Assert.That(groundOverlayMat.shader.name, Is.EqualTo(MapOcclusionRenderer.GroundOverlaySpriteShaderName));
         }
 

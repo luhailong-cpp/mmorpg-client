@@ -6,8 +6,9 @@ namespace MmorpgClient.Editor.CurrentMaps
 {
     /// <summary>
     /// 隔离预览目录 Assets/Resources/World/ShowcasePreview/ 的无损 RGBA32 贴图导入器。
-    /// 方案 2 16K/32K 分片底图（Plan2_16K / Plan2_16K_WebGL / Plan2_32K 下所有 /tiles/ 分片）禁用 mipmap 防止独立瓦片边缝渗色；
-    /// 共享微纹与透明物件启用 Trilinear + mipmap 保证缩放平滑。
+    /// 方案 2 16K/32K 分片底图（/tiles/）禁用 mipmap 防瓦片边缝渗色；
+    /// 共享透明摆件（shared_props/，非微纹）同样禁用 mipmap 并用 Bilinear，由 MapPropOcclusionSprite 的 ddx/ddy 4 档预乘超采样保证与主角同款极清；
+    /// 世界空间纸石微纹启用 Trilinear + mipmap + Repeat 保证远景平滑。
     /// </summary>
     [InitializeOnLoad]
     public sealed class YunyinComparisonPreviewImporter : AssetPostprocessor
@@ -36,15 +37,19 @@ namespace MmorpgClient.Editor.CurrentMaps
         private static bool IsMicroDetail(string path)
             => path.IndexOf("micro_detail", StringComparison.OrdinalIgnoreCase) >= 0;
 
+        private static bool IsSharedPropSprite(string path)
+            => path.IndexOf("/shared_props/", StringComparison.OrdinalIgnoreCase) >= 0 && !IsMicroDetail(path);
+
         private static int ResolveMaxTextureSize(string path) => 2048;
 
         private void OnPreprocessTexture()
         {
             if (!IsPreviewTexture(assetPath)) return;
-            ApplySettings((TextureImporter)assetImporter, IsTiledPlate(assetPath), IsMicroDetail(assetPath), ResolveMaxTextureSize(assetPath), ShouldHalveOnWebGl(assetPath));
+            bool disableMip = IsTiledPlate(assetPath) || IsSharedPropSprite(assetPath);
+            ApplySettings((TextureImporter)assetImporter, disableMip, IsMicroDetail(assetPath), ResolveMaxTextureSize(assetPath), ShouldHalveOnWebGl(assetPath));
         }
 
-        private static void ApplySettings(TextureImporter importer, bool isTiledPlate, bool isMicroDetail, int maxTextureSize, bool halveOnWebGl)
+        private static void ApplySettings(TextureImporter importer, bool disableMipmap, bool isMicroDetail, int maxTextureSize, bool halveOnWebGl)
         {
             importer.textureType = TextureImporterType.Default;
             importer.textureShape = TextureImporterShape.Texture2D;
@@ -52,9 +57,9 @@ namespace MmorpgClient.Editor.CurrentMaps
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.isReadable = false;
             importer.wrapMode = isMicroDetail ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
-            importer.filterMode = isTiledPlate ? FilterMode.Bilinear : FilterMode.Trilinear;
-            importer.mipmapEnabled = !isTiledPlate;
-            importer.anisoLevel = isTiledPlate ? 1 : 4;
+            importer.filterMode = disableMipmap ? FilterMode.Bilinear : FilterMode.Trilinear;
+            importer.mipmapEnabled = !disableMipmap;
+            importer.anisoLevel = disableMipmap ? 1 : 4;
             importer.sRGBTexture = true;
             importer.alphaSource = TextureImporterAlphaSource.FromInput;
             importer.alphaIsTransparency = true;
@@ -105,9 +110,11 @@ namespace MmorpgClient.Editor.CurrentMaps
                     if (importer == null) continue;
                     bool isTiled = IsTiledPlate(path);
                     bool isMicro = IsMicroDetail(path);
+                    bool disableMip = isTiled || IsSharedPropSprite(path);
                     bool wantWebGlHalf = ShouldHalveOnWebGl(path);
                     int wantMaxSize = ResolveMaxTextureSize(path);
-                    bool wantMipmap = !isTiled;
+                    bool wantMipmap = !disableMip;
+                    var wantFilter = disableMip ? FilterMode.Bilinear : FilterMode.Trilinear;
                     var wantWrap = isMicro ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
                     var defaults = importer.GetDefaultPlatformTextureSettings();
                     var webgl = importer.GetPlatformTextureSettings("WebGL");
@@ -118,13 +125,14 @@ namespace MmorpgClient.Editor.CurrentMaps
                         importer.maxTextureSize != wantMaxSize ||
                         defaults.maxTextureSize != wantMaxSize ||
                         importer.wrapMode != wantWrap ||
+                        importer.filterMode != wantFilter ||
                         importer.mipmapEnabled != wantMipmap ||
                         importer.textureCompression != TextureImporterCompression.Uncompressed ||
                         !importer.alphaIsTransparency ||
                         defaults.format != TextureImporterFormat.RGBA32 ||
                         webglNeedsFix;
                     if (!needsFix) continue;
-                    ApplySettings(importer, isTiled, isMicro, wantMaxSize, wantWebGlHalf);
+                    ApplySettings(importer, disableMip, isMicro, wantMaxSize, wantWebGlHalf);
                     importer.SaveAndReimport();
                     fixedCount++;
                 }

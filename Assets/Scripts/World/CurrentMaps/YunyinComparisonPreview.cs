@@ -122,6 +122,7 @@ namespace MmorpgClient.World.CurrentMaps
             public float worldHeightM;
             public float worldWidthM;
             public string occlusionClass;
+            public string festivalLayer;
             public bool castShadow = true;
         }
 
@@ -209,6 +210,7 @@ namespace MmorpgClient.World.CurrentMaps
             if (_playerController == null || GameplayInputGate.IsKeyboardBlocked) return;
             if (Input.GetKeyDown(KeyCode.Alpha0)) SetMode(PreviewMode.Original);
             else if (Input.GetKeyDown(KeyCode.Alpha8) && HasAnyCharStyle(_currentMap)) SetMode(PreviewMode.Plan2_16KSpring);
+            else if (Input.GetKeyDown(KeyCode.Alpha9) && HasAnyCharStyle(_currentMap)) SetMode(PreviewMode.Plan2_16KMidAutumn);
             else if (Input.GetKeyDown(KeyCode.T)) ToggleForce1xDensity();
             else if (Input.GetKeyDown(KeyCode.H)) ToggleHdClarity();
             else if (Input.GetKeyDown(KeyCode.LeftBracket) && _maps.Count > 1)
@@ -490,11 +492,12 @@ namespace MmorpgClient.World.CurrentMaps
 
             if (IsPlan2_16KMode(mode))
             {
-                // 春节与中秋摆件已合并为常驻双节合版，不再来回切换显隐
+                bool showSpring = mode == PreviewMode.Plan2_16KSpring;
+                bool showMidAutumn = mode == PreviewMode.Plan2_16KMidAutumn;
                 for (int i = 0; i < _plan2_16kSpringObjects.Count; i++)
-                    if (_plan2_16kSpringObjects[i] != null) _plan2_16kSpringObjects[i].SetActive(true);
+                    if (_plan2_16kSpringObjects[i] != null) _plan2_16kSpringObjects[i].SetActive(showSpring);
                 for (int i = 0; i < _plan2_16kMidAutumnObjects.Count; i++)
-                    if (_plan2_16kMidAutumnObjects[i] != null) _plan2_16kMidAutumnObjects[i].SetActive(true);
+                    if (_plan2_16kMidAutumnObjects[i] != null) _plan2_16kMidAutumnObjects[i].SetActive(showMidAutumn);
             }
 
             UpdateStreamingTiles();
@@ -816,14 +819,19 @@ namespace MmorpgClient.World.CurrentMaps
                     var shSr = sh.AddComponent<SpriteRenderer>();
                     shSr.sprite = shadowSprite;
                     if (groundOverlayMat != null) shSr.sharedMaterial = groundOverlayMat;
-                    float op = pl.shadowOpacity > 0.01f ? Mathf.Clamp(pl.shadowOpacity, 0.05f, 0.65f) : 0.34f;
-                    shSr.color = new Color(0.08f, 0.16f, 0.18f, op);
+                    float op = pl.shadowOpacity > 0.01f ? Mathf.Clamp(pl.shadowOpacity, 0.05f, 0.65f) : 0.30f;
+                    shSr.color = new Color(0.18f, 0.14f, 0.10f, op * 0.78f);
                     shSr.sortingOrder = minMapOrder - 500;
                 }
 
-                if (string.Equals(pl.layer, "spring", StringComparison.OrdinalIgnoreCase))
+                string resolvedLayer =
+                    (string.Equals(pl.layer, "spring", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(pl.layer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
+                        ? pl.layer
+                        : (entry.spec.festivalLayer ?? pl.layer ?? "common");
+                if (string.Equals(resolvedLayer, "spring", StringComparison.OrdinalIgnoreCase))
                     springObjects.Add(go);
-                else if (string.Equals(pl.layer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
+                else if (string.Equals(resolvedLayer, "mid-autumn", StringComparison.OrdinalIgnoreCase))
                     midAutumnObjects.Add(go);
 
                 spawnedProps++;
@@ -1081,10 +1089,13 @@ namespace MmorpgClient.World.CurrentMaps
                         badgeColor = new Color(0.92f, 0.92f, 0.92f);
                         break;
                     default:
+                        string festName = _activeMode == PreviewMode.Plan2_16KMidAutumn ? "中秋版" : "春节版";
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【角色画风·真32K大主城({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
-                            : $"【角色画风·真16K极清({_activeWorldScale:0.##}×流式) · 双节合版】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
-                        badgeColor = new Color(0.50f, 0.96f, 1.0f);
+                            ? $"【角色画风·真32K大主城({_activeWorldScale:0.##}×流式) · {festName}】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            : $"【角色画风·真16K极清({_activeWorldScale:0.##}×流式) · {festName}】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
+                        badgeColor = _activeMode == PreviewMode.Plan2_16KMidAutumn
+                            ? new Color(1.0f, 0.90f, 0.58f)
+                            : new Color(1.0f, 0.56f, 0.48f);
                         break;
                 }
                 float bw = Mathf.Min(Screen.width - 40f, 820f);
@@ -1115,17 +1126,20 @@ namespace MmorpgClient.World.CurrentMaps
                     $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
 
                 GUI.Label(new Rect(28f, 124f, 516f, 22f),
-                    "0=原版 · 8=角色画风极清版 · T切1× · H微纹 · [/]切图 · F5换角色");
+                    "0=原版 · 8=春节 · 9=中秋 · T切1× · H微纹 · [/]切图 · F5换角色");
 
-                if (GUI.Button(new Rect(28f, 150f, 130f, 34f),
+                if (GUI.Button(new Rect(28f, 150f, 120f, 34f),
                     _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
                     SetMode(PreviewMode.Original);
 
                 GUI.enabled = HasAnyCharStyle(_currentMap);
                 string tierLabel = Use32KActive(_currentMap) ? "真32K" : "真16K";
-                if (GUI.Button(new Rect(164f, 150f, 380f, 34f),
-                    IsPlan2_16KMode(_activeMode) ? $"▶ [8] 角色画风·{tierLabel}（双节合版）" : $"[8] 角色画风·{tierLabel}（双节合版）"))
+                if (GUI.Button(new Rect(154f, 150f, 192f, 34f),
+                    _activeMode == PreviewMode.Plan2_16KSpring ? $"▶ [8] {tierLabel}·春节" : $"[8] {tierLabel}·春节"))
                     SetMode(PreviewMode.Plan2_16KSpring);
+                if (GUI.Button(new Rect(352f, 150f, 192f, 34f),
+                    _activeMode == PreviewMode.Plan2_16KMidAutumn ? $"▶ [9] {tierLabel}·中秋" : $"[9] {tierLabel}·中秋"))
+                    SetMode(PreviewMode.Plan2_16KMidAutumn);
 
                 GUI.enabled = prevEnabled;
                 if (GUI.Button(new Rect(28f, 192f, 516f, 28f),

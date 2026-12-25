@@ -14,6 +14,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase("yunyin-estate", 15)]
         [TestCase("map09000", 15)]
         [TestCase("waterfall-town", 15)]
+        [TestCase("map40140", 15)]
+        [TestCase("map14-courtyard", 15)]
         public void Plan2MapAttachesStreamingTilesSortedQStylePropsAndSwapsFestivalsInPlace(string mapKey, int minProps)
         {
             var definition = CurrentMapCatalog.Find(mapKey)?.ForAppearance("spring");
@@ -39,11 +41,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var legacyStreaming = map.Root.GetComponent<CurrentMapTileStreaming>();
                 Assert.That(legacyStreaming == null || !legacyStreaming.enabled, Is.True);
 
-                // 39 件道家 Q 版节庆摆件：无文字镜像，且支持 0ms 春节/中秋/常态原地切换
+                // 47 件道家 Q 版节庆摆件：无文字镜像、比例对齐人物身高，且支持 0ms 春节/中秋/常态原地切换
                 var plan2Root = map.Root.transform.Find(CurrentMapPlan2Scene.Plan2RootName);
                 Assert.That(plan2Root, Is.Not.Null);
                 var propsRoot = plan2Root.Find("[Plan2Props]");
                 Assert.That(propsRoot, Is.Not.Null);
+                float actorHeight = MapVisualScalePolicy.BaseCharacterFigureHeight *
+                    MapVisualScalePolicy.ResolveActorVisualScale(mapKey);
                 Transform springProp = null, midAutumnProp = null;
                 for (int i = 0; i < propsRoot.childCount; i++)
                 {
@@ -51,6 +55,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     var sr = child.GetComponent<SpriteRenderer>();
                     if (sr == null) continue;
                     Assert.That(sr.flipX, Is.False, $"节庆/生肖摆件严禁镜像翻转：{child.name}");
+                    if (sr.sprite != null)
+                    {
+                        float worldHeight = sr.sprite.bounds.size.y * child.localScale.y;
+                        float ratio = worldHeight / actorHeight;
+                        Assert.That(ratio, Is.InRange(0.50f, 1.50f),
+                            $"地图 {mapKey} 摆件 {child.name} 相对人物身高比例异常：{ratio:0.##}x (prop={worldHeight:0.##}m, actor={actorHeight:0.##}m)");
+                    }
                     if (child.name.Contains("q_spring_") && springProp == null) springProp = child;
                     if (child.name.Contains("q_midautumn_") && midAutumnProp == null) midAutumnProp = child;
                 }
