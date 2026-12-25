@@ -17,8 +17,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase(34u)]
         [TestCase(9000u)]
         [TestCase(18000u)]
-        [TestCase(19000u)]
-        [TestCase(23007u)]
         [TestCase(40140u)]
         public void CurrentLayouts_KeepNativeTexturesAndMatchingPlayableGeometry(uint sceneId)
         {

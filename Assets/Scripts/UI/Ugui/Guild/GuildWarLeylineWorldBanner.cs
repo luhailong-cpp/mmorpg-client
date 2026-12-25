@@ -10,7 +10,7 @@ namespace MmorpgClient.UI.Ugui.Guild
     using Transform = UnityEngine.Transform;
     using Vector3 = UnityEngine.Vector3;
     /// <summary>
-    /// 野外三图（沧澜港=6 / 瀑布镇=34 / 听涛渔寨=23007）3D 灵脉战旗实景交互实体：
+    /// 野外三图（观海长堤=9000 / 瀑布镇=34 / 古庙庭院=30）3D 灵脉战旗实景交互实体：
     /// - 优先加载 V2.5 独立切片 banner_leyline_world_flag，未落盘前自动回退到 banner_guild_flag；
     /// - 挂载 BoxCollider 供野外点击射线命中后唤起底栏灵脉旗台动作条；
     /// - 复用项目既有 WorldNameplate + WorldLabelBillboard 与 WorldSortingOrder 深度排序，无线程/阻塞依赖。
@@ -40,7 +40,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         {
             9000u => 1u, // 观海长堤
             34u => 2u, // 瀑布镇
-            23007u => 3u, // 听涛渔寨
+            30u => 3u, // 古庙庭院
             _ => 0u,
         };
 

@@ -79,10 +79,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var specs = new[]
             {
-                (id: 19000u, key: "map19000", name: "地图 19000", rev: "pc19000-hd4x-20261202-v001", alpha: false,
-                    lw: 2048, lh: 2048, cornerTile: "r07_c07", tilePx: 1024,
-                    walk: new[] { new Vector3(46.25f, 0f, 117.75f), new Vector3(32.25f, 0f, 84.75f), new Vector3(126.75f, 0f, 96.75f), new Vector3(133.75f, 0f, 45.25f) },
-                    block: new[] { new Vector3(39.25f, 0f, 135.75f), new Vector3(76.75f, 0f, 122.25f), new Vector3(99.25f, 0f, 127.75f), new Vector3(124.25f, 0f, 115.25f), new Vector3(78.25f, 0f, 34.75f) }),
                 (id: 15u, key: "yunyin-estate", name: "云隐仙府", rev: "yunyin-estate-20261128-v001", alpha: true,
                     lw: 4096, lh: 2048, cornerTile: "r02_c04", tilePx: 1024,
                     walk: new[] { new Vector3(64.25f, 0f, 18.25f), new Vector3(53.25f, 0f, 72.0f), new Vector3(69.75f, 0f, 89.25f), new Vector3(118.25f, 0f, 98.25f), new Vector3(156.25f, 0f, 91.25f), new Vector3(180.25f, 0f, 50.25f), new Vector3(196.25f, 0f, 82.25f) },
@@ -399,7 +395,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
         [TestCase("main", 1u)]
         [TestCase("map09000", 9000u)]
-        [TestCase("map23007", 23007u)]
+        [TestCase("map14-courtyard", 30u)]
         [TestCase("waterfall-town", 34u)]
         public void DeliveredMapBuildsMatchingTextureNavigationAndNoLegacyLayers(string key, uint scene)
         {
@@ -454,11 +450,11 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
         [TestCase("main", true)]
         [TestCase("map09000", true)]
-        [TestCase("map23007", true)]
+        [TestCase("map14-courtyard", true)]
         [TestCase("waterfall-town", true)]
         [TestCase("main", false)]
         [TestCase("map09000", false)]
-        [TestCase("map23007", false)]
+        [TestCase("map14-courtyard", false)]
         [TestCase("waterfall-town", false)]
         public void FarOffMapServerCorrectionRecoversToThisMapsWalkableSpawn(string key, bool explicitSpawn)
         {
@@ -492,7 +488,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 runtime.Initialize(null, null, null, null);
                 GameObject previous = null;
-                foreach (uint scene in new[] { 1u, 23007u, 9000u, 34u, 18000u, 20000u, 1u })
+                foreach (uint scene in new[] { 1u, 30u, 9000u, 34u, 18000u, 20000u, 1u })
                 {
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
                     Invoke(runtime, "EnterScene", scene);

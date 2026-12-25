@@ -334,7 +334,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
         [TestCase(false)]
         [TestCase(true)]
-        public void WavesongHamletPin_FollowsCatalogOnlineAvailability(bool clientOnly)
+        public void AncientCourtyardPin_FollowsCatalogOnlineAvailability(bool clientOnly)
         {
             string sha = new string('b', 64);
             CurrentMapCatalog.ApplyDeliveries(new MapDeliveryCatalog
@@ -344,13 +344,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 {
                     new MapDeliveryRegistration
                     {
-                        key = "map23007", name = "听涛渔寨", sceneId = 23007, revision = "pin-policy-test",
+                        key = "map14-courtyard", name = "古庙庭院", sceneId = 30, revision = "pin-policy-test",
                         clientOnly = clientOnly, defaultAppearance = "spring", appearances = new[]
                         {
                             new MapAppearanceDelivery
                             {
                                 id = "spring", artStatus = "formal_art_delivery", layoutSha256 = sha,
-                                resourceRoot = MapDeliveryContract.ResourceRoot + "map23007/pin-policy-test/spring/" + sha + "/"
+                                resourceRoot = MapDeliveryContract.ResourceRoot + "map14-courtyard/pin-policy-test/spring/" + sha + "/"
                             }
                         }
                     }
@@ -358,7 +358,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             });
             _window.SetDestinations(CityTravelUiRoot.CreateDestinations());
             _window.Show(1, "normal");
-            var pin = _root.GetComponentsInChildren<Button>(false).SingleOrDefault(button => button.name == "WorldMapPin_23007");
+            var pin = _root.GetComponentsInChildren<Button>(false).SingleOrDefault(button => button.name == "WorldMapPin_30");
             if (clientOnly)
                 Assert.That(pin, Is.Null);
             else

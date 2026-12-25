@@ -46,7 +46,7 @@ REGIONS = [
         "mapX": 2150,
         "mapY": 365,
         "badgeColorHex": "#1E6F8C",
-        "sceneIds": [9000, 23007],
+        "sceneIds": [9000],
     },
     {
         "id": "riverlands",
@@ -73,7 +73,7 @@ REGIONS = [
         "mapX": 845,
         "mapY": 250,
         "badgeColorHex": "#3A648E",
-        "sceneIds": [18000, 19000],
+        "sceneIds": [18000],
     },
 ]
 
@@ -85,12 +85,10 @@ FRIENDLY_NAMES: Dict[int, str] = {
     34: "瀑布镇",
     9000: "观海长堤",
     18000: "山顶雪区",
-    19000: "雪崖琼宫",
-    23007: "听涛渔寨",
     40140: "归元旧坊",
 }
 
-# Bidirectional world connections across all 9 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
+# Bidirectional world connections across all 7 active maps: (sceneA, dirA_to_B, sceneB, dirB_to_A, portalKind)
 # portalKind: 1=road/gate, 2=ferry/harbor, 3=cavern/tomb, 4=cloud/immortal
 CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     # Region 1: Central Heartland
@@ -98,17 +96,14 @@ CONNECTIONS: List[Tuple[int, str, int, str, int]] = [
     (1, "East", 9000, "West", 1),
     (1, "South", 34, "North", 1),
     (1, "North", 18000, "South", 4),
-    # Region 2: East Sea Isles & Harbors
-    (23007, "North", 9000, "South", 2),
-    # Region 3: Southern Riverlands <-> East Sea
-    (34, "East", 23007, "South", 1),
+    # Region 2/3: Southern Riverlands <-> East Sea
+    (34, "East", 9000, "South", 2),
     # Region 4: Western Immortal Peaks & Temples
     (40140, "West", 15, "East", 1),
     (15, "South", 30, "North", 1),
     (30, "East", 34, "West", 1),
     # Region 5: Northern Snow Peaks & Cloud Altars
-    (18000, "West", 19000, "East", 4),
-    (15, "North", 19000, "South", 4),
+    (15, "North", 18000, "West", 4),
     (18000, "East", 9000, "North", 4),
 ]
 

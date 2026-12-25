@@ -371,8 +371,8 @@ namespace MmorpgClient.Game.WorldTravel
                 case 9000u:
                     return new WorldMapHabitatInfo(9000u, 202u, 212u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0048), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0049),
                         UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0050), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0051));
-                case 23007u:
-                    return new WorldMapHabitatInfo(23007u, 203u, 213u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0052), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0053),
+                case 30u:
+                    return new WorldMapHabitatInfo(30u, 203u, 213u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0052), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0053),
                         UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0054), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0055));
                 case 34u:
                     return new WorldMapHabitatInfo(34u, 205u, 215u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0056), UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0057),

@@ -414,7 +414,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 "main",
                 "yunyin-estate",
                 "map40140",
-                "map23007",
                 "map14-courtyard"
             };
 

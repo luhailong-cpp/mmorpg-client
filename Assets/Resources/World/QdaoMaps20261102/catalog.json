@@ -46,28 +46,6 @@
       ]
     },
     {
-      "key": "map19000",
-      "sceneId": 19000,
-      "name": "地图 19000",
-      "revision": "pc19000-hd4x-20261202-v001",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/spring/ae57682a355301b0edf5a293e450c224802d4d596d44785fee7668f6d393c4ce/",
-          "layoutSha256": "ae57682a355301b0edf5a293e450c224802d4d596d44785fee7668f6d393c4ce",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map19000/pc19000-hd4x-20261202-v001/mid-autumn/5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc/",
-          "layoutSha256": "5ce185c3afa380344d998daef51979aa7c5150509326a579f85e322fe3dc06bc",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
       "key": "yunyin-estate",
       "sceneId": 15,
       "name": "云隐仙府",
@@ -107,28 +85,6 @@
           "id": "mid-autumn",
           "resourceRoot": "World/QdaoMaps20261102/map09000/pc09000-shoreline-v006-runtime2048-20261204/mid-autumn/59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476/",
           "layoutSha256": "59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476",
-          "artStatus": "formal_art_delivery"
-        }
-      ]
-    },
-    {
-      "key": "map23007",
-      "sceneId": 23007,
-      "name": "地图 23007",
-      "revision": "pc23007-hd4x-v003-495-492",
-      "clientOnly": false,
-      "defaultAppearance": "spring",
-      "appearances": [
-        {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map23007/pc23007-hd4x-v003-495-492/spring/454668a506250b74a0f40d84a286f1c920ffbcfacf5f028fabcb72609f2c032d/",
-          "layoutSha256": "454668a506250b74a0f40d84a286f1c920ffbcfacf5f028fabcb72609f2c032d",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map23007/pc23007-hd4x-v003-495-492/mid-autumn/88ad8352d1686f3acf9439c35434547b86c75a166453d46e434fbd981907bbc6/",
-          "layoutSha256": "88ad8352d1686f3acf9439c35434547b86c75a166453d46e434fbd981907bbc6",
           "artStatus": "formal_art_delivery"
         }
       ]

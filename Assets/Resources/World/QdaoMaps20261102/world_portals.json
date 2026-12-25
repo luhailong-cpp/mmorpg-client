@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "mainCitySceneId": 1,
-  "sceneCount": 9,
-  "portalCount": 24,
+  "sceneCount": 7,
+  "portalCount": 20,
   "sccCount": 1,
   "maxHopsFromMainCity": 2,
   "regions": [
@@ -26,8 +26,7 @@
       "mapY": 365,
       "badgeColorHex": "#1E6F8C",
       "sceneIds": [
-        9000,
-        23007
+        9000
       ]
     },
     {
@@ -61,8 +60,7 @@
       "mapY": 250,
       "badgeColorHex": "#3A648E",
       "sceneIds": [
-        18000,
-        19000
+        18000
       ]
     }
   ],
@@ -88,7 +86,7 @@
       "hopsFromMainCity": 2,
       "neighborSceneIds": [
         30,
-        19000,
+        18000,
         40140
       ]
     },
@@ -112,7 +110,7 @@
       "neighborSceneIds": [
         1,
         30,
-        23007
+        9000
       ]
     },
     {
@@ -123,8 +121,8 @@
       "hopsFromMainCity": 1,
       "neighborSceneIds": [
         1,
-        18000,
-        23007
+        34,
+        18000
       ]
     },
     {
@@ -135,29 +133,7 @@
       "hopsFromMainCity": 1,
       "neighborSceneIds": [
         1,
-        9000,
-        19000
-      ]
-    },
-    {
-      "sceneId": 19000,
-      "key": "map19000",
-      "displayName": "雪崖琼宫",
-      "regionId": "north_snow",
-      "hopsFromMainCity": 2,
-      "neighborSceneIds": [
         15,
-        18000
-      ]
-    },
-    {
-      "sceneId": 23007,
-      "key": "map23007",
-      "displayName": "听涛渔寨",
-      "regionId": "east_sea",
-      "hopsFromMainCity": 2,
-      "neighborSceneIds": [
-        34,
         9000
       ]
     },
@@ -361,21 +337,21 @@
     {
       "portalId": 1009,
       "pairPortalId": 1010,
-      "fromSceneId": 23007,
+      "fromSceneId": 34,
       "toSceneId": 9000,
-      "fromUnityX": 29.25,
-      "fromUnityZ": 317.75,
+      "fromUnityX": 306.25,
+      "fromUnityZ": 59.75,
       "toLandingUnityX": 181.0,
       "toLandingUnityZ": 13.0,
-      "fromServerX": 317.75,
-      "fromServerY": 29.25,
+      "fromServerX": 59.75,
+      "fromServerY": 306.25,
       "fromServerZ": 0.0,
       "toLandingServerX": 13.0,
       "toLandingServerY": 181.0,
       "toLandingServerZ": 0.0,
       "triggerRadiusMeters": 3.2,
       "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "North",
+      "exitDirection": "East",
       "entryDirection": "South",
       "portalKind": 2,
       "displayName": "通往观海长堤",
@@ -385,59 +361,13 @@
       "portalId": 1010,
       "pairPortalId": 1009,
       "fromSceneId": 9000,
-      "toSceneId": 23007,
+      "toSceneId": 34,
       "fromUnityX": 173.0,
       "fromUnityZ": 13.0,
-      "toLandingUnityX": 22.25,
-      "toLandingUnityZ": 317.75,
-      "fromServerX": 13.0,
-      "fromServerY": 173.0,
-      "fromServerZ": 0.0,
-      "toLandingServerX": 317.75,
-      "toLandingServerY": 22.25,
-      "toLandingServerZ": 0.0,
-      "triggerRadiusMeters": 3.2,
-      "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "South",
-      "entryDirection": "North",
-      "portalKind": 2,
-      "displayName": "通往听涛渔寨",
-      "enabled": true
-    },
-    {
-      "portalId": 1011,
-      "pairPortalId": 1012,
-      "fromSceneId": 34,
-      "toSceneId": 23007,
-      "fromUnityX": 306.25,
-      "fromUnityZ": 59.75,
-      "toLandingUnityX": 143.75,
-      "toLandingUnityZ": 16.25,
-      "fromServerX": 59.75,
-      "fromServerY": 306.25,
-      "fromServerZ": 0.0,
-      "toLandingServerX": 16.25,
-      "toLandingServerY": 143.75,
-      "toLandingServerZ": 0.0,
-      "triggerRadiusMeters": 3.2,
-      "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "East",
-      "entryDirection": "South",
-      "portalKind": 1,
-      "displayName": "通往听涛渔寨",
-      "enabled": true
-    },
-    {
-      "portalId": 1012,
-      "pairPortalId": 1011,
-      "fromSceneId": 23007,
-      "toSceneId": 34,
-      "fromUnityX": 136.75,
-      "fromUnityZ": 16.25,
       "toLandingUnityX": 299.25,
       "toLandingUnityZ": 61.25,
-      "fromServerX": 16.25,
-      "fromServerY": 136.75,
+      "fromServerX": 13.0,
+      "fromServerY": 173.0,
       "fromServerZ": 0.0,
       "toLandingServerX": 61.25,
       "toLandingServerY": 299.25,
@@ -446,13 +376,13 @@
       "approachPrefetchRadiusMeters": 20.0,
       "exitDirection": "South",
       "entryDirection": "East",
-      "portalKind": 1,
+      "portalKind": 2,
       "displayName": "通往瀑布镇",
       "enabled": true
     },
     {
-      "portalId": 1013,
-      "pairPortalId": 1014,
+      "portalId": 1011,
+      "pairPortalId": 1012,
       "fromSceneId": 40140,
       "toSceneId": 15,
       "fromUnityX": 2.75,
@@ -474,8 +404,8 @@
       "enabled": true
     },
     {
-      "portalId": 1014,
-      "pairPortalId": 1013,
+      "portalId": 1012,
+      "pairPortalId": 1011,
       "fromSceneId": 15,
       "toSceneId": 40140,
       "fromUnityX": 202.25,
@@ -497,16 +427,16 @@
       "enabled": true
     },
     {
-      "portalId": 1015,
-      "pairPortalId": 1016,
+      "portalId": 1013,
+      "pairPortalId": 1014,
       "fromSceneId": 15,
       "toSceneId": 30,
-      "fromUnityX": 73.25,
-      "fromUnityZ": 11.25,
+      "fromUnityX": 62.25,
+      "fromUnityZ": 8.75,
       "toLandingUnityX": 123.25,
       "toLandingUnityZ": 135.75,
-      "fromServerX": 11.25,
-      "fromServerY": 73.25,
+      "fromServerX": 8.75,
+      "fromServerY": 62.25,
       "fromServerZ": 0.0,
       "toLandingServerX": 135.75,
       "toLandingServerY": 123.25,
@@ -520,19 +450,19 @@
       "enabled": true
     },
     {
-      "portalId": 1016,
-      "pairPortalId": 1015,
+      "portalId": 1014,
+      "pairPortalId": 1013,
       "fromSceneId": 30,
       "toSceneId": 15,
       "fromUnityX": 116.25,
       "fromUnityZ": 135.75,
-      "toLandingUnityX": 66.25,
-      "toLandingUnityZ": 11.25,
+      "toLandingUnityX": 55.25,
+      "toLandingUnityZ": 8.75,
       "fromServerX": 135.75,
       "fromServerY": 116.25,
       "fromServerZ": 0.0,
-      "toLandingServerX": 11.25,
-      "toLandingServerY": 66.25,
+      "toLandingServerX": 8.75,
+      "toLandingServerY": 55.25,
       "toLandingServerZ": 0.0,
       "triggerRadiusMeters": 3.2,
       "approachPrefetchRadiusMeters": 20.0,
@@ -543,8 +473,8 @@
       "enabled": true
     },
     {
-      "portalId": 1017,
-      "pairPortalId": 1018,
+      "portalId": 1015,
+      "pairPortalId": 1016,
       "fromSceneId": 30,
       "toSceneId": 34,
       "fromUnityX": 186.75,
@@ -566,8 +496,8 @@
       "enabled": true
     },
     {
-      "portalId": 1018,
-      "pairPortalId": 1017,
+      "portalId": 1016,
+      "pairPortalId": 1015,
       "fromSceneId": 34,
       "toSceneId": 30,
       "fromUnityX": 21.25,
@@ -589,100 +519,54 @@
       "enabled": true
     },
     {
-      "portalId": 1019,
-      "pairPortalId": 1020,
-      "fromSceneId": 18000,
-      "toSceneId": 19000,
-      "fromUnityX": 6.5,
-      "fromUnityZ": 351.5,
-      "toLandingUnityX": 141.75,
-      "toLandingUnityZ": 102.25,
-      "fromServerX": 351.5,
-      "fromServerY": 6.5,
-      "fromServerZ": 0.0,
-      "toLandingServerX": 102.25,
-      "toLandingServerY": 141.75,
-      "toLandingServerZ": 0.0,
-      "triggerRadiusMeters": 3.2,
-      "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "West",
-      "entryDirection": "East",
-      "portalKind": 4,
-      "displayName": "通往雪崖琼宫",
-      "enabled": true
-    },
-    {
-      "portalId": 1020,
-      "pairPortalId": 1019,
-      "fromSceneId": 19000,
+      "portalId": 1017,
+      "pairPortalId": 1018,
+      "fromSceneId": 15,
       "toSceneId": 18000,
-      "fromUnityX": 148.75,
-      "fromUnityZ": 102.25,
+      "fromUnityX": 125.25,
+      "fromUnityZ": 102.75,
       "toLandingUnityX": 13.5,
       "toLandingUnityZ": 351.5,
-      "fromServerX": 102.25,
-      "fromServerY": 148.75,
+      "fromServerX": 102.75,
+      "fromServerY": 125.25,
       "fromServerZ": 0.0,
       "toLandingServerX": 351.5,
       "toLandingServerY": 13.5,
       "toLandingServerZ": 0.0,
       "triggerRadiusMeters": 3.2,
       "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "East",
+      "exitDirection": "North",
       "entryDirection": "West",
       "portalKind": 4,
       "displayName": "通往山顶雪区",
       "enabled": true
     },
     {
-      "portalId": 1021,
-      "pairPortalId": 1022,
-      "fromSceneId": 15,
-      "toSceneId": 19000,
-      "fromUnityX": 125.25,
-      "fromUnityZ": 102.75,
-      "toLandingUnityX": 126.75,
-      "toLandingUnityZ": 46.25,
-      "fromServerX": 102.75,
-      "fromServerY": 125.25,
-      "fromServerZ": 0.0,
-      "toLandingServerX": 46.25,
-      "toLandingServerY": 126.75,
-      "toLandingServerZ": 0.0,
-      "triggerRadiusMeters": 3.2,
-      "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "North",
-      "entryDirection": "South",
-      "portalKind": 4,
-      "displayName": "通往雪崖琼宫",
-      "enabled": true
-    },
-    {
-      "portalId": 1022,
-      "pairPortalId": 1021,
-      "fromSceneId": 19000,
+      "portalId": 1018,
+      "pairPortalId": 1017,
+      "fromSceneId": 18000,
       "toSceneId": 15,
-      "fromUnityX": 126.75,
-      "fromUnityZ": 39.25,
+      "fromUnityX": 6.5,
+      "fromUnityZ": 351.5,
       "toLandingUnityX": 125.25,
       "toLandingUnityZ": 95.75,
-      "fromServerX": 39.25,
-      "fromServerY": 126.75,
+      "fromServerX": 351.5,
+      "fromServerY": 6.5,
       "fromServerZ": 0.0,
       "toLandingServerX": 95.75,
       "toLandingServerY": 125.25,
       "toLandingServerZ": 0.0,
       "triggerRadiusMeters": 3.2,
       "approachPrefetchRadiusMeters": 20.0,
-      "exitDirection": "South",
+      "exitDirection": "West",
       "entryDirection": "North",
       "portalKind": 4,
       "displayName": "通往云隐仙府",
       "enabled": true
     },
     {
-      "portalId": 1023,
-      "pairPortalId": 1024,
+      "portalId": 1019,
+      "pairPortalId": 1020,
       "fromSceneId": 18000,
       "toSceneId": 9000,
       "fromUnityX": 262.5,
@@ -704,8 +588,8 @@
       "enabled": true
     },
     {
-      "portalId": 1024,
-      "pairPortalId": 1023,
+      "portalId": 1020,
+      "pairPortalId": 1019,
       "fromSceneId": 9000,
       "toSceneId": 18000,
       "fromUnityX": 241.0,
@@ -857,13 +741,13 @@
     {
       "sceneId": 18000,
       "fromPortalId": 0,
-      "toPortalId": 1019,
+      "toPortalId": 1018,
       "walkDistanceMeters": 192.11
     },
     {
       "sceneId": 18000,
       "fromPortalId": 0,
-      "toPortalId": 1023,
+      "toPortalId": 1019,
       "walkDistanceMeters": 424.33
     },
     {
@@ -875,157 +759,121 @@
     {
       "sceneId": 18000,
       "fromPortalId": 1007,
-      "toPortalId": 1019,
+      "toPortalId": 1018,
       "walkDistanceMeters": 532.71
     },
     {
       "sceneId": 18000,
       "fromPortalId": 1007,
-      "toPortalId": 1023,
+      "toPortalId": 1019,
       "walkDistanceMeters": 86.01
     },
     {
       "sceneId": 18000,
-      "fromPortalId": 1020,
+      "fromPortalId": 1017,
       "toPortalId": 1008,
       "walkDistanceMeters": 518.71
     },
     {
       "sceneId": 18000,
-      "fromPortalId": 1020,
-      "toPortalId": 1019,
+      "fromPortalId": 1017,
+      "toPortalId": 1018,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 18000,
-      "fromPortalId": 1020,
-      "toPortalId": 1023,
+      "fromPortalId": 1017,
+      "toPortalId": 1019,
       "walkDistanceMeters": 605.93
     },
     {
       "sceneId": 18000,
-      "fromPortalId": 1024,
+      "fromPortalId": 1020,
       "toPortalId": 1008,
       "walkDistanceMeters": 86.01
     },
     {
       "sceneId": 18000,
-      "fromPortalId": 1024,
-      "toPortalId": 1019,
+      "fromPortalId": 1020,
+      "toPortalId": 1018,
       "walkDistanceMeters": 605.93
     },
     {
       "sceneId": 18000,
-      "fromPortalId": 1024,
-      "toPortalId": 1023,
-      "walkDistanceMeters": 7.0
-    },
-    {
-      "sceneId": 19000,
-      "fromPortalId": 0,
-      "toPortalId": 1020,
-      "walkDistanceMeters": 79.51
-    },
-    {
-      "sceneId": 19000,
-      "fromPortalId": 0,
-      "toPortalId": 1022,
-      "walkDistanceMeters": 74.23
-    },
-    {
-      "sceneId": 19000,
-      "fromPortalId": 1019,
-      "toPortalId": 1020,
-      "walkDistanceMeters": 7.0
-    },
-    {
-      "sceneId": 19000,
-      "fromPortalId": 1019,
-      "toPortalId": 1022,
-      "walkDistanceMeters": 94.69
-    },
-    {
-      "sceneId": 19000,
-      "fromPortalId": 1021,
-      "toPortalId": 1020,
-      "walkDistanceMeters": 94.69
-    },
-    {
-      "sceneId": 19000,
-      "fromPortalId": 1021,
-      "toPortalId": 1022,
+      "fromPortalId": 1020,
+      "toPortalId": 1019,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 15,
       "fromPortalId": 0,
-      "toPortalId": 1014,
+      "toPortalId": 1012,
       "walkDistanceMeters": 93.62
     },
     {
       "sceneId": 15,
       "fromPortalId": 0,
-      "toPortalId": 1015,
-      "walkDistanceMeters": 88.43
+      "toPortalId": 1013,
+      "walkDistanceMeters": 98.12
     },
     {
       "sceneId": 15,
       "fromPortalId": 0,
-      "toPortalId": 1021,
+      "toPortalId": 1017,
       "walkDistanceMeters": 56.51
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1013,
-      "toPortalId": 1014,
+      "fromPortalId": 1011,
+      "toPortalId": 1012,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1013,
-      "toPortalId": 1015,
-      "walkDistanceMeters": 179.15
+      "fromPortalId": 1011,
+      "toPortalId": 1013,
+      "walkDistanceMeters": 188.84
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1013,
-      "toPortalId": 1021,
+      "fromPortalId": 1011,
+      "toPortalId": 1017,
       "walkDistanceMeters": 87.08
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1016,
-      "toPortalId": 1014,
-      "walkDistanceMeters": 184.94
+      "fromPortalId": 1014,
+      "toPortalId": 1012,
+      "walkDistanceMeters": 194.64
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1016,
-      "toPortalId": 1015,
+      "fromPortalId": 1014,
+      "toPortalId": 1013,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1016,
-      "toPortalId": 1021,
-      "walkDistanceMeters": 128.89
+      "fromPortalId": 1014,
+      "toPortalId": 1017,
+      "walkDistanceMeters": 139.17
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1022,
-      "toPortalId": 1014,
+      "fromPortalId": 1018,
+      "toPortalId": 1012,
       "walkDistanceMeters": 86.78
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1022,
-      "toPortalId": 1015,
-      "walkDistanceMeters": 123.09
+      "fromPortalId": 1018,
+      "toPortalId": 1013,
+      "walkDistanceMeters": 133.78
     },
     {
       "sceneId": 15,
-      "fromPortalId": 1022,
-      "toPortalId": 1021,
+      "fromPortalId": 1018,
+      "toPortalId": 1017,
       "walkDistanceMeters": 7.0
     },
     {
@@ -1043,7 +891,7 @@
     {
       "sceneId": 9000,
       "fromPortalId": 0,
-      "toPortalId": 1024,
+      "toPortalId": 1020,
       "walkDistanceMeters": 292.74
     },
     {
@@ -1061,7 +909,7 @@
     {
       "sceneId": 9000,
       "fromPortalId": 1003,
-      "toPortalId": 1024,
+      "toPortalId": 1020,
       "walkDistanceMeters": 392.64
     },
     {
@@ -1079,62 +927,26 @@
     {
       "sceneId": 9000,
       "fromPortalId": 1009,
-      "toPortalId": 1024,
+      "toPortalId": 1020,
       "walkDistanceMeters": 361.42
     },
     {
       "sceneId": 9000,
-      "fromPortalId": 1023,
+      "fromPortalId": 1019,
       "toPortalId": 1004,
       "walkDistanceMeters": 392.64
     },
     {
       "sceneId": 9000,
-      "fromPortalId": 1023,
+      "fromPortalId": 1019,
       "toPortalId": 1010,
       "walkDistanceMeters": 356.74
     },
     {
       "sceneId": 9000,
-      "fromPortalId": 1023,
-      "toPortalId": 1024,
+      "fromPortalId": 1019,
+      "toPortalId": 1020,
       "walkDistanceMeters": 8.0
-    },
-    {
-      "sceneId": 23007,
-      "fromPortalId": 0,
-      "toPortalId": 1009,
-      "walkDistanceMeters": 275.22
-    },
-    {
-      "sceneId": 23007,
-      "fromPortalId": 0,
-      "toPortalId": 1012,
-      "walkDistanceMeters": 71.1
-    },
-    {
-      "sceneId": 23007,
-      "fromPortalId": 1010,
-      "toPortalId": 1009,
-      "walkDistanceMeters": 7.0
-    },
-    {
-      "sceneId": 23007,
-      "fromPortalId": 1010,
-      "toPortalId": 1012,
-      "walkDistanceMeters": 348.93
-    },
-    {
-      "sceneId": 23007,
-      "fromPortalId": 1011,
-      "toPortalId": 1009,
-      "walkDistanceMeters": 352.44
-    },
-    {
-      "sceneId": 23007,
-      "fromPortalId": 1011,
-      "toPortalId": 1012,
-      "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 40140,
@@ -1145,7 +957,7 @@
     {
       "sceneId": 40140,
       "fromPortalId": 0,
-      "toPortalId": 1013,
+      "toPortalId": 1011,
       "walkDistanceMeters": 63.99
     },
     {
@@ -1157,74 +969,74 @@
     {
       "sceneId": 40140,
       "fromPortalId": 1001,
-      "toPortalId": 1013,
+      "toPortalId": 1011,
       "walkDistanceMeters": 133.89
     },
     {
       "sceneId": 40140,
-      "fromPortalId": 1014,
+      "fromPortalId": 1012,
       "toPortalId": 1002,
       "walkDistanceMeters": 133.89
     },
     {
       "sceneId": 40140,
-      "fromPortalId": 1014,
-      "toPortalId": 1013,
+      "fromPortalId": 1012,
+      "toPortalId": 1011,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 30,
       "fromPortalId": 0,
-      "toPortalId": 1016,
-      "walkDistanceMeters": 218.67
+      "toPortalId": 1014,
+      "walkDistanceMeters": 220.32
     },
     {
       "sceneId": 30,
       "fromPortalId": 0,
-      "toPortalId": 1017,
-      "walkDistanceMeters": 103.1
+      "toPortalId": 1015,
+      "walkDistanceMeters": 104.76
     },
     {
       "sceneId": 30,
-      "fromPortalId": 1015,
-      "toPortalId": 1016,
+      "fromPortalId": 1013,
+      "toPortalId": 1014,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 30,
-      "fromPortalId": 1015,
-      "toPortalId": 1017,
+      "fromPortalId": 1013,
+      "toPortalId": 1015,
       "walkDistanceMeters": 118.8
     },
     {
       "sceneId": 30,
-      "fromPortalId": 1018,
-      "toPortalId": 1016,
+      "fromPortalId": 1016,
+      "toPortalId": 1014,
       "walkDistanceMeters": 124.14
     },
     {
       "sceneId": 30,
-      "fromPortalId": 1018,
-      "toPortalId": 1017,
+      "fromPortalId": 1016,
+      "toPortalId": 1015,
       "walkDistanceMeters": 7.0
     },
     {
       "sceneId": 34,
       "fromPortalId": 0,
       "toPortalId": 1006,
-      "walkDistanceMeters": 154.47
+      "walkDistanceMeters": 133.99
     },
     {
       "sceneId": 34,
       "fromPortalId": 0,
-      "toPortalId": 1011,
-      "walkDistanceMeters": 315.26
+      "toPortalId": 1009,
+      "walkDistanceMeters": 254.33
     },
     {
       "sceneId": 34,
       "fromPortalId": 0,
-      "toPortalId": 1018,
-      "walkDistanceMeters": 165.97
+      "toPortalId": 1016,
+      "walkDistanceMeters": 157.68
     },
     {
       "sceneId": 34,
@@ -1235,49 +1047,49 @@
     {
       "sceneId": 34,
       "fromPortalId": 1005,
-      "toPortalId": 1011,
-      "walkDistanceMeters": 276.61
+      "toPortalId": 1009,
+      "walkDistanceMeters": 275.15
     },
     {
       "sceneId": 34,
       "fromPortalId": 1005,
-      "toPortalId": 1018,
-      "walkDistanceMeters": 304.28
+      "toPortalId": 1016,
+      "walkDistanceMeters": 276.76
     },
     {
       "sceneId": 34,
-      "fromPortalId": 1012,
+      "fromPortalId": 1010,
       "toPortalId": 1006,
-      "walkDistanceMeters": 274.68
+      "walkDistanceMeters": 273.22
     },
     {
       "sceneId": 34,
-      "fromPortalId": 1012,
-      "toPortalId": 1011,
+      "fromPortalId": 1010,
+      "toPortalId": 1009,
       "walkDistanceMeters": 7.62
     },
     {
       "sceneId": 34,
-      "fromPortalId": 1012,
-      "toPortalId": 1018,
-      "walkDistanceMeters": 463.14
+      "fromPortalId": 1010,
+      "toPortalId": 1016,
+      "walkDistanceMeters": 395.17
     },
     {
       "sceneId": 34,
-      "fromPortalId": 1017,
+      "fromPortalId": 1015,
       "toPortalId": 1006,
-      "walkDistanceMeters": 301.93
+      "walkDistanceMeters": 274.42
     },
     {
       "sceneId": 34,
-      "fromPortalId": 1017,
-      "toPortalId": 1011,
-      "walkDistanceMeters": 462.73
+      "fromPortalId": 1015,
+      "toPortalId": 1009,
+      "walkDistanceMeters": 394.76
     },
     {
       "sceneId": 34,
-      "fromPortalId": 1017,
-      "toPortalId": 1018,
+      "fromPortalId": 1015,
+      "toPortalId": 1016,
       "walkDistanceMeters": 8.04
     }
   ]

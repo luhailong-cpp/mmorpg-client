@@ -17,9 +17,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase("waterfall-town", 34u, 4.8f)]
         [TestCase("map40140", 40140u, 2.2f)]
         [TestCase("map14-courtyard", 30u, 4.3f)]
-        [TestCase("map23007", 23007u, 7.0f)]
         [TestCase("summit-snow", 18000u, 9.0f)]
-        [TestCase("map19000", 19000u, 11.5f)]
         public void BuildingToCharacterRatio_IsLockedAcrossAllActiveMaps(string mapKey, uint sceneId, float measuredDoorwayHeight)
         {
             float scaleByKey = MapVisualScalePolicy.ResolveActorVisualScale(mapKey);
@@ -39,7 +37,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             string[] mapKeys =
             {
                 "yunyin-estate", "main", "waterfall-town", "map40140",
-                "map14-courtyard", "map23007", "summit-snow", "map19000", "map09000",
+                "map14-courtyard", "summit-snow", "map09000",
             };
 
             var baseline = MapVisualScalePolicy.ResolveZoomWindow("yunyin-estate", isMobile);

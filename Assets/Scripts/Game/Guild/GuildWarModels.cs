@@ -874,7 +874,7 @@ namespace MmorpgClient.Game.Guild
         {
             1 => UiText.Get(UiTextIds.GAME_GUILD_0250),
             9000 => UiText.Get(UiTextIds.GAME_GUILD_0251),
-            23007 => UiText.Get(UiTextIds.GAME_GUILD_0252),
+            30 => UiText.Get(UiTextIds.GAME_GUILD_0252),
             34 => UiText.Get(UiTextIds.GAME_GUILD_0253),
             _ => sceneConfigId == 0 ? UiText.Get(UiTextIds.GAME_GUILD_0254) : UiText.Get(UiTextIds.GAME_GUILD_0255) + sceneConfigId.ToString(CultureInfo.InvariantCulture),
         };
@@ -979,9 +979,7 @@ namespace MmorpgClient.Game.Guild
                 guild_error.KGuildWarPeaceCooldown => UiText.Get(UiTextIds.GAME_GUILD_0292),
                 guild_error.KGuildWarTargetProtected => UiText.Get(UiTextIds.GAME_GUILD_0293),
                 guild_error.KGuildWarTargetInBattle => UiText.Get(UiTextIds.GAME_GUILD_0294),
-                guild_error.KGuildWarTargetOffline => UiText.Get(UiTextIds.GAME_GUILD_0295),
                 guild_error.KGuildWarSafeZone => UiText.Get(UiTextIds.GAME_GUILD_0296),
-                guild_error.KGuildWarTeamInvalid => UiText.Get(UiTextIds.GAME_GUILD_0297),
                 guild_error.KGuildWarTeamSizeExceedsRoadLimit => UiText.Get(UiTextIds.GAME_GUILD_0298),
                 guild_error.KGuildWarLeylineNotFound => UiText.Get(UiTextIds.GAME_GUILD_0299),
                 guild_error.KGuildWarGarrisonFull => UiText.Get(UiTextIds.GAME_GUILD_0300),
@@ -999,9 +997,10 @@ namespace MmorpgClient.Game.Guild
                 guild_error.KGuildWarFeudAlreadyActive => UiText.Get(UiTextIds.GAME_GUILD_0312),
                 guild_error.KGuildWarFeudNotFound => UiText.Get(UiTextIds.GAME_GUILD_0313),
                 guild_error.KGuildWarFeudInvalidTarget => UiText.Get(UiTextIds.GAME_GUILD_0314),
-                _ => TipFaults.IsFault(tip.Id)
+                // 上面没列的码(不在可挑战状态、队里有人不合格、职位不足、只有队长可以……)用提示码自带的文案;码表里也没有才报错误码。
+                _ => UiText.FormatTip(tip.Id, tip.Parameters) ?? (TipFaults.IsFault(tip.Id)
                     ? UiText.Format(UiTextIds.GAME_GUILD_0315,tip.Id)
-                    : UiText.Format(UiTextIds.GAME_GUILD_0316,tip.Id),
+                    : UiText.Format(UiTextIds.GAME_GUILD_0316,tip.Id)),
             };
         }
     }

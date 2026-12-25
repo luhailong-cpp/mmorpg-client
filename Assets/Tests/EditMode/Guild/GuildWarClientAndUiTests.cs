@@ -335,6 +335,84 @@ namespace MmorpgClient.Tests.EditMode.Guild
             Assert.That(_client.LastError, Does.Contain("尚未开启"));
         }
 
+        /// <summary>野外每个人都在问附近的人:人没变就不重问,没回包也不追着问,否则请求量翻几倍。</summary>
+        [Test]
+        public void FieldPlayersAreAskedAgainOnlyForNewcomersATapOrAfterTheRefreshInterval()
+        {
+            var bothPlayers = new InspectFieldWarTargetsResponse();
+            bothPlayers.Targets.Add(new FieldWarTargetBrief { PlayerId = 3001UL, GuildId = 10001UL });
+            bothPlayers.Targets.Add(new FieldWarTargetBrief { PlayerId = 3002UL, GuildId = 10001UL });
+
+            _client.ObserveFieldPlayers(new[] { 3001UL, 3002UL });
+            Assert.That(_net.CallCount, Is.EqualTo(1));
+            _net.Reply(bothPlayers);
+
+            // 还是这些人:不重问。
+            _monoMs += 3_000;
+            _client.ObserveFieldPlayers(new[] { 3002UL, 3001UL });
+            Assert.That(_net.CallCount, Is.EqualTo(1));
+
+            // 有人走开:当场从列表去掉,不用问;他走回来就算新来的。
+            _client.ObserveFieldPlayers(new[] { 3002UL });
+            Assert.That(_client.FieldTargets.Select(t => t.PlayerId), Is.EqualTo(new[] { 3002UL }));
+            Assert.That(_net.CallCount, Is.EqualTo(1));
+            _client.ObserveFieldPlayers(new[] { 3001UL, 3002UL });
+            Assert.That(_net.CallCount, Is.EqualTo(2));
+            _net.Reply(bothPlayers);
+
+            // 刚点选了人:下一次就重问。
+            _client.MarkFieldTargetsStale();
+            _client.ObserveFieldPlayers(new[] { 3001UL, 3002UL });
+            Assert.That(_net.CallCount, Is.EqualTo(3));
+
+            // 这一问一直没有回包:隔满刷新间隔才再问。
+            _monoMs += GuildWarClient.FieldRefreshIntervalMs - 1;
+            _client.ObserveFieldPlayers(new[] { 3001UL, 3002UL });
+            Assert.That(_net.CallCount, Is.EqualTo(3));
+            _monoMs += 1;
+            _client.ObserveFieldPlayers(new[] { 3001UL, 3002UL });
+            Assert.That(_net.CallCount, Is.EqualTo(4));
+
+            // 附近没人了:列表清空,也不发请求。
+            _client.ObserveFieldPlayers(Array.Empty<ulong>());
+            Assert.That(_client.FieldTargets, Is.Empty);
+            Assert.That(_net.CallCount, Is.EqualTo(4));
+        }
+
+        // 帮战接口也会回帮会、组队的通用码(发追杀令职位不够、只有队长能带队开战):要有人看得懂的话,不能只给一个错误码。
+        [Test]
+        public void GuildWarErrorTextFallsBackToTheTipsOwnText()
+        {
+            foreach (uint tip in new[] { (uint)guild_error.KGuildRankTooLow, (uint)guild_error.KGuildBusyRetry, (uint)team_error.KTeamNotLeader,
+                (uint)guild_error.KGuildWarTargetOffline, (uint)guild_error.KGuildWarTeamInvalid })
+            {
+                string text = GuildWarText.DescribeError(new TipInfoMessage { Id = tip });
+                Assert.That(text, Is.EqualTo(UiText.GetTip(tip)));
+                Assert.That(text, Does.Not.Contain(tip.ToString()));
+            }
+        }
+
+        // 队里有人不合格,整局不开:提示里要有这个人的名字,不然队长得挨个去问。
+        [Test]
+        public void StartRefusedOverATeammateShowsTheirName()
+        {
+            var nearby = new InspectFieldWarTargetsResponse();
+            nearby.Targets.Add(new FieldWarTargetBrief { PlayerId = 3001UL, PlayerName = "剑尘" });
+            _client.ObserveFieldPlayers(new[] { 3001UL });
+            _net.Reply(nearby);
+
+            foreach ((ulong teammate, string name) in new[] { (3001UL, "剑尘"), (3002UL, GuildClient.DisplayName(3002UL, null)) })
+            {
+                _client.AttackFieldPlayer(4001UL);
+                _net.Reply(new StartGuildWarBattleResponse
+                {
+                    ErrorMessage = new TipInfoMessage { Id = (uint)guild_error.KGuildWarTeamInvalid },
+                    OffenderPlayerId = teammate,
+                });
+                Assert.That(_client.LastError, Does.Contain(name));
+            }
+        }
+
         [Test]
         public void GuildWarWindowRendersAllPagesPostBountyModalConflictSpectateAndAlertBanner()
         {
@@ -441,8 +519,10 @@ namespace MmorpgClient.Tests.EditMode.Guild
             var host = new GameObject("FieldHudTestHost", typeof(RectTransform));
             try
             {
+                Assert.That(GuildWarFieldHud.IsWildWarScene(9000u), Is.True);
+                Assert.That(GuildWarFieldHud.IsWildWarScene(1u), Is.False);
                 var hud = new GuildWarFieldHud(host.transform);
-                hud.SetContext(_client, 10002UL, 4u);
+                hud.SetContext(_client, 10002UL, 9000u);
                 Assert.That(hud.Root.gameObject.activeSelf, Is.True);
                 Assert.That(FindButton(hud.Root, "NearbyAttack_0"), Is.Not.Null);
                 Assert.That(FindImage(hud.Root, "NearbyRivalBadge_0"), Is.Not.Null);
@@ -461,7 +541,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 win.SetContext(_client, 10002UL, true);
                 win.Show(GuildWarPage.Main);
                 FindButton(win.Root, "TravelLeyline_1").onClick.Invoke();
-                Assert.That(traveledSceneConf, Is.EqualTo(6u));
+                Assert.That(traveledSceneConf, Is.EqualTo(9000u));
                 Assert.That(traveledSceneId, Is.EqualTo(0UL));
 
                 hud.Dispose();
@@ -565,7 +645,7 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(34u), Is.EqualTo(2u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(5u), Is.EqualTo(0u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(3u), Is.EqualTo(0u));
-                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(23007u), Is.EqualTo(3u));
+                Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(30u), Is.EqualTo(3u));
                 Assert.That(GuildWarLeylineWorldBanner.LeylineIdForScene(1u), Is.EqualTo(0u));
 
                 var ley1 = _client.Overview.Leylines[0];
@@ -779,9 +859,9 @@ namespace MmorpgClient.Tests.EditMode.Guild
             };
             resp.BannerHonor.RivalGuildIds.Add(10001UL);
             resp.BannerHonor.RivalGuildNames.Add("青云阁");
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 1, SceneConfigId = 6, OwnerGuildId = 10001, OwnerGuildName = "青云阁", BannerHp = 820, BannerMaxHp = 1000, ActiveBattleCount = 2, FeaturedWatchBattleId = 900101, IsGoldLeyline = true, GarrisonCount = 4 });
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 2, SceneConfigId = 4, OwnerGuildId = 10002, OwnerGuildName = "沧澜盟", BannerHp = 380, BannerMaxHp = 1000, UnderSiege = true, ActiveBattleCount = 1, FeaturedWatchBattleId = 900102, GarrisonCount = 5 });
-            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 3, SceneConfigId = 3, OwnerGuildId = 10003, OwnerGuildName = "归墟堂", BannerHp = 600, BannerMaxHp = 1000, ShieldUntilMs = 1_795_431_150_000UL, GarrisonCount = 3 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 1, SceneConfigId = 9000, OwnerGuildId = 10001, OwnerGuildName = "青云阁", BannerHp = 820, BannerMaxHp = 1000, ActiveBattleCount = 2, FeaturedWatchBattleId = 900101, IsGoldLeyline = true, GarrisonCount = 4 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 2, SceneConfigId = 34, OwnerGuildId = 10002, OwnerGuildName = "沧澜盟", BannerHp = 380, BannerMaxHp = 1000, UnderSiege = true, ActiveBattleCount = 1, FeaturedWatchBattleId = 900102, GarrisonCount = 5 });
+            resp.Leylines.Add(new GuildWarLeylineView { LeylineId = 3, SceneConfigId = 30, OwnerGuildId = 10003, OwnerGuildName = "归墟堂", BannerHp = 600, BannerMaxHp = 1000, ShieldUntilMs = 1_795_431_150_000UL, GarrisonCount = 3 });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 1, RequiredMerit = 300, GuildMerit = 1420, Claimed = true, Claimable = false });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 2, RequiredMerit = 1200, GuildMerit = 1420, Claimed = false, Claimable = true });
             resp.Milestones.Add(new GuildWarMilestoneView { MilestoneId = 3, RequiredMerit = 3000, GuildMerit = 1420, Claimed = false, Claimable = false });

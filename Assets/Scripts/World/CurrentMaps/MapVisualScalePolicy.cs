@@ -6,7 +6,7 @@ namespace MmorpgClient.World.CurrentMaps
     /// <summary>
     /// 统一锁定各张地图「建筑门洞 : 人物身高」视觉比例与问道端游/手游标准缩放窗口。
     /// 服务端世界坐标、行走掩码与协议全程保持 1× 不变；仅同步缩放角色表现尺度与镜头正交窗口，
-    /// 使全服 9 张地图保持一致的 ~0.80× 门洞比例与一致的人物屏高占比。
+    /// 使全服 7 张地图保持一致的 ~0.80× 门洞比例与一致的人物屏高占比。
     /// </summary>
     public static class MapVisualScalePolicy
     {
@@ -58,10 +58,8 @@ namespace MmorpgClient.World.CurrentMaps
                 "waterfall-town" => 2.00f,  // 瀑布镇：1× 门洞 4.8u → 角色 4.02u (0.84×)
                 "map40140" => 4.75f,        // 地图 40140：1× 门洞 2.2u → 角色 1.69u (0.77×)，与 32K worldScaleFactor 对齐
                 "map14-courtyard" => 2.20f, // 竹林院落：1× 门洞 4.3u → 角色 3.65u (0.85×)
-                "map23007" => 1.35f,        // 地图 23007：1× 门洞 7.0u → 角色 5.95u (0.85×)
                 "summit-snow" => 1.10f,     // 山顶雪区：1× 门洞 9.0u → 角色 7.31u (0.81×)
                 "yunyin-estate" => 1.00f,   // 云隐仙府：1× 门洞 10.0u → 角色 8.04u (0.80×)
-                "map19000" => 1.00f,        // 地图 19000：1× 殿门 11.5u → 角色 8.04u (0.70×)
                 "map09000" => 1.00f,        // 地图 09000：海湾阶梯基准 1.00×
                 _ => 1.00f,
             };
@@ -79,7 +77,6 @@ namespace MmorpgClient.World.CurrentMaps
                 34u => 2.00f,
                 40140u => 4.75f,
                 30u => 2.20f,
-                23007u => 1.35f,
                 18000u => 1.10f,
                 _ => 1.00f,
             };

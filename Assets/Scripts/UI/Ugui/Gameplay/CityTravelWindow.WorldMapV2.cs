@@ -118,16 +118,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             }
             else
             {
-                // 兜底：若布局清单缺失仍按 9 城基础坐标挂载，确保永不空窗。
+                // 兜底：若布局清单缺失仍按 7 城基础坐标挂载，确保永不空窗。
                 pins.Add(CreateFallbackMapPin(frame, 1, 1468, 545));
                 pins.Add(CreateFallbackMapPin(frame, 40140, 900, 545));
                 pins.Add(CreateFallbackMapPin(frame, 15, 375, 550));
-                pins.Add(CreateFallbackMapPin(frame, 19000, 535, 255));
                 pins.Add(CreateFallbackMapPin(frame, 18000, 1285, 250));
                 pins.Add(CreateFallbackMapPin(frame, 9000, 2035, 275));
                 pins.Add(CreateFallbackMapPin(frame, 30, 565, 840));
                 pins.Add(CreateFallbackMapPin(frame, 34, 1355, 845));
-                pins.Add(CreateFallbackMapPin(frame, 23007, 2145, 795));
             }
             _mapPins = pins.ToArray();
 

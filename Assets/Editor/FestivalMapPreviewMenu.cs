@@ -10,7 +10,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string Map08100ScenePath = "Assets/Scenes/World/Map08100.unity";
         public const string Map08200ScenePath = "Assets/Scenes/World/Map08200.unity";
         public const string Map10100ScenePath = "Assets/Scenes/World/Map10100.unity";
-        public const string Map19000ScenePath = "Assets/Scenes/World/Map19000.unity";
         public const string Map19002ScenePath = "Assets/Scenes/World/Map19002.unity";
         public const string QinglanTownScenePath = "Assets/Scenes/World/QinglanTown.unity";
         public const string XuanyuanTombF1ScenePath = "Assets/Scenes/World/XuanyuanTombF1.unity";
@@ -42,7 +41,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         public const string Map11000ScenePath = "Assets/Scenes/World/Map11000.unity";
         public const string Map15000ScenePath = "Assets/Scenes/World/Map15000.unity";
         public const string Map23000ScenePath = "Assets/Scenes/World/Map23000.unity";
-        public const string Map23007ScenePath = "Assets/Scenes/World/Map23007.unity";
         public const string Map24000ScenePath = "Assets/Scenes/World/Map24000.unity";
         public const string Map40140ScenePath = "Assets/Scenes/World/Map40140.unity";
         public const string Map41081ScenePath = "Assets/Scenes/World/Map41081.unity";
@@ -61,9 +59,6 @@ namespace MmorpgClient.Editor.CurrentMaps
 
         [MenuItem("MMORPG/Maps/地图 10100 双节走图")]
         public static void OpenMap10100() => OpenScene(Map10100ScenePath);
-
-        [MenuItem("MMORPG/Maps/地图 19000 双节走图")]
-        public static void OpenMap19000() => OpenScene(Map19000ScenePath);
 
         [MenuItem("MMORPG/Maps/地图 19002 双节走图")]
         public static void OpenMap19002() => OpenScene(Map19002ScenePath);
@@ -158,9 +153,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 23000 双节走图")]
         public static void OpenMap23000() => OpenScene(Map23000ScenePath);
 
-        [MenuItem("MMORPG/Maps/地图 23007 双节走图")]
-        public static void OpenMap23007() => OpenScene(Map23007ScenePath);
-
         [MenuItem("MMORPG/Maps/地图 24000 双节走图")]
         public static void OpenMap24000() => OpenScene(Map24000ScenePath);
 
@@ -189,7 +181,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 08100 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 08200 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 10100 双节走图", true)]
-        [MenuItem("MMORPG/Maps/地图 19000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 19002 双节走图", true)]
         [MenuItem("MMORPG/Maps/青岚镇双节走图", true)]
         [MenuItem("MMORPG/Maps/轩辕坟一层双节走图", true)]
@@ -218,7 +209,6 @@ namespace MmorpgClient.Editor.CurrentMaps
         [MenuItem("MMORPG/Maps/地图 11000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 15000 春节走图", true)]
         [MenuItem("MMORPG/Maps/地图 23000 双节走图", true)]
-        [MenuItem("MMORPG/Maps/地图 23007 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 24000 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 40140 双节走图", true)]
         [MenuItem("MMORPG/Maps/地图 41081 双节走图", true)]

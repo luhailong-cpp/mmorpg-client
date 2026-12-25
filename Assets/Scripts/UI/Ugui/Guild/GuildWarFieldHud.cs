@@ -11,7 +11,7 @@ using MmorpgClient.Localization;
 namespace MmorpgClient.UI.Ugui.Guild
 {
     /// <summary>
-    /// 野外三图（沧澜港/瀑布镇/听涛渔寨）与归元城安全区的常驻轻量化帮战现场 HUD：
+    /// 野外三图（观海长堤/瀑布镇/古庙庭院）与归元城安全区的常驻轻量化帮战现场 HUD：
     /// - 右上角安全区下方展示当前战区、战意/和平免战一键切换与「帮战」直达；
     /// - 野外三图同屏自动列出附近异帮玩家（最多 3 人快捷直打/追杀/观战）；
     /// - 玩家在 3D 野外地图点击任意异帮角色后，于底部弹出选中目标动作条（直接开战 / 执行追杀 / 实时观战）。
@@ -52,8 +52,9 @@ namespace MmorpgClient.UI.Ugui.Guild
             _targetBarRoot.gameObject.SetActive(false);
         }
 
+        /// <summary>野外战区就是灵脉所在的图。地图只在 LeylineIdForScene 列一份:换图时少改一处,整张图的帮战 HUD 就不出现。</summary>
         public static bool IsWildWarScene(uint sceneConfigId) =>
-            sceneConfigId == 6u || sceneConfigId == 23007u || sceneConfigId == 34u;
+            GuildWarLeylineWorldBanner.LeylineIdForScene(sceneConfigId) != 0u;
 
         public void SetContext(GuildWarClient client, ulong myGuildId, uint sceneConfigId)
         {
