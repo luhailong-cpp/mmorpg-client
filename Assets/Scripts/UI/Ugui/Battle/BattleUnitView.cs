@@ -337,7 +337,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             const float chargeTextX = 24f;
             _chargeLabel = QdaoUguiFactory.CreateText("ChargingLabel", _chargePlate.transform,
                 chargeTextX, 0f, 176f - chargeTextX - 4f, 24f, string.Empty, 13f, QdaoUguiTheme.Html("#FFE6A0"), TextAlignmentOptions.Center);
-            _chargeLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_chargeLabel, true);
             _chargeLabel.enableAutoSizing = true;
             _chargeLabel.fontSizeMin = 10f;
             _chargeLabel.fontSizeMax = 13f;
@@ -347,7 +347,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 名字固定在脚下，触控区与立绘的出手切换区独立。
             _name = QdaoUguiFactory.CreateText("Name", _plate, NameAnchor.x, -NameAnchor.y, 220f, 34f, string.Empty, 24f,
                 NameColor(false), TextAlignmentOptions.Center);
-            _name.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_name, true);
             BattleUiWidgets.ApplyOutline(_name, 0.26f, new Color32(0, 0, 0, 235));
 
             // 状态徽标(防御/阵亡/逃离):条右侧
@@ -382,7 +382,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             _coreTargetMarker.raycastTarget = false;
             _coreTargetMarker.gameObject.SetActive(false);
-            _coreTargetLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_coreTargetLabel, true);
             _coreTargetLabel.raycastTarget = false;
             _coreTargetLabel.gameObject.SetActive(false);
 
@@ -396,7 +396,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _coreGuardMarker.gameObject.SetActive(false);
             _coreGuardLabel = QdaoUguiFactory.CreateText("CoreProtectedGuardLabel", _plate,
                 barX + BarWidth + 2f, 4f, 52f, 18f, UiText.Get(UiTextIds.UI_BATTLE_0522), 14f, QdaoUguiTheme.Html("#FFF3D6"), TextAlignmentOptions.Center);
-            _coreGuardLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_coreGuardLabel, true);
             _coreGuardLabel.raycastTarget = false;
             _coreGuardLabel.gameObject.SetActive(false);
 
@@ -410,7 +410,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _targetFocusIcon.gameObject.SetActive(false);
             _targetFocusLabel = QdaoUguiFactory.CreateText("TargetFocusLabel", _targetFocusPlate.transform,
                 2f, 0f, BarWidth, 24f, string.Empty, 14f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-            _targetFocusLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_targetFocusLabel, true);
             _targetFocusLabel.raycastTarget = false;
             _targetFocusPlate.gameObject.SetActive(false);
 
@@ -425,7 +425,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _tacticalPingIcon.gameObject.SetActive(false);
             _tacticalPingLabel = QdaoUguiFactory.CreateText("TacticalPingLabel", _tacticalPingPlate.transform,
                 24f, 0f, 58f, 26f, string.Empty, 15f, SeasonEconomyUiArt.BattleArenaInk, TextAlignmentOptions.Center);
-            _tacticalPingLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_tacticalPingLabel, true);
             _tacticalPingLabel.raycastTarget = false;
             _tacticalPingPlate.gameObject.SetActive(false);
 

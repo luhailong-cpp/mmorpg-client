@@ -341,6 +341,24 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(second.fontSharedMaterial, Is.SameAs(second.font.material));
         }
 
+        [Test]
+        public void RuntimeUiScripts_ContainNoRawFontStylesBoldAssignments()
+        {
+            string uguiRoot = Path.Combine(Application.dataPath, "Scripts/UI/Ugui");
+            Assert.That(Directory.Exists(uguiRoot), Is.True);
+            foreach (string file in Directory.GetFiles(uguiRoot, "*.cs", SearchOption.AllDirectories))
+            {
+                if (file.EndsWith("QdaoUguiTheme.cs")) continue;
+                foreach (string rawLine in File.ReadAllLines(file))
+                {
+                    string line = rawLine.Trim();
+                    if (line.StartsWith("//")) continue;
+                    Assert.That(line.Contains(".fontStyle = FontStyles.Bold") || line.Contains(".fontStyle=FontStyles.Bold"),
+                        Is.False, $"禁止对楷体直接赋值 FontStyles.Bold（改用 QdaoUguiTheme.ApplyEmphasisTypography）: {file} -> {line}");
+                }
+            }
+        }
+
         private TextMeshPro CreateWorldLabel()
         {
             var go = new GameObject("WorldLabel");

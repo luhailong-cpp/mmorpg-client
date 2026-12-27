@@ -72,10 +72,18 @@ namespace MmorpgClient.UI.EditorTools
                 new[]
                 {
                     "Assets/Resources/UI/Icons",
+                    "Assets/Resources/UI/Ugui/AfkPassV2",
                     "Assets/Resources/UI/Ugui/CraftQualitySkill/Icons",
+                    "Assets/Resources/UI/Ugui/EconomyTradeV1",
+                    "Assets/Resources/UI/Ugui/EconomyTradeV2",
                     "Assets/Resources/UI/Ugui/Equipment20261117/Icons",
+                    "Assets/Resources/UI/Ugui/GuildEmblemsV1",
                     "Assets/Resources/UI/Ugui/SeasonEconomy/Icons",
                     "Assets/Resources/UI/Ugui/SeasonEconomyV1/Icons",
+                    "Assets/Resources/UI/Ugui/SeasonV1",
+                    "Assets/Resources/UI/Ugui/ShowcaseCosmeticsV1",
+                    "Assets/Resources/UI/Ugui/SkillBuildLoadoutV1",
+                    "Assets/Resources/UI/Ugui/UtilityExpandV1",
                     "Assets/Resources/UI/qdao_v3/icons_weapon",
                     "Assets/Resources/UI/Ugui/Battle/ItemBag/Icons"
                 },

@@ -200,7 +200,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 32f, 0f, width - 64f, height, text, fontSize,
                 QdaoRefreshArt.Ivory, TextAlignmentOptions.Center);
             QdaoUguiTypography.ApplyButton(widget.Label);
-            widget.Label.fontStyle = fontStyle;
+            widget.Label.fontStyle = fontStyle & ~FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(widget.Label, (fontStyle & FontStyles.Bold) != 0);
             return widget;
         }
 

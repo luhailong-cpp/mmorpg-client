@@ -75,8 +75,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             Color defaultTextColor = _usesLightPaperBase ? SeasonEconomyUiArt.BattleArenaInk : BattleUiStyle.WarnText;
             _a = QdaoUguiFactory.CreateText("RoundA", clip, 0f, 0f, Width, Height, string.Empty, 30f, defaultTextColor, TextAlignmentOptions.Center);
             _b = QdaoUguiFactory.CreateText("RoundB", clip, 0f, Height, Width, Height, string.Empty, 30f, defaultTextColor, TextAlignmentOptions.Center);
-            _a.fontStyle = FontStyles.Bold;
-            _b.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_a, true);
+            QdaoUguiTheme.ApplyEmphasisTypography(_b, true);
             _a.enableAutoSizing = true;
             _a.fontSizeMin = 20f;
             _a.fontSizeMax = 30f;

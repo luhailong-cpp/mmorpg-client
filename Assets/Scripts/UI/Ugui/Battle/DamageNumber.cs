@@ -343,7 +343,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             // 退回文本时容器固定 400×80,文本铺满容器
             entry.Fallback = QdaoUguiFactory.CreateText("Text", entry.Root, 0f, 0f, 400f, 80f, string.Empty, 40f,
                 BattleUiStyle.DamageText, TextAlignmentOptions.Center);
-            entry.Fallback.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(entry.Fallback, true);
             BattleUiWidgets.ApplyOutline(entry.Fallback, 0.3f, new Color32(0, 0, 0, 240));
             entry.Fallback.gameObject.SetActive(false);
             return entry;

@@ -416,7 +416,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             BattleReportUiArt.ApplyOptional(badgeBg, stampKey, badgeColor);
             var badgeText = QdaoUguiFactory.CreateText("VerdictText", badgeBg.transform,
                 0f, 0f, 60f, 60f, VerdictLabel(verdict), 28f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-            badgeText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(badgeText, true);
 
             float textX = 88f;
             float textW = ListWidth - textX - 178f;

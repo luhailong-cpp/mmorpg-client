@@ -100,7 +100,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     BattleUiStyle.ButtonText);
                 button.Plate.sprite = plateSprite;
                 button.Plate.preserveAspect = true;
-                button.Label.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(button.Label, true);
                 button.Button.onClick.AddListener(() => onCommand?.Invoke(command));
                 _buttons.Add(button);
             }
@@ -119,7 +119,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     autoLabels[i], 24f, command == AutoBattleCommand.CancelAuto ? BattleUiStyle.ButtonPlateAccent : BattleUiStyle.ButtonPlate,
                     BattleUiStyle.ButtonText);
                 BattleRoundCounter.ApplyNineSlice(button.Plate, "button_9slice");
-                button.Label.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(button.Label, true);
                 button.Label.enableAutoSizing = true; // 技能名长时缩小,不截断
                 button.Label.fontSizeMin = 14f;
                 button.Label.fontSizeMax = 24f;

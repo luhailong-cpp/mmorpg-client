@@ -101,7 +101,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _titleText = QdaoUguiFactory.CreateText(
                 "Title", _badgeBg.transform, 0f, 4f, BadgeWidth, 38f,
                 string.Empty, 28f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-            _titleText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_titleText, true);
             _titleText.raycastTarget = false;
 
             _subtitleText = QdaoUguiFactory.CreateText(

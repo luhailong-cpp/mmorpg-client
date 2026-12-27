@@ -111,7 +111,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (_mvpBadgeIcon.sprite == null) _mvpBadgeIcon.gameObject.SetActive(false);
             _mvpBadgeText = QdaoUguiFactory.CreateText("MvpBadgeText", mvpBox.transform,
                 46f, 0f, 228f, 48f, string.Empty, 20f, QdaoUguiTheme.Cream, TextAlignmentOptions.MidlineLeft);
-            _mvpBadgeText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_mvpBadgeText, true);
             _mvpBadgeText.overflowMode = TextOverflowModes.Ellipsis;
 
             float viewTop = 144f;

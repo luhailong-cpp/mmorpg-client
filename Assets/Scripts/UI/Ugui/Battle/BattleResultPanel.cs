@@ -70,7 +70,7 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             _titleText = QdaoUguiFactory.CreateText("Title", _root, 0f, 36f, PanelW, 110f,
                 string.Empty, 92f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-            _titleText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_titleText, true);
             _titleText.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             _titleText.rectTransform.anchoredPosition += new Vector2(PanelW * 0.5f, -55f);
             try

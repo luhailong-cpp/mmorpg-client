@@ -116,6 +116,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             button.Label.enableAutoSizing=true;button.Label.fontSizeMin=18;button.Label.fontSizeMax=27.2f;
             button.Label.text=button.Label.text.Replace("\n","");
             CharacterAttributeVisuals.Skin(button.Plate,selected?"button_primary":"button_secondary");button.Label.color=selected?QdaoRefreshArt.Ivory:Ink;
+            QdaoUguiTheme.ApplyTypography(button.Label,selected?QdaoUiTypographyRole.Primary:QdaoUiTypographyRole.Heading);
         }
         internal static void MenuAction(RectTransform root,RectTransform menu,string name,int index)
         {
@@ -146,6 +147,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 var button = CharacterAttributeVisuals.Button(name,root,1792 + i * 180.8f,46.4f,164.8f,68.8f,labels[i],selected,33.6f);
                 CharacterAttributeVisuals.Skin(button.Plate,selected ? "tab_horizontal" : "button_secondary");
                 button.Label.color = selected ? QdaoRefreshArt.Ivory : Ink;
+                QdaoUguiTheme.ApplyTypography(button.Label, selected ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading);
                 button.Button.interactable = selected || (i == 0 ? AttributeUiRoot.Instance != null : Pet.PetUiRoot.Instance != null);
                 button.Button.onClick.AddListener(() =>
                 {
