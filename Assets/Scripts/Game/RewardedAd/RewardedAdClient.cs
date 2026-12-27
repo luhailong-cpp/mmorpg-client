@@ -431,7 +431,7 @@ namespace MmorpgClient.Game.RewardedAd
             for (int i = 0; i < Info.Slots.Count; i++)
             {
                 var slot = Info.Slots[i];
-                if (slot != null && slot.Enabled && slot.ClaimedToday < slot.DailyLimit)
+                if (slot != null && slot.Enabled && slot.ClaimedThisWeek < slot.WeeklyLimit)
                 {
                     _bridge.Preload(_adUnitId);
                     return;

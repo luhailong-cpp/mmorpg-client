@@ -135,7 +135,7 @@ namespace MmorpgClient.Game.RewardedAd
             if (_dialogBodyText != null)
             {
                 _dialogBodyText.text = RewardedAdModel.BuildDialogBody(
-                    state.RewardAmount, state.CurrencyType, state.RemainingToday, state.DailyLimit);
+                    state.RewardAmount, state.CurrencyType, state.RemainingThisWeek, state.WeeklyLimit);
             }
             if (_balanceText != null)
             {

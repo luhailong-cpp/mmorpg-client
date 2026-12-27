@@ -199,15 +199,22 @@ namespace MmorpgClient.UI.Ugui.Battle
                     : focus == DamageNumberFocusMode.SplashReduced ? DamageNumberLayout.SplashReducedTint
                     : kind == NumberKind.Heal ? BattleUiStyle.HealText
                     : kind == NumberKind.Miss ? BattleUiStyle.BuffCutText : DamageNumberLayout.DamageTint;
-                width = 400f;
+                width = Mathf.Clamp(entry.Fallback.GetPreferredValues(text).x + 24f, 64f, 400f);
                 height = 80f;
             }
 
-            root.sizeDelta = new Vector2(Mathf.Max(width, 10f), height);
+            float boxW = Mathf.Max(width, 10f);
+            root.sizeDelta = new Vector2(boxW, height);
             // 容器 pivot 在中心:head 已是 HP 条上沿,再抬 12px + 半个字高(从条上方弹出);
-            // 起点不进顶部 HUD 带(敌方后排的数字会顶到行动预告条)
+            // 统一经 ScreenBoundsClamper 钳制峰值放大尺寸与上飘位移，保证边列暴击大字 100% 不出屏
             var center = new Vector2(head.x + offset.x, head.y - 12f - height * 0.5f + offset.y);
-            center.y = Mathf.Max(center.y, BattleStage.HudTopBand + height * 0.5f);
+            float layerW = _layer.sizeDelta.x > 100f ? _layer.sizeDelta.x : (_layer.rect.width > 100f ? _layer.rect.width : QdaoUguiTheme.DesignWidth);
+            float layerH = _layer.sizeDelta.y > 100f ? _layer.sizeDelta.y : (_layer.rect.height > 100f ? _layer.rect.height : QdaoUguiTheme.DesignHeight);
+            bool portraitLayer = layerH > layerW;
+            float topHudBand = portraitLayer ? BattlePortraitProfile.HudTopBand : BattleStage.HudTopBand;
+            var peakVisualSize = new Vector2(boxW * DamageNumberLayout.PopScaleFrom, height * DamageNumberLayout.PopScaleFrom);
+            var safeBounds = Rect.MinMaxRect(0f, topHudBand + DamageNumberLayout.RiseDistance, layerW, layerH);
+            center = MmorpgClient.UI.Viewport.ScreenBoundsClamper.ClampCenterTopDown(center, peakVisualSize, safeBounds, paddingPx: 14f);
             var startPos = new Vector2(center.x, -center.y);
             root.anchoredPosition = startPos;
             root.localScale = Vector3.one * DamageNumberLayout.PopScaleFrom;

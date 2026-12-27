@@ -668,6 +668,60 @@ namespace MmorpgClient.Tests.EditMode.Social
         private bool Shows(string part) => _window.Root.GetComponentsInChildren<TMP_Text>().Any(text => text.text.Contains(part));
     }
 
+    public sealed class FriendNoticeTests
+    {
+        [Test]
+        public void PendingRequestCountShowsOnTheEntryTheFriendButtonAndTheHudDot()
+        {
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(SocialUiRoot);
+            var existing = WorldHudNavigation.Instance;
+            var host = new GameObject("FriendNoticeTests");
+            var root = host.AddComponent<SocialUiRoot>();
+            var net = new FriendTransport(); var friends = new FriendClient(net, () => net.Identity);
+            void Invoke(string name, params object[] arguments) => type.GetMethod(name, hidden).Invoke(root, arguments);
+            string Entry() => ((TMP_Text)type.GetField("_entryText", hidden).GetValue(root)).text;
+            string FriendButton() => host.GetComponentsInChildren<Button>(true).Single(button => button.name == "SocialFriends")
+                .GetComponentInChildren<TMP_Text>().text;
+            bool HudDot()
+            {
+                WorldHudNavigation.Instance.RefreshPresentation();
+                return WorldHudNavigation.Instance.GetComponentsInChildren<Image>(true)
+                    .Single(image => image.name == "PendingMailOrTeamNotice").gameObject.activeSelf;
+            }
+            try
+            {
+                Invoke("Awake");
+                ((RectTransform)type.GetField("_hud", hidden).GetValue(root)).gameObject.SetActive(true);
+                type.GetProperty("Friends").SetValue(root, friends);
+                root.Window.Show(SocialPage.World);
+                Assert.That(HudDot(), Is.False);
+
+                friends.Refresh(FriendLists.Requests); net.Reply(0, FriendClientTests.Pending(101));
+                Invoke("ShowRequestCount");
+                Assert.That(Entry(), Does.EndWith(" · 1"));
+                Assert.That(FriendButton(), Is.EqualTo("好友 · 1"));
+                Assert.That(HudDot(), Is.True);
+
+                Invoke("HandleLanguageChanged", "zh_cn");
+                Assert.That(Entry(), Does.EndWith(" · 1"), "换语种重写文字时不能把数字丢掉");
+
+                friends.Refresh(FriendLists.Requests); net.Reply(1, new GetPendingRequestsResponse());
+                Invoke("ShowRequestCount");
+                Assert.That(Entry(), Does.Not.Contain("·"));
+                Assert.That(FriendButton(), Is.EqualTo("好友"));
+                Assert.That(HudDot(), Is.False);
+            }
+            finally
+            {
+                Invoke("OnDestroy"); // 连同好友客户端一起释放
+                UnityEngine.Object.DestroyImmediate(host);
+                var current = WorldHudNavigation.Instance;
+                if (current != null && current != existing) UnityEngine.Object.DestroyImmediate(current.gameObject);
+            }
+        }
+    }
+
     public sealed class GiftFriendPickerTests
     {
         private const ulong NowSec = 100UL * 86400UL;

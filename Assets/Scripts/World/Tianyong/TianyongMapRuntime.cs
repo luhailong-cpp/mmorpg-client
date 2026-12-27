@@ -1,5 +1,6 @@
 using MmorpgClient.Audio;
 using MmorpgClient.Game;
+using MmorpgClient.Game.WorldTravel;
 using MmorpgClient.World.CurrentMaps;
 using UnityEngine;
 
@@ -340,7 +341,10 @@ namespace MmorpgClient.World.Tianyong
                 var failedController = view.Go.GetComponent<TianyongPlayerController>();
                 if (failedController != null) failedController.enabled = false;
                 Debug.LogError("[CurrentMap] Failed to bind the actor to map navigation; movement stopped: " + error.Message);
+                _portalPresenter?.CancelCrossMapNavigation(CrossMapNavEndReason.TransitionFailed);
+                return;
             }
+            _portalPresenter?.OnLocalControllerReady(ResolveLocalController());
         }
 
         private void AttachLocalController(ActorView view, bool reportRelocation = true)

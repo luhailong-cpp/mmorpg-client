@@ -15,7 +15,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
     using Transform = UnityEngine.Transform;
 
     /// <summary>
-    /// 《五行奇谈》经济防骗、卖家信用、近 7 日 p50 与官方 7:3 直售商城的道家 Q 版 uGUI 子视图。
+    /// 《五行奇谈》经济防骗、卖家信用、近 7 日 p50 与官方 95:5 直售商城的道家 Q 版 uGUI 子视图。
     /// 全部切片取自 Assets/Resources/UI/Ugui/EconomyTradeV1/（无烘焙动态文字，不依赖 Hover）。
     /// </summary>
     internal static class EconomyTradeUiViews
@@ -78,10 +78,11 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             return holder;
         }
 
-        /// <summary>官方 7:3 小额直售商城与「仙途轻享卡」四页签视图（严禁第三方扫码/微信/支付宝图标）。</summary>
+        /// <summary>官方 95:5 小额直售商城与「仙途轻享卡」四页签视图（严禁第三方扫码/微信/支付宝图标）。</summary>
         public static void RenderOfficialShop(
             RectTransform body,
             int activeSubTab,
+            int page,
             IReadOnlyList<OfficialSkuView> skus,
             Action<int> onSelectSubTab,
             Action<OfficialSkuView> onBuySku,
@@ -140,23 +141,13 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
             // 右侧官方在售商品列表（使用 PaymentCashierV1 商品行九宫底卡 + 礼盒图标 + 主按钮）
             var right = CreateCard(body, "OfficialSkuPanel", 748f, 74f, 1348f, 504f);
-            var filtered = new List<OfficialSkuView>();
-            if (skus != null)
-            {
-                for (int i = 0; i < skus.Count; i++)
-                {
-                    if ((int)OfficialShopCatalogModel.ClassifySku(skus[i]) == activeSubTab)
-                        filtered.Add(skus[i]);
-                }
-            }
-            bool showingAllFallback = filtered.Count == 0 && skus != null && skus.Count > 0;
-            var displayList = showingAllFallback ? skus : filtered;
+            var displayList = OfficialShopCatalogModel.SkusInTab(skus, activeSubTab, out bool showingAllFallback);
             string heading = showingAllFallback
                 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0188,OfficialShopCatalogModel.TabTitles[activeSubTab])
                 : UiText.Format(UiTextIds.UI_JUBAOZHAI_0189,OfficialShopCatalogModel.TabTitles[activeSubTab]);
             GameplayUiArt.Text(right, heading, 24f, 14f, 1300f, 38f, 22f, JadeTint);
 
-            if (displayList == null || displayList.Count == 0)
+            if (displayList.Count == 0)
             {
                 GameplayUiArt.Text(right, UiText.Get(UiTextIds.UI_JUBAOZHAI_0190), 24f, 72f, 1280f, 70f, 24f, GameplayUiArt.Muted, wrap: true);
                 return;
@@ -166,10 +157,10 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             var rowHighlightSprite = SeasonEconomyUiArt.LoadPaymentCashierSlice("sku_row_card_highlight");
             var defaultGiftSprite = SeasonEconomyUiArt.LoadPaymentCashierSlice("icon_gift_chest_gold");
 
-            int maxRows = Math.Min(displayList.Count, 6);
-            for (int i = 0; i < maxRows; i++)
+            int first = page * OfficialShopCatalogModel.RowsPerPage;
+            for (int i = 0; i < OfficialShopCatalogModel.RowsPerPage && first + i < displayList.Count; i++)
             {
-                var sku = displayList[i].Clone();
+                var sku = displayList[first + i].Clone();
                 float y = 58f + i * 72f;
                 bool highlighted = PaymentCashierViewModel.IsSkuRowHighlighted(sku, selectedSkuId, i);
                 var rowRect = QdaoUguiFactory.CreateRect("OfficialSkuRow_" + i, right, 16f, y, 1316f, 66f);
@@ -258,11 +249,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             float infoX = chestSprite != null ? 184f : 48f;
             float infoW = badgeSprite != null ? 1660f : 1940f;
             GameplayUiArt.Text(card, $"{kindLabel}  ·  {stateLabel}", infoX, 38f, infoW, 44f, 30f, JadeTint);
-            string designatedLine = order.DesignatedBuyerPlayerId != 0UL
-                ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0194,order.DesignatedBuyerPlayerId)
-                : string.Empty;
-            GameplayUiArt.Text(card,
-                UiText.Format(UiTextIds.UI_JUBAOZHAI_0195,order.OrderId,amountLabel,designatedLine,(order.SellerConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0050) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0051)),(order.BuyerConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0050) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0051))),
+            GameplayUiArt.Text(card, UiText.Format(UiTextIds.UI_JUBAOZHAI_0195, order.OrderId, amountLabel),
                 infoX, 90f, infoW, 128f, 24f, GameplayUiArt.Ink, wrap: true);
 
             // 仅在服务端下发了真实 PayIntentView.ExpireMs + ServerNowMs 时展示倒计时条；绝不用 90 秒轮询窗伪造过期时间。
@@ -599,7 +586,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
 
             GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0235), 930f, 456f, 260f, 56f, onRefresh, fontSize: 23f);
             cancelButton = null;
-            if (order.State == CommerceOrderState.WaitingConfirmation || order.State == CommerceOrderState.AwaitingPayment)
+            // 托管中也能撤:资产一直扣不出来时这是唯一的出路。双方都确认之后就不能了。
+            if (order.State == CommerceOrderState.WaitingConfirmation
+                || (order.State == CommerceOrderState.Escrowing && !(order.SellerConfirmed && order.BuyerConfirmed)))
             {
                 cancelButton = GameplayUiArt.Button(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0236), 1216f, 456f, 260f, 56f, onCancel, fontSize: 23f);
                 registerWriteButton?.Invoke(cancelButton);
@@ -638,239 +627,6 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 20f, 56f, w - 40f, 38f, 24f, silver > 0UL ? GameplayUiArt.Gold : GameplayUiArt.Muted);
             GameplayUiArt.Text(card, UiText.Get(UiTextIds.UI_JUBAOZHAI_0241) + FaceToFaceTradeDiffModel.DescribeInstances(assets, instances, pet),
                 20f, 100f, w - 40f, Math.Max(80f, h - 112f), 22f, GameplayUiArt.Ink, wrap: true);
-        }
-
-        private static readonly Color SelectedRowTint = new Color(0.84f, 0.91f, 0.85f, 0.92f);
-        private static readonly Color TableHeaderTint = new Color(0.92f, 0.88f, 0.78f, 0.94f);
-
-        /// <summary>珍宝阁(RMB)五分栏页签条（与 EconomyTradeV2 预览 01/02 对齐）。</summary>
-        public static void RenderRmbSubTabs(
-            RectTransform body,
-            RmbConsignmentSubTab activeSubTab,
-            Action<RmbConsignmentSubTab> onSelectSubTab)
-        {
-            float[] widths = { 360f, 340f, 400f, 380f, 440f };
-            float x = 24f;
-            for (int i = 0; i < RmbConsignmentViewModel.SubTabTitles.Length; i++)
-            {
-                var tab = (RmbConsignmentSubTab)i;
-                GameplayUiArt.Button(body, RmbConsignmentViewModel.SubTabTitles[i],
-                    x, 4f, widths[i], 50f, () => onSelectSubTab?.Invoke(tab),
-                    primary: tab == activeSubTab, fontSize: 22f);
-                x += widths[i] + 24f;
-            }
-        }
-
-        /// <summary>珍宝阁(RMB)寄售浏览页（对齐 EconomyTradeV2 预览 01：panel_08 + 三种无字底签 + 卖家信用 + 选中行底部购买条）。</summary>
-        public static void RenderRmbListings(
-            RectTransform body,
-            IReadOnlyList<RmbConsignmentView> listings,
-            RmbConsignmentSubTab activeSubTab,
-            ulong selectedListingId,
-            ulong myPlayerId,
-            IReadOnlyDictionary<ulong, SellerCreditView> sellerCredits,
-            Action<RmbConsignmentSubTab> onSelectSubTab,
-            Action<ulong> onSelectListing,
-            Action<ulong> onViewSellerCredit,
-            Action<RmbConsignmentView> onBuy,
-            Action<RmbConsignmentView> onCancel,
-            Action<Button> registerWriteButton)
-        {
-            DrawPanelBackdrop(body, "panel_08_zhenbaoge_rmb", 0.34f);
-            RenderRmbSubTabs(body, activeSubTab, onSelectSubTab);
-
-            var filtered = RmbConsignmentViewModel.FilterListings(listings, activeSubTab);
-            var header = CreateCard(body, "RmbTableHeader", 24f, 64f, 2056f, 44f, TableHeaderTint);
-            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0242), 24f, 4f, 520f, 36f, 22f, JadeTint);
-            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0243), 560f, 4f, 240f, 36f, 22f, JadeTint);
-            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0244), 820f, 4f, 520f, 36f, 22f, JadeTint);
-            GameplayUiArt.Text(header, UiText.Get(UiTextIds.UI_JUBAOZHAI_0019), 1380f, 4f, 640f, 36f, 22f, JadeTint);
-
-            if (filtered.Count == 0)
-            {
-                string emptyHint = activeSubTab == RmbConsignmentSubTab.DesignatedOnly
-                    ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0245)
-                    : (activeSubTab == RmbConsignmentSubTab.PublicNotice
-                        ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0246)
-                        : UiText.Get(UiTextIds.UI_JUBAOZHAI_0247));
-                GameplayUiArt.Text(body, emptyHint, 24f, 134f, 1980f, 60f, 24f, GameplayUiArt.Muted);
-                return;
-            }
-
-            RmbConsignmentView selectedItem = null;
-            int maxRows = Math.Min(filtered.Count, 5);
-            for (int i = 0; i < maxRows; i++)
-            {
-                if (filtered[i].ListingId == selectedListingId) { selectedItem = filtered[i].Clone(); break; }
-            }
-            if (selectedItem == null) selectedItem = filtered[0].Clone();
-
-            for (int i = 0; i < maxRows; i++)
-            {
-                var item = filtered[i].Clone();
-                bool isSelected = item.ListingId == selectedItem.ListingId;
-                float y = 114f + i * 74f;
-                var row = CreateCard(body, $"RmbRow_{i}", 24f, y, 2056f, 68f, isSelected ? SelectedRowTint : IvoryScrim);
-                var rowSelectBtn = row.gameObject.AddComponent<Button>();
-                rowSelectBtn.transition = Selectable.Transition.None;
-                row.GetComponent<Image>().raycastTarget = true;
-                ulong lid = item.ListingId;
-                rowSelectBtn.onClick.AddListener(() => onSelectListing?.Invoke(lid));
-
-                string kindLabel = string.Equals(item.AssetKind, "PET", StringComparison.OrdinalIgnoreCase)
-                    ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0130) : (string.Equals(item.AssetKind, "CHARACTER", StringComparison.OrdinalIgnoreCase) ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0129) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0248));
-                GameplayUiArt.Text(row, $"{(isSelected ? "✓ " : "")}{item.Title}", 20f, 6f, 520f, 32f, 23f, isSelected ? JadeTint : GameplayUiArt.Ink);
-                GameplayUiArt.Text(row, $"#{item.ListingId} · {kindLabel} · {UiText.Get(TradeStatusText.RmbConsignmentTextId(item))}", 20f, 38f, 520f, 26f, 17f, GameplayUiArt.Muted);
-
-                GameplayUiArt.Text(row, EconomyFormat.FormatMoney(item.PriceFen, "CNY"), 560f, 14f, 240f, 40f, 25f, JadeTint);
-
-                bool uniqueValuable = RmbConsignmentViewModel.IsUniqueValuable(item);
-                var noticeBadge = SeasonEconomyUiArt.LoadTradeV2Slice(uniqueValuable ? "badge_notice_48h" : "badge_notice_fast");
-                if (noticeBadge != null)
-                {
-                    var badgeImg = QdaoUguiFactory.CreateImage($"RmbNoticeBadge_{i}", row, 820f, item.DesignatedOnly ? 2f : 12f, 240f, 38f, noticeBadge, false);
-                    badgeImg.preserveAspect = true;
-                    var badgeLbl = GameplayUiArt.Text(badgeImg.transform, uniqueValuable ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0249) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0250),
-                        8f, 0f, 224f, 38f, 16f, uniqueValuable ? GameplayUiArt.Ink : GameplayUiArt.Cream);
-                    badgeLbl.alignment = TextAlignmentOptions.Center;
-                }
-                else
-                {
-                    GameplayUiArt.Text(row, MarketP50DisplayModel.DescribeNoticeTier(uniqueValuable, item.PriceFen), 820f, 16f, 320f, 36f, 19f);
-                }
-
-                if (item.DesignatedOnly)
-                {
-                    var desigBadge = SeasonEconomyUiArt.LoadTradeV2Slice("badge_designated_only");
-                    if (desigBadge != null)
-                    {
-                        var desigImg = QdaoUguiFactory.CreateImage($"RmbDesignatedBadge_{i}", row, 840f, 36f, 200f, 30f, desigBadge, false);
-                        desigImg.preserveAspect = true;
-                        var desigLbl = GameplayUiArt.Text(desigImg.transform, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0084), 6f, 0f, 188f, 30f, 15f, GameplayUiArt.Cream);
-                        desigLbl.alignment = TextAlignmentOptions.Center;
-                    }
-                    else
-                    {
-                        GameplayUiArt.Text(row, UiText.Get(UiTextIds.UI_JUBAOZHAI_0251), 1070f, 16f, 240f, 36f, 19f, CinnabarText);
-                    }
-                }
-
-                float creditX = 1380f;
-                SellerCreditView cachedCredit = null;
-                if (item.SellerPlayerId != 0UL && sellerCredits != null)
-                    sellerCredits.TryGetValue(item.SellerPlayerId, out cachedCredit);
-                if (cachedCredit != null)
-                {
-                    var cModel = SellerCreditDisplayModel.FromProto(cachedCredit);
-                    var tierSprite = SeasonEconomyUiArt.LoadTradeSlice(cModel.TierBadgeKey);
-                    if (tierSprite != null)
-                    {
-                        var tImg = QdaoUguiFactory.CreateImage($"RmbSellerTier_{i}", row, creditX, 12f, 44f, 44f, tierSprite, false);
-                        tImg.preserveAspect = true;
-                        creditX += 52f;
-                    }
-                    GameplayUiArt.Text(row, $"{cModel.StarText} · {cModel.TierLabel}", creditX, 16f, 340f, 36f, 21f, JadeTint);
-                }
-                else
-                {
-                    GameplayUiArt.Text(row, UiText.Format(UiTextIds.UI_JUBAOZHAI_0252,item.SellerPlayerId), creditX, 16f, 340f, 36f, 21f, GameplayUiArt.Ink);
-                }
-                if (item.SellerPlayerId != 0UL)
-                {
-                    ulong sid = item.SellerPlayerId;
-                    GameplayUiArt.Button(row, UiText.Get(UiTextIds.UI_JUBAOZHAI_0253), 1830f, 10f, 200f, 48f, () => onViewSellerCredit?.Invoke(sid), fontSize: 20f);
-                }
-            }
-
-            // 底部选中行确认购买 / 撤回条（与预览 01 底部操作条对齐）
-            var footer = CreateCard(body, "RmbFooterBar", 24f, 492f, 2056f, 76f, TableHeaderTint);
-            GameplayUiArt.Text(footer,
-                UiText.Format(UiTextIds.UI_JUBAOZHAI_0254,selectedItem.Title,selectedItem.ListingId,EconomyFormat.FormatMoney(selectedItem.PriceFen, "CNY")),
-                24f, 16f, 1540f, 44f, 23f, JadeTint);
-            if (selectedItem.SellerPlayerId == myPlayerId)
-            {
-                var cancelBtn = GameplayUiArt.Button(footer, UiText.Get(UiTextIds.UI_JUBAOZHAI_0255), 1640f, 12f, 380f, 52f, () => onCancel?.Invoke(selectedItem), fontSize: 23f);
-                registerWriteButton?.Invoke(cancelBtn);
-            }
-            else
-            {
-                var buyBtn = GameplayUiArt.Button(footer, UiText.Get(UiTextIds.UI_JUBAOZHAI_0256), 1640f, 12f, 380f, 52f, () => onBuy?.Invoke(selectedItem), primary: true, fontSize: 23f);
-                registerWriteButton?.Invoke(buyBtn);
-            }
-        }
-
-        /// <summary>卖家 RMB 托管收益与提现页（对齐 EconomyTradeV2 预览 02：三列汇总 + 朱砂争议冻结横幅 + 订单明细表 + 提现栏）。</summary>
-        public static void RenderRmbSellerIncomes(
-            RectTransform body,
-            IReadOnlyList<RmbSellerIncome> incomes,
-            Action<RmbConsignmentSubTab> onSelectSubTab,
-            Action<ulong> onWithdrawFen,
-            Action<Button> registerWriteButton)
-        {
-            DrawPanelBackdrop(body, "panel_08_zhenbaoge_rmb", 0.30f);
-            RenderRmbSubTabs(body, RmbConsignmentSubTab.Income, onSelectSubTab);
-
-            var summary = RmbConsignmentViewModel.SummarizeIncomes(incomes);
-            var sumCard = CreateCard(body, "RmbIncomeSummary", 24f, 64f, 2056f, 84f, IvoryScrim);
-            var col0 = CreateCard(sumCard, "RmbSumWithdrawable", 0f, 0f, 685f, 84f, SelectedRowTint);
-            GameplayUiArt.Text(col0, UiText.Get(UiTextIds.UI_JUBAOZHAI_0257), 24f, 8f, 637f, 28f, 20f, JadeTint).alignment = TextAlignmentOptions.Center;
-            GameplayUiArt.Text(col0, EconomyFormat.FormatMoney(summary.WithdrawableFen, "CNY"), 24f, 38f, 637f, 40f, 28f, JadeTint).alignment = TextAlignmentOptions.Center;
-
-            GameplayUiArt.Text(sumCard, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0089), 695f, 8f, 665f, 28f, 20f, GameplayUiArt.Ink).alignment = TextAlignmentOptions.Center;
-            GameplayUiArt.Text(sumCard, EconomyFormat.FormatMoney(summary.ReservedFen, "CNY"), 695f, 38f, 665f, 40f, 28f, GameplayUiArt.Ink).alignment = TextAlignmentOptions.Center;
-
-            GameplayUiArt.Text(sumCard, UiText.Get(UiTextIds.GAME_JUBAOZHAI_0088), 1370f, 8f, 665f, 28f, 20f, summary.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted).alignment = TextAlignmentOptions.Center;
-            GameplayUiArt.Text(sumCard, EconomyFormat.FormatMoney(summary.DisputeFrozenFen, "CNY"), 1370f, 38f, 665f, 40f, 28f, summary.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted).alignment = TextAlignmentOptions.Center;
-
-            float tableTop = 158f;
-            if (summary.DisputeFrozenFen > 0UL)
-            {
-                string casePart = string.IsNullOrEmpty(summary.FirstDisputeCaseId) ? "" : UiText.Format(UiTextIds.UI_JUBAOZHAI_0258,summary.FirstDisputeCaseId);
-                DrawAlertBanner(body, "RmbDisputeFrozenBanner", 24f, 156f, 2056f, 66f,
-                    UiText.Format(UiTextIds.UI_JUBAOZHAI_0259,EconomyFormat.FormatMoney(summary.DisputeFrozenFen, "CNY"),casePart),
-                    highDanger: true);
-                tableTop = 230f;
-            }
-
-            var hdr = CreateCard(body, "RmbIncomeHeader", 24f, tableTop, 2056f, 40f, TableHeaderTint);
-            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0260), 24f, 4f, 520f, 32f, 20f, JadeTint);
-            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0261), 580f, 4f, 340f, 32f, 20f, JadeTint);
-            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0262), 940f, 4f, 680f, 32f, 20f, JadeTint);
-            GameplayUiArt.Text(hdr, UiText.Get(UiTextIds.UI_JUBAOZHAI_0263), 1680f, 4f, 340f, 32f, 20f, JadeTint);
-
-            float rowsTop = tableTop + 44f;
-            if (incomes == null || incomes.Count == 0)
-            {
-                GameplayUiArt.Text(body, UiText.Get(UiTextIds.UI_JUBAOZHAI_0264), 24f, rowsTop + 12f, 1600f, 46f, 23f, GameplayUiArt.Muted);
-            }
-            else
-            {
-                int maxRows = Math.Min(incomes.Count, summary.DisputeFrozenFen > 0UL ? 3 : 4);
-                for (int i = 0; i < maxRows; i++)
-                {
-                    var inc = incomes[i];
-                    var row = CreateCard(body, $"RmbIncomeRow_{i}", 24f, rowsTop + i * 52f, 2056f, 48f, IvoryScrim);
-                    string statusText = RmbConsignmentViewModel.FormatIncomeRowStatus(inc);
-                    Color statusColor = inc.DisputeFrozenFen > 0UL ? CinnabarText : (statusText == UiText.Get(UiTextIds.GAME_JUBAOZHAI_0090) ? JadeTint : GameplayUiArt.Ink);
-                    GameplayUiArt.Text(row, inc.OrderId, 24f, 8f, 520f, 34f, 21f, GameplayUiArt.Ink);
-                    GameplayUiArt.Text(row, EconomyFormat.FormatMoney(inc.NetFen, "CNY"), 580f, 8f, 340f, 34f, 21f, JadeTint);
-                    string detail = UiText.Format(UiTextIds.UI_JUBAOZHAI_0265,EconomyFormat.FormatMoney(inc.PaidFen, "CNY"),EconomyFormat.FormatMoney(inc.ReservedFen, "CNY"))
-                        + (inc.DisputeFrozenFen > 0UL ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0266,EconomyFormat.FormatMoney(inc.DisputeFrozenFen, "CNY"),inc.DisputeCaseId) : "");
-                    GameplayUiArt.Text(row, detail, 940f, 8f, 700f, 34f, 20f, inc.DisputeFrozenFen > 0UL ? CinnabarText : GameplayUiArt.Muted);
-                    GameplayUiArt.Text(row, statusText, 1680f, 8f, 340f, 34f, 21f, statusColor);
-                }
-            }
-
-            var wdBar = CreateCard(body, "RmbWithdrawBar", 24f, 498f, 2056f, 74f, TableHeaderTint);
-            GameplayUiArt.Text(wdBar, UiText.Get(UiTextIds.UI_JUBAOZHAI_0267), 24f, 16f, 640f, 40f, 22f, JadeTint);
-            var amtField = QdaoUguiFactory.CreateInputField("WithdrawFen", wdBar, 680f, 10f, 560f, 54f, UiText.Get(UiTextIds.UI_JUBAOZHAI_0268), 20);
-            amtField.textComponent.richText = false;
-            var wdBtn = GameplayUiArt.Button(wdBar, UiText.Get(UiTextIds.UI_JUBAOZHAI_0269), 1640f, 10f, 380f, 54f, () =>
-            {
-                if (ulong.TryParse((amtField.text ?? "").Trim(), out ulong fen) && fen > 0UL)
-                    onWithdrawFen?.Invoke(fen);
-            }, primary: true, fontSize: 23f);
-            registerWriteButton?.Invoke(wdBtn);
         }
     }
 }

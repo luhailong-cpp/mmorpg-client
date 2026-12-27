@@ -607,6 +607,8 @@ namespace MmorpgClient.UI.Ugui.Battle
                 ActivePetTableId = captured.ActivePetTableId,
                 ActivePetName = captured.ActivePetName ?? string.Empty,
                 PinReplay = pinReplay,
+                WuxingElement = captured.WuxingElement,
+                YinyangStance = captured.YinyangStance,
             };
             for (int s = 0; s < captured.SkillTableIds.Count; ++s) bm.SkillTableIds.Add(captured.SkillTableIds[s]);
             for (int g = 0; g < captured.WuxingSigilIds.Count; ++g) bm.WuxingSigilIds.Add(captured.WuxingSigilIds[g]);
@@ -621,10 +623,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             int count = builds?.Count ?? 0;
             uint cap = season?.SavedBuildCapacity ?? (uint)WuxingExpansionModels.MaxSavedBuildBookmarks;
             uint maxCap = season?.MaxSavedBuildCapacity ?? 48u;
-            ulong expandPrice = season?.NextSavedBuildExpandPriceDiamond ?? 60ul;
+            ulong expandPrice = season?.NextSavedBuildExpandPriceDiamond ?? 0ul;
 
-            // B3 战报配装收藏夹扩容条（每次 +12 槽，上限 48 槽，60 真实灵石，受 M-8 IapEnabled 门控）
-            if (season != null && cap < maxCap && MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled)
+            // B3 战报配装收藏夹扩容条（每次 +12 槽，上限 48 槽；价格 0 = 当前不卖；受 M-8 IapEnabled 门控）
+            if (season != null && cap < maxCap && expandPrice != 0ul && MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled)
             {
                 var expRow = BattleUiWidgets.CreatePanel("ExpandBookmarksBar", _content,
                     0f, 0f, ListWidth, 72f, BattleUiStyle.PanelBgLight);
@@ -663,14 +665,19 @@ namespace MmorpgClient.UI.Ugui.Battle
 
                 string pinTag = bm.PinReplay ? UiText.Get(UiTextIds.UI_BATTLE_0128) : string.Empty;
                 string bmTitle = UiText.ResolveServerText(bm.Title);
+                string bmWuxing = WuxingExpansionModels.IsValidElement(bm.WuxingElement)
+                    ? $" · {WuxingExpansionModels.StanceFullName(bm.WuxingElement, bm.YinyangStance)}"
+                    : string.Empty;
                 QdaoUguiFactory.CreateText("BmTitle", rRect, 18f, 12f, ListWidth - 340f, 34f,
-                    $"{pinTag}{bmTitle} · {WuxingExpansionModels.FormationName(bm.FormationId)}", 19f, QdaoUguiTheme.Cream);
+                    $"{pinTag}{bmTitle}{bmWuxing} · {WuxingExpansionModels.FormationName(bm.FormationId)}", 19f, QdaoUguiTheme.Cream);
                 string detail = UiText.Format(UiTextIds.UI_BATTLE_0129,bm.SourcePlayerName,bm.SeasonSealId,bm.ActivePetDisplayName);
                 QdaoUguiFactory.CreateText("BmDetail", rRect, 18f, 52f, ListWidth - 340f, 44f,
                     detail, 16f, QdaoUguiTheme.StatusCream);
 
                 uint formId = bm.FormationId;
                 uint sealId = bm.SeasonSealId;
+                uint bmElem = bm.WuxingElement;
+                uint bmStance = WuxingExpansionModels.NormalizeStance(bm.YinyangStance);
                 ulong bmId = bm.BookmarkId;
                 var applyBtn = BattleUiWidgets.CreateTextButton("ApplyBm", rRect, ListWidth - 310f, 30f, 154f, 54f,
                     UiText.Get(UiTextIds.UI_BATTLE_0130), 17f, BattleUiStyle.ButtonPlateAccent, BattleUiStyle.ButtonText);
@@ -678,11 +685,19 @@ namespace MmorpgClient.UI.Ugui.Battle
                 {
                     if (season == null) return;
                     bool needFormation = formId <= 5u && formId != season.EquippedFormationId;
+                    bool canApplyWuxing = WuxingExpansionModels.IsValidElement(bmElem)
+                        && season.IsWuxingElementUnlocked(bmElem)
+                        && (bmElem != season.WuxingElement || bmStance != season.YinYangStance);
                     if (needFormation)
                     {
                         season.EquipFormation(formId);
                         SetStatus(UiText.Format(UiTextIds.UI_BATTLE_0131,WuxingExpansionModels.FormationName(formId)) +
-                            (sealId > 0u ? UiText.Get(UiTextIds.UI_BATTLE_0132) : string.Empty));
+                            (sealId > 0u || canApplyWuxing ? UiText.Get(UiTextIds.UI_BATTLE_0132) : string.Empty));
+                    }
+                    else if (canApplyWuxing)
+                    {
+                        season.ConfigureWuxingAffinity(bmElem, bmStance);
+                        SetStatus(UiText.Format(UiTextIds.GAME_WUXING_TOAST_SWITCHED_FMT, WuxingExpansionModels.StanceFullName(bmElem, bmStance)));
                     }
                     else if (sealId > 0u)
                     {

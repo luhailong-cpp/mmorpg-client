@@ -164,7 +164,6 @@ namespace MmorpgClient.UI.Ugui.Pet
             _hudRoot = CreateDesignRoot("HudRoot", _canvasGo.transform);
             QdaoUguiFactory.ConfigureHudCanvas(_hudRoot);
             var windowRoot = CreateDesignRoot("WindowRoot", _canvasGo.transform);
-            Viewport.UiViewportHost.Attach(_canvasGo, windowRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             // The responsive cultivation page stays at native 1080-height pixels. The legacy
             // 2560-wide HUD canvas scales down at 1920, which would rasterize Text too small
             // before the page compensates its geometry with an inverse local scale.
@@ -181,8 +180,6 @@ namespace MmorpgClient.UI.Ugui.Pet
             cultivationScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             cultivationScaler.referencePixelsPerUnit = 100f;
             var cultivationRoot = CreateDesignRoot("CultivationRoot", _cultivationCanvasGo.transform);
-            Viewport.UiViewportHost.Attach(_cultivationCanvasGo, cultivationRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper,
-                null, 1920f, 1080f, 1920f);
             var toastRoot = CreateDesignRoot("ToastRoot", _cultivationCanvasGo.transform);
 
             _entryButton = BattleUiWidgets.CreateFramedTextButton("PetEntry", _hudRoot,
@@ -199,8 +196,36 @@ namespace MmorpgClient.UI.Ugui.Pet
                 () => BattleUiRoot.Instance?.IsBattleLayerVisible == true,
                 () => _panel.ShowForPet(_cultivation.SelectedPetId));
 
-            _toastText = QdaoUguiFactory.CreateText("Toast", toastRoot, 680f, 270f, 1200f, 56f,
+            _toastText = QdaoUguiFactory.CreateText("Toast", toastRoot, 360f, 270f, 1200f, 56f,
                 string.Empty, 26f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+
+            Viewport.UiViewportHost.Attach(_canvasGo, windowRoot, Viewport.UiViewportLayoutKind.NativeDual,
+                snapshot => _panel?.ApplyViewportLayout(snapshot));
+            Viewport.UiViewportHost.Attach(_cultivationCanvasGo, cultivationRoot, Viewport.UiViewportLayoutKind.NativeDual,
+                snapshot => ApplyCultivationViewportLayout(snapshot, toastRoot), 1920f, 1080f, 1920f);
+        }
+
+        private void ApplyCultivationViewportLayout(Viewport.ViewportSnapshot snapshot, RectTransform toastRoot)
+        {
+            if (toastRoot != null && _toastText != null)
+            {
+                float cw = snapshot.IsPortrait ? snapshot.DesignWidthPx : 1920f;
+                float ch = snapshot.IsPortrait ? snapshot.DesignHeightPx : 1080f;
+                toastRoot.sizeDelta = new Vector2(cw, ch);
+                float tw = Mathf.Min(1200f, cw - 96f);
+                float ty = snapshot.IsPortrait
+                    ? Mathf.Max(240f, Viewport.UiSafeFrame.ComputeTopHeaderSafeBand(snapshot).BelowCapsuleTopPx + 110f)
+                    : 270f;
+                _toastText.rectTransform.anchoredPosition = new Vector2((cw - tw) * 0.5f, -ty);
+                _toastText.rectTransform.sizeDelta = new Vector2(tw, 56f);
+            }
+            if (_cultivation != null && _cultivation.IsVisible)
+            {
+                var safe = snapshot.SafeAreaPx;
+                if (snapshot.HasMinigameCapsule)
+                    safe.yMax = Mathf.Min(safe.yMax, snapshot.MinigameCapsulePx.yMin - 12f);
+                _cultivation.SetViewportWithSafeArea(snapshot.ScreenWidthPx, snapshot.ScreenHeightPx, safe);
+            }
         }
 
         private static RectTransform CreateDesignRoot(string name, UnityEngine.Transform parent)

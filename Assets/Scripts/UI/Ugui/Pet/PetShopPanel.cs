@@ -100,6 +100,11 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         public void Hide() { _root.gameObject.SetActive(false); _confirming = false; }
 
+        public void BringToFrontIfVisible()
+        {
+            if (_root != null && _root.gameObject.activeSelf) _root.SetAsLastSibling();
+        }
+
         public void SetNotice(string message, bool warning)
         {
             _status.text = message ?? string.Empty;

@@ -262,7 +262,10 @@ namespace MmorpgClient.Game.Jianghu
                 return UiText.Get(UiTextIds.GAME_JIANGHU_0080);
             if (tipId == (uint)global::common_error.KInvalidParameter)
                 return UiText.Get(UiTextIds.GAME_JIANGHU_0081);
-            return UiText.Format(UiTextIds.GAME_JIANGHU_0082,tipId.ToString(CultureInfo.InvariantCulture));
+            // 其余的码（对方不在线、正在战斗、上一场的银两还没结完……）用服务端提示表自带的文案，表里也没有才露编号。
+            return UiText.TryGetTip(tipId, out string shared)
+                ? shared
+                : UiText.Format(UiTextIds.GAME_JIANGHU_0082,tipId.ToString(CultureInfo.InvariantCulture));
         }
     }
 }

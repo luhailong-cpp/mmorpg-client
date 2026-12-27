@@ -48,13 +48,53 @@ namespace MmorpgClient.Tests.EditMode.Mail
             _net.Reply(new ClaimMailAttachmentsResponse{Results={new MailActionResult{MailId=10,ClaimState=MailClaimState.MailClaimPending,AssetOpId=55}}});Assert.That(_net.Calls[1],Is.EqualTo(MessageIds.MailListMails));_net.Reply(new ListMailsResponse{Mails={View(10,MailClaimState.MailClaimPending)}});
             _now+=200;_state.Tick();Assert.That(_state.CanClaimSelected,Is.False);Assert.That(_state.CanDeleteSelected,Is.False);Assert.That(_state.CleanableCount,Is.Zero);_monotonic=2000;_client.Tick(true);Assert.That(_net.Calls[2],Is.EqualTo(MessageIds.MailListMails));
         }
-        [Test]public void UnknownTransportOutcomeQuarantinesFIFOAndIgnoresLateResponse()
+        [Test]public void PagingFollowsTheServerCursorBecauseMailIdsAreNotInTimeOrder()
         {
-            _state.Refresh();var late=_net.Reply;_net.Error("timeout");Assert.That(_client.RequiresReconnect,Is.True);Assert.That(_state.Refresh(),Is.Zero);late(new ListMailsResponse{Mails={View(10)}});Assert.That(_state.Messages,Is.Empty);Assert.That(_net.Calls.Count,Is.EqualTo(1));
+            _state.Refresh();_net.Reply(new ListMailsResponse{Mails={View(10)},NextBeforeMailId=10});_net.Reply(new ListMailsResponse{Mails={View(99)},NextBeforeMailId=99});
+            Assert.That(((ListMailsRequest)_net.Requests[2]).BeforeMailId,Is.EqualTo(99));
+            _net.Reply(new ListMailsResponse{Mails={View(5)}});Assert.That(_state.Messages.Count,Is.EqualTo(3));
         }
-        [Test]public void UIBudgetExpiryCannotOpenAnotherCallBeforeTransportSlotCloses()
+        [Test]public void CursorThatBringsNothingNewStopsInsteadOfPagingForever()
         {
-            _state.Refresh();_now+=10;_state.Tick();_client.Tick(true);Assert.That(_client.RequiresReconnect,Is.True);Assert.That(_state.CanRefresh,Is.False);
+            _state.Refresh();_net.Reply(new ListMailsResponse{Mails={View(10)},NextBeforeMailId=10});_net.Reply(new ListMailsResponse{Mails={View(10)},NextBeforeMailId=10});
+            Assert.That(_net.Calls.Count,Is.EqualTo(2));Assert.That(_state.IsBusy,Is.False);Assert.That(_state.CanRefresh,Is.True);
+        }
+        [TestCase("rpc timeout")][TestCase("server tip=1003")][TestCase("server tip=1008")][TestCase(RpcGuard.CircuitOpenError)]
+        public void FailedReadCanBeRetriedOnTheSameConnectionAndIgnoresTheLateResponse(string error)
+        {
+            _state.Refresh();var late=_net.Reply;_net.Error(error);Assert.That(_state.CanRefresh,Is.True,"一次失败不能把邮箱锁到重连");
+            late(new ListMailsResponse{Mails={View(10)}});Assert.That(_state.Messages,Is.Empty);
+            _state.Refresh();_net.Reply(new ListMailsResponse{Mails={View(9)}});Assert.That(_state.Selected.Id,Is.EqualTo("9"));
+        }
+        [Test]public void UIBudgetExpiryDropsTheLateResponseAndTheNextRefreshStillWorks()
+        {
+            _state.Refresh();var late=_net.Reply;_now+=10;_state.Tick();Assert.That(_state.CanRefresh,Is.True);
+            _state.Refresh();late(new ListMailsResponse{Mails={View(10)}});Assert.That(_state.IsBusy,Is.True);Assert.That(_state.Messages,Is.Empty);
+            _net.Reply(new ListMailsResponse{Mails={View(9)}});Assert.That(_state.Selected.Id,Is.EqualTo("9"));
+        }
+        [TestCase("rpc timeout","尚未确认")][TestCase("server tip=1008","稍后重试")]
+        public void FailedClaimRereadsTheListByItselfBeforeAnythingCanBeClaimedAgain(string error,string status)
+        {
+            _state.SetSnapshot(new[]{MailClient.Map(View(10))});_monotonic=5000;_state.ClaimSelected();_net.Error(error);
+            Assert.That(_state.Status,Does.Contain(status));Assert.That(_state.CanClaimSelected,Is.False);
+            _client.Tick(true);Assert.That(_net.Calls.Count,Is.EqualTo(1),"马上重拉还会被限频挡回来");
+            _monotonic=7000;_client.Tick(true);Assert.That(_net.Calls[1],Is.EqualTo(MessageIds.MailListMails));
+            _net.Reply(new ListMailsResponse{Mails={View(10)}});Assert.That(_state.CanClaimSelected,Is.True);
+        }
+        [Test]public void ReadingAppliesTheReturnedMailWithoutPullingTheWholeListAgain()
+        {
+            var first=View(10);first.IsRead=false;var second=View(9);second.IsRead=false;_state.SetSnapshot(new[]{MailClient.Map(first),MailClient.Map(second)});
+            _state.MarkSelectedRead();_net.Reply(new ReadMailResponse{Mail=View(10)});
+            Assert.That(_net.Calls,Is.EqualTo(new[]{MessageIds.MailReadMail}));Assert.That(_state.IsBusy,Is.False);Assert.That(_state.UnreadCount,Is.EqualTo(1));Assert.That(_state.Selected.IsRead,Is.True);
+        }
+        [Test]public void ReadingAMailThatIsGoneOrJustDeliveredGoesThroughTheList()
+        {
+            int refreshes=0;_client.AssetRefreshRequired+=()=>refreshes++;
+            var unread=View(10);unread.IsRead=false;_state.SetSnapshot(new[]{MailClient.Map(unread)});
+            _state.MarkSelectedRead();_net.Reply(new ReadMailResponse{Mail=View(10,MailClaimState.MailClaimClaimed)});
+            Assert.That(_net.Calls[1],Is.EqualTo(MessageIds.MailListMails));_net.Reply(new ListMailsResponse{Mails={View(10,MailClaimState.MailClaimClaimed)}});Assert.That(refreshes,Is.EqualTo(1),"到账后背包要跟着刷新");
+            _state.SetSnapshot(new[]{MailClient.Map(unread)});_state.MarkSelectedRead();_net.Reply(new ReadMailResponse{ErrorMessage=new TipInfoMessage{Id=(uint)mail_error.KMailNotFound}});
+            Assert.That(_net.Calls[3],Is.EqualTo(MessageIds.MailListMails));_net.Reply(new ListMailsResponse());Assert.That(_state.Messages,Is.Empty);Assert.That(_state.Status,Does.Contain("不存在"));
         }
         [Test]public void ConnectionChangeMakesOldResponseIneffective()
         {
@@ -128,7 +168,7 @@ namespace MmorpgClient.Tests.EditMode.Mail
 
         [TestCase(false)]
         [TestCase(true)]
-        public void ConsumedClaimCallbackCannotQueueAnotherConfirmationOrQuarantineNextCall(bool lateError)
+        public void ConsumedClaimCallbackCannotQueueAnotherConfirmationOrFailTheNextCall(bool lateError)
         {
             int refreshes=0;_client.AssetRefreshRequired+=()=>refreshes++;
             _state.SetSnapshot(new[]{MailClient.Map(View(10))});_state.ClaimSelected();
@@ -137,8 +177,8 @@ namespace MmorpgClient.Tests.EditMode.Mail
             var listReply=_net.Reply;
             if(lateError)claimError("timeout");
             else claimReply(new ClaimMailAttachmentsResponse{Results={new MailActionResult{MailId=10,ClaimState=MailClaimState.MailClaimClaimed,AssetOpId=55}}});
-            Assert.That(_net.Calls.Count,Is.EqualTo(2),"已消费的领取回调不能往同类FIFO再塞确认请求");
-            Assert.That(_client.RequiresReconnect,Is.False,"领取已受理后的旧错误不能隔离正在确认的列表");
+            Assert.That(_net.Calls.Count,Is.EqualTo(2),"已消费的领取回调不能再发一次确认请求");
+            Assert.That(_state.RequiresRefresh,Is.False,"领取已受理后的旧错误不能打断正在确认的列表");
             Assert.That(_state.IsBusy,Is.True);Assert.That(refreshes,Is.Zero);
             listReply(new ListMailsResponse{Mails={View(10,MailClaimState.MailClaimPending)}});
             Assert.That(_state.Selected.DeliveryPending,Is.True);Assert.That(refreshes,Is.Zero);

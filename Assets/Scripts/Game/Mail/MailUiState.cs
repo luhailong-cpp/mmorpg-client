@@ -21,6 +21,8 @@ namespace MmorpgClient.Game.Mail
         public bool RequiresRefresh { get; private set; }
         public bool CanAct => (IsDemo || ServiceAvailable) && !IsBusy && !RequiresRefresh;
         public bool CanRefresh => !IsDemo && ServiceAvailable && !IsBusy;
+        /// <summary>还有附件在送达，或者上一次操作没有结论：都要靠重拉列表收尾。</summary>
+        public bool NeedsFollowUp => RequiresRefresh || _messages.Any(m => m.DeliveryPending);
         public ulong PlayerId { get; private set; }
         public string SelectedId { get; private set; }
         public MailCategory Category { get; private set; }
@@ -157,14 +159,18 @@ namespace MmorpgClient.Game.Mail
             var next = Copy(authoritativeMessages); Invalidate(); _messages = next; EnsureSelection();
             ServiceAvailable = true; IsDemo = false; RequiresRefresh = false; Status = status ?? ""; _expiredCount = _messages.Count(IsExpired); Changed?.Invoke(); return true;
         }
-        public bool Fail(int generation, string message)
+        /// <param name="sent">请求已经发出去过：写操作可能做了一部分甚至全部，重拉列表之前不让接着操作。</param>
+        public bool Fail(int generation, string message = null, bool sent = false)
         {
             if (generation == 0 || generation != _pending) return false;
-            Invalidate(); Status = message ?? UiText.Get(UiTextIds.GAME_MAIL_0054); Changed?.Invoke(); return true;
+            RequiresRefresh |= sent && _pendingOperation != MailOperation.Read && _pendingOperation != MailOperation.Refresh;
+            Invalidate();
+            Status = message ?? UiText.Get(!sent ? UiTextIds.GAME_MAIL_0054 : RequiresRefresh ? UiTextIds.GAME_MAIL_0055 : UiTextIds.GAME_MAIL_0056);
+            Changed?.Invoke(); return true;
         }
         public void Tick()
         {
-            if (IsBusy && _timeoutClock() - _started >= 10) { RequiresRefresh = RequiresRefresh || (_pendingOperation != MailOperation.Read && _pendingOperation != MailOperation.Refresh); Fail(_pending, RequiresRefresh ? UiText.Get(UiTextIds.GAME_MAIL_0055) : UiText.Get(UiTextIds.GAME_MAIL_0056)); return; }
+            if (IsBusy && _timeoutClock() - _started >= 10) { Fail(_pending, sent: true); return; }
             int count = _messages.Count(IsExpired);
             if (count != _expiredCount) { _expiredCount = count; Changed?.Invoke(); }
         }

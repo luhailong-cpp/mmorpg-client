@@ -1,6 +1,8 @@
 using MmorpgClient.Game;
 using MmorpgClient.Game.CoreLoop;
+using MmorpgClient.Game.PlayerFeatures;
 using MmorpgClient.Game.Season;
+using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Skills;
 using TMPro;
 using UnityEngine;
@@ -18,6 +20,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         private const string MasterRoot = "UI/Ugui/SeasonV1/Master1to1";
         private const float MasterW = 1536f;
         private const float MasterH = 1024f;
+
+        public const string WuxingMasterRoot = "UI/Ugui/WuxingAffinityV1/Master1to1";
+        public const float WuxingMasterW = 1680f;
+        public const float WuxingMasterH = 944f;
 
         private CoreGameplayUiRoot _root;
         private GameClient _game;
@@ -63,6 +69,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _pendingCatchupQuote = null;
             gameObject.SetActive(true);
             _game?.Season?.RequestState();
+            if (_game?.Features != null && !_game.Features.HasBag && !_game.Features.BagLoading)
+                _game.Features.RequestBag(PlayerFeaturesClient.CharacterBagType);
+            EquipLoadoutModel.EnsureEquipLoadoutsRequested(_game?.Features);
             Refresh();
         }
 
@@ -89,6 +98,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             ValidatePendingQuote(snapshot);
 
             CoreLoopUiArt.Clear(transform);
+            if (_activeTab == 1 && TryRenderMaster1to1WuxingTab(season))
+            {
+                return;
+            }
             string frameTitle = _activeTab switch
             {
                 1 => UiText.Get(UiTextIds.UI_CORELOOP_0215),
@@ -1230,12 +1243,529 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     journal.Status, 21f, journal.StatusIsError ? CoreLoopUiArt.Warning : CoreLoopUiArt.Jade);
         }
 
+        private bool TryRenderMaster1to1WuxingTab(SeasonClient season)
+        {
+            ConfigureSurfaceMode(masterMode: true);
+            var frame = RenderWuxingMaster1to1(
+                transform,
+                season,
+                _game,
+                onClose: _root.CloseCurrent,
+                onTabSeason: Show,
+                onTabHonors: ShowHonorsWall,
+                onTabJournal: () => _root.OpenTrialJournal());
+            if (frame != null) return true;
+            ConfigureSurfaceMode(masterMode: false);
+            return false;
+        }
+
+        private static Rect WuxingLayoutRect(string key, float fx, float fy, float fw, float fh) =>
+            QdaoMaster1to1.TryGetLayoutRect(WuxingMasterRoot, key, out var r) ? r : new Rect(fx, fy, fw, fh);
+
+        /// <summary>
+        /// 1:1 同源母图还原（designs/wuxing-affinity-yinyang-v1/master_approved.png 1680×944 原像素装配，
+        /// 静态区 max_diff == 0，完整承载本命五行参悟/切换、太极阴阳攻守拨片、十态生克双环、五行八卦阵盘与 7 套流派同步）。
+        /// </summary>
+        public static RectTransform RenderWuxingMaster1to1(
+            UnityEngine.Transform host,
+            SeasonClient season,
+            GameClient game,
+            System.Action onClose,
+            System.Action onTabSeason,
+            System.Action onTabHonors,
+            System.Action onTabJournal,
+            ulong? silverOverride = null,
+            string loadoutLabelOverride = null)
+        {
+            var frame = QdaoMaster1to1.MountMasterFrame(
+                host, "WuxingAffinityMasterRoot", WuxingMasterRoot, "wuxing_affinity_shell_empty",
+                WuxingMasterW, WuxingMasterH, out _, attachReveal: false);
+            if (frame == null) return null;
+
+            uint equipped = season?.EquippedFormationId ?? 0u;
+            bool busy = season != null && (season.ActionPending || season.RequiresReconnect);
+            uint myClassId = game != null ? game.ResolveRoleClassId(game.PlayerId) : 2u;
+            uint activePetTableId = ResolveActivePetTableId(game);
+
+            uint playerElem = season != null && WuxingExpansionModels.IsValidElement(season.WuxingElement)
+                ? season.WuxingElement
+                : WuxingExpansionModels.DefaultElementOfClass(myClassId);
+            if (!WuxingExpansionModels.IsValidElement(playerElem))
+                playerElem = WuxingExpansionModels.ElementMetal;
+
+            uint activeStance = season != null
+                ? WuxingExpansionModels.NormalizeStance(season.YinYangStance)
+                : WuxingExpansionModels.StanceYang;
+            bool isYang = activeStance == WuxingExpansionModels.StanceYang;
+            uint petElem = WuxingExpansionModels.ElementOfPet(activePetTableId);
+            bool synergyReady = WuxingExpansionModels.AreElementsMutuallyGenerating(playerElem, petElem);
+            ulong unlockCostGold = season?.WuxingUnlockCostGold ?? WuxingExpansionModels.UnlockCostGold;
+
+            // 1. 顶部主牌匾题字 + 右上关闭钮热区
+            var titleR = WuxingLayoutRect("titleLabel", 562f, 54f, 556f, 56f);
+            QdaoMaster1to1.CreateStyledText(frame, "WuxingMasterTitle",
+                UiText.Get(UiTextIds.GAME_WUXING_PANEL_MAIN_TITLE),
+                titleR.x, titleR.y, titleR.width, titleR.height,
+                38f, QdaoUguiTheme.GuildTitleCream, QdaoUiTypographyRole.Title,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 22f);
+
+            var closeR = WuxingLayoutRect("closeHit", 1544f, 48f, 92f, 92f);
+            var closeBtn = QdaoUguiFactory.CreateHitButton("CloseWuxingMaster", frame, closeR.x, closeR.y, closeR.width, closeR.height);
+            if (onClose != null) closeBtn.onClick.AddListener(() => onClose());
+
+            // 2. 顶部资源与规则条（银两余额 / 已参悟数量 / 0 银两秒切 / 7 套流派联动胶囊）
+            var silverR = WuxingLayoutRect("resSilverText", 236f, 134f, 304f, 44f);
+            string silverText = TryResolveTotalSilver(game, silverOverride, out ulong totalSilver)
+                ? UiText.Format(UiTextIds.GAME_WUXING_RES_SILVER_FMT, totalSilver)
+                : UiText.Get(UiTextIds.GAME_WUXING_RES_SILVER_PENDING);
+            QdaoMaster1to1.CreateStyledText(frame, "ResSilverText", silverText,
+                silverR.x, silverR.y, silverR.width, silverR.height,
+                20f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+
+            int unlockedCount = CountUnlockedWuxingElements(season, playerElem);
+            var unlockedR = WuxingLayoutRect("resUnlockedText", 628f, 134f, 206f, 44f);
+            QdaoMaster1to1.CreateStyledText(frame, "ResUnlockedText",
+                UiText.Format(UiTextIds.GAME_WUXING_RES_UNLOCKED_FMT, unlockedCount),
+                unlockedR.x, unlockedR.y, unlockedR.width, unlockedR.height,
+                20f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+
+            var freeSwR = WuxingLayoutRect("resFreeSwitchText", 932f, 134f, 290f, 44f);
+            QdaoMaster1to1.CreateStyledText(frame, "ResFreeSwitchText",
+                UiText.Get(UiTextIds.GAME_WUXING_RES_FREE_SWITCH),
+                freeSwR.x, freeSwR.y, freeSwR.width, freeSwR.height,
+                20f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+
+            var syncPillR = WuxingLayoutRect("resLoadoutPillText", 1274f, 134f, 258f, 44f);
+            QdaoMaster1to1.CreateStyledText(frame, "ResLoadoutSyncText",
+                UiText.Get(UiTextIds.GAME_WUXING_RES_LOADOUT_SYNC),
+                syncPillR.x, syncPillR.y, syncPillR.width, syncPillR.height,
+                19f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 12f);
+
+            // 3. 顶部 4 页签（赛季道印 / 十季荣誉 / 五行阴阳[选中] / 试炼志）
+            var tab0R = WuxingLayoutRect("tab0", 238f, 198f, 288f, 62f);
+            var tab1R = WuxingLayoutRect("tab1", 536f, 198f, 299f, 62f);
+            var tab2R = WuxingLayoutRect("tab2", 842f, 197f, 312f, 63f);
+            var tab3R = WuxingLayoutRect("tab3", 1162f, 198f, 284f, 62f);
+            QdaoMaster1to1.CreateMasterButton(frame, "SeasonTab", UiText.Get(UiTextIds.GAME_CORELOOP_0251),
+                tab0R.x, tab0R.y, tab0R.width, tab0R.height, WuxingMasterRoot, "tab_normal", onTabSeason, primary: false, fontSize: 25f);
+            QdaoMaster1to1.CreateMasterButton(frame, "HonorsTab", UiText.Get(UiTextIds.UI_CORELOOP_0219),
+                tab1R.x, tab1R.y, tab1R.width, tab1R.height, WuxingMasterRoot, "tab_normal", onTabHonors, primary: false, fontSize: 25f);
+            QdaoMaster1to1.CreateMasterButton(frame, "FormationTab", UiText.Get(UiTextIds.UI_CORELOOP_0220),
+                tab2R.x, tab2R.y, tab2R.width, tab2R.height, WuxingMasterRoot, "tab_selected", null, primary: true, fontSize: 25f);
+            QdaoMaster1to1.CreateMasterButton(frame, "JournalTab", UiText.Get(UiTextIds.UI_CORELOOP_0221),
+                tab3R.x, tab3R.y, tab3R.width, tab3R.height, WuxingMasterRoot, "tab_normal", onTabJournal, primary: false, fontSize: 25f);
+
+            // 4. 左卡：本命五行参悟盘 · 阴阳攻守拨片
+            var leftHdrR = WuxingLayoutRect("leftSectionTitle", 180f, 276f, 430f, 42f);
+            QdaoMaster1to1.CreateStyledText(frame, "LeftSectionTitle",
+                UiText.Get(UiTextIds.GAME_WUXING_LEFT_CARD_TITLE),
+                leftHdrR.x, leftHdrR.y, leftHdrR.width, leftHdrR.height,
+                24f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
+
+            uint freeBelowLv = season?.WuxingFreeBelowLevel > 0u ? season.WuxingFreeBelowLevel : WuxingExpansionModels.UnlockFreeBelowLevel;
+            var leftRuleR = WuxingLayoutRect("leftSectionRule", 612f, 280f, 316f, 36f);
+            QdaoMaster1to1.CreateStyledText(frame, "LeftSectionRule",
+                UiText.Format(UiTextIds.GAME_WUXING_LEFT_CARD_RULE_FMT, freeBelowLv),
+                leftRuleR.x, leftRuleR.y, leftRuleR.width, leftRuleR.height,
+                16f, season != null && season.IsNewbieWuxingFree ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Muted,
+                QdaoUiTypographyRole.Body, TextAlignmentOptions.MidlineRight, autoSize: true, minFontSize: 11f);
+
+            var pedBaseR = WuxingLayoutRect("elemPedestal0", 165f, 352f, 155f, 158f);
+            var bdgBaseR = WuxingLayoutRect("elemActiveBadge0", 173f, 319f, 139f, 41f);
+            var pedSprite = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "elem_pedestal_active");
+            var bdgSprite = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "badge_elem_active");
+            var ingotSprite = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "icon_silver_ingot_lock");
+
+            for (uint elem = WuxingExpansionModels.ElementMetal; elem <= WuxingExpansionModels.ElementEarth; ++elem)
+            {
+                int idx = (int)(elem - 1u);
+                uint capturedElem = elem;
+                bool isCurrent = elem == playerElem;
+                bool isUnlocked = isCurrent
+                    || (season != null && (season.IsNewbieWuxingFree || season.IsWuxingElementUnlocked(elem)))
+                    || unlockCostGold == 0ul;
+
+                float defaultMx = 176f + idx * 151f;
+                var medalR = WuxingLayoutRect("elemMedal" + idx, defaultMx, 354f, 132f, 132f);
+                var pillR = WuxingLayoutRect("elemPill" + idx, defaultMx - 2f, 473f, 138f, 38f);
+
+                if (isCurrent)
+                {
+                    if (pedSprite != null)
+                    {
+                        float pedX = medalR.x + (medalR.width - pedBaseR.width) * 0.5f;
+                        var pedImg = QdaoUguiFactory.CreateImage("ElemPedestalActive", frame,
+                            pedX, pedBaseR.y, pedBaseR.width, pedBaseR.height, pedSprite, false);
+                        pedImg.type = Image.Type.Simple;
+                        pedImg.color = Color.white;
+                    }
+                    if (bdgSprite != null)
+                    {
+                        float bdgX = medalR.x + (medalR.width - bdgBaseR.width) * 0.5f;
+                        var bdgImg = QdaoUguiFactory.CreateImage("ElemBadgeActive", frame,
+                            bdgX, bdgBaseR.y, bdgBaseR.width, bdgBaseR.height, bdgSprite, false);
+                        bdgImg.type = Image.Type.Simple;
+                        bdgImg.color = Color.white;
+                        QdaoMaster1to1.CreateStyledText(frame, "ElemBadgeActiveText",
+                            UiText.Get(UiTextIds.GAME_WUXING_BADGE_CURRENT),
+                            bdgX + 34f, bdgBaseR.y, bdgBaseR.width - 42f, bdgBaseR.height,
+                            18f, QdaoUguiTheme.GuildTabCream, QdaoUiTypographyRole.Primary,
+                            TextAlignmentOptions.Center, autoSize: true, minFontSize: 11f);
+                    }
+                }
+
+                var medalSprite = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "elem_medal_" + elem)
+                    ?? WuxingExpansionsUiArt.LoadElementIcon(elem);
+                var medalBtn = QdaoUguiFactory.CreateArtButton("WuxingElemBtn_" + elem, frame,
+                    medalR.x, medalR.y, medalR.width, medalR.height, medalSprite, out var medalImg);
+                medalImg.type = Image.Type.Simple;
+                medalImg.preserveAspect = true;
+                medalImg.color = Color.white;
+                medalBtn.interactable = !busy && !isCurrent;
+                medalBtn.onClick.AddListener(() => season?.ConfigureWuxingAffinity(capturedElem, activeStance));
+
+                if (!isCurrent)
+                {
+                    if (!isUnlocked && ingotSprite != null)
+                    {
+                        var ingotImg = QdaoUguiFactory.CreateImage("ElemLockIngot_" + elem, frame,
+                            medalR.x + 66f, medalR.y + 89f, 60f, 34f, ingotSprite, false);
+                        ingotImg.type = Image.Type.Simple;
+                        ingotImg.color = Color.white;
+                    }
+
+                    string pillLabel = isUnlocked
+                        ? UiText.Get(UiTextIds.GAME_WUXING_PILL_UNLOCKED_FREE)
+                        : UiText.Format(UiTextIds.GAME_WUXING_PILL_UNLOCK_COST_FMT, unlockCostGold);
+                    QdaoMaster1to1.CreateMasterButton(frame, "WuxingElemPill_" + elem, pillLabel,
+                        pillR.x, pillR.y, pillR.width, pillR.height, WuxingMasterRoot, "pill_elem_status",
+                        () => season?.ConfigureWuxingAffinity(capturedElem, activeStance),
+                        primary: false, fontSize: 16f, enabled: !busy);
+                }
+            }
+
+            // 5. 太极阴阳攻守拨片（左翼阳势 + 右翼阴势 + 居中太极圆盘，三处均可点击切换）
+            var leftWingR = WuxingLayoutRect("dialLeftWing", 158f, 536f, 322f, 120f);
+            var rightWingR = WuxingLayoutRect("dialRightWing", 608f, 538f, 306f, 118f);
+            var centerDiscR = WuxingLayoutRect("dialCenterDisc", 460f, 524f, 168f, 146f);
+            var leftTitleR = WuxingLayoutRect("dialLeftTitle", 266f, 556f, 184f, 38f);
+            var leftPillR = WuxingLayoutRect("dialLeftPill", 284f, 597f, 138f, 36f);
+            var rightTitleR = WuxingLayoutRect("dialRightTitle", 712f, 556f, 184f, 38f);
+            var rightPillR = WuxingLayoutRect("dialRightPill", 722f, 597f, 142f, 36f);
+
+            var leftWingSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, isYang ? "dial_wing_left_active" : "dial_wing_left_normal");
+            var yangBtn = QdaoUguiFactory.CreateArtButton("WuxingDialYangBtn", frame,
+                leftWingR.x, leftWingR.y, leftWingR.width, leftWingR.height, leftWingSp, out var yangImg);
+            yangImg.type = Image.Type.Simple;
+            yangImg.color = Color.white;
+            yangBtn.interactable = !busy && !isYang;
+            yangBtn.onClick.AddListener(() => season?.ConfigureWuxingAffinity(playerElem, WuxingExpansionModels.StanceYang));
+
+            var rightWingSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, !isYang ? "dial_wing_right_active" : "dial_wing_right_normal");
+            var yinBtn = QdaoUguiFactory.CreateArtButton("WuxingDialYinBtn", frame,
+                rightWingR.x, rightWingR.y, rightWingR.width, rightWingR.height, rightWingSp, out var yinImg);
+            yinImg.type = Image.Type.Simple;
+            yinImg.color = Color.white;
+            yinBtn.interactable = !busy && isYang;
+            yinBtn.onClick.AddListener(() => season?.ConfigureWuxingAffinity(playerElem, WuxingExpansionModels.StanceYin));
+
+            QdaoMaster1to1.CreateStyledText(frame, "DialYangTitle",
+                UiText.Get(UiTextIds.GAME_WUXING_STANCE_YANG_LABEL),
+                leftTitleR.x, leftTitleR.y, leftTitleR.width, leftTitleR.height,
+                24f, isYang ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk,
+                isYang ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f).raycastTarget = false;
+
+            QdaoMaster1to1.CreateStyledText(frame, "DialYangPillText",
+                UiText.Get(isYang ? UiTextIds.GAME_WUXING_DIAL_PILL_ACTIVE : UiTextIds.GAME_WUXING_DIAL_PILL_FREE),
+                leftPillR.x, leftPillR.y, leftPillR.width, leftPillR.height,
+                17f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 11f).raycastTarget = false;
+
+            QdaoMaster1to1.CreateStyledText(frame, "DialYinTitle",
+                UiText.Get(UiTextIds.GAME_WUXING_STANCE_YIN_LABEL),
+                rightTitleR.x, rightTitleR.y, rightTitleR.width, rightTitleR.height,
+                24f, !isYang ? QdaoUguiTheme.GuildTabCream : QdaoUguiTheme.GuildRichInk,
+                !isYang ? QdaoUiTypographyRole.Primary : QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 14f).raycastTarget = false;
+
+            QdaoMaster1to1.CreateStyledText(frame, "DialYinPillText",
+                UiText.Get(!isYang ? UiTextIds.GAME_WUXING_DIAL_PILL_ACTIVE : UiTextIds.GAME_WUXING_DIAL_PILL_FREE),
+                rightPillR.x, rightPillR.y, rightPillR.width, rightPillR.height,
+                17f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.Center, autoSize: true, minFontSize: 11f).raycastTarget = false;
+
+            var discSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "dial_taiji_center");
+            var discBtn = QdaoUguiFactory.CreateArtButton("WuxingDialCenterDisc", frame,
+                centerDiscR.x, centerDiscR.y, centerDiscR.width, centerDiscR.height, discSp, out var discImg);
+            discImg.type = Image.Type.Simple;
+            discImg.color = Color.white;
+            discBtn.interactable = !busy;
+            uint toggledStance = isYang ? WuxingExpansionModels.StanceYin : WuxingExpansionModels.StanceYang;
+            discBtn.onClick.AddListener(() => season?.ConfigureWuxingAffinity(playerElem, toggledStance));
+
+            // 6. 下方十态详情与生克双环/人宠相生三胶囊
+            var line1R = WuxingLayoutRect("stanceLine1", 174f, 682f, 734f, 34f);
+            QdaoMaster1to1.CreateStyledText(frame, "ActiveStanceEffect",
+                UiText.Format(UiTextIds.GAME_WUXING_STANCE_ACTIVE_LINE_FMT,
+                    WuxingExpansionModels.StanceFullName(playerElem, activeStance),
+                    WuxingExpansionModels.StanceDescription(playerElem, activeStance)),
+                line1R.x, line1R.y, line1R.width, line1R.height,
+                20f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+
+            var line2R = WuxingLayoutRect("stanceLine2", 174f, 718f, 734f, 32f);
+            QdaoMaster1to1.CreateStyledText(frame, "AlternateStancePreview",
+                UiText.Format(UiTextIds.GAME_WUXING_STANCE_PREVIEW_LINE_FMT,
+                    WuxingExpansionModels.StanceShortLabel(toggledStance),
+                    WuxingExpansionModels.StanceFullName(playerElem, toggledStance),
+                    WuxingExpansionModels.StanceDescription(playerElem, toggledStance)),
+                line2R.x, line2R.y, line2R.width, line2R.height,
+                18f, CoreLoopUiArt.Muted, QdaoUiTypographyRole.Body,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 12f);
+
+            var synChipSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "pill_synergy_chip");
+            string[] chipTexts =
+            {
+                UiText.Format(UiTextIds.GAME_WUXING_CHIP_COUNTER_FMT,
+                    WuxingExpansionModels.ElementName(WuxingExpansionModels.CounterTargetOf(playerElem))),
+                UiText.Format(UiTextIds.GAME_WUXING_CHIP_DRAIN_FMT,
+                    WuxingExpansionModels.ElementName(WuxingExpansionModels.DrainedAttackerOf(playerElem))),
+                UiText.Format(UiTextIds.GAME_WUXING_CHIP_PET_SYNERGY_FMT,
+                    WuxingExpansionModels.ElementName(WuxingExpansionModels.DrainedAttackerOf(playerElem)),
+                    WuxingExpansionModels.ElementName(WuxingExpansionModels.GeneratedTargetOf(playerElem))),
+            };
+            Rect[] chipRects =
+            {
+                WuxingLayoutRect("synergyChip0", 164f, 758f, 216f, 42f),
+                WuxingLayoutRect("synergyChip1", 386f, 758f, 203f, 42f),
+                WuxingLayoutRect("synergyChip2", 596f, 758f, 320f, 42f),
+            };
+            for (int i = 0; i < 3; ++i)
+            {
+                var cr = chipRects[i];
+                var cImg = QdaoUguiFactory.CreateImage("SynergyChipBg_" + i, frame, cr.x, cr.y, cr.width, cr.height, synChipSp, false);
+                cImg.type = synChipSp != null && synChipSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                cImg.color = Color.white;
+                QdaoMaster1to1.CreateStyledText(frame, "SynergyChipText_" + i, chipTexts[i],
+                    cr.x + 10f, cr.y + 2f, cr.width - 20f, cr.height - 4f,
+                    15f, (i == 2 && synergyReady) ? CoreLoopUiArt.DeepJade : QdaoUguiTheme.GuildRichInk,
+                    QdaoUiTypographyRole.Heading, TextAlignmentOptions.Center, autoSize: true, minFontSize: 10.5f);
+            }
+
+            // 7. 右卡：五行八卦阵盘 · 全员免费（点击上方八卦罗盘或已启用阵法均可卸下阵法）
+            var rightHdrR = WuxingLayoutRect("rightSectionTitle", 1004f, 276f, 390f, 42f);
+            QdaoMaster1to1.CreateStyledText(frame, "RightSectionTitle",
+                UiText.Get(UiTextIds.GAME_WUXING_RIGHT_CARD_TITLE),
+                rightHdrR.x, rightHdrR.y, rightHdrR.width, rightHdrR.height,
+                24f, CoreLoopUiArt.DeepJade, QdaoUiTypographyRole.Heading,
+                TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 15f);
+
+            var compassR = WuxingLayoutRect("compassHit", 1138f, 328f, 246f, 122f);
+            var compassBtn = QdaoUguiFactory.CreateHitButton("UnequipFormationCompassHit", frame,
+                compassR.x, compassR.y, compassR.width, compassR.height);
+            compassBtn.interactable = !busy && equipped != 0u;
+            compassBtn.onClick.AddListener(() => season?.EquipFormation(0u));
+
+            var rowSelSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "formation_row_selected");
+            var rowNrmSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "formation_row_normal");
+            var formations = WuxingExpansionModels.Formations;
+            for (int i = 0; i < formations.Length && i < 5; ++i)
+            {
+                var def = formations[i];
+                bool isEquipped = equipped == def.Id;
+                var rr = WuxingLayoutRect("formRow" + i, 963f, 452f + i * 70f, 593f, isEquipped ? 72f : 68f);
+
+                var rowSp = isEquipped ? rowSelSp : rowNrmSp;
+                var rowImg = QdaoUguiFactory.CreateImage("FormationRow" + def.Id, frame, rr.x, rr.y, rr.width, rr.height, rowSp, false);
+                rowImg.type = rowSp != null && rowSp.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+                rowImg.color = Color.white;
+
+                var fIconSp = QdaoMaster1to1.LoadOptionalSprite(WuxingMasterRoot, "formation_icon_" + def.Id)
+                    ?? WuxingExpansionsUiArt.LoadFormationIcon(def.Id)
+                    ?? WuxingExpansionsUiArt.LoadElementIcon(def.Element);
+                if (fIconSp != null)
+                {
+                    var icImg = QdaoUguiFactory.CreateImage("FormIcon" + def.Id, frame,
+                        rr.x + 19f, rr.y + (rr.height - 62f) * 0.5f, 62f, 62f, fIconSp, false);
+                    icImg.type = Image.Type.Simple;
+                    icImg.color = Color.white;
+                }
+
+                QdaoMaster1to1.CreateStyledText(frame, "FormName" + def.Id, def.Name,
+                    rr.x + 88f, rr.y + 4f, 100f, rr.height - 8f,
+                    22f, isEquipped ? CoreLoopUiArt.DeepJade : QdaoUguiTheme.GuildRichInk,
+                    QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 14f);
+
+                QdaoMaster1to1.CreateStyledText(frame, "FormBonus" + def.Id, def.BonusSummary,
+                    rr.x + 190f, rr.y + 4f, 290f, rr.height - 8f,
+                    16f, QdaoUguiTheme.GuildRichInk, QdaoUiTypographyRole.Body,
+                    TextAlignmentOptions.MidlineLeft, wrap: true, autoSize: true, minFontSize: 11f);
+
+                uint capturedId = def.Id;
+                uint targetFormationId = isEquipped ? 0u : capturedId;
+                QdaoMaster1to1.CreateMasterButton(frame, "EquipFormBtn" + def.Id,
+                    isEquipped ? UiText.Get(UiTextIds.UI_CORELOOP_0301) : UiText.Get(UiTextIds.UI_CORELOOP_0304),
+                    rr.x + 488f, rr.y + (rr.height - 42f) * 0.5f, 92f, 42f,
+                    WuxingMasterRoot, isEquipped ? "badge_form_equipped" : "btn_form_switch",
+                    () => season?.EquipFormation(targetFormationId),
+                    primary: isEquipped, fontSize: 18f, enabled: !busy);
+            }
+
+            // 8. 底部淡墨山水流派绑定状态条 + 右侧「保存至当前流派」/「战前快捷切态」双按钮
+            var footerR = WuxingLayoutRect("footerBannerText", 250f, 842f, 722f, 48f);
+            bool hasErr = season != null && season.StatusIsError && !string.IsNullOrWhiteSpace(season.Status);
+            string loadoutLabel = !string.IsNullOrWhiteSpace(loadoutLabelOverride)
+                ? loadoutLabelOverride
+                : ResolveActiveLoadoutDisplayName(game);
+            string footerText = hasErr
+                ? season.Status
+                : UiText.Format(UiTextIds.GAME_WUXING_FOOTER_BOUND_FMT,
+                    loadoutLabel,
+                    WuxingExpansionModels.StanceFullName(playerElem, activeStance),
+                    WuxingExpansionModels.FormationName(equipped));
+            QdaoMaster1to1.CreateStyledText(frame, "FooterBoundStatus", footerText,
+                footerR.x, footerR.y, footerR.width, footerR.height,
+                21f, hasErr ? CoreLoopUiArt.Warning : QdaoUguiTheme.GuildRichInk,
+                QdaoUiTypographyRole.Heading, TextAlignmentOptions.MidlineLeft, autoSize: true, minFontSize: 13f);
+
+            var saveR = WuxingLayoutRect("btnSaveLoadout", 1002f, 833f, 240f, 65f);
+            QdaoMaster1to1.CreateMasterButton(frame, "SaveToCurrentLoadoutBtn",
+                UiText.Get(UiTextIds.GAME_WUXING_BTN_SAVE_LOADOUT),
+                saveR.x, saveR.y, saveR.width, saveR.height,
+                WuxingMasterRoot, "btn_bottom_secondary",
+                () => SaveWuxingToActiveLoadout(game, playerElem, activeStance, equipped),
+                primary: false, fontSize: 22f, enabled: !busy);
+
+            var quickR = WuxingLayoutRect("btnQuickSwitch", 1247f, 829f, 311f, 69f);
+            QdaoMaster1to1.CreateMasterButton(frame, "QuickCycleStanceBtn",
+                UiText.Get(UiTextIds.GAME_WUXING_BTN_QUICK_SWITCH),
+                quickR.x, quickR.y, quickR.width, quickR.height,
+                WuxingMasterRoot, "btn_bottom_primary",
+                () =>
+                {
+                    if (season == null || busy) return;
+                    bool newbieFree = season.IsNewbieWuxingFree || season.UnlockedWuxingMask == WuxingExpansionModels.AllElementsMask;
+                    var next = EquipLoadoutModel.CycleQuickDialAffinity(season.UnlockedWuxingMask, newbieFree, playerElem, activeStance);
+                    season.ConfigureWuxingAffinity(next.element, next.stance);
+                },
+                primary: true, fontSize: 24f, enabled: !busy);
+
+            return frame;
+        }
+
+        private static uint ResolveActivePetTableId(GameClient game)
+        {
+            var petList = game?.Pets?.Pets;
+            if (petList == null || petList.ActivePetId == 0ul) return 0u;
+            for (int i = 0; i < petList.Pets.Count; ++i)
+            {
+                if (petList.Pets[i].PetId == petList.ActivePetId)
+                    return petList.Pets[i].PetTableId;
+            }
+            return 0u;
+        }
+
+        private static bool TryResolveTotalSilver(GameClient game, ulong? silverOverride, out ulong totalSilver)
+        {
+            if (silverOverride.HasValue)
+            {
+                totalSilver = silverOverride.Value;
+                return true;
+            }
+            var values = game?.Features?.CharacterBag?.Currency?.Values;
+            if (values == null)
+            {
+                totalSilver = 0ul;
+                return false;
+            }
+            ulong gold = values.Count > PlayerFeaturesClient.GoldCurrencyIndex ? values[PlayerFeaturesClient.GoldCurrencyIndex] : 0ul;
+            ulong bind = values.Count > PlayerFeaturesClient.BindGoldCurrencyIndex ? values[PlayerFeaturesClient.BindGoldCurrencyIndex] : 0ul;
+            totalSilver = ulong.MaxValue - gold < bind ? ulong.MaxValue : gold + bind;
+            return true;
+        }
+
+        private static int CountUnlockedWuxingElements(SeasonClient season, uint activeElement)
+        {
+            if (season != null && season.IsNewbieWuxingFree) return 5;
+            int count = 0;
+            for (uint e = WuxingExpansionModels.ElementMetal; e <= WuxingExpansionModels.ElementEarth; ++e)
+            {
+                if (e == activeElement || (season != null && season.IsWuxingElementUnlocked(e)))
+                    ++count;
+            }
+            return Mathf.Clamp(count, 1, 5);
+        }
+
+        private static string ResolveActiveLoadoutDisplayName(GameClient game)
+        {
+            var snap = game?.Features?.EquipLoadouts;
+            if (snap != null && snap.Schemes != null)
+            {
+                uint activeId = snap.ActiveSchemeId >= 1u ? snap.ActiveSchemeId : 1u;
+                for (int i = 0; i < snap.Schemes.Count; ++i)
+                {
+                    var s = snap.Schemes[i];
+                    if (s != null && s.SchemeId == activeId)
+                        return EquipLoadoutModel.SchemeDisplayName(s);
+                }
+            }
+            return EquipLoadoutModel.DefaultSchemeName(1u);
+        }
+
+        private static void SaveWuxingToActiveLoadout(GameClient game, uint wuxingElem, uint yinYangStance, uint formationId)
+        {
+            var features = game?.Features;
+            var snap = features?.EquipLoadouts;
+            if (features == null || snap == null || snap.Schemes == null || snap.Schemes.Count == 0)
+            {
+                features?.RequestEquipLoadouts();
+                GameplayUiRoot.Instance?.OpenEquipment();
+                return;
+            }
+            uint activeId = snap.ActiveSchemeId >= 1u ? snap.ActiveSchemeId : 1u;
+            EquipLoadoutSchemeInfo scheme = null;
+            for (int i = 0; i < snap.Schemes.Count; ++i)
+            {
+                if (snap.Schemes[i] != null && snap.Schemes[i].SchemeId == activeId)
+                {
+                    scheme = snap.Schemes[i];
+                    break;
+                }
+            }
+            if (scheme == null || !scheme.Unlocked)
+            {
+                GameplayUiRoot.Instance?.OpenEquipment();
+                return;
+            }
+            features.SaveEquipLoadout(
+                scheme.SchemeId,
+                EquipLoadoutModel.SchemeDisplayName(scheme),
+                scheme.RoleTag,
+                captureCurrentEquipped: true,
+                explicitSlots: null,
+                linkedSkillSchemeId: scheme.LinkedSkillSchemeId,
+                linkedAttributeSchemeId: scheme.LinkedAttributeSchemeId,
+                linkedPetId: scheme.LinkedPetId,
+                linkedFormationId: formationId,
+                linkedWuxingElement: wuxingElem,
+                linkedYinyangStance: yinYangStance);
+            CoreGameplayUiRoot.Instance?.ShowToast(UiText.Format(
+                UiTextIds.GAME_WUXING_TOAST_SAVED_LOADOUT_FMT,
+                WuxingExpansionModels.StanceFullName(wuxingElem, yinYangStance),
+                WuxingExpansionModels.FormationName(formationId)));
+        }
+
         private void DrawWuxingFormationsView(SeasonClient season)
         {
             uint equipped = season?.EquippedFormationId ?? 0u;
             bool busy = season == null || season.ActionPending;
 
-            // 人宠五行相生共鸣实时预览条
             uint myClassId = _game != null ? _game.ResolveRoleClassId(_game.PlayerId) : 0u;
             uint activePetTableId = 0u;
             var petList = _game?.Pets?.Pets;
@@ -1250,42 +1780,90 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     }
                 }
             }
-            uint playerElem = WuxingExpansionModels.ElementOfClass(myClassId);
+            uint playerElem = season != null && WuxingExpansionModels.IsValidElement(season.WuxingElement)
+                ? season.WuxingElement
+                : WuxingExpansionModels.DefaultElementOfClass(myClassId);
+            if (!WuxingExpansionModels.IsValidElement(playerElem))
+                playerElem = WuxingExpansionModels.ElementMetal;
+            uint activeStance = season != null ? WuxingExpansionModels.NormalizeStance(season.YinYangStance) : WuxingExpansionModels.StanceYang;
             uint petElem = WuxingExpansionModels.ElementOfPet(activePetTableId);
             bool synergyReady = WuxingExpansionModels.AreElementsMutuallyGenerating(playerElem, petElem);
 
-            CoreLoopUiArt.Card(transform, "SynergyPreviewCard", 295f, 312f, 1970f, 96f, selected: synergyReady);
+            // 顶部：本命五行五灵盘 + 阴阳攻守拨片（5 行 × 2 态 = 10 态）+ 生克双环与人宠相生实时预览
+            CoreLoopUiArt.Card(transform, "WuxingAffinityDialCard", 295f, 304f, 1970f, 184f, selected: synergyReady);
+            CoreLoopUiArt.Text("AffinityTitle", transform, 316f, 310f, 760f, 34f,
+                UiText.Get(UiTextIds.GAME_WUXING_AFFINITY_SECTION_TITLE), 23f, CoreLoopUiArt.DeepJade, true);
+            string ruleText = season != null && season.IsNewbieWuxingFree
+                ? UiText.Format(UiTextIds.GAME_WUXING_UNLOCK_FREE_NEWBIE_FMT, season.WuxingFreeBelowLevel)
+                : UiText.Get(UiTextIds.GAME_WUXING_AFFINITY_SECTION_SUBTITLE);
+            CoreLoopUiArt.Text("AffinityRuleHint", transform, 1082f, 312f, 896f, 32f,
+                ruleText, 17f, season != null && season.IsNewbieWuxingFree ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Muted, false, false, TextAlignmentOptions.MidlineRight);
+            CoreLoopUiArt.Button("UnequipFormation", transform, 1994f, 309f, 248f, 40f,
+                equipped == 0u ? UiText.Get(UiTextIds.UI_CORELOOP_0299) : UiText.Get(UiTextIds.UI_CORELOOP_0300),
+                () => season?.EquipFormation(0u), !busy && equipped != 0u, false, 18f);
+
+            ulong unlockCostGold = season?.WuxingUnlockCostGold ?? WuxingExpansionModels.UnlockCostGold;
+            for (uint elem = WuxingExpansionModels.ElementMetal; elem <= WuxingExpansionModels.ElementEarth; ++elem)
+            {
+                uint capturedElem = elem;
+                bool isCurrent = elem == playerElem;
+                bool isUnlocked = isCurrent || (season != null && season.IsWuxingElementUnlocked(elem));
+                string elemName = WuxingExpansionModels.ElementName(elem);
+                string btnLabel = isCurrent
+                    ? UiText.Format(UiTextIds.GAME_WUXING_ACTIVE_BTN_FMT, elemName)
+                    : (isUnlocked || unlockCostGold == 0ul
+                        ? UiText.Format(UiTextIds.GAME_WUXING_SWITCH_FREE_BTN_FMT, elemName)
+                        : UiText.Format(UiTextIds.GAME_WUXING_UNLOCK_COST_BTN_FMT, elemName, unlockCostGold));
+                float ex = 315f + (elem - 1u) * 254f;
+                CoreLoopUiArt.Button("WuxingElemBtn_" + elem, transform, ex, 352f, 244f, 50f,
+                    btnLabel, () => season?.ConfigureWuxingAffinity(capturedElem, activeStance),
+                    !busy && !isCurrent, isCurrent, 18f);
+            }
+
+            bool isYang = activeStance == WuxingExpansionModels.StanceYang;
+            CoreLoopUiArt.Button("WuxingDialYangBtn", transform, 1602f, 352f, 314f, 50f,
+                UiText.Get(UiTextIds.GAME_WUXING_STANCE_YANG_LABEL),
+                () => season?.ConfigureWuxingAffinity(playerElem, WuxingExpansionModels.StanceYang),
+                !busy && !isYang, isYang, 19f);
+            CoreLoopUiArt.Button("WuxingDialYinBtn", transform, 1928f, 352f, 314f, 50f,
+                UiText.Get(UiTextIds.GAME_WUXING_STANCE_YIN_LABEL),
+                () => season?.ConfigureWuxingAffinity(playerElem, WuxingExpansionModels.StanceYin),
+                !busy && isYang, !isYang, 19f);
+
             var pElemIcon = WuxingExpansionsUiArt.LoadElementIcon(playerElem);
             var petElemIcon = WuxingExpansionsUiArt.LoadElementIcon(petElem);
             if (pElemIcon != null)
-                SeasonV1UiArt.CreateFixedIcon(transform, "PlayerElemIcon", 316f, 336f, 48f, 48f, pElemIcon, Color.clear);
+                SeasonV1UiArt.CreateFixedIcon(transform, "PlayerElemIcon", 316f, 418f, 48f, 48f, pElemIcon, Color.clear);
             if (petElemIcon != null)
-                SeasonV1UiArt.CreateFixedIcon(transform, "PetElemIcon", 370f, 336f, 48f, 48f, petElemIcon, Color.clear);
+                SeasonV1UiArt.CreateFixedIcon(transform, "PetElemIcon", 370f, 418f, 48f, 48f, petElemIcon, Color.clear);
             float synTextX = (pElemIcon != null || petElemIcon != null) ? 430f : 326f;
-            CoreLoopUiArt.Text("SynergyTitle", transform, synTextX, 322f, 1520f, 38f,
-                WuxingExpansionModels.DescribeSynergy(myClassId, activePetTableId),
-                23f, synergyReady ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Ink, true);
-            CoreLoopUiArt.Text("FormationCounterRule", transform, synTextX, 364f, 1520f, 32f,
-                UiText.Get(UiTextIds.UI_CORELOOP_0298),
-                19f, CoreLoopUiArt.Muted, false);
-            CoreLoopUiArt.Button("UnequipFormation", transform, 1990f, 332f, 245f, 54f,
-                equipped == 0u ? UiText.Get(UiTextIds.UI_CORELOOP_0299) : UiText.Get(UiTextIds.UI_CORELOOP_0300),
-                () => season?.EquipFormation(0u), !busy && equipped != 0u, false, 20f);
+            string stanceEffectLine = UiText.Format(
+                UiTextIds.COMMON_NAME_NOTE_FMT,
+                WuxingExpansionModels.StanceFullName(playerElem, activeStance),
+                WuxingExpansionModels.StanceDescription(playerElem, activeStance));
+            CoreLoopUiArt.Text("ActiveStanceEffect", transform, synTextX, 410f, 1810f, 34f,
+                stanceEffectLine, 21f, CoreLoopUiArt.DeepJade, true);
+            string cycleAndSynergyLine = WuxingExpansionModels.FormatDualCycleSummary(playerElem)
+                + "  |  " + WuxingExpansionModels.DescribeSynergy(myClassId, activePetTableId, playerElem);
+            CoreLoopUiArt.Text("SynergyTitle", transform, synTextX, 446f, 1810f, 32f,
+                cycleAndSynergyLine, 18f, synergyReady ? CoreLoopUiArt.DeepJade : CoreLoopUiArt.Ink, false);
 
             // 左侧：1:1 八卦五行阵盘（formation_compass_bg.png），5 枚阵法徽章精准落入外环五槽
-            CoreLoopUiArt.Card(transform, "FormationCompassCard", 295f, 422f, 530f, 502f);
-            const float compassSize = 460f;
-            const float compassX = 330f;
-            const float compassY = 442f;
+            CoreLoopUiArt.Card(transform, "FormationCompassCard", 295f, 498f, 530f, 432f);
+            const float compassSize = 396f;
+            const float compassX = 362f;
+            const float compassY = 504f;
             var compassBg = WuxingExpansionsUiArt.LoadFormationCompassBg();
             if (compassBg != null)
                 SeasonV1UiArt.CreateFixedIcon(transform, "FormationCompassBg", compassX, compassY, compassSize, compassSize, compassBg, Color.white);
 
-            // 中心安全区（对齐 CONTROL-USAGE.md：246..522 / 768）显示当前阵法名
-            CoreLoopUiArt.Text("CompassCenterName", transform, compassX + 148f, compassY + 190f, 164f, 38f,
-                WuxingExpansionModels.FormationName(equipped), 22f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
-            CoreLoopUiArt.Text("CompassCenterSub", transform, compassX + 148f, compassY + 230f, 164f, 44f,
-                equipped > 0u ? UiText.Get(UiTextIds.UI_CORELOOP_0301) : UiText.Get(UiTextIds.UI_CORELOOP_0302), 16f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
+            // 中心安全区显示当前阵法名与阵法相克说明
+            CoreLoopUiArt.Text("CompassCenterName", transform, compassX + 122f, compassY + 162f, 152f, 34f,
+                WuxingExpansionModels.FormationName(equipped), 20f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
+            CoreLoopUiArt.Text("CompassCenterSub", transform, compassX + 122f, compassY + 198f, 152f, 40f,
+                equipped > 0u ? UiText.Get(UiTextIds.UI_CORELOOP_0301) : UiText.Get(UiTextIds.UI_CORELOOP_0302), 15f, CoreLoopUiArt.Muted, false, true, TextAlignmentOptions.Center);
+            CoreLoopUiArt.Text("FormationCounterRule", transform, 310f, 898f, 500f, 26f,
+                UiText.Get(UiTextIds.UI_CORELOOP_0298), 15f, CoreLoopUiArt.Muted, false, false, TextAlignmentOptions.Center);
 
             var formations = WuxingExpansionModels.Formations;
             // 五槽中心比例（顺时针：顶/右上/右下/左下/左上，精确对齐重绘 512×512 formation_compass_bg.png 五圆槽质心）
@@ -1301,7 +1879,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             {
                 var def = formations[i];
                 bool isEquipped = equipped == def.Id;
-                float badgeSize = isEquipped ? 72f : 62f;
+                float badgeSize = isEquipped ? 64f : 56f;
                 float bx = compassX + socketNorm[i].x * compassSize - badgeSize * 0.5f;
                 float by = compassY + socketNorm[i].y * compassSize - badgeSize * 0.5f;
                 var socketIcon = WuxingExpansionsUiArt.LoadFormationIcon(def.Id) ?? WuxingExpansionsUiArt.LoadElementIcon(def.Element);
@@ -1321,29 +1899,29 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             for (int i = 0; i < formations.Length; ++i)
             {
                 var def = formations[i];
-                float fy = 422f + i * 102f;
+                float fy = 498f + i * 87f;
                 bool isEquipped = equipped == def.Id;
-                CoreLoopUiArt.Card(transform, "FormationRow" + def.Id, 842f, fy, 1423f, 92f, selected: isEquipped);
+                CoreLoopUiArt.Card(transform, "FormationRow" + def.Id, 842f, fy, 1423f, 80f, selected: isEquipped);
 
                 var formIcon = WuxingExpansionsUiArt.LoadFormationIcon(def.Id) ?? WuxingExpansionsUiArt.LoadElementIcon(def.Element);
                 if (formIcon != null)
-                    SeasonV1UiArt.CreateFixedIcon(transform, "FormIcon" + def.Id, 862f, fy + 16f, 60f, 60f, formIcon, Color.clear);
+                    SeasonV1UiArt.CreateFixedIcon(transform, "FormIcon" + def.Id, 862f, fy + 12f, 56f, 56f, formIcon, Color.clear);
 
                 var elemIcon = WuxingExpansionsUiArt.LoadElementIcon(def.Element);
                 if (elemIcon != null)
-                    SeasonV1UiArt.CreateFixedIcon(transform, "FormElemIcon" + def.Id, 930f, fy + 26f, 40f, 40f, elemIcon, Color.clear);
+                    SeasonV1UiArt.CreateFixedIcon(transform, "FormElemIcon" + def.Id, 926f, fy + 21f, 38f, 38f, elemIcon, Color.clear);
 
-                CoreLoopUiArt.Text("FormName" + def.Id, transform, 980f, fy + 10f, 200f, 38f,
-                    def.Name, 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
-                CoreLoopUiArt.Text("FormElemText" + def.Id, transform, 980f, fy + 50f, 200f, 28f,
+                CoreLoopUiArt.Text("FormName" + def.Id, transform, 976f, fy + 8f, 200f, 34f,
+                    def.Name, 24f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
+                CoreLoopUiArt.Text("FormElemText" + def.Id, transform, 976f, fy + 44f, 200f, 26f,
                     UiText.Format(UiTextIds.UI_CORELOOP_0303,WuxingExpansionModels.ElementName(def.Element)), 16f, CoreLoopUiArt.Muted, false, false, TextAlignmentOptions.MidlineLeft);
-                CoreLoopUiArt.Text("FormBonus" + def.Id, transform, 1188f, fy + 14f, 800f, 64f,
-                    def.BonusSummary, 20f, CoreLoopUiArt.Ink, false, true, TextAlignmentOptions.MidlineLeft);
+                CoreLoopUiArt.Text("FormBonus" + def.Id, transform, 1188f, fy + 10f, 800f, 60f,
+                    def.BonusSummary, 19f, CoreLoopUiArt.Ink, false, true, TextAlignmentOptions.MidlineLeft);
 
                 uint capturedId = def.Id;
-                CoreLoopUiArt.Button("EquipFormBtn" + def.Id, transform, 2006f, fy + 19f, 236f, 54f,
+                CoreLoopUiArt.Button("EquipFormBtn" + def.Id, transform, 2006f, fy + 14f, 236f, 52f,
                     isEquipped ? UiText.Get(UiTextIds.UI_CORELOOP_0301) : UiText.Get(UiTextIds.UI_CORELOOP_0304),
-                    () => season?.EquipFormation(capturedId), !busy && !isEquipped, !isEquipped, 21f);
+                    () => season?.EquipFormation(capturedId), !busy && !isEquipped, !isEquipped, 20f);
             }
 
             if (season != null && !string.IsNullOrEmpty(season.Status))

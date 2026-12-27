@@ -102,6 +102,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
             _centerPane = QdaoUguiFactory.CreateRect("CenterPane", _root, 340f, 239f, 911f, 681f);
             _rightPane = QdaoUguiFactory.CreateRect("RightPane", _root, 1253f, 239f, 558f, 681f);
             _footerArea = QdaoUguiFactory.CreateRect("WindowFoot", _root, 115f, 922f, 1675f, 32f);
+            _closeButtonRect.SetAsLastSibling();
 
             _modalLayer = QdaoUguiFactory.CreateStretch("ModalLayer", _root, Vector4.zero);
             _modalLayer.gameObject.SetActive(false);

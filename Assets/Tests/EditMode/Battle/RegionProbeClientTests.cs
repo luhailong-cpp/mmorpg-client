@@ -280,6 +280,71 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(battle.Phase, Is.EqualTo(BattlePhase.None), "旧代查询回包不能覆盖已确认取消后的状态");
         }
 
+        // 约战票十分钟有效,而一次测速服务端只认两分钟:发起人等人来应的时候要接着测,不然好友点应战时找不到双方都合适的机房。
+        [Test]
+        public void OpenDuelTicketKeepsMeasuringUntilAFriendAccepts()
+        {
+            var net = new FakeBattleTransport();
+            var battle = new BattleClient(net) { RegionProbe = new RegionProbeClient(net, () => new Connection(), work => work()) };
+            var errors = new List<string>();
+            battle.OnError += errors.Add;
+            void Answer() => net.CallsOf(MessageIds.GetNetworkProbePlan).Last().Respond(new Match.GetNetworkProbePlanResponse { Required = false });
+            int Plans() => net.CallsOf(MessageIds.GetNetworkProbePlan).Count;
+            void OpenTicket(ulong challengeId)
+            {
+                battle.CreateOpenDuelShareTicket(null, _ => { }, Assert.Fail);
+                Answer();
+                net.CallsOf(MessageIds.ChallengePlayer).Last().Respond(new Match.ChallengePlayerResponse { ChallengeId = challengeId });
+            }
+
+            battle.Tick(100);
+            Assert.That(Plans(), Is.Zero, "没有约战票也没在排队,不测速");
+            OpenTicket(77);
+            battle.Tick(101);
+            Answer();
+            int plans = Plans();
+            battle.Tick(125);
+            Assert.That(Plans(), Is.EqualTo(plans), "二十五秒一次,没到点不重复问");
+            battle.Tick(126);
+            Assert.That(Plans(), Is.EqualTo(plans + 1));
+            net.CallsOf(MessageIds.GetNetworkProbePlan).Last().FailWith("timeout");
+            Assert.That(errors, Is.Empty, "没人在等这次测速,失败不弹提示");
+            battle.Tick(151);
+            Assert.That(Plans(), Is.EqualTo(plans + 2), "这次没测成,下一轮接着测");
+            Answer();
+
+            net.PlayerId = 1002;
+            battle.Tick(176);
+            Assert.That(Plans(), Is.EqualTo(plans + 2), "换了角色,不替上一个角色的约战票测速");
+            net.PlayerId = 1001;
+            net.PushNotify(MessageIds.NotifyChallengeResult, new Match.ChallengeResultS2C { ChallengeId = 76, Accepted = true });
+            net.RaiseDisconnected(); // 备战收起,同一个角色重新登录
+            battle.Tick(177);
+            Assert.That(Plans(), Is.EqualTo(plans + 3), "别的切磋有了结果、重新登录,都不影响这张票");
+            Answer();
+
+            net.PushNotify(MessageIds.NotifyChallengeResult, new Match.ChallengeResultS2C { ChallengeId = 77, Accepted = true });
+            net.RaiseDisconnected();
+            battle.Tick(300);
+            Assert.That(Plans(), Is.EqualTo(plans + 3), "已经有人应战,不用再测");
+        }
+
+        [Test]
+        public void OpenDuelTicketStopsMeasuringWhenItExpires()
+        {
+            var net = new FakeBattleTransport();
+            var battle = new BattleClient(net) { RegionProbe = new RegionProbeClient(net, () => new Connection(), work => work()) };
+            battle.Tick(100);
+            battle.CreateOpenDuelShareTicket(null, _ => { }, Assert.Fail);
+            net.CallsOf(MessageIds.GetNetworkProbePlan).Last().Respond(new Match.GetNetworkProbePlanResponse { Required = false });
+            net.CallsOf(MessageIds.ChallengePlayer).Last().Respond(new Match.ChallengePlayerResponse { ChallengeId = 77 });
+            int plans = net.CallsOf(MessageIds.GetNetworkProbePlan).Count;
+
+            battle.Tick(100 + BattleClient.OpenDuelTicketSeconds);
+
+            Assert.That(net.CallsOf(MessageIds.GetNetworkProbePlan), Has.Count.EqualTo(plans));
+        }
+
         [Test]
         public void AdoptedQueueWithAProductionRegionProbeStillSendsCancellation()
         {

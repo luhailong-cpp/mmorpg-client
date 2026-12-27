@@ -24,6 +24,7 @@ namespace MmorpgClient.Game.Season
         public uint ChooseWuxingRealmBranch { get; }
         public uint ResolveWuxingRealmEvent { get; }
         public uint ExpandSavedBuildSlots { get; }
+        public uint ConfigureWuxingAffinity { get; }
 
         public bool IsSupported => GetState != 0 && EquipSeal != 0 && CatchupSeal != 0;
 
@@ -41,7 +42,8 @@ namespace MmorpgClient.Game.Season
             uint setRetroHonorTarget = 0u,
             uint chooseWuxingRealmBranch = 0u,
             uint resolveWuxingRealmEvent = 0u,
-            uint expandSavedBuildSlots = 0u)
+            uint expandSavedBuildSlots = 0u,
+            uint configureWuxingAffinity = 0u)
         {
             GetState = getState;
             EquipSeal = equipSeal;
@@ -57,6 +59,7 @@ namespace MmorpgClient.Game.Season
             ChooseWuxingRealmBranch = chooseWuxingRealmBranch;
             ResolveWuxingRealmEvent = resolveWuxingRealmEvent;
             ExpandSavedBuildSlots = expandSavedBuildSlots;
+            ConfigureWuxingAffinity = configureWuxingAffinity;
         }
 
         public static SeasonMessageIds Generated => new SeasonMessageIds(
@@ -73,7 +76,8 @@ namespace MmorpgClient.Game.Season
             SceneSeasonClientPlayerRpc.SetRetroHonorTargetMessageId,
             SceneSeasonClientPlayerRpc.ChooseWuxingRealmBranchMessageId,
             SceneSeasonClientPlayerRpc.ResolveWuxingRealmEventMessageId,
-            SceneSeasonClientPlayerRpc.ExpandSavedBuildSlotsMessageId);
+            SceneSeasonClientPlayerRpc.ExpandSavedBuildSlotsMessageId,
+            SceneSeasonClientPlayerRpc.ConfigureWuxingAffinityMessageId);
     }
 
     /// <summary>赛季印进度追赶成功回执（不可变值对象，跨模块事件传递安全）。</summary>
@@ -152,6 +156,8 @@ namespace MmorpgClient.Game.Season
             (uint)season_error.KSeasonUnavailable => UiText.Get(UiTextIds.GAME_SEASON_0055),
             (uint)season_error.KSeasonHonorAlreadyUnlocked => UiText.Get(UiTextIds.GAME_SEASON_0056),
             (uint)season_error.KSeasonHonorTargetInvalid => UiText.Get(UiTextIds.GAME_SEASON_0057),
+            (uint)season_error.KSeasonBuildBookmarkPriceChanged => UiText.GetTip(tipId),
+            (uint)attribute_error.KAttributeGoldNotEnough => UiText.Get(UiTextIds.GAME_ATTRIBUTE_0022),
             (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_AFKPASS_0028),
             (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_AFKPASS_0029),
             (uint)common_error.KInvalidParameter => UiText.Get(UiTextIds.GAME_APPEARANCE_0111),

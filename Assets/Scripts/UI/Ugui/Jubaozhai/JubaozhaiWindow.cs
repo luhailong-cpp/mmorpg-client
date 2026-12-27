@@ -380,7 +380,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 () => SelectListing(item.Id), key: item.Id == SelectedId ? "row_selected" : "row_normal");
             _rowButtons[item.Id] = row;
             DrawIcon(row.transform, item, 38, -6, 140);
-            var name = Text(row.transform, item.Name, 224, 12, 350, 43, 31); name.fontStyle = FontStyles.Bold;
+            var name = Text(row.transform, item.Name, 224, 12, 350, 43, 31); QdaoUguiTheme.ApplyEmphasisTypography(name, true);
             name.enableAutoSizing = true; name.fontSizeMin = 24; name.fontSizeMax = 31;
             Text(row.transform, JubaozhaiCatalog.FormatPrice(item.Price), 226, 55, 350, 39, 30, QdaoUguiTheme.Html("#B82D25"));
             NativeSummary(row.transform, item.Summary, 590, 17, 407, 76, 27);

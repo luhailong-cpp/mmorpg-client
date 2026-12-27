@@ -86,58 +86,106 @@ namespace MmorpgClient.Tests.EditMode.Battle
         public void CounterplayDefeatDiagnosisPrioritiesAndUnderdogPvpHeadline()
         {
             // Priority 1: DiedToUnparriedCleave
-            var cleaveReview = CoreGameplayLoopModels.BuildTacticalReview(
-                bossTrialKind: 4u,
-                outcome: 2u,
-                localTeam: 1u,
-                totalRounds: 5u,
-                diedToUnparriedCleave: true,
-                bossGuardHealTotal: 5000UL,
-                bossMaxHp: 10000UL,
-                hitByUnbrokenBarrierBlast: true,
-                allyControlledTurns: 4u);
-            Assert.That(cleaveReview.Headline, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CLEAVE_HEAD)));
-            Assert.That(cleaveReview.CounterplayTip, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CLEAVE_TIP)));
+            var cleaveEnd = new global::BattleEndS2C
+            {
+                Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                Settlement = new global::BattleSettlementData
+                {
+                    Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                    PlayerTeamIndex = 0u,
+                    BossTrialKind = 4u,
+                    TotalRounds = 5u,
+                    TrialFacts = new global::BattleTrialJournalFacts
+                    {
+                        DiedToUnparriedCleave = true,
+                        BossGuardHealTotal = 5000UL,
+                        BossMaxHealth = 10000UL,
+                        HitByUnbrokenBarrierBlast = true,
+                        AllyControlledTurns = 4u,
+                    },
+                },
+            };
+            var cleaveReview = CoreGameplayLoopModels.BuildTacticalReview(cleaveEnd);
+            Assert.That(cleaveReview, Is.Not.Null);
+            Assert.That(cleaveReview.ReasonHeadline, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CLEAVE_HEAD)));
+            Assert.That(cleaveReview.NextMoveTip, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_CLEAVE_TIP)));
 
-            // Priority 2: BossGuardHealTotal >= 15% BossMaxHp when guard heal not broken
-            var healReview = CoreGameplayLoopModels.BuildTacticalReview(
-                bossTrialKind: 1u,
-                outcome: 2u,
-                localTeam: 1u,
-                totalRounds: 7u,
-                bossGuardHealTotal: 1600UL,
-                bossMaxHp: 10000UL);
-            Assert.That(healReview.Headline, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_HEAL_HEAD)));
+            // Priority 2: BossGuardHealTotal >= 15% BossMaxHealth when guard heal not broken
+            var healEnd = new global::BattleEndS2C
+            {
+                Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                Settlement = new global::BattleSettlementData
+                {
+                    Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                    PlayerTeamIndex = 0u,
+                    BossTrialKind = 1u,
+                    TotalRounds = 7u,
+                    TrialFacts = new global::BattleTrialJournalFacts
+                    {
+                        BossGuardHealTotal = 1600UL,
+                        BossMaxHealth = 10000UL,
+                    },
+                },
+            };
+            var healReview = CoreGameplayLoopModels.BuildTacticalReview(healEnd);
+            Assert.That(healReview.ReasonHeadline, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_HEAL_HEAD)));
 
             // Priority 3: Unbroken barrier blast
-            var barrierReview = CoreGameplayLoopModels.BuildTacticalReview(
-                bossTrialKind: 3u,
-                outcome: 2u,
-                localTeam: 1u,
-                totalRounds: 6u,
-                hitByUnbrokenBarrierBlast: true);
-            Assert.That(barrierReview.Headline, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_BARRIER_HEAD)));
+            var barrierEnd = new global::BattleEndS2C
+            {
+                Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                Settlement = new global::BattleSettlementData
+                {
+                    Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                    PlayerTeamIndex = 0u,
+                    BossTrialKind = 3u,
+                    TotalRounds = 6u,
+                    TrialFacts = new global::BattleTrialJournalFacts
+                    {
+                        HitByUnbrokenBarrierBlast = true,
+                    },
+                },
+            };
+            var barrierReview = CoreGameplayLoopModels.BuildTacticalReview(barrierEnd);
+            Assert.That(barrierReview.ReasonHeadline, Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_DIAG_BARRIER_HEAD)));
 
             // Priority 4: Controlled >= 2 turns with 0 purify casts
-            var controlReview = CoreGameplayLoopModels.BuildTacticalReview(
-                bossTrialKind: 2u,
-                outcome: 2u,
-                localTeam: 1u,
-                totalRounds: 8u,
-                allyControlledTurns: 3u,
-                purifyCastCount: 0u);
-            Assert.That(controlReview.Headline, Is.EqualTo(UiText.Format(UiTextIds.GAME_UNDERDOG_DIAG_CONTROL_HEAD, 3u)));
+            var controlEnd = new global::BattleEndS2C
+            {
+                Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                Settlement = new global::BattleSettlementData
+                {
+                    Outcome = global::eBattleOutcome.BattleOutcomeSideBWin,
+                    PlayerTeamIndex = 0u,
+                    BossTrialKind = 2u,
+                    TotalRounds = 8u,
+                    TrialFacts = new global::BattleTrialJournalFacts
+                    {
+                        AllyControlledTurns = 3u,
+                        SelfTriggeredAntiControlOrSeasonSkill = false,
+                    },
+                },
+            };
+            var controlReview = CoreGameplayLoopModels.BuildTacticalReview(controlEnd);
+            Assert.That(controlReview.ReasonHeadline, Is.EqualTo(UiText.Format(UiTextIds.GAME_UNDERDOG_DIAG_CONTROL_HEAD, 3u)));
 
             // Formal PVP underdog victory (>= 12% lower power)
-            var underdogPvp = CoreGameplayLoopModels.BuildTacticalReview(
-                bossTrialKind: 0u,
-                outcome: 1u,
-                localTeam: 1u,
-                totalRounds: 9u,
-                matchMode: (uint)MatchMode.RankedPvp,
-                underdogDeficitPct: 19u);
-            Assert.That(underdogPvp.Victory, Is.True);
-            Assert.That(underdogPvp.Headline, Is.EqualTo(RankedFormatting.UnderdogReversalStampText(19u)));
+            var underdogEnd = new global::BattleEndS2C
+            {
+                Outcome = global::eBattleOutcome.BattleOutcomeSideAWin,
+                Settlement = new global::BattleSettlementData
+                {
+                    Outcome = global::eBattleOutcome.BattleOutcomeSideAWin,
+                    PlayerTeamIndex = 0u,
+                    MatchMode = (uint)MatchMode.PvpTeam,
+                    TotalRounds = 9u,
+                    UnderdogDeficitPct = 19u,
+                    HighlightKind = global::BattleHighlightKind.BattleHighlightUnderdogReversal,
+                },
+            };
+            var underdogPvp = CoreGameplayLoopModels.BuildTacticalReview(underdogEnd);
+            Assert.That(underdogPvp.IsVictory, Is.True);
+            Assert.That(underdogPvp.ReasonHeadline, Is.EqualTo(RankedFormatting.UnderdogReversalStampText(19u)));
         }
 
         [Test]
@@ -146,11 +194,8 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(TrialJournalModels.IsValidRestraintTier(0u), Is.True);
             Assert.That(TrialJournalModels.IsValidRestraintTier(3u), Is.True);
             Assert.That(TrialJournalModels.IsValidRestraintTier(4u), Is.False);
-
-            Assert.That(TrialJournalModels.RestraintStatMultiplierPct(0u), Is.EqualTo(100u));
-            Assert.That(TrialJournalModels.RestraintStatMultiplierPct(1u), Is.EqualTo(85u));
-            Assert.That(TrialJournalModels.RestraintStatMultiplierPct(2u), Is.EqualTo(70u));
-            Assert.That(TrialJournalModels.RestraintStatMultiplierPct(3u), Is.EqualTo(55u));
+            Assert.That(TrialJournalModels.RestraintTierLabel(0u), Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_NONE)));
+            Assert.That(TrialJournalModels.RestraintTierLabel(3u), Is.EqualTo(UiText.Get(UiTextIds.GAME_UNDERDOG_RESTRAINT_TIER3)));
 
             Assert.That(TrialJournalModels.ComputeLowerPowerPercent(820u, 1000u), Is.EqualTo(18u));
             Assert.That(TrialJournalModels.ComputeLowerPowerPercent(1000u, 1000u), Is.EqualTo(0u));

@@ -118,15 +118,22 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 BattleUiRoot.Instance?.ActiveBattleScreen?.SetCoreLoopActorMarkers(
                     CoreGameplayLoopModels.CollectTelegraphTargetLabels(hud.Telegraphs), hud.ProtectedGuardActorId);
 
-            // 顶部信息带继承战斗画布安全区，在计时环下方及两列角色信息之间排列。
+            var viewportSnap = MmorpgClient.UI.Viewport.ViewportProfileService.Current;
+            bool portrait = viewportSnap.IsPortrait;
+            float canvasW = portrait ? MmorpgClient.UI.Viewport.UiViewportConstants.PortraitDesignWidthPx : 2560f;
+            float centerX = canvasW * 0.5f;
+
+            // 顶部信息带继承战斗画布安全区，在计时环下方及两列角色信息之间排列（竖屏原生 1080 居中排布，零 0.42x 缩图悬空）。
             var topBanners = transform;
 #if UNITY_WEBGL && !UNITY_EDITOR
             _capsuleSafeTopBanners = QdaoUguiFactory.CreateStretch("BattleTopBanners", transform, Vector4.zero);
             topBanners = _capsuleSafeTopBanners;
             if (_overlayCanvas == null) _overlayCanvas = GetComponentInParent<Canvas>();
-            ApplyCapsuleAvoidance();
+            if (!portrait) ApplyCapsuleAvoidance();
 #endif
-            float nextY = 122f;
+            float nextY = portrait
+                ? Mathf.Max(286f, MmorpgClient.UI.Viewport.UiSafeFrame.ComputeTopHeaderSafeBand(viewportSnap).BelowCapsuleTopPx + 164f)
+                : 122f;
             var liveState = _game?.Battle?.State;
             if (liveState != null)
             {
@@ -188,11 +195,17 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 {
                     wuxingTags.Add(UiText.Get(UiTextIds.UI_CORELOOP_0007) + MmorpgClient.Game.TrialJournal.TrialJournalModels.FormatVowSummary(liveState.TrialVowMask));
                 }
+                if (liveState.TrialRestraintTier != 0u)
+                {
+                    wuxingTags.Add(MmorpgClient.Game.TrialJournal.TrialJournalModels.RestraintTierLabel(liveState.TrialRestraintTier));
+                }
                 if (wuxingTags.Count > 0)
                 {
-                    CoreLoopUiArt.Image("WuxingBattleInfoPlate", topBanners, 760f, nextY, 1080f, 38f,
+                    float plateW = portrait ? 1012f : 1080f;
+                    float plateX = centerX - plateW * 0.5f;
+                    CoreLoopUiArt.Image("WuxingBattleInfoPlate", topBanners, plateX, nextY, plateW, 38f,
                         "hud-strip", new Color(0.94f, 0.93f, 0.84f, 0.92f), raycast: false);
-                    var infoLbl = CoreLoopUiArt.Text("WuxingBattleInfoText", topBanners, 776f, nextY + 2f, 1048f, 34f,
+                    var infoLbl = CoreLoopUiArt.Text("WuxingBattleInfoText", topBanners, plateX + 16f, nextY + 2f, plateW - 32f, 34f,
                         string.Join("   |   ", wuxingTags), 18f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
                     infoLbl.enableAutoSizing = true;
                     infoLbl.fontSizeMin = 13f;
@@ -201,9 +214,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 if (liveState.WuxingSynergyActiveThisRound)
                 {
-                    CoreLoopUiArt.Image("WuxingSynergyBanner", topBanners, 880f, nextY, 800f, 40f,
+                    float synW = 800f;
+                    float synX = centerX - synW * 0.5f;
+                    CoreLoopUiArt.Image("WuxingSynergyBanner", topBanners, synX, nextY, synW, 40f,
                         "hud-strip", new Color(0.13f, 0.44f, 0.32f, 0.94f), raycast: false);
-                    CoreLoopUiArt.Text("WuxingSynergyText", topBanners, 896f, nextY + 2f, 768f, 36f,
+                    CoreLoopUiArt.Text("WuxingSynergyText", topBanners, synX + 16f, nextY + 2f, synW - 32f, 36f,
                         UiText.Get(UiTextIds.UI_CORELOOP_0008),
                         19f, SeasonV1UiArt.BadgeIvoryText, true, false, TextAlignmentOptions.Center);
                     nextY += 44f;
@@ -212,18 +227,20 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (hud.IsBossTrial)
             {
                 var phaseSprite = hud.IsBossPhaseTwo ? CoreLoopUiArt.LoadV2("banner_boss_phase2") : null;
-                float statusX = 1022f;
+                float rowLeft = portrait ? 34f : 772f;
+                float rowRight = portrait ? 1046f : 1858f;
+                float statusX = portrait ? (rowLeft + 250f) : 1022f;
                 float statusY = nextY;
                 if (phaseSprite != null)
                 {
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "BossPhaseBadgePlate", 772f, nextY, 314f, 56f,
+                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "BossPhaseBadgePlate", rowLeft, nextY, 314f, 56f,
                         phaseSprite, CoreLoopUiArt.Warning, raycast: false);
-                    var phaseLbl = CoreLoopUiArt.Text("BossPhaseBadge", topBanners, 824f, nextY + 6f, 210f, 44f,
+                    var phaseLbl = CoreLoopUiArt.Text("BossPhaseBadge", topBanners, rowLeft + 52f, nextY + 6f, 210f, 44f,
                         UiText.Get(UiTextIds.UI_CORELOOP_0009), 22f, CoreLoopUiArt.Ivory, true, false, TextAlignmentOptions.Center);
                     phaseLbl.enableAutoSizing = true;
                     phaseLbl.fontSizeMin = 15f;
                     phaseLbl.fontSizeMax = 22f;
-                    statusX = 1096f;
+                    statusX = rowLeft + 324f;
                     statusY += 8f;
                 }
                 else
@@ -232,7 +249,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         ? (hud.BossTrialKind == CoreGameplayLoopModels.BossTrialKindWildWind ? UiText.Get(UiTextIds.UI_CORELOOP_0010)
                             : (hud.BossTrialKind == CoreGameplayLoopModels.BossTrialKindWildBell ? UiText.Get(UiTextIds.UI_CORELOOP_0011) : UiText.Get(UiTextIds.UI_CORELOOP_0012)))
                         : (hud.IsBossPhaseTwo ? UiText.Get(UiTextIds.UI_CORELOOP_0013) : UiText.Get(UiTextIds.UI_CORELOOP_0014));
-                    CoreLoopUiArt.Badge(topBanners, "BossPhaseBadge", 772f, nextY, 240f,
+                    CoreLoopUiArt.Badge(topBanners, "BossPhaseBadge", rowLeft, nextY, 240f,
                         phaseLabel, hud.IsBossPhaseTwo ? CoreLoopUiArt.Warning : CoreLoopUiArt.DeepJade);
                 }
                 var chips = new List<string>(4);
@@ -250,7 +267,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 string summary = chips.Count > 0 ? string.Join("   |   ", chips) : hud.BossStatusSummaryText;
                 if (!string.IsNullOrEmpty(summary))
                 {
-                    CoreLoopUiArt.Image("BossStatusPlate", topBanners, statusX, statusY, 1858f - statusX, 40f,
+                    CoreLoopUiArt.Image("BossStatusPlate", topBanners, statusX, statusY, rowRight - statusX, 40f,
                         "hud-strip", hud.IsBossExposed
                             ? new Color(.99f, .92f, .72f, .94f)
                             : new Color(.94f, .92f, .84f, .92f), raycast: false);
@@ -269,7 +286,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                         iconImg.preserveAspect = true;
                         statusTextX = statusX + 42f;
                     }
-                    var chipLbl = CoreLoopUiArt.Text("BossStatusText", topBanners, statusTextX, statusY + 2f, 1844f - statusTextX, 36f,
+                    var chipLbl = CoreLoopUiArt.Text("BossStatusText", topBanners, statusTextX, statusY + 2f, (rowRight - 14f) - statusTextX, 36f,
                         summary, 18f, hud.IsBossExposed ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.DeepJade,
                         true, false, TextAlignmentOptions.MidlineLeft);
                     chipLbl.enableAutoSizing = true;
@@ -285,14 +302,16 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 var mechanicSprite = pos ? CoreLoopUiArt.LoadV2("banner_boss_exposed") : null;
                 float bannerHeight = mechanicSprite != null ? 56f : 44f;
                 float bannerInset = mechanicSprite != null ? 72f : 16f;
+                float mechW = 840f;
+                float mechX = centerX - mechW * 0.5f;
                 if (mechanicSprite != null)
                 {
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "BossMechanicBack", 860f, nextY, 840f, bannerHeight,
+                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "BossMechanicBack", mechX, nextY, mechW, bannerHeight,
                         mechanicSprite, CoreLoopUiArt.Ivory, raycast: false);
                 }
                 else
                 {
-                    CoreLoopUiArt.Image("BossMechanicBack", topBanners, 860f, nextY, 840f, bannerHeight,
+                    CoreLoopUiArt.Image("BossMechanicBack", topBanners, mechX, nextY, mechW, bannerHeight,
                         "hud-strip", pos ? new Color(.98f, .92f, .71f, .95f) : new Color(.94f, .78f, .75f, .95f),
                         raycast: false);
                 }
@@ -307,7 +326,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 var mechIcon = string.IsNullOrEmpty(mechIconKey)
                     ? null
                     : SeasonEconomyUiArt.LoadBossTrialV2Icon(mechIconKey);
-                float bannerTextX = 860f + bannerInset;
+                float bannerTextX = mechX + bannerInset;
                 if (mechIcon != null)
                 {
                     var mImg = QdaoUguiFactory.CreateImage("BossMechanicIcon", topBanners,
@@ -319,7 +338,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     ? _activeMechanicBanner.Title
                     : $"{_activeMechanicBanner.Title} · {_activeMechanicBanner.Subtitle}";
                 var bannerLbl = CoreLoopUiArt.Text("BossMechanicText", topBanners, bannerTextX, nextY + 2f,
-                    1700f - bannerInset - bannerTextX, bannerHeight - 4f, bannerText, 19f,
+                    (mechX + mechW) - bannerInset - bannerTextX, bannerHeight - 4f, bannerText, 19f,
                     mechanicSprite != null ? CoreLoopUiArt.DeepJade : pos ? SeasonEconomyUiArt.GoldHighlight : CoreLoopUiArt.Warning,
                     true, false, TextAlignmentOptions.Center);
                 bannerLbl.enableAutoSizing = true;
@@ -349,9 +368,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 {
                     const float width = 600f;
                     const float height = 60f;
-                    var container = QdaoUguiFactory.CreateRect("EscalationGroup", topBanners, 980f, nextY, width, height);
+                    var container = QdaoUguiFactory.CreateRect("EscalationGroup", topBanners, centerX - width * 0.5f, nextY, width, height);
                     container.pivot = new Vector2(.5f, .5f);
-                    container.anchoredPosition = new Vector2(1280f, -(nextY + height * .5f));
+                    container.anchoredPosition = new Vector2(centerX, -(nextY + height * .5f));
                     SeasonEconomyUiArt.CreateSlicedOrSimple(container, "EscalationBanner", 0f, 0f, width, height,
                         fireSprite, CoreLoopUiArt.Warning, raycast: false);
                     var escTitleLbl = CoreLoopUiArt.Text("EscalationTitle", container, 68f, 7f, 464f, 25f,
@@ -369,13 +388,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 else if (escSprite != null)
                 {
-                    // 优先使用 ranked-play-v2-ui-20261125 低光污 escalation-badge-base.png（550:110 原比例 -> 490x98 居中），全程 raycastTarget=false。
-                    const float ex = 1035f;
                     const float ew = 490f;
                     const float eh = 98f;
+                    float ex = centerX - ew * 0.5f;
                     var container = QdaoUguiFactory.CreateRect("EscalationGroup", topBanners, ex, nextY, ew, eh);
                     container.pivot = new Vector2(0.5f, 0.5f);
-                    container.anchoredPosition = new Vector2(ex + ew * 0.5f, -(nextY + eh * 0.5f));
+                    container.anchoredPosition = new Vector2(centerX, -(nextY + eh * 0.5f));
                     var escImg = QdaoUguiFactory.CreateImage("EscalationBanner", container, 0f, 0f, ew, eh, escSprite, false);
                     escImg.type = UnityEngine.UI.Image.Type.Simple;
                     escImg.color = Color.white;
@@ -391,11 +409,13 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 else
                 {
+                    float escW = 760f;
+                    float escX = centerX - escW * 0.5f;
                     string escText = UiText.Format(UiTextIds.COMMON_NAME_NOTE_FMT, escTitle, escSub);
-                    var escStrip = CoreLoopUiArt.Image("EscalationBanner", topBanners, 900f, nextY, 760f, 40f,
+                    var escStrip = CoreLoopUiArt.Image("EscalationBanner", topBanners, escX, nextY, escW, 40f,
                         "hud-strip", stacks > 0u ? new Color(.97f, .86f, .72f, .94f) : new Color(.95f, .92f, .83f, .9f),
                         raycast: false);
-                    var escLbl = CoreLoopUiArt.Text("EscalationText", topBanners, 916f, nextY + 2f, 728f, 36f,
+                    var escLbl = CoreLoopUiArt.Text("EscalationText", topBanners, escX + 16f, nextY + 2f, escW - 32f, 36f,
                         escText, 19f, stacks > 0u ? CoreLoopUiArt.Warning : CoreLoopUiArt.DeepJade,
                         true, false, TextAlignmentOptions.Center);
                     escLbl.enableAutoSizing = true; escLbl.fontSizeMin = 13f; escLbl.fontSizeMax = 19f;
@@ -432,9 +452,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 string affixDetail = MmorpgClient.Game.Season.SeasonModels.DescribeWeeklyAffixDetail(weeklyAffixId);
                 if (!string.IsNullOrEmpty(affixName))
                 {
-                    CoreLoopUiArt.Image("SeasonWeeklyAffixHudBack", topBanners, 960f, nextY, 640f, 34f,
+                    float affixW = 640f;
+                    float affixX = centerX - affixW * 0.5f;
+                    CoreLoopUiArt.Image("SeasonWeeklyAffixHudBack", topBanners, affixX, nextY, affixW, 34f,
                         "hud-strip", new Color(.89f, .95f, .91f, .92f), raycast: false);
-                    var affixLbl = CoreLoopUiArt.Text("SeasonWeeklyAffixHudText", topBanners, 976f, nextY + 2f, 608f, 30f,
+                    var affixLbl = CoreLoopUiArt.Text("SeasonWeeklyAffixHudText", topBanners, affixX + 16f, nextY + 2f, affixW - 32f, 30f,
                         UiText.Format(UiTextIds.UI_CORELOOP_0024,affixName,affixDetail), 17f, CoreLoopUiArt.DeepJade,
                         true, false, TextAlignmentOptions.Center);
                     affixLbl.enableAutoSizing = true; affixLbl.fontSizeMin = 12f; affixLbl.fontSizeMax = 17f;
@@ -448,25 +470,26 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 var badgeSprite = SeasonEconomyUiArt.LoadIcon(phys ? "badge_polarity_phys" : "badge_polarity_magic");
                 if (bannerSprite != null)
                 {
-                    // 按 561:133 原比例绘制阴阳双势横幅，不拉伸端饰；副条放完整换势说明，确保不裁字。
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "PolarityBanner", 1040f, nextY, 480f, 114f,
+                    float polX = centerX - 240f;
+                    float detX = centerX - 360f;
+                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "PolarityBanner", polX, nextY, 480f, 114f,
                         bannerSprite, new Color(.91f, .88f, .73f, .92f), raycast: false);
                     if (badgeSprite != null)
                     {
-                        var icon = QdaoUguiFactory.CreateImage("PolarityBadgeIcon", topBanners, 1086f, nextY + 33f, 48f, 48f,
+                        var icon = QdaoUguiFactory.CreateImage("PolarityBadgeIcon", topBanners, polX + 46f, nextY + 33f, 48f, 48f,
                             badgeSprite, false);
                         icon.preserveAspect = true;
                     }
-                    var shortTitle = CoreLoopUiArt.Text("PolarityShort", topBanners, 1152f, nextY + 34f, 256f, 46f,
+                    var shortTitle = CoreLoopUiArt.Text("PolarityShort", topBanners, polX + 112f, nextY + 34f, 256f, 46f,
                         phys ? UiText.Get(UiTextIds.UI_CORELOOP_0025) : UiText.Get(UiTextIds.UI_CORELOOP_0026), 22f,
                         phys ? CoreLoopUiArt.Warning : CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
                     shortTitle.enableAutoSizing = true;
                     shortTitle.fontSizeMin = 15f;
                     shortTitle.fontSizeMax = 22f;
 
-                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "PolarityDetailPlate", 920f, nextY + 110f, 720f, 40f,
+                    SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "PolarityDetailPlate", detX, nextY + 110f, 720f, 40f,
                         SeasonEconomyUiArt.LoadControl("notice_banner_soft"), new Color(.96f, .93f, .84f, .93f), raycast: false);
-                    var detailText = CoreLoopUiArt.Text("Polarity", topBanners, 960f, nextY + 112f, 640f, 36f,
+                    var detailText = CoreLoopUiArt.Text("Polarity", topBanners, detX + 40f, nextY + 112f, 640f, 36f,
                         hud.PolarityBannerText, 19f, phys ? CoreLoopUiArt.Warning : CoreLoopUiArt.Jade,
                         true, false, TextAlignmentOptions.Center);
                     detailText.enableAutoSizing = true;
@@ -476,9 +499,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 else
                 {
-                    CoreLoopUiArt.Image("PolarityBanner", topBanners, 770f, nextY, 1020f, 52f,
+                    float polW = portrait ? 1008f : 1020f;
+                    float polX = centerX - polW * 0.5f;
+                    CoreLoopUiArt.Image("PolarityBanner", topBanners, polX, nextY, polW, 52f,
                         "hud-strip", new Color(.91f, .88f, .73f, .92f), raycast: false);
-                    CoreLoopUiArt.Text("Polarity", topBanners, 796f, nextY + 4f, 968f, 44f,
+                    CoreLoopUiArt.Text("Polarity", topBanners, polX + 26f, nextY + 4f, polW - 52f, 44f,
                         hud.PolarityBannerText, 24f, phys ? CoreLoopUiArt.Warning : CoreLoopUiArt.Jade,
                         true, false, TextAlignmentOptions.Center);
                     nextY += 58f;
@@ -493,10 +518,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 var shieldSprite = SeasonEconomyUiArt.LoadIcon("badge_protect_guard");
                 if (frameSprite != null)
                 {
-                    // 按 549:129 原比例放置顶部独立护卫血条底框，内槽实时反映权威 BattleStateS2C 护卫气血。
-                    const float gx = 1046f;
                     const float gw = 468f;
                     const float gh = 110f;
+                    float gx = centerX - gw * 0.5f;
                     SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "GuardBanner", gx, nextY, gw, gh,
                         frameSprite, new Color(.93f, .9f, .78f, .92f), raycast: false);
                     if (shieldSprite != null)
@@ -527,9 +551,11 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 }
                 else
                 {
-                    CoreLoopUiArt.Image("GuardBanner", topBanners, 770f, nextY, 1020f, 48f,
+                    float gw = portrait ? 1008f : 1020f;
+                    float gx = centerX - gw * 0.5f;
+                    CoreLoopUiArt.Image("GuardBanner", topBanners, gx, nextY, gw, 48f,
                         "hud-strip", new Color(.93f, .9f, .78f, .92f), raycast: false);
-                    CoreLoopUiArt.Text("Guard", topBanners, 794f, nextY + 2f, 972f, 44f,
+                    CoreLoopUiArt.Text("Guard", topBanners, gx + 24f, nextY + 2f, gw - 48f, 44f,
                         hasGuardHp ? UiText.Format(UiTextIds.UI_CORELOOP_0027,guardName,guardHp,guardMaxHp) : UiText.Get(UiTextIds.UI_CORELOOP_0028) + hud.ProtectedGuardBannerText,
                         22f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
                     nextY += 54f;
@@ -549,10 +575,10 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     bool interrupted = telegraph.Status == 4u;
                     if (useArtStrips)
                     {
-                        // 两条预告横向并排，保持 520:139 原图比例（468x125），不拉伸卷饰也不压住敌方单位。
                         const float sw = 468f;
                         const float sh = 125f;
-                        float sx = visibleCount == 1 ? 1046f : (800f + i * 492f);
+                        float pairW = sw * 2f + 24f;
+                        float sx = visibleCount == 1 ? (centerX - sw * 0.5f) : (centerX - pairW * 0.5f + i * (sw + 24f));
                         var stripSprite = telegraph.ExecutesThisRound ? (nowStrip ?? upcomingStrip) : (upcomingStrip ?? nowStrip);
                         var stripImg = SeasonEconomyUiArt.CreateSlicedOrSimple(topBanners, "TelegraphBack" + i,
                             sx, nextY, sw, sh, stripSprite,
@@ -586,12 +612,14 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     else
                     {
                         float y = nextY + i * 52f;
-                        CoreLoopUiArt.Image("TelegraphBack" + i, topBanners, 760f, y, 1080f, 46f,
+                        float tw = portrait ? 1012f : 1080f;
+                        float tx = centerX - tw * 0.5f;
+                        CoreLoopUiArt.Image("TelegraphBack" + i, topBanners, tx, y, tw, 46f,
                             "hud-strip", interrupted ? new Color(.77f, .88f, .81f, .92f)
                                 : new Color(.97f, .92f, .8f, .93f), raycast: false);
-                        CoreLoopUiArt.Badge(topBanners, "TelegraphStatus" + i, 774f, y + 2f, 196f,
+                        CoreLoopUiArt.Badge(topBanners, "TelegraphStatus" + i, tx + 14f, y + 2f, 196f,
                             telegraph.StatusTag, interrupted ? CoreLoopUiArt.Jade : CoreLoopUiArt.Warning);
-                        CoreLoopUiArt.Text("TelegraphDetail" + i, topBanners, 982f, y + 2f, 844f, 42f,
+                        CoreLoopUiArt.Text("TelegraphDetail" + i, topBanners, tx + 222f, y + 2f, tw - 236f, 42f,
                             telegraph.DetailText, 21f, interrupted ? CoreLoopUiArt.Muted : CoreLoopUiArt.Ink,
                             !interrupted, false);
                     }
@@ -601,10 +629,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
 
             ActiveTopBannerBottomY = IsVisible && nextY > 122f ? nextY : 0f;
 
-            // 左下角紧凑提示：严格避开居中 TargetHintRect (x>=724) / ConfirmRect (x>=1310) / HintRect (y>=1048)
-            CoreLoopUiArt.Image("PetActionHintBack", transform, 36f, 1010f, 640f, 52f,
+            // 左下角紧凑提示：横屏避开居中 TargetHint/Confirm；竖屏置于底部辅助带上方安全位置
+            float petHintY = portrait ? (1296f - Mathf.Max(0f, viewportSnap.LogicalSafeBottomInsetPx)) : 1010f;
+            float petHintW = portrait ? 620f : 640f;
+            CoreLoopUiArt.Image("PetActionHintBack", transform, 34f, petHintY, petHintW, 52f,
                 "hud-strip", new Color(.95f, .92f, .83f, .9f), raycast: false);
-            CoreLoopUiArt.Text("PetActionHint", transform, 52f, 1014f, 608f, 44f,
+            CoreLoopUiArt.Text("PetActionHint", transform, 50f, petHintY + 4f, petHintW - 32f, 44f,
                 UiText.Get(UiTextIds.UI_CORELOOP_0029),
                 19f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.MidlineLeft);
         }

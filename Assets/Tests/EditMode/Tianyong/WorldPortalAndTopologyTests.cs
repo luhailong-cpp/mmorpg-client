@@ -37,7 +37,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
             Assert.That(catalogIds.Length, Is.EqualTo(7));
 
-            // 7 大地理模块应无遗漏、无重复地覆盖全部已接入地图
+            // 5 大地理模块应无遗漏、无重复地覆盖全部已接入地图
             var covered = new HashSet<uint>();
             foreach (var region in graph.Regions)
             {
@@ -45,7 +45,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 foreach (uint sid in region.SceneIds)
                     Assert.That(covered.Add(sid), Is.True, "地图重复出现在多个模块：" + sid);
             }
-            Assert.That(covered, Is.EquivalentTo(catalogIds), "7 大模块必须完整覆盖全部已接入地图");
+            Assert.That(covered, Is.EquivalentTo(catalogIds), "5 大模块必须完整覆盖全部已接入地图");
 
             // 校验全图可达性（BFS）、强连通分量（Tarjan SCC=1）、对称配对、真实 walkmask 可行走与防乒乓间距
             var issues = WorldTopologyValidator.Validate(
@@ -161,16 +161,101 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
+        public void SeamlessTriggerModel_AfterARefusedTravel_WaitsUntilThePlayerWalksOutAndBack()
+        {
+            var portal = MakeEdge(101, 102, 1, 4, 100, 100, 10, 10);
+            var model = new SeamlessPortalTriggerModel();
+            model.OnSceneEntered(1u, 0.0, 0.0, nowSeconds: 0.0, new[] { portal });
+            Assert.That(model.Evaluate(100.0, 100.0, 5.0, true).TriggerPortalId, Is.EqualTo(101u));
+
+            // 被拒后人还站在圈里：不能每一帧再发一次请求。
+            model.SuppressUntilExit(101u);
+            Assert.That(model.Evaluate(100.0, 100.0, 5.1, true).ShouldTrigger, Is.False);
+            // 3.2m 圈外、4.7m 缓冲以内还不算走开。
+            Assert.That(model.Evaluate(104.0, 100.0, 5.2, true).ShouldTrigger, Is.False);
+            Assert.That(model.Evaluate(100.0, 100.0, 5.3, true).ShouldTrigger, Is.False);
+
+            // 走出缓冲距离再回来，才重新触发。
+            Assert.That(model.Evaluate(105.0, 100.0, 6.0, true).ShouldTrigger, Is.False);
+            Assert.That(model.Evaluate(100.0, 100.0, 6.1, true).TriggerPortalId, Is.EqualTo(101u));
+
+            // 没有在途出口（编号 0）时什么都不锁。
+            model.SuppressUntilExit(0u);
+            Assert.That(model.SuppressedPortalCount, Is.Zero);
+        }
+
+        [Test]
+        public void AutoNavigator_EndsOnce_WithTheReasonTheJourneyStopped()
+        {
+            var graph = TwoHopGraph();
+            var nav = new CrossMapAutoNavigator();
+            var ended = new List<(CrossMapNavEndReason reason, uint target)>();
+            nav.JourneyEnded += (reason, target) => ended.Add((reason, target));
+
+            // 主动取消：只通知一次，已经空闲时再取消不重复通知。
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 10100u), Is.True);
+            nav.Cancel(CrossMapNavEndReason.ManualOverride);
+            nav.Cancel(CrossMapNavEndReason.BattleStarted);
+            Assert.That(ended, Is.EqualTo(new[] { (CrossMapNavEndReason.ManualOverride, 10100u) }));
+            Assert.That(nav.IsActive, Is.False);
+            Assert.That(nav.CurrentPlan, Is.Null);
+
+            // 换了角色或换了连接：旧行程既不能接着走，也不能在新会话里发起切图。
+            var portals = new List<uint>();
+            nav.PortalTransitionRequested += edge => portals.Add(edge.PortalId);
+            ended.Clear();
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 10100u), Is.True);
+            nav.Tick(778UL, 1, 1u, 50.0, 0.0);
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 10100u), Is.True);
+            nav.OnSceneEntered(777UL, 2, 4u, 10.0, 0.0);
+            Assert.That(ended.Select(e => e.reason),
+                Is.EqualTo(new[] { CrossMapNavEndReason.Disconnected, CrossMapNavEndReason.Disconnected }));
+            Assert.That(portals, Is.Empty);
+
+            // 切图失败只在等切图那一段才算数，走路途中收到不相干的失败不打断行程。
+            ended.Clear();
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 10100u), Is.True);
+            nav.OnTransitionFailed();
+            Assert.That(nav.State, Is.EqualTo(CrossMapNavState.WalkingToPortal));
+            nav.Tick(777UL, 1, 1u, 50.0, 0.0);
+            nav.OnTransitionFailed();
+            Assert.That(ended, Is.EqualTo(new[] { (CrossMapNavEndReason.TransitionFailed, 10100u) }));
+        }
+
+        [Test]
+        public void AutoNavigator_RefusesImpossibleJourneys_AndHandlesATargetInTheCurrentMap()
+        {
+            var graph = TwoHopGraph();
+            var nav = new CrossMapAutoNavigator();
+            var ended = new List<CrossMapNavEndReason>();
+            var walks = new List<(uint scene, double x, double z)>();
+            nav.JourneyEnded += (reason, _) => ended.Add(reason);
+            nav.WalkDestinationRequested += (scene, x, z) => walks.Add((scene, x, z));
+
+            Assert.That(nav.StartJourney(null, 777UL, 1, 1u, 0, 0, 4u), Is.False);
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 0u, 0, 0, 4u), Is.False);
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 0u), Is.False);
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 999u), Is.False);
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 1u, 0, 0, 4u, edgeFilter: _ => false), Is.False);
+            Assert.That(ended, Is.EqualTo(Enumerable.Repeat(CrossMapNavEndReason.Unreachable, 5)));
+            Assert.That(walks, Is.Empty);
+            Assert.That(nav.IsActive, Is.False);
+
+            // 目标就是当前图：没给坐标算已经到了；给了坐标只在图内走，不过任何门。
+            ended.Clear();
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 4u, 0, 0, 4u), Is.True);
+            Assert.That(ended, Is.EqualTo(new[] { CrossMapNavEndReason.Arrived }));
+            Assert.That(walks, Is.Empty);
+
+            Assert.That(nav.StartJourney(graph, 777UL, 1, 4u, 0, 0, 4u, 30, 5), Is.True);
+            Assert.That(nav.State, Is.EqualTo(CrossMapNavState.WalkingToFinalTarget));
+            Assert.That(walks, Is.EqualTo(new[] { (4u, 30.0, 5.0) }));
+        }
+
+        [Test]
         public void AutoNavigator_ChainsMultiHopJourney_CancelsCleanly_AndCapsReplans()
         {
-            var edges = new[]
-            {
-                MakeEdge(1, 2, 1, 4, 50, 0, 10, 0),
-                MakeEdge(2, 1, 4, 1, 0, 0, 40, 0),
-                MakeEdge(3, 4, 4, 10100, 90, 0, 15, 0),
-                MakeEdge(4, 3, 10100, 4, 0, 0, 80, 0),
-            };
-            var graph = new WorldPortalGraph(1u, edges);
+            var graph = TwoHopGraph();
             var nav = new CrossMapAutoNavigator();
             var walkTargets = new List<(uint scene, double x, double z)>();
             var triggeredPortals = new List<uint>();
@@ -389,7 +474,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 }
             }
 
-            Assert.That(checkedPairs, Is.GreaterThanOrEqualTo(24));
+            // 任意两图都能往返，成对的门至少连成一棵树；按已接入的地图数算，增删地图不用回来改这个数。
+            Assert.That(checkedPairs, Is.GreaterThanOrEqualTo(2 * (CurrentMapCatalog.All.Count - 1)));
 
             // 5. 真正切图才过渡的包络检查：首帧 100% 旧图零跳变，中段完全展开双边融合，收尾归零卸载零弹出
             var env0 = AdjacentMapEdgeStitchModel.EvaluateCrossingSeam(0f);
@@ -431,6 +517,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 MmorpgClient.Localization.UiText.ResetForTests(disableAutoProbe: false);
             }
         }
+
+        // 1 —门1/2— 4 —门3/4— 10100
+        private static WorldPortalGraph TwoHopGraph() => new(1u, new[]
+        {
+            MakeEdge(1, 2, 1, 4, 50, 0, 10, 0),
+            MakeEdge(2, 1, 4, 1, 0, 0, 40, 0),
+            MakeEdge(3, 4, 4, 10100, 90, 0, 15, 0),
+            MakeEdge(4, 3, 10100, 4, 0, 0, 80, 0),
+        });
 
         private static WorldPortalEdge MakeEdge(
             uint id,

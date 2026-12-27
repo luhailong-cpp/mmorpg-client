@@ -103,8 +103,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _entryLabel = _entry.GetComponentInChildren<TMP_Text>(true);
             _entry.gameObject.SetActive(false);
             WorldHudNavigation.Register(WorldHudEntry.Channel, (RectTransform)_entry.transform, _entry, _entryLabel);
-            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "SceneChannelWindowCanvas", CanvasSortingOrder);
-            _window = new SceneChannelWindow(windowCanvas.transform);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "SceneChannelWindowCanvas", CanvasSortingOrder,
+                out var windowDesign, snapshot => _window?.ApplyViewportLayout(snapshot));
+            _window = new SceneChannelWindow(windowDesign);
+            _window.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _window.SwitchRequested += sceneId => { if (_available) _client?.RequestSwitch(sceneId); };
             _window.RefreshRequested += RefreshNow;
             _hud.gameObject.SetActive(false);

@@ -145,11 +145,34 @@ namespace MmorpgClient.UI.Viewport
             UiOrientationMode miniGameLockedMode,
             UiOrientationMode? editorOverride)
         {
+            return ResolveEffectiveMode(
+                preference,
+                isMiniGameHost,
+                miniGameLockedMode,
+                editorOverride,
+                screenWidthPx: 0,
+                screenHeightPx: 0,
+                isWebGlRuntime: false);
+        }
+
+        /// <summary>带真实窗口像素与 WebGL 运行态的权威纯函数方向裁决。</summary>
+        public static UiOrientationMode ResolveEffectiveMode(
+            UiOrientationPreference preference,
+            bool isMiniGameHost,
+            UiOrientationMode miniGameLockedMode,
+            UiOrientationMode? editorOverride,
+            int screenWidthPx,
+            int screenHeightPx,
+            bool isWebGlRuntime)
+        {
             if (editorOverride.HasValue) return editorOverride.Value;
             if (isMiniGameHost) return miniGameLockedMode;
-            return preference == UiOrientationPreference.Portrait
-                ? UiOrientationMode.Portrait
-                : UiOrientationMode.Landscape; // Auto 与 Landscape 均默认横屏（PC / 平板 / 手机 App 统一口径）
+            if (preference == UiOrientationPreference.Portrait) return UiOrientationMode.Portrait;
+            if (preference == UiOrientationPreference.Landscape) return UiOrientationMode.Landscape;
+            // WebGL 移动浏览器竖屏视口在 Auto 偏好下自动对齐真实竖屏窗口，与主城/战斗统一单源
+            if (isWebGlRuntime && screenWidthPx > 0 && screenHeightPx > screenWidthPx)
+                return UiOrientationMode.Portrait;
+            return UiOrientationMode.Landscape; // PC / 平板 / 手机原生 App 默认横屏（统一口径）
         }
 
         /// <summary>玩家在设置页切换方向偏好；非小游戏宿主下写入持久化并轻量重建 UI 布局。</summary>
@@ -168,7 +191,7 @@ namespace MmorpgClient.UI.Viewport
             UiOrientationMode targetMode = ResolveEffectiveMode(
                 preference,
                 false,
-                GetMiniGameLockedMode(),
+                GetMiniGameLockedMode(Screen.width, Screen.height),
                 _editorPreviewOverride);
 
             if (prevPref == preference && _current.Mode == targetMode && !_pendingDeferredPreference.HasValue)
@@ -249,21 +272,30 @@ namespace MmorpgClient.UI.Viewport
             _driver = go.AddComponent<Driver>();
         }
 
-        private static UiOrientationMode GetMiniGameLockedMode()
-            => _testLockedModeOverride ?? MiniGameViewportBridge.MiniGameBuildLockedMode;
+        private static UiOrientationMode GetMiniGameLockedMode(int screenWidthPx, int screenHeightPx)
+            => _testLockedModeOverride ?? MiniGameViewportBridge.ResolveRuntimeMiniGameMode(screenWidthPx, screenHeightPx);
+
+        private static bool IsWebGlRuntime
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return true;
+#else
+                return false;
+#endif
+            }
+        }
 
         private static ViewportSnapshot BuildSnapshot(int generation)
         {
             bool isMiniGame = MiniGameViewportBridge.IsMiniGameHost;
-            UiOrientationMode lockedMode = GetMiniGameLockedMode();
-            UiOrientationPreference pref = ClientSettings.UiOrientation;
-            UiOrientationMode mode = ResolveEffectiveMode(pref, isMiniGame, lockedMode, _editorPreviewOverride);
-
             int screenW = Mathf.Max(1, Screen.width);
             int screenH = Mathf.Max(1, Screen.height);
             Rect safeArea = Screen.safeArea;
             Rect capsule = Rect.zero;
 
+            // 先采集微信/抖音宿主真实窗口尺寸与右上胶囊，再以此权威几何裁决小游戏横/竖方向
             if (MiniGameViewportBridge.TryGetViewportInsets(out var mini))
             {
                 screenW = Mathf.Max(1, mini.ScreenWidthPx);
@@ -271,6 +303,17 @@ namespace MmorpgClient.UI.Viewport
                 safeArea = mini.SafeAreaPx;
                 capsule = mini.CapsulePx;
             }
+
+            UiOrientationMode lockedMode = GetMiniGameLockedMode(screenW, screenH);
+            UiOrientationPreference pref = ClientSettings.UiOrientation;
+            UiOrientationMode mode = ResolveEffectiveMode(
+                pref,
+                isMiniGame,
+                lockedMode,
+                _editorPreviewOverride,
+                screenW,
+                screenH,
+                IsWebGlRuntime);
 
             bool canSwitch = !isMiniGame;
             return ViewportSnapshot.Create(
@@ -327,7 +370,14 @@ namespace MmorpgClient.UI.Viewport
             {
                 var pending = _pendingDeferredPreference.Value;
                 _pendingDeferredPreference = null;
-                var target = ResolveEffectiveMode(pending, MiniGameViewportBridge.IsMiniGameHost, GetMiniGameLockedMode(), _editorPreviewOverride);
+                var target = ResolveEffectiveMode(
+                    pending,
+                    MiniGameViewportBridge.IsMiniGameHost,
+                    GetMiniGameLockedMode(Screen.width, Screen.height),
+                    _editorPreviewOverride,
+                    Screen.width,
+                    Screen.height,
+                    IsWebGlRuntime);
                 ApplyOrientationTransition(target, pending, flashVeil: true, resizeDesktopWindow: true);
                 return;
             }

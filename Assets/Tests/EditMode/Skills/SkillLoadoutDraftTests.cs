@@ -138,7 +138,7 @@ namespace MmorpgClient.Tests.EditMode.Skills
         public void RentPlannerMatchesServerProrateCeilAntiExploitAntiOverbuyAndStackCap()
         {
             // 默认 95:5 时间保值口径：period_days == 0 单套 60 真实灵石永久买断（永不过期、仅补新增套数差额）
-            var fresh = new SkillLoadoutView { ServerNowSec = 1000UL, LightCardBonusSchemes = 0 };
+            var fresh = new SkillLoadoutView { ServerNowSec = 1000UL, LightCardBonusSchemes = 0, RentUnitPriceDiamond = 60UL };
             Assert.That(fresh.IsPermanentBuyoutMode, Is.True);
             var qNew = SkillLoadoutRentPlanner.Plan(fresh, 2u, 0u);
             Assert.That(qNew.Valid, Is.True);
@@ -147,9 +147,11 @@ namespace MmorpgClient.Tests.EditMode.Skills
             Assert.That(qNew.TotalCost, Is.EqualTo(120UL));
             Assert.That(qNew.NewExpiresAtSec, Is.Zero);
             Assert.That(qNew.NewUnlockedSchemes, Is.EqualTo(4u));
+            fresh.RentUnitPriceDiamond = 0UL;
+            Assert.That(SkillLoadoutRentPlanner.Plan(fresh, 2u, 0u).Valid, Is.False, "服务端没给单价 = 当前不卖");
 
             // 已有 2 套永久买断，扩容到 4 套只付新增 2 套差额 120 真实灵石
-            var owned2 = new SkillLoadoutView { ServerNowSec = 1000UL, RentedExtraSlots = 2u };
+            var owned2 = new SkillLoadoutView { ServerNowSec = 1000UL, RentedExtraSlots = 2u, RentUnitPriceDiamond = 60UL };
             var qExpand = SkillLoadoutRentPlanner.Plan(owned2, 4u, 0u);
             Assert.That(qExpand.Valid, Is.True);
             Assert.That(qExpand.ProrateCost, Is.Zero);
@@ -164,18 +166,18 @@ namespace MmorpgClient.Tests.EditMode.Skills
             Assert.That(qBadPeriods.ExceedsStackCap, Is.True);
 
             // 轻享卡激活时最多可永久买断 3 套（防多买）；85 级满级免费 3 套时上限同步收紧至无卡 4 套 / 轻享卡 2 套
-            var card = new SkillLoadoutView { ServerNowSec = 1000UL, LightCardBonusSchemes = 2u };
+            var card = new SkillLoadoutView { ServerNowSec = 1000UL, LightCardBonusSchemes = 2u, RentUnitPriceDiamond = 60UL };
             Assert.That(SkillLoadoutRentPlanner.Plan(card, 4u, 0u).Valid, Is.False);
             Assert.That(SkillLoadoutRentPlanner.Plan(card, 3u, 0u).NewUnlockedSchemes, Is.EqualTo(7u));
 
             Assert.That(SkillLoadoutRentPlanner.FreeSchemesForLevel(84u), Is.EqualTo(2u));
             Assert.That(SkillLoadoutRentPlanner.FreeSchemesForLevel(85u), Is.EqualTo(3u));
-            var lv85Free = new SkillLoadoutView { ServerNowSec = 1000UL, FreeSchemes = 3u };
+            var lv85Free = new SkillLoadoutView { ServerNowSec = 1000UL, FreeSchemes = 3u, RentUnitPriceDiamond = 60UL };
             Assert.That(lv85Free.MaxRentableExtraSlots, Is.EqualTo(4u));
             Assert.That(SkillLoadoutRentPlanner.Plan(lv85Free, 5u, 0u).Valid, Is.False);
             Assert.That(SkillLoadoutRentPlanner.Plan(lv85Free, 4u, 0u).NewUnlockedSchemes, Is.EqualTo(7u));
 
-            var lv85Card = new SkillLoadoutView { ServerNowSec = 1000UL, FreeSchemes = 3u, LightCardBonusSchemes = 2u };
+            var lv85Card = new SkillLoadoutView { ServerNowSec = 1000UL, FreeSchemes = 3u, LightCardBonusSchemes = 2u, RentUnitPriceDiamond = 60UL };
             Assert.That(lv85Card.MaxRentableExtraSlots, Is.EqualTo(2u));
             Assert.That(SkillLoadoutRentPlanner.Plan(lv85Card, 3u, 0u).Valid, Is.False);
             var qLv85Card = SkillLoadoutRentPlanner.Plan(lv85Card, 2u, 0u);

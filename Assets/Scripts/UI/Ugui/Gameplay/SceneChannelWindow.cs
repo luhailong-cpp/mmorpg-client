@@ -98,9 +98,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// <summary>底部状态行此刻是不是按失败提示着色。</summary>
         public bool StatusIsError { get; private set; }
 
-        private readonly RectTransform _root, _list;
+        private readonly RectTransform _root, _frame, _list;
         private readonly TMP_Text _current, _status, _pageLabel, _refreshLabel;
-        private readonly Button _previous, _next, _refresh, _confirm;
+        private readonly Button _previous, _next, _refresh, _confirm, _cancelBtn;
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
+        private bool _isPortraitLayout;
         private ulong _selectedSceneId;
         private SceneChannelPanelView _view;
         // 列表区上一次画出来的内容的指纹(见 DescribeList);null = 还没画过。指纹没变就不重建行。
@@ -115,6 +117,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var shade=_root.gameObject.AddComponent<Image>();shade.color=new Color(.025f,.10f,.08f,.68f);shade.raycastTarget=true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame=QdaoUguiFactory.CreateCenteredRect("SceneChannelFrame",_root,FrameWidth,FrameHeight);
+            _frame = frame;
             QdaoMaster1to1.AttachSafeFit(frame,FrameWidth,FrameHeight,1352f,FrameHeight);
             var shell = FidelityArt(frame,"scene_skin",305,101,1312,646);
             Attribute.CharacterAttributeVisuals.DecorateTeamWindow(shell.rectTransform, 1312f, 646f);
@@ -123,6 +126,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 QdaoUguiFactory.CreateImage("TeamTitlePlaque", frame, (FrameWidth - 620f) * 0.5f, 20f, 620f, 114f, plaqueSp, false).preserveAspect = true;
                 var scTitle = Text(frame, TitleText, (FrameWidth - 420f) * 0.5f, 57f, 420f, 50f, 37f, Cream, alignment: TextAlignmentOptions.Center);
+                scTitle.name = "SceneChannelTitleText";
                 QdaoUguiTheme.ApplyTypography(scTitle, QdaoUiTypographyRole.Title);
             }
             var innerCardSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_card_9slice");
@@ -154,6 +158,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _next=FidelityButton(frame,UiText.Get(UiTextIds.UI_CORELOOP_0297),570,FooterY,90,45,()=>MovePage(1),false,17);_next.name=NextPageButtonName;
             // 透明去底后的 scene_skin 底栏按钮为空底，使用透明控件切片与原生中文文案。
             var close=FidelityButton(frame,UiText.Get(UiTextIds.COMMON_CANCEL),673,686,263,69,Hide,false,32);close.name=CloseButtonName;
+            _cancelBtn = close;
             _confirm=FidelityButton(frame,UiText.Get(UiTextIds.UI_CORELOOP_0287),989,686,270,69,ConfirmSelection,true,32);_confirm.name=ConfirmButtonName;
             var confirmColors=_confirm.colors;confirmColors.disabledColor=new Color(.72f,.72f,.68f,.82f);_confirm.colors=confirmColors;
             _refresh=FidelityButton(frame,"",1350,695,154,45,null,false,21);_refresh.name=RefreshButtonName;
@@ -298,7 +303,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 Clear(_list);
                 if (lines.Count == 0)
                 {
-                    var empty = Text(_list, DescribeEmpty(_view), 0, (ListHeight - 80) / 2, ListWidth, 80, 38, Muted,
+                    float listW = _isPortraitLayout ? 860f : ListWidth;
+                    float listH = _isPortraitLayout ? 912f : ListHeight;
+                    var empty = Text(_list, DescribeEmpty(_view), 0, (listH - 80) / 2, listW, 80, 34, Muted,
                         alignment: TextAlignmentOptions.Center);
                     empty.name = EmptyLabelName;
                 }
@@ -354,9 +361,15 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool selectable = IsSelectable(line, context);
             bool switching = IsSwitchTarget(line, context);
             ulong sceneId = line.SceneId;
-            float x = slot % Columns == 0 ? 0 : slot % Columns == 1 ? 412 : 813;
-            float y = slot / Columns * RowPitch;
-            var button=FidelityButton(_list,SceneChannelModels.LineName(line.ChannelNo),x,y,RowWidth,RowHeight,
+            int cols = _isPortraitLayout ? 2 : Columns;
+            float rowW = _isPortraitLayout ? 420f : RowWidth;
+            float rowH = _isPortraitLayout ? 64f : RowHeight;
+            float rowPitch = _isPortraitLayout ? 74f : RowPitch;
+            float x = _isPortraitLayout
+                ? (slot % 2) * 440f
+                : (slot % Columns == 0 ? 0 : slot % Columns == 1 ? 412 : 813);
+            float y = (slot / cols) * rowPitch;
+            var button=FidelityButton(_list,SceneChannelModels.LineName(line.ChannelNo),x,y,rowW,rowH,
                 ()=>SelectLine(sceneId),line.IsCurrent || sceneId==_selectedSceneId,27,selectable,true);
             button.name = LineButtonPrefix + line.ChannelNo;
             // 行比底图原稿(高 114)矮:按高度等比缩小九宫格的边(只有中段横向拉伸),两端的云头和对勾才不会被压扁。
@@ -367,7 +380,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 工厂给的是居中的按钮文字;行里左边放线名、右边放状态,把它挪到左侧。
             var name = button.GetComponentInChildren<TMP_Text>(true);
             name.rectTransform.anchoredPosition = new Vector2(82, 0);
-            name.rectTransform.sizeDelta = new Vector2(170, RowHeight);
+            name.rectTransform.sizeDelta = new Vector2(170, rowH);
             name.alignment = TextAlignmentOptions.MidlineLeft;
             if (line.IsCurrent)
             {
@@ -375,9 +388,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var colors = button.colors;
                 colors.disabledColor = Color.white;
                 button.colors = colors;
-                var semanticTag=Text(button.transform, CurrentTagText, 331, -9, 73, 43, 18, Cream);semanticTag.name=CurrentTagName;semanticTag.enabled=false;
-                FidelityArt(button.transform,"current_badge",331,-9,73,43);
-                FidelityArt(button.transform,"current_check",313,13,35,34);
+                float badgeX = rowW - 62f;
+                float checkX = rowW - 80f;
+                var semanticTag=Text(button.transform, CurrentTagText, badgeX, -9, 73, 43, 18, Cream);semanticTag.name=CurrentTagName;semanticTag.enabled=false;
+                FidelityArt(button.transform,"current_badge",badgeX,-9,73,43);
+                FidelityArt(button.transform,"current_check",checkX,13,35,34);
             }
             else if (!selectable)
             {
@@ -387,8 +402,78 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 状态:色点 + 文字。选中态底图是深玉色,绿字压在上面看不清,所在线的状态字改用米白,颜色留给色点。
             Color loadColor = LoadColor(line.Load);
             var load = Text(button.transform, switching ? SwitchingRowText : SceneChannelModels.LoadText(line.Load),
-                220, 0, 92, RowHeight, 21, line.IsCurrent || sceneId==_selectedSceneId ? Cream : switching ? Gold : loadColor);
+                rowW - 173f, 0, 92, rowH, 21, line.IsCurrent || sceneId==_selectedSceneId ? Cream : switching ? Gold : loadColor);
             load.name = LoadLabelPrefix + line.ChannelNo;
+        }
+
+        public void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_frame == null) return;
+            bool wasPortrait = _isPortraitLayout;
+            _isPortraitLayout = snapshot.IsPortrait;
+            var fit = _frame.GetComponent<QdaoMaster1to1Fit>();
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                fit?.Configure(FrameWidth, FrameHeight, 1352f, FrameHeight);
+                if (wasPortrait)
+                {
+                    _listKey = null;
+                    if (IsVisible) Render();
+                }
+                return;
+            }
+
+            const float fw = 988f;
+            const float fh = 1440f;
+            _portraitSnapshot.PlaceCentered(_frame, fw, fh);
+            fit?.Configure(fw, fh);
+
+            var shellBg = _frame.Find("scene_skin") as RectTransform;
+            if (shellBg != null)
+            {
+                _portraitSnapshot.PlaceTopLeft(shellBg, 16f, 44f, fw - 32f, fh - 60f);
+                var well = shellBg.Find("InnerChamberWell") as RectTransform;
+                if (well != null) _portraitSnapshot.PlaceTopLeft(well, 18f, 28f, fw - 68f, fh - 108f);
+                var grain = shellBg.Find("PaperGrainOverlay") as RectTransform;
+                if (grain != null) _portraitSnapshot.PlaceTopLeft(grain, 16f, 16f, fw - 64f, fh - 92f);
+            }
+            var plaque = _frame.Find("TeamTitlePlaque") as RectTransform;
+            if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 540f) * 0.5f, -14f, 540f, 100f);
+            var titleTxt = _frame.Find("SceneChannelTitleText") as RectTransform;
+            if (titleTxt != null) _portraitSnapshot.PlaceTopLeft(titleTxt, (fw - 380f) * 0.5f, 18f, 380f, 46f);
+            var topClose = _frame.Find("SceneChannelTopClose") as RectTransform;
+            if (topClose != null) _portraitSnapshot.PlaceTopLeft(topClose, fw - 96f, -4f, 104f, 108f);
+            var tassel = _frame.Find("CloseTassel") as RectTransform;
+            if (tassel != null) _portraitSnapshot.PlaceTopLeft(tassel, fw - 36f, 80f, 62f, 142f);
+
+            if (_current != null) _portraitSnapshot.PlaceTopLeft(_current.rectTransform, 64f, 92f, fw - 128f, 40f);
+            var innerCard = _frame.Find("SceneChannelInnerCard") as RectTransform;
+            if (innerCard != null) _portraitSnapshot.PlaceTopLeft(innerCard, 48f, 140f, fw - 96f, 956f);
+            if (_list != null) _portraitSnapshot.PlaceTopLeft(_list, 64f, 160f, 860f, 912f);
+
+            var rule = _frame.Find("SceneChannelFooterRule") as RectTransform;
+            if (rule != null) _portraitSnapshot.PlaceTopLeft(rule, 56f, 1110f, fw - 112f, 1.5f);
+            if (_status != null) _portraitSnapshot.PlaceTopLeft(_status.rectTransform, 64f, 1120f, fw - 128f, 38f);
+
+            if (_previous != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_previous.transform, 64f, 1170f, 148f, 62f);
+            if (_pageLabel != null) _portraitSnapshot.PlaceTopLeft(_pageLabel.rectTransform, 224f, 1170f, 160f, 62f);
+            if (_next != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_next.transform, 396f, 1170f, 148f, 62f);
+            if (_refresh != null)
+            {
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_refresh.transform, fw - 264f, 1170f, 200f, 62f);
+                if (_refreshLabel != null) _portraitSnapshot.PlaceTopLeft(_refreshLabel.rectTransform, 8f, 0f, 184f, 62f);
+            }
+
+            if (_cancelBtn != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_cancelBtn.transform, 64f, 1252f, 360f, 80f);
+            if (_confirm != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_confirm.transform, 448f, 1252f, 476f, 80f);
+
+            if (!wasPortrait)
+            {
+                _listKey = null;
+                if (IsVisible) Render();
+            }
         }
 
         private const string FidelityResourceRoot="UI/Ugui/SceneSelectV1/Fidelity20261016/";

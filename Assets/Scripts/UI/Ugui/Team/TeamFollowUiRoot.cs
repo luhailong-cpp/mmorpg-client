@@ -85,7 +85,6 @@ namespace MmorpgClient.UI.Ugui.Team
             scaler.referenceResolution = new Vector2(2560, 1080);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
-            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             _toggle = GameplayUiArt.Button(_hud, LabelAway, ToggleX, ToggleY,
@@ -97,6 +96,7 @@ namespace MmorpgClient.UI.Ugui.Team
                 (RectTransform)_toggle.transform, _toggle, _toggleLabel);
             BuildStateBadge();
             BuildRecallBanner(design);
+            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.NativeDual, ApplyViewportLayout);
             _hud.gameObject.SetActive(false);
             _follow.InputRejected += ShowInputHint;
             // 联机验收排障:环境变量 MMORPG_FOLLOW_TRACE=1 时把跟随驱动的诊断行写进播放器日志([follow] 前缀)。
@@ -193,6 +193,37 @@ namespace MmorpgClient.UI.Ugui.Team
             GameplayUiArt.ApplyOptionalAfkTeamSprite(dismiss.image, "team_recall_btn_dismiss");
             _recallBanner = rect.gameObject;
             _recallBanner.SetActive(false);
+        }
+
+        private void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_recallBanner != null)
+            {
+                var rt = (RectTransform)_recallBanner.transform;
+                if (snapshot.IsPortrait)
+                {
+                    var band = Viewport.UiSafeFrame.ComputeTopHeaderSafeBand(snapshot);
+                    float w = 660f;
+                    rt.anchoredPosition = new Vector2((snapshot.DesignWidthPx - w) * 0.5f, -(Mathf.Max(148f, band.BelowCapsuleTopPx + 78f)));
+                }
+                else
+                {
+                    rt.anchoredPosition = new Vector2((2560f - 660f) * 0.5f, -148f);
+                }
+            }
+            if (_stateBadge != null)
+            {
+                var badgeRt = (RectTransform)_stateBadge.transform;
+                if (snapshot.IsPortrait)
+                {
+                    float bottom = snapshot.DesignHeightPx - snapshot.LogicalSafeBottomInsetPx - 282f;
+                    badgeRt.anchoredPosition = new Vector2(24f, -bottom);
+                }
+                else
+                {
+                    badgeRt.anchoredPosition = new Vector2(ToggleX, -(ToggleY + BattleUiStyle.HudEntryHeight + 8f));
+                }
+            }
         }
 
         private void BindTeamClient(TeamClient client)

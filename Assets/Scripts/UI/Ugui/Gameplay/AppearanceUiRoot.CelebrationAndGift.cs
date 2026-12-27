@@ -138,7 +138,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cityCelebrationTitle = QdaoUguiFactory.CreateText("CityCelebrationTitle", _cityCelebrationHud,
                 108f, 14f, 496f, 36f, UiText.Get(UiTextIds.UI_GAMEPLAY_0048), 23f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
             _cityCelebrationTitle.richText = false;
-            _cityCelebrationTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_cityCelebrationTitle, true);
 
             _cityCelebrationSub = QdaoUguiFactory.CreateText("CityCelebrationSub", _cityCelebrationHud,
                 108f, 54f, 496f, 34f, UiText.Get(UiTextIds.UI_GAMEPLAY_0049), 18f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
@@ -171,7 +171,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var frame = AppearanceUiArt.Frame(fitted, "CityCelebrationFrame", 0f, 0f, 1680f, 860f);
             var title = QdaoUguiFactory.CreateText("CelebrationPanelTitle", frame.transform,
                 60f, 28f, 1400f, 52f, UiText.Get(UiTextIds.UI_CELEBRATION_0002), 36f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
-            title.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(title, true);
             title.richText = false;
 
             AppearanceUiArt.CloseButton(frame.transform, "CelebrationPanelClose", 1590f, 24f, 64f, HideCelebrationPanel);
@@ -220,7 +220,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 var nameText = QdaoUguiFactory.CreateText("Name", card.transform,
                     118f, 22f, 366f, 40f, CityCelebrationModels.GetItemDisplayName(spec.ItemConfigId),
                     26f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
-                nameText.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(nameText, true);
                 nameText.richText = false;
 
                 var detailText = QdaoUguiFactory.CreateText("Detail", card.transform,
@@ -376,7 +376,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     64f, 804f, 1210f, 68f);
                 var castTitle = QdaoUguiFactory.CreateText("CastTitle", _showcaseCelebrationCastBar,
                     0f, 12f, 200f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0052), 22f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
-                castTitle.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(castTitle, true);
                 castTitle.richText = false;
                 BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastFirecrackerBtn", 204f, SpiritShopModels.ItemSpringFirecracker, UiText.Get(UiTextIds.UI_GAMEPLAY_0053));
                 BuildCelebrationCastButton(_showcaseCelebrationCastBar, "CastLionDanceBtn", 520f, SpiritShopModels.ItemLionDance, UiText.Get(UiTextIds.UI_GAMEPLAY_0054));
@@ -396,7 +396,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var card = AppearanceUiArt.Frame(overlayRoot, "GiftModalFrame", 590f, 130f, 980f, 750f);
             _giftTitleText = QdaoUguiFactory.CreateText("GiftTitle", card.transform,
                 40f, 30f, 900f, 48f, UiText.Get(UiTextIds.UI_GAMEPLAY_0057), 34f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
-            _giftTitleText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_giftTitleText, true);
             _giftTitleText.richText = false;
 
             _giftDetailText = QdaoUguiFactory.CreateText("GiftDetail", card.transform,

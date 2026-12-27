@@ -46,6 +46,13 @@ namespace MmorpgClient.UI.Ugui.Skills
                 leftRail.raycastTarget = false;
                 leftRail.transform.SetAsFirstSibling();
             }
+            if (_studyRoot.Find("SkillsStudyListCard") == null)
+            {
+                var studyCard = QdaoUguiFactory.CreateImage("SkillsStudyListCard", _studyRoot, 256f, 88f, 998f, 764f, null);
+                CharacterAttributeVisuals.Skin(studyCard, "card");
+                studyCard.raycastTarget = false;
+                studyCard.transform.SetAsFirstSibling();
+            }
             if (_studyRoot.Find("SkillsRightDetailCard") == null)
             {
                 var rightCard = QdaoUguiFactory.CreateImage("SkillsRightDetailCard", _studyRoot, 1285f, 88f, 348f, 764f, null);
@@ -72,7 +79,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             uint classId=snapshot?.ClassId??0;
             string role=!pet&&classId>=1&&classId<=4?ClassRoles[classId-1]:string.Empty;
             string className=!string.IsNullOrEmpty(snapshot?.Title)?snapshot.Title:pet?_state.Context.DisplayName:skill?.className??UiText.Get(UiTextIds.UI_SKILLS_0372);
-            _classLabel.text=className;Place(_classLabel.rectTransform,274,97.796875f,700,36);Font(_classLabel,30,SkillsInk);_classLabel.fontStyle=FontStyles.Bold;
+            _classLabel.text=className;Place(_classLabel.rectTransform,274,97.796875f,700,36);Font(_classLabel,30,SkillsInk);QdaoUguiTheme.ApplyEmphasisTypography(_classLabel, true);
             Label("SkillsClassSubtitle",274,137.796875f,700,23,pet?UiText.Get(UiTextIds.UI_SKILLS_0368):role,12,SkillsMuted);
             int learned=0;if(!readOnly&&snapshot!=null)foreach(var entry in snapshot.Entries)if(entry!=null&&entry.Rank>0)learned++;
             // HTML .rank-summary: 30px jade strong, 7px gap, 12px caption aligned to the content edge.
@@ -131,7 +138,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             Place(_scroll.viewport,274,269.171875f,957,ListHeight);
             Place(Find("SkillListScrollbar"),1237,269.171875f,10,ListHeight);Place(_empty.rectTransform,20,110,917,160);Font(_empty,22,SkillsMuted,true);
             Label("SkillsDetailKicker",1305,104.796875f,314,25,className+(pet?UiText.Get(UiTextIds.UI_SKILLS_0398):UiText.Get(UiTextIds.UI_SKILLS_0399)),12,SkillsMuted).alignment=TextAlignmentOptions.Center;
-            Place(_selectedIcon.rectTransform,1357,138.984375f,210,210);Place(_selectedName.rectTransform,1305,363.984375f,314,42);Font(_selectedName,32,SkillsInk);_selectedName.fontStyle=FontStyles.Bold;_selectedName.alignment=TextAlignmentOptions.Center;
+            Place(_selectedIcon.rectTransform,1357,138.984375f,210,210);Place(_selectedName.rectTransform,1305,363.984375f,314,42);Font(_selectedName,32,SkillsInk);QdaoUguiTheme.ApplyEmphasisTypography(_selectedName, true);_selectedName.alignment=TextAlignmentOptions.Center;
             string tags=skill==null?string.Empty:skill.KindLabel+" · "+skill.TargetLabel
                 +(readOnly?UiText.Get(UiTextIds.UI_SKILLS_0400):selected.Rank>0?UiText.Format(UiTextIds.UI_SKILLS_0401,selected.Rank):UiText.Get(UiTextIds.UI_SKILLS_0402));
             Label("SkillsDetailTags",1305,409,314,24,tags,HasLoadout?17:11,SkillsMuted,!HasLoadout).alignment=TextAlignmentOptions.Center;
@@ -208,7 +215,7 @@ namespace MmorpgClient.UI.Ugui.Skills
         {
             ApplyGuildSprite(button.Plate, art);
             Font(button.Label, button.Label.fontSize, ink);
-            button.Label.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyTypographyAuto(button.Label);
             var colors = button.Button.colors;
             colors.highlightedColor = QdaoUguiTheme.Html("#FFF6E6");
             colors.selectedColor = Color.white;
@@ -225,8 +232,12 @@ namespace MmorpgClient.UI.Ugui.Skills
         }
         private void PlaceClose()
         {
-            Place(Find("Close"), _closeOnLeft ? 12 : 1584, -61, 108, 112);
-            Place(Find("CloseTassel"), _closeOnLeft ? -8 : 1640, 35, 62, 142);
+            var close = Find("Close");
+            var tassel = Find("CloseTassel");
+            Place(close, _closeOnLeft ? 12 : 1584, -61, 108, 112);
+            Place(tassel, _closeOnLeft ? -8 : 1640, 35, 62, 142);
+            tassel?.SetAsLastSibling();
+            close?.SetAsLastSibling();
         }
         private static void PlainControl(UiTextButton button,string key)
         {

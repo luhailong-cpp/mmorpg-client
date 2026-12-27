@@ -492,6 +492,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Text("RealmEventTitle", transform, 600f, 238f, 1360f, 48f,
                 isEncounter ? UiText.Get(UiTextIds.UI_CORELOOP_0357) : UiText.Get(UiTextIds.UI_CORELOOP_0358),
                 30f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
+            CoreLoopUiArt.Button("RealmEventClose", transform, 1824f, 234f, 144f, 48f,
+                UiText.Get(UiTextIds.COMMON_CLOSE), _root.CloseCurrent, true, false, 20f);
 
             if (isEncounter)
             {
@@ -580,6 +582,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CoreLoopUiArt.Text("SigilPickTitle", transform, 540f, 148f, 1480f, 46f,
                 UiText.Format(UiTextIds.UI_CORELOOP_0373,tower.CurrentFloor),
                 30f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
+            CoreLoopUiArt.Button("SigilPickClose", transform, 1884f, 146f, 144f, 48f,
+                UiText.Get(UiTextIds.COMMON_CLOSE), _root.CloseCurrent, true, false, 20f);
             CoreLoopUiArt.Text("SigilPickResHint", transform, 540f, 196f, 1480f, 32f,
                 WuxingExpansionModels.FormatResonanceProgressHint(tower.ActiveSigilIds),
                 20f, CoreLoopUiArt.Warning, true, false, TextAlignmentOptions.Center);

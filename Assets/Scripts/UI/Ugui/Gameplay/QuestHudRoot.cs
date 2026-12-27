@@ -48,6 +48,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 {
                     _content = new QuestHudContent(mount);
                     _content.DetailsRequested += (scope, id) => GameplayUiRoot.Instance?.OpenMission(scope, id);
+                    _content.NavigateRequested += Onboarding.StarterOnboardingUiRoot.ExecuteMissionNavigation;
                     _content.ListRequested += () => GameplayUiRoot.Instance?.OpenMissions();
                     _content.RefreshRequested += Refresh;
                 }

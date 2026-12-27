@@ -68,8 +68,10 @@ namespace MmorpgClient.UI.Ugui.BattleScripts
                 BattleUiStyle.HudEntryWidth, BattleUiStyle.HudEntryHeight, Toggle, true, fontSize: 32);
             entry.name = "BattleScriptEntry";
             WorldHudNavigation.Register(WorldHudEntry.BattleScript, (RectTransform)entry.transform, entry, entry.GetComponentInChildren<TMP_Text>());
-            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "BattleScriptWindowCanvas", 186);
-            _window = new BattleScriptWindow(windowCanvas.transform);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "BattleScriptWindowCanvas", 186, out var windowDesign,
+                snapshot => _window?.ApplyViewportLayout(snapshot));
+            _window = new BattleScriptWindow(windowDesign);
+            _window.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _window.RefreshRequested += () => { if (_available) _client?.Refresh(); };
             _window.DeleteRequested += (script, revision) => { if (_available) _client?.Delete(script, revision); };
             _window.ChooseOwnRequested += (mode, script) => { if (_available) _client?.ChooseOwn(mode, 0, script); };

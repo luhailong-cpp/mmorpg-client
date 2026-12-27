@@ -306,7 +306,46 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(settingsDesign, Is.Not.Null);
             Assert.That(settingsDesign.sizeDelta, Is.EqualTo(new Vector2(1920f, 1080f)));
             Assert.That(settingsDesign.localScale, Is.EqualTo(UnityEngine.Vector3.one));
+
+            // 4. V4 第二批收口防回退：EquipmentUiArt 卡片/按钮挂接接触投影，ApplyEmphasisTypography 保留浅字描边且零伪粗体
+            var eqCard = MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt.Panel(win.ContentRoot, "EqV4Card", 20f, 20f, 400f, 300f, main: false);
+            Assert.That(eqCard.GetComponent<Shadow>(), Is.Not.Null, "EquipmentUiArt 卡片必须挂载接触投影");
+            var eqBtn = MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt.Button(win.ContentRoot, "EqV4Btn", "强化", 20f, 340f, 360f, null, primary: true);
+            Assert.That(eqBtn.GetComponent<Shadow>(), Is.Not.Null, "EquipmentUiArt 主钮必须挂载接触投影");
+            var lightEmph = QdaoUguiFactory.CreateText("LightEmph", win.ContentRoot, 0f, 0f, 200f, 40f, "翠玉钮字", 26f, QdaoTeamWindowShell.Ivory);
+            lightEmph.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(lightEmph, true);
+            Assert.That((lightEmph.fontStyle & FontStyles.Bold) == 0, Is.True);
+            Assert.That(lightEmph.fontSharedMaterial.IsKeywordEnabled("OUTLINE_ON"), Is.True, "浅色强调字必须保留 OUTLINE_ON 描边");
+
             ViewportProfileService.ResetForTests();
+        }
+
+        /// <summary>出口路牌每换一次图就重建一遍：同一种描边只能共用一份材质，否则每换一次图就丢下一批没人回收的。</summary>
+        [Test]
+        public void WorldTextStyle_SameOutlineSharesOneMaterial_AndNoOutlineUsesTheFontMaterial()
+        {
+            var first = CreateWorldLabel();
+            var second = CreateWorldLabel();
+            var ink = new Color(0.08f, 0.22f, 0.17f, 0.92f);
+
+            QdaoUguiTheme.ApplyWorldTextStyle(first, 0.22f, ink);
+            QdaoUguiTheme.ApplyWorldTextStyle(second, 0.22f, ink);
+            Assert.That(first.fontSharedMaterial, Is.Not.SameAs(first.font.material), "描边不能写进字库自己的材质，那会改掉全部文字");
+            Assert.That(first.fontSharedMaterial.IsKeywordEnabled("OUTLINE_ON"), Is.True);
+            Assert.That(second.fontSharedMaterial, Is.SameAs(first.fontSharedMaterial));
+
+            QdaoUguiTheme.ApplyWorldTextStyle(second, 0.3f, ink);
+            Assert.That(second.fontSharedMaterial, Is.Not.SameAs(first.fontSharedMaterial), "描边粗细不同，不能共用");
+            QdaoUguiTheme.ApplyWorldTextStyle(second, 0f, ink);
+            Assert.That(second.fontSharedMaterial, Is.SameAs(second.font.material));
+        }
+
+        private TextMeshPro CreateWorldLabel()
+        {
+            var go = new GameObject("WorldLabel");
+            _created.Add(go);
+            return go.AddComponent<TextMeshPro>();
         }
 
         private GameObject CreateCanvasHost(string name)

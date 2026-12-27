@@ -88,14 +88,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             AttachVideoBadge(_slot1HudButton.transform, 28f);
             _slot1HudButton.gameObject.SetActive(false);
 
-            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual);
+            Viewport.UiViewportHost.Attach(canvasObject, _design, Viewport.UiViewportLayoutKind.NativeDual, ApplyHudViewportLayout);
             QdaoMaster1to1.CreateDualWindowCanvas(transform, "RewardedAdModalCanvas", CanvasSortingOrder + 1, out _modalDesign, HandleViewportApplied);
             BuildConfirmOverlay(_modalDesign, Viewport.ViewportProfileService.IsPortrait);
+            ApplyHudViewportLayout(Viewport.ViewportProfileService.Current);
             _hud.gameObject.SetActive(false);
+        }
+
+        private void ApplyHudViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_slot1HudButton == null) return;
+            var rt = (RectTransform)_slot1HudButton.transform;
+            if (snapshot.IsPortrait)
+            {
+                var band = Viewport.UiSafeFrame.ComputeTopHeaderSafeBand(snapshot);
+                float w = 288f;
+                float h = 56f;
+                float x = Mathf.Max(band.LeftPx, band.FullSafeRightPx - w);
+                float y = Mathf.Max(168f, band.BelowCapsuleTopPx + 86f);
+                rt.anchoredPosition = new Vector2(x, -y);
+                rt.sizeDelta = new Vector2(w, h);
+            }
+            else
+            {
+                rt.anchoredPosition = new Vector2(2010f, -134f);
+                rt.sizeDelta = new Vector2(300f, 54f);
+            }
         }
 
         private void HandleViewportApplied(Viewport.ViewportSnapshot snapshot)
         {
+            ApplyHudViewportLayout(snapshot);
             if (_modalDesign == null || _confirmBuiltPortrait == snapshot.IsPortrait) return;
             bool wasOpen = _confirmOverlay != null && _confirmOverlay.activeSelf;
             uint slot = _pendingSlotId;
@@ -125,6 +148,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (portrait)
             {
                 var frameP = QdaoUguiFactory.CreateCenteredRect("RewardedAdConfirmFrame", overlay, 860f, 948f);
+                QdaoMaster1to1.AttachSafeFit(frameP, 860f, 948f);
                 var shellP = QdaoWindowShellV3.MountCenteredOnFrame(
                     frameP, 860f, 948f, QdaoWindowShellKind.PortraitDialogCompact, 948f,
                     $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}", CloseConfirmDialog,
@@ -138,7 +162,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     GameplayUiArt.Art(frameP, "main_frame", 0f, 0f, 860f, 948f);
                     _confirmTitle = GameplayUiArt.Text(frameP, $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}",
                         80f, 40f, 700f, 54f, 32f, GameplayUiArt.Ink, alignment: TextAlignmentOptions.Center);
-                    _confirmTitle.fontStyle = FontStyles.Bold;
+                    QdaoUguiTheme.ApplyEmphasisTypography(_confirmTitle, true);
                     _confirmTitle.raycastTarget = false;
                 }
 
@@ -183,7 +207,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 GameplayUiArt.Art(frame, "main_frame", 0f, 0f, 880f, 500f);
                 _confirmTitle = GameplayUiArt.Text(frame, $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}",
                     110f, 32f, 660f, 52f, 34f, GameplayUiArt.Ink, alignment: TextAlignmentOptions.Center);
-                _confirmTitle.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(_confirmTitle, true);
                 _confirmTitle.raycastTarget = false;
             }
 
@@ -306,7 +330,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _confirmTitle.text = $"{RewardedAdModel.VideoBadgeText} {RewardedAdModel.DialogTitleText}";
             if (_confirmBody != null)
                 _confirmBody.text = RewardedAdModel.BuildDialogBodyForKind(
-                    view.RewardKind, view.RewardAmount, view.CurrencyType, view.RemainingToday, view.DailyLimit);
+                    view.RewardKind, view.RewardAmount, view.CurrencyType, view.RemainingThisWeek, view.WeeklyLimit);
             if (_confirmBalance != null)
                 _confirmBalance.text = view.RewardKind == RewardedAdModel.RewardKindBindGold
                     ? RewardedAdModel.BuildBalanceLine(view.BindGoldBalance, view.GoldBalance)

@@ -259,7 +259,24 @@ namespace MmorpgClient.UI.Ugui.Battle
             if (runner == null || parent == null) return;
             float fontSize = big ? 46f : 30f;
             float duration = big ? BattleUiStyle.CritFloatTextSeconds : BattleUiStyle.FloatTextSeconds;
-            var text = QdaoUguiFactory.CreateText("FloatText", parent, x, y, 340f, 64f,
+            const float boxW = 340f;
+            const float boxH = 64f;
+            const float risePx = 96f;
+            if (parent is RectTransform parentRect)
+            {
+                float layerW = parentRect.sizeDelta.x > 100f ? parentRect.sizeDelta.x : parentRect.rect.width;
+                float layerH = parentRect.sizeDelta.y > 100f ? parentRect.sizeDelta.y : parentRect.rect.height;
+                if (layerW > 100f && layerH > 100f)
+                {
+                    var clamped = MmorpgClient.UI.Viewport.ScreenBoundsClamper.ClampTopLeftRect(
+                        new Rect(x, y, boxW, boxH),
+                        Rect.MinMaxRect(0f, risePx, layerW, layerH),
+                        paddingPx: 12f);
+                    x = clamped.x;
+                    y = clamped.y;
+                }
+            }
+            var text = QdaoUguiFactory.CreateText("FloatText", parent, x, y, boxW, boxH,
                 value, fontSize, color, TextAlignmentOptions.Center);
             runner.StartCoroutine(CoFloat(text, duration));
         }

@@ -74,7 +74,7 @@ namespace MmorpgClient.UI.Ugui.FestivalBeast
             TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft, bool autoSize = false)
         {
             var label = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, value ?? string.Empty, fontSize, color, alignment);
-            if (bold) label.fontStyle = FontStyles.Bold;
+            if (bold) QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             label.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             label.overflowMode = TextOverflowModes.Ellipsis;
             if (autoSize)

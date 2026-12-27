@@ -186,8 +186,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 RentedExtraSlots = snapshot?.RentedExtraSlots ?? 0u,
                 RentExpiresAtSec = snapshot?.RentExpiresAtSec ?? 0UL,
                 ServerNowSec = snapshot?.ServerNowSec ?? 0UL,
-                RentUnitPriceDiamond = snapshot != null && snapshot.RentUnitPriceDiamond > 0UL
-                    ? snapshot.RentUnitPriceDiamond : SkillLoadoutRentPlanner.RentUnitPriceDiamond,
+                RentUnitPriceDiamond = snapshot?.RentUnitPriceDiamond ?? 0UL,
                 RentPeriodDays = snapshot != null ? snapshot.RentPeriodDays : SkillLoadoutRentPlanner.RentPeriodDays,
                 RentMaxRemainingDays = snapshot != null ? snapshot.RentMaxRemainingDays : SkillLoadoutRentPlanner.RentMaxRemainingDays,
                 DiamondBalance = snapshot?.DiamondBalance ?? 0UL,
@@ -411,9 +410,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         public static string FormatLockedPreBattleHint(uint schemeId, EquipLoadoutSnapshot snapshot)
         {
             string slotName = DefaultSchemeName(schemeId);
-            ulong unitPrice = snapshot != null && snapshot.RentUnitPriceDiamond > 0UL
-                ? snapshot.RentUnitPriceDiamond
-                : SkillLoadoutRentPlanner.RentUnitPriceDiamond;
+            ulong unitPrice = snapshot?.RentUnitPriceDiamond ?? 0UL;
+            if (unitPrice == 0UL) return slotName + UiText.Get(UiTextIds.UI_GAMEPLAY_0371); // 当前不卖，不能报成 0 灵石
             uint periodDays = snapshot != null
                 ? snapshot.RentPeriodDays
                 : SkillLoadoutRentPlanner.RentPeriodDays;
@@ -610,6 +608,77 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 return 0u;
             }
             return currentFormationId >= WuxingExpansionModels.MaxFormationId ? 0u : currentFormationId + 1u;
+        }
+
+        public static string FormatLinkedWuxingLabel(uint linkedElement, uint linkedStance)
+        {
+            if (!WuxingExpansionModels.IsValidElement(linkedElement))
+                return UiText.Get(UiTextIds.UI_GAMEPLAY_0409);
+            return WuxingExpansionModels.StanceFullName(linkedElement, WuxingExpansionModels.NormalizeStance(linkedStance));
+        }
+
+        /// <summary>在「不联动(0,0)」与当前已参悟五行的「阳势(1)/阴势(2)」之间循环（0 银两秒切）。</summary>
+        public static (uint element, uint stance) CycleLinkedWuxing(
+            uint unlockedWuxingMask,
+            bool allFreeNewbie,
+            uint currentElement,
+            uint currentStance)
+        {
+            uint mask = allFreeNewbie
+                ? WuxingExpansionModels.AllElementsMask
+                : (unlockedWuxingMask & WuxingExpansionModels.AllElementsMask);
+            if (mask == 0u)
+                mask = WuxingExpansionModels.IsValidElement(currentElement)
+                    ? WuxingExpansionModels.ElementBit(currentElement)
+                    : WuxingExpansionModels.AllElementsMask;
+
+            var options = new List<(uint elem, uint stance)>(11) { (0u, 0u) };
+            for (uint elem = WuxingExpansionModels.ElementMetal; elem <= WuxingExpansionModels.ElementEarth; ++elem)
+            {
+                if ((mask & WuxingExpansionModels.ElementBit(elem)) == 0u) continue;
+                options.Add((elem, WuxingExpansionModels.StanceYang));
+                options.Add((elem, WuxingExpansionModels.StanceYin));
+            }
+            uint normElem = WuxingExpansionModels.IsValidElement(currentElement) ? currentElement : 0u;
+            uint normStance = normElem == 0u ? 0u : WuxingExpansionModels.NormalizeStance(currentStance);
+            for (int i = 0; i < options.Count; ++i)
+            {
+                if (options[i].elem == normElem && options[i].stance == normStance)
+                    return options[(i + 1) % options.Count];
+            }
+            return options.Count > 1 ? options[1] : (0u, 0u);
+        }
+
+        /// <summary>战前快捷条一键拨片：仅在已参悟五行的阳势/阴势之间循环（绝不落到 0，也绝不误触未参悟银两扣费）。</summary>
+        public static (uint element, uint stance) CycleQuickDialAffinity(
+            uint unlockedWuxingMask,
+            bool allFreeNewbie,
+            uint currentElement,
+            uint currentStance)
+        {
+            uint mask = allFreeNewbie
+                ? WuxingExpansionModels.AllElementsMask
+                : (unlockedWuxingMask & WuxingExpansionModels.AllElementsMask);
+            if (WuxingExpansionModels.IsValidElement(currentElement))
+                mask |= WuxingExpansionModels.ElementBit(currentElement);
+            if (mask == 0u)
+                mask = WuxingExpansionModels.ElementBit(WuxingExpansionModels.ElementMetal);
+
+            var options = new List<(uint elem, uint stance)>(10);
+            for (uint elem = WuxingExpansionModels.ElementMetal; elem <= WuxingExpansionModels.ElementEarth; ++elem)
+            {
+                if ((mask & WuxingExpansionModels.ElementBit(elem)) == 0u) continue;
+                options.Add((elem, WuxingExpansionModels.StanceYang));
+                options.Add((elem, WuxingExpansionModels.StanceYin));
+            }
+            uint normElem = WuxingExpansionModels.IsValidElement(currentElement) ? currentElement : options[0].elem;
+            uint normStance = WuxingExpansionModels.NormalizeStance(currentStance);
+            for (int i = 0; i < options.Count; ++i)
+            {
+                if (options[i].elem == normElem && options[i].stance == normStance)
+                    return options[(i + 1) % options.Count];
+            }
+            return options[0];
         }
 
         /// <summary>计算快捷条视图签名，供弹窗（如群仙问道赛）仅在流派状态真实变化时重建，避免打断输入焦点。</summary>

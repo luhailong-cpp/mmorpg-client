@@ -143,7 +143,14 @@ namespace MmorpgClient.UI.Ugui.Pet
 
         public void RequestClose()
         {
-            if (BattleLocked) Hide(); else Navigate(Hide);
+            if (BattleLocked || !HasDraft)
+            {
+                Hide();
+                return;
+            }
+            _afterDiscard = Hide;
+            _canDiscard = null;
+            BuildLeaveDialog();
         }
 
         // External battle/window transitions may hide the view, but never silently discard its draft.
@@ -165,17 +172,28 @@ namespace MmorpgClient.UI.Ugui.Pet
             // PetClient clears its authority on disconnect; an idle disconnect need not change Busy.
             if (_list != null && _client?.HasList != true) ApplyList(null);
             if (!IsVisible) return;
-            var safeArea = Screen.safeArea;
+            var snap = Viewport.ViewportProfileService.Current;
+            float sw = snap.ScreenWidthPx > 0 ? snap.ScreenWidthPx : Screen.width;
+            float sh = snap.ScreenHeightPx > 0 ? snap.ScreenHeightPx : Screen.height;
+            var safeArea = snap.SafeAreaPx.width > 0f && snap.SafeAreaPx.height > 0f ? snap.SafeAreaPx : Screen.safeArea;
+            if (snap.HasMinigameCapsule)
+                safeArea.yMax = Mathf.Min(safeArea.yMax, snap.MinigameCapsulePx.yMin - 12f);
 #if UNITY_WEBGL && !UNITY_EDITOR
-            float capsuleTop = Screen.height - 80f * Mathf.Min(Screen.width / 1920f, Screen.height / 1080f);
-            safeArea.yMax = Mathf.Min(safeArea.yMax, capsuleTop);
+            else
+            {
+                float capsuleTop = sh - 80f * Mathf.Min(sw / 1920f, sh / 1080f);
+                safeArea.yMax = Mathf.Min(safeArea.yMax, capsuleTop);
+            }
 #endif
-            SetViewport(Screen.width, Screen.height, safeArea);
+            SetViewport(sw, sh, safeArea);
             RefreshFields();
         }
 
         public void SetViewport(float width, float height)
             => SetViewport(width, height, new UnityEngine.Rect(0, 0, width, height));
+
+        public void SetViewportWithSafeArea(float width, float height, UnityEngine.Rect safeArea)
+            => SetViewport(width, height, safeArea);
 
         private void SetViewport(float width, float height, UnityEngine.Rect safeArea)
         {
@@ -798,6 +816,7 @@ namespace MmorpgClient.UI.Ugui.Pet
                 {
                     img.sprite = sprite;
                     img.type = sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
+                    QdaoTeamWindowShell.AttachContactShadow(img, -2.5f, ready ? 0.22f : 0.14f, jadeShadow: ready);
                 }
             }
             float targetH = ready ? FooterPrimaryHeight : FooterSecondaryHeight;
@@ -852,6 +871,13 @@ namespace MmorpgClient.UI.Ugui.Pet
             image.type = image.sprite != null && image.sprite.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
             image.pixelsPerUnitMultiplier = 1f;
             if (key == "close-jade" || key == "guild_close" || key == "close_tassel") image.preserveAspect = true;
+            if (teamKey != null && sprite != null && key != "shell-close-hit" && key != "close_tassel")
+            {
+                bool isFrame = teamKey == "win_frame_9slice";
+                bool jadeShadow = isFrame || teamKey == "win_title_plaque" || teamKey == "win_close_btn" ||
+                    teamKey == "win_btn_primary" || teamKey == "win_card_selected_9slice";
+                QdaoTeamWindowShell.AttachContactShadow(image, isFrame ? -6f : -2.5f, isFrame ? 0.24f : (jadeShadow ? 0.20f : 0.14f), jadeShadow);
+            }
             return image;
         }
 

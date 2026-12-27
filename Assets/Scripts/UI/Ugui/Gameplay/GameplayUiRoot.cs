@@ -79,7 +79,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _equipmentWindow = new EquipmentWindow(windowCanvas.transform);
             _window.EquipmentOverviewRequested += OpenEquipment;
             _window.BagRequested += type => _client?.RequestBag(type);
-            _window.WarehouseExpandRequested += expectedCap => _client?.ExpandWarehouseCapacity(expectedCap, 60ul);
+            _window.WarehouseExpandRequested += (expectedCap, price) => _client?.ExpandWarehouseCapacity(expectedCap, price);
             _window.SortRequested += () => _client?.SortBag();
             _window.EquipmentRequested += () => _client?.RequestEquipment();
             _window.TemporaryRequested += () => _client?.RequestTemporary();
@@ -230,6 +230,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             PrepareOpen(); _window.Hide(); Changed();
             _equipmentWindow.Bind(_client, AttributeClient.Instance);
             _equipmentWindow.OpenMaterialRewardModal();
+            AttributeClient.Instance?.RequestPanel();
+        }
+        public void OpenStarterWeaponCraft(uint preferredRecipeConfigId = 0u)
+        {
+            if (!HasView || !_available) return;
+            PrepareOpen(); _window.Hide(); Changed();
+            _equipmentWindow.Bind(_client, AttributeClient.Instance);
+            _equipmentWindow.OpenStarterWeaponCraft(preferredRecipeConfigId);
             AttributeClient.Instance?.RequestPanel();
         }
         private void Toggle(GameplayPage page)

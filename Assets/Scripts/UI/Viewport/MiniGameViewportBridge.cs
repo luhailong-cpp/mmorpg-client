@@ -68,7 +68,20 @@ namespace MmorpgClient.UI.Viewport
             }
         }
 
-        /// <summary>小游戏构建构型锁定的方向（由构建宏 MMORPG_MINIGAME_PORTRAIT 决定，默认横屏）。</summary>
+        /// <summary>编译期是否显式通过宏强锁了小游戏方向（未定义宏时运行期自动按宿主真实窗口宽高裁决）。</summary>
+        public static bool HasExplicitBuildOrientationLock
+        {
+            get
+            {
+#if MMORPG_MINIGAME_PORTRAIT || MMORPG_MINIGAME_LANDSCAPE
+                return true;
+#else
+                return false;
+#endif
+            }
+        }
+
+        /// <summary>小游戏构建构型锁定的方向（由构建宏 MMORPG_MINIGAME_PORTRAIT 决定，未定义宏时默认横屏）。</summary>
         public static UiOrientationMode MiniGameBuildLockedMode
         {
             get
@@ -79,6 +92,25 @@ namespace MmorpgClient.UI.Viewport
                 return UiOrientationMode.Landscape;
 #endif
             }
+        }
+
+        /// <summary>
+        /// 运行期权威小游戏方向裁决：
+        /// 1. 若编译期显式打入 MMORPG_MINIGAME_PORTRAIT / MMORPG_MINIGAME_LANDSCAPE，遵守显式宏；
+        /// 2. 否则直接以微信/抖音宿主 getWindowInfo() 真实窗口几何（screenHeightPx &gt; screenWidthPx）为唯一事实源，
+        ///    彻底根除因漏配编译宏导致「宿主竖屏窗口却被判成横屏」的状态劈叉。
+        /// </summary>
+        public static UiOrientationMode ResolveRuntimeMiniGameMode(int screenWidthPx, int screenHeightPx)
+        {
+#if MMORPG_MINIGAME_PORTRAIT
+            return UiOrientationMode.Portrait;
+#elif MMORPG_MINIGAME_LANDSCAPE
+            return UiOrientationMode.Landscape;
+#else
+            if (screenWidthPx > 0 && screenHeightPx > screenWidthPx)
+                return UiOrientationMode.Portrait;
+            return UiOrientationMode.Landscape;
+#endif
         }
 
         public static bool TryGetViewportInsets(out MiniGameViewportInsets insets)

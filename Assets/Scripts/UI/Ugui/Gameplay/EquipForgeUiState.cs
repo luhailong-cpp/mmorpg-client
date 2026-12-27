@@ -652,7 +652,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
                 else
                 {
-                    var choices = EquipBagModel.GemChoices(socket.Info, bag);
+                    var choices = EquipBagModel.GemChoices(socket.Info, bag, tradableOnly: !item.Bound);
                     row.ChoiceCount = choices.Count;
                     string reason = gate ?? (choices.Count == 0 ? NoGemHint : null);
                     row.Button = new EquipForgeButton(InlayLabel, reason == null, reason);

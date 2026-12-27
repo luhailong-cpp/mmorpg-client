@@ -35,6 +35,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
         {
             AttributeFidelityLayout.Header(_root,UiText.Get(UiTextIds.UI_ATTRIBUTE_0053));
             AttributeFidelityLayout.ObjectTabs(_root,false);
+            EnsureSectionCard("ExactLeftOverviewCard",64f,124f,614f,706f);
+            EnsureSectionCard("ExactRightAllocCard",756f,124f,1468f,706f);
             // Name/class come from the active account role; AttributePanelInfo remains the level source.
             _identityName=AttributeFidelityLayout.Text(_root,"ExactIdentityName",81.6f,145.6f,330,67.2f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0050),44.8f,AttributeFidelityLayout.Ink);
             _identityName.richText=false;_identityName.enableAutoSizing=true;
@@ -45,7 +47,8 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _identityLevel.richText=false;_identityLevel.alignment=TextAlignmentOptions.MidlineRight;
             _identityLevel.enableAutoSizing=true;_identityLevel.fontSizeMin=14f;_identityLevel.fontSizeMax=20.8f;
             AttributeFidelityLayout.Rule(_root,"ExactIdentityRule",81.6f,224,574.4f);
-            AttributeFidelityLayout.Text(_root,"V10OverviewHeading",81.6f,254.4f,300,43.2f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0054),33.6f,AttributeFidelityLayout.Ink).fontStyle=FontStyles.Bold;
+            var overviewHeading=AttributeFidelityLayout.Text(_root,"V10OverviewHeading",81.6f,254.4f,300,43.2f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0054),33.6f,AttributeFidelityLayout.Ink);
+            QdaoUguiTheme.ApplyEmphasisTypography(overviewHeading, true);
             _overviewExpLabel=AttributeFidelityLayout.Text(_root,"ExactOverviewLevel",360,254.4f,296,43.2f,level,20.8f,AttributeFidelityLayout.Muted,true);
             _overviewExpLabel.richText=false;_overviewExpLabel.alignment=TextAlignmentOptions.MidlineRight;
             _overviewExpLabel.enableAutoSizing=true;_overviewExpLabel.fontSizeMin=13f;_overviewExpLabel.fontSizeMax=20.8f;
@@ -86,15 +89,40 @@ namespace MmorpgClient.UI.Ugui.Attribute
             AttributeFidelityLayout.Button(_resetButton,784,731.2f,376.9f,84.8f,38.4f);
             AttributeFidelityLayout.Button(_autoButton,1189.7f,731.2f,414.6f,84.8f,38.4f);
             AttributeFidelityLayout.Button(_confirmButton,1633.1f,731.2f,563.7f,84.8f,38.4f);
-            var menu=AttributeFidelityLayout.MoreMenu(_root,432);
+            var menu=AttributeFidelityLayout.MoreMenu(_root,496);
             var navigation=new[]{_attributeNavigation,_allocationNavigation,_combatNavigation};
             for(int i=0;i<navigation.Length;i++)
             {bool selected=i==0?_page==PanelPage.Overview:i==1?_page==PanelPage.Allocation:_page==PanelPage.Combat;AttributeFidelityLayout.MenuAction(menu,navigation[i],i,selected);}
             AttributeFidelityLayout.MenuAction(_root,menu,"SkillTab",3);
             AttributeFidelityLayout.MenuAction(_root,menu,"EquipmentEntry",4);
             AttributeFidelityLayout.MenuAction(menu,_createSchemeButton,5);
+            AttributeFidelityLayout.MenuAction(menu,_renameSchemeButton,6);
             AttributeFidelityLayout.Footer(_root,UiText.Get(UiTextIds.UI_ATTRIBUTE_0060),()=>SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0061)));
             AttributeFidelityLayout.Place(_overviewRoot,784,160,1412.8f,570);AttributeFidelityLayout.Place(_combatRoot,784,160,1412.8f,570);
+            if(_renamePopup!=null&&_renamePopup.gameObject.activeSelf)_renamePopup.SetAsLastSibling();
+            ApplyPortraitLayoutIfNeeded();
+        }
+
+        private void EnsureSectionCard(string name,float x,float y,float w,float h)
+        {
+            var rect=AttributeFidelityLayout.Find(_root,name);
+            Image img;
+            if(rect==null)
+            {
+                img=QdaoUguiFactory.CreateImage(name,_root,x,y,w,h,null,raycastTarget:false);
+                rect=img.rectTransform;
+            }
+            else
+            {
+                img=rect.GetComponent<Image>()??rect.gameObject.AddComponent<Image>();
+                AttributeFidelityLayout.Place(rect,x,y,w,h);
+            }
+            CharacterAttributeVisuals.Skin(img,"card");
+            img.raycastTarget=false;
+            rect.gameObject.SetActive(true);
+            var mtn=_root.Find("TeamBottomMountain");
+            int targetIdx=mtn!=null?mtn.GetSiblingIndex()+1:0;
+            if(rect.GetSiblingIndex()>targetIdx)rect.SetSiblingIndex(targetIdx);
         }
     }
 }

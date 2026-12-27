@@ -321,7 +321,7 @@ namespace MmorpgClient.UI.Ugui.TrialJournal
         {
             var label = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, text ?? "", fontSize, color, alignment);
             label.richText = false;
-            if (bold) label.fontStyle = FontStyles.Bold;
+            if (bold) QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             label.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             label.overflowMode = TextOverflowModes.Ellipsis;
             return label;

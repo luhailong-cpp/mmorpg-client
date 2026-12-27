@@ -591,6 +591,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(_client.Status, Is.EqualTo(UiText.Get(text)));
             Assert.That(assets, Is.EqualTo(bagReloads));
         }
+        [Test] public void EmblemPriceChangedReloadsTheGuildForTheNewPrice()
+        {
+            Load();
+            _client.UnlockGuildEmblem(2, 180);
+            _net.Reply(new UnlockGuildEmblemResponse { ErrorMessage = new TipInfoMessage { Id = (uint)guild_error.KGuildEmblemPriceChanged } });
+            Assert.That(_client.RefreshQueued, Is.True, "不重拉的话,再点还是旧价,只会一直被拒");
+        }
         [Test] public void BackgroundEmblemUnlockReloadsOnlyTheBuyersBag()
         {
             Load(); int assets = 0; _client.AssetsChanged += () => assets++;
@@ -1863,6 +1870,24 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Click("MembersNext"); Assert.That(ActiveText(), Does.Contain("道友 · 7"));
             Click("OnlineGuildMembers"); Assert.That(ActiveText(), Does.Not.Contain("道友 · 2"));
             Assert.That(ActiveText(), Does.Contain("道友 · 7"));
+        }
+        [Test] public void EmblemDialogSellsOnlyWhatTheServerPriced()
+        {
+            var info = GuildClientTests.Fixture();
+            info.EmblemPriceDiamond.Add(new ulong[] { 190, 0 });
+            info.UnlockedEmblemBits = 1ul << 2;
+            _client.Refresh(); _net.Reply(new GetPlayerGuildResponse { Guild = info });
+            _window.SetClient(_client); _window.Show();
+            (uint Id, ulong Price) asked = default;
+            _window.UnlockEmblemRequested += (id, price) => asked = (id, price);
+
+            Click("CustomizeGuildEmblem");
+            // 2 号价格为 0、4 号起服务端没给价:都不卖;3 号已解锁,没价也能佩戴。
+            Assert.That(Buttons().Select(b => b.name).Where(n => n.StartsWith("GuildEmblemAction_")),
+                Is.EquivalentTo(new[] { "GuildEmblemAction_1", "GuildEmblemAction_3" }));
+            Assert.That(Label("GuildEmblemAction_1"), Is.EqualTo(UiText.Format(UiTextIds.UI_GUILD_0410, 190)));
+            Click("GuildEmblemAction_1");
+            Assert.That(asked, Is.EqualTo((1u, 190ul)));
         }
         [Test] public void EscapeBackClosesConfirmationBeforeClosingTheWindow()
         {

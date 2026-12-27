@@ -79,8 +79,8 @@ namespace MmorpgClient.Tests.EditMode.Role
             }
         }
 
-        private static global::GetRewardedAdInfoResponse SampleInfo(bool enabled, uint claimedToday = 0,
-            uint dailyLimit = 2, ulong cooldownUntilMs = 0, ulong bindGold = 0, ulong gold = 500)
+        private static global::GetRewardedAdInfoResponse SampleInfo(bool enabled, uint claimedThisWeek = 0,
+            uint weeklyLimit = 2, ulong cooldownUntilMs = 0, ulong bindGold = 0, ulong gold = 500)
         {
             var resp = new global::GetRewardedAdInfoResponse
             {
@@ -94,8 +94,8 @@ namespace MmorpgClient.Tests.EditMode.Role
                 SlotId = RewardedAdModel.DefaultSlotId,
                 Enabled = enabled,
                 MinLevel = 10,
-                DailyLimit = dailyLimit,
-                ClaimedToday = claimedToday,
+                WeeklyLimit = weeklyLimit,
+                ClaimedThisWeek = claimedThisWeek,
                 NextResetMs = 1_760_086_400_000UL,
                 CooldownUntilMs = cooldownUntilMs,
                 CurrencyType = CurrencyLabels.BindGold,
@@ -141,7 +141,7 @@ namespace MmorpgClient.Tests.EditMode.Role
         [Test]
         public void EntryVisibilityEnforcesZeroRejectionFiveGates()
         {
-            var enabledInfo = SampleInfo(enabled: true, claimedToday: 0, dailyLimit: 2);
+            var enabledInfo = SampleInfo(enabled: true, claimedThisWeek: 0, weeklyLimit: 2);
             ulong now = enabledInfo.ServerTimeMs;
 
             // 全部 5 项条件满足 -> 展示入口
@@ -154,7 +154,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(RewardedAdModel.Evaluate(enabledInfo, 1, false, true, "adunit-1", false, false, now).ShouldShowEntry, Is.False);
             Assert.That(RewardedAdModel.Evaluate(enabledInfo, 1, true, false, "adunit-1", false, false, now).ShouldShowEntry, Is.False);
             Assert.That(RewardedAdModel.Evaluate(enabledInfo, 1, true, true, "", false, false, now).ShouldShowEntry, Is.False);
-            Assert.That(RewardedAdModel.Evaluate(SampleInfo(enabled: true, claimedToday: 2, dailyLimit: 2), 1, true, true, "adunit-1", false, false, now).ShouldShowEntry, Is.False);
+            Assert.That(RewardedAdModel.Evaluate(SampleInfo(enabled: true, claimedThisWeek: 2, weeklyLimit: 2), 1, true, true, "adunit-1", false, false, now).ShouldShowEntry, Is.False);
             Assert.That(RewardedAdModel.Evaluate(enabledInfo, 1, true, true, "adunit-1", true, false, now).ShouldShowEntry, Is.False);
 
             // 冷却中：仍可看到提示但按钮不可点
@@ -194,7 +194,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                         RewardAmount = 300,
                         CurrencyBalance = 300,
                         GoldBalance = 500,
-                        Slot = SampleInfo(enabled: true, claimedToday: 1, bindGold: 300).Slots[0],
+                        Slot = SampleInfo(enabled: true, claimedThisWeek: 1, bindGold: 300).Slots[0],
                     }, null);
                 }
                 return (null, "unexpected");
@@ -229,7 +229,7 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(client.HasPendingClaim, Is.False);
             Assert.That(net.Calls.FindAll(c => c.msgId == 542).Count, Is.EqualTo(1));
             Assert.That(client.Snapshot().BindGoldBalance, Is.EqualTo(300UL));
-            Assert.That(client.Snapshot().ClaimedToday, Is.EqualTo(1u));
+            Assert.That(client.Snapshot().ClaimedThisWeek, Is.EqualTo(1u));
         }
 
         [Test]
@@ -409,8 +409,8 @@ namespace MmorpgClient.Tests.EditMode.Role
                 {
                     SlotId = slotId,
                     Enabled = false,
-                    DailyLimit = 7u,
-                    ClaimedToday = 0u,
+                    WeeklyLimit = 7u,
+                    ClaimedThisWeek = 0u,
                     RewardKind = slotId,
                 });
                 var view = RewardedAdModel.Evaluate(resp, slotId, true, true, "adunit-x", false, false, resp.ServerTimeMs);
@@ -436,7 +436,7 @@ namespace MmorpgClient.Tests.EditMode.Role
                     {
                         SlotId = RewardedAdModel.SlotIdWardrobe1hTrial,
                         Enabled = true,
-                        DailyLimit = 7u,
+                        WeeklyLimit = 7u,
                         RewardKind = RewardedAdModel.RewardKindWardrobe1hTrial,
                     });
                     return (enabledResp, null);

@@ -21,6 +21,12 @@ namespace MmorpgClient.UI.Share
     {
         public static MiniGameDeepLinkCoordinator Instance { get; private set; }
 
+        public bool HasPendingOrRecentIntent =>
+            _pendingIntent.IsValid ||
+            (_lastDispatchedRealtime > -900f &&
+             Time.realtimeSinceStartup - _lastDispatchedRealtime >= 0f &&
+             Time.realtimeSinceStartup - _lastDispatchedRealtime < 2.0f);
+
         private AppBootstrap _bootstrap;
         private GameClient _boundGame;
         private DeepLinkShareIntent _pendingIntent;

@@ -142,7 +142,7 @@ namespace MmorpgClient.UI.Ugui.TacticalPuzzle
         {
             var lbl = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, text ?? "", fontSize, color, alignment);
             lbl.richText = false;
-            if (bold) lbl.fontStyle = FontStyles.Bold;
+            if (bold) QdaoUguiTheme.ApplyEmphasisTypography(lbl, true);
             lbl.textWrappingMode = wrap ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
             lbl.overflowMode = TextOverflowModes.Ellipsis;
             return lbl;

@@ -18,6 +18,7 @@ namespace MmorpgClient.World
         private const string V13Root = "World/Characters/QdaoRosterV13";
         public const string OriginalV13Root = "World/Characters/QdaoOriginalRosterV13";
         public const string OriginalV14Root = "World/Characters/QdaoOriginalRosterV14";
+        public const string CharacterIconsRoot = "UI/CharacterIcons";
         private static int _resourceRevision;
         public static int ResourceRevision => _resourceRevision;
         private static readonly string[] Directions = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
@@ -558,6 +559,7 @@ namespace MmorpgClient.World
         {
             _resourceRevision++;
             QdaoOriginalHdResourceIndex.ClearCache();
+            CharacterIcons.Clear();
             foreach (var entry in Entries) entry.Invalidate();
             foreach (var entry in OriginalEntries) entry.Invalidate();
         }
@@ -657,6 +659,7 @@ namespace MmorpgClient.World
             new UiLocalizationCache<IReadOnlyList<Definition>>(() => Array.AsReadOnly(Entries));
         public static IReadOnlyList<Definition> All => __AllLocCache.Value;
         private static readonly Dictionary<string, Sprite> Portraits = new();
+        private static readonly Dictionary<string, Sprite> CharacterIcons = new(StringComparer.Ordinal);
         private static readonly Dictionary<Sprite, int> CreationPortraitLeases = new();
         // Existing UI callers have no release contract. Preserve their sprite and texture for
         // their full lifetime, including when a later import selects a different cache key.
@@ -758,12 +761,35 @@ namespace MmorpgClient.World
         public static string ResolveRole(uint classId, uint gender, string appearanceId)
             => string.IsNullOrEmpty(appearanceId) ? ResolveRole(classId, gender) : ResolveVisualId(appearanceId);
 
+        /// <summary>
+        /// 加载 128×128 独立角色头肩头像 Icon（归属 UI_Icons_Characters SpriteAtlas V2，供衣柜列表与小头像框单 DrawCall 复用）。
+        /// </summary>
+        public static Sprite LoadIcon(string id)
+        {
+            id = ResolveVisualId(id);
+            var entry = Find(id);
+            if (entry == null || !IsReleasedAppearance(entry.Id)) return null;
+            string path = CharacterIconsRoot + "/" + entry.Id;
+            var sprite = Resources.Load<Sprite>(path);
+            if (sprite != null) return sprite;
+            var tex = Resources.Load<Texture2D>(path);
+            if (tex == null) return null;
+            string key = entry.Id + "@r" + _resourceRevision;
+            if (CharacterIcons.TryGetValue(key, out var cached) && cached != null && cached.texture == tex)
+                return cached;
+            sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height),
+                new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            sprite.name = entry.Id + "_icon";
+            CharacterIcons[key] = sprite;
+            return sprite;
+        }
+
         public static Sprite LoadPortrait(string id)
         {
             id = ResolveVisualId(id);
             var entry = Find(id);
             if (entry == null) return null;
-            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
+            if (!entry.IsOriginalRoster && Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
             {
                 var skeletalKey = "2drig:" + entry.Id + ":resources" + _resourceRevision;
                 var skeletalTex = Resources.Load<Texture2D>(Qdao2DSkeletalRigCatalog.PortraitResourcePath(entry.Id));
@@ -832,7 +858,7 @@ namespace MmorpgClient.World
             Action<string, Action<Texture2D>> loadTextureAsync, Action<Texture2D> releaseTexture, Action completed)
         {
             var entry = Find(ResolveVisualId(id));
-            if (entry != null && Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
+            if (entry != null && !entry.IsOriginalRoster && Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
             {
                 var skeletalKey = "2drig:" + entry.Id + ":resources" + _resourceRevision;
                 bool skeletalLoaded = Portraits.TryGetValue(skeletalKey, out var cachedSkeletal) &&
@@ -875,7 +901,7 @@ namespace MmorpgClient.World
         {
             var entry = Find(ResolveVisualId(id));
             if (entry == null || !IsReleasedAppearance(entry.Id) || loadTexture == null) return null;
-            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
+            if (!entry.IsOriginalRoster && Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(entry.Id))
             {
                 var skeletalKey = "2drig:" + entry.Id + ":resources" + _resourceRevision;
                 if (reuseCached && Portraits.TryGetValue(skeletalKey, out var existingSkeletal) &&

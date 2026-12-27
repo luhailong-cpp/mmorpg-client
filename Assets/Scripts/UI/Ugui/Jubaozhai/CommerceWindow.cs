@@ -18,7 +18,12 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
     public sealed class CommerceWindow : IDisposable
     {
         private readonly RectTransform _root, _frame, _body;
-        private readonly TMP_Text _status;
+        private readonly Image _shellImg;
+        private readonly TMP_Text _titleText, _status;
+        private readonly Button _closeBtn, _retryBtn;
+        private readonly List<Button> _tabButtons = new();
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
+        private bool _isPortraitLayout;
         private readonly Func<GameClient> _game;
         private readonly List<Button> _writeButtons = new();
         private readonly List<Button> _paymentButtons = new();
@@ -34,13 +39,16 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         private EconomyTradeUiViews.OfficialCashierCountdownHandles _countdownHandles;
         private int _lastCountdownSecond = -1;
         private readonly List<OfficialSkuView> _officialSkus = new();
-        private RmbConsignmentSubTab _rmbSubTab = RmbConsignmentSubTab.All;
-        private ulong _rmbSelectedListingId;
-        private readonly List<RmbConsignmentView> _rmbListings = new();
         private readonly MarketWishlistModel _wishlist = new();
         private ulong _wishlistLoadedPlayerId;
         private string _cursor = "", _nextCursor = "";
-        private ulong _afterSku, _nextSku;
+        private int _officialPage;
+        // 上一个读请求还没回来就换了页:它的回包不属于这一页,不画;等空下来再取这一页(见 Load 与 Changed)。
+        private bool _loadWhenIdle;
+        private TMP_Text _sellQuotaText;
+        private TMP_InputField _depthQuantity, _depthPrice;
+        // 没有版号的发行包不卖人民币商品:官方商城页签不出现,官方订单只能看和取消,不给支付入口。
+        private static bool IapEnabled => MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled;
         private TradeAssetSelection _selection = new();
         private string _selectedName = string.Empty; // 空表示尚未选择资产；占位文字显示时再取，切语种后不会留下旧语种
         private string SelectedNameText => string.IsNullOrEmpty(_selectedName) ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0001) : _selectedName;
@@ -71,7 +79,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _root = QdaoUguiFactory.CreateStretch("CommerceWindow", parent, Vector4.zero);
             _root.gameObject.AddComponent<Image>().color = new Color(.025f, .10f, .08f, .9f);
             _root.gameObject.AddComponent<GameplayInputBlocker>();
-            _frame = QdaoUguiFactory.CreateRect("CommerceFrame", _root, 180, 60, 2200, 960);
+            _frame = QdaoUguiFactory.CreateCenteredRect("CommerceFrame", _root, 2200, 960);
+            QdaoMaster1to1.AttachSafeFit(_frame, 2200f, 960f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 _frame, 2200f, 960f, QdaoWindowShellKind.CoreWide, 1044f,
                 UiText.Get(UiTextIds.UI_JUBAOZHAI_0002), Hide,
@@ -79,35 +88,98 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 titleObjectName: "CommerceTitle",
                 closeButtonName: "CommerceClose",
                 titleFontMax: 36f, titleFontMin: 22f);
-            if (!shell.Mounted)
+            if (shell.Mounted)
             {
-                GameplayUiArt.Art(_frame, "main_frame", 0, 0, 2200, 960);
-                GameplayUiArt.Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0002), 36, 16, 1100, 60, 36);
-                GameplayUiArt.Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1990, 20, 160, 58, Hide);
+                _shellImg = shell.ShellImage;
+                _titleText = shell.TitleText;
+                _closeBtn = shell.CloseButton;
             }
-            string[] tabs = { UiText.Get(UiTextIds.UI_JUBAOZHAI_0003), UiText.Get(UiTextIds.UI_JUBAOZHAI_0004), UiText.Get(UiTextIds.UI_JUBAOZHAI_0005), UiText.Get(UiTextIds.UI_JUBAOZHAI_0006), UiText.Get(UiTextIds.UI_JUBAOZHAI_0007), UiText.Get(UiTextIds.UI_JUBAOZHAI_0008), UiText.Get(UiTextIds.UI_JUBAOZHAI_0009) };
-            for (int i = 0; i < tabs.Length; i++)
+            else
+            {
+                _shellImg = GameplayUiArt.Art(_frame, "main_frame", 0, 0, 2200, 960);
+                _titleText = GameplayUiArt.Text(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0002), 36, 16, 1100, 60, 36);
+                _closeBtn = GameplayUiArt.Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1990, 20, 160, 58, Hide);
+            }
+            string[] tabs = { UiText.Get(UiTextIds.UI_JUBAOZHAI_0003), UiText.Get(UiTextIds.UI_JUBAOZHAI_0004), UiText.Get(UiTextIds.UI_JUBAOZHAI_0005), UiText.Get(UiTextIds.UI_JUBAOZHAI_0006), UiText.Get(UiTextIds.UI_JUBAOZHAI_0007), UiText.Get(UiTextIds.UI_JUBAOZHAI_0008) };
+            for (int i = 0, shown = 0; i < tabs.Length; i++)
             {
                 int tab = i;
-                GameplayUiArt.Button(_frame, tabs[i], 80f + i * 292f, 114f, 282f, 54f, () => SelectTab(tab), fontSize: 24f);
+                if (tab == 0 && !IapEnabled) continue;
+                var tabBtn = GameplayUiArt.Button(_frame, tabs[i], 80f + shown++ * 342f, 114f, 330f, 54f, () => SelectTab(tab), fontSize: 24f);
+                tabBtn.name = "CommerceTab_" + tab;
+                _tabButtons.Add(tabBtn);
             }
             _body = QdaoUguiFactory.CreateRect("CommerceBody", _frame, 80f, 176f, 2040f, 654f);
             _status = GameplayUiArt.Text(_frame, "", 216f, 842f, 1444f, 64f, 24f);
             _status.richText = false;
-            GameplayUiArt.Button(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0010), 1676f, 842f, 440f, 58f, () => _client?.RetryPending(), fontSize: 25f);
+            _retryBtn = GameplayUiArt.Button(_frame, UiText.Get(UiTextIds.UI_JUBAOZHAI_0010), 1676f, 842f, 440f, 58f, () => _client?.RetryPending(), fontSize: 25f);
+            _retryBtn.name = "CommerceRetryPending";
+            shell.CloseButton?.transform.SetAsLastSibling();
             _root.gameObject.SetActive(false);
         }
 
         private void ApplySafeArea()
         {
-            if (_frame == null || Screen.width <= 0 || Screen.height <= 0) return;
-            var safe = Screen.safeArea;
-            float topRatio = Mathf.Clamp01((Screen.height - (safe.y + safe.height)) / Screen.height);
-            float rightRatio = Mathf.Clamp01((Screen.width - (safe.x + safe.width)) / Screen.width);
-            float topY = Mathf.Max(60f, topRatio * 1080f + 16f);
-            // 顶部避让刘海与小游戏右上胶囊；桌面全屏时保持原始 (180, 60)
-            float leftX = Mathf.Max(40f, 180f - rightRatio * 2560f * 0.5f);
-            _frame.anchoredPosition = new Vector2(leftX, -Mathf.Min(topY, 110f));
+            if (_frame == null) return;
+            _frame.GetComponent<QdaoMaster1to1Fit>()?.Fit(force: true);
+        }
+
+        public void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_frame == null) return;
+            _isPortraitLayout = snapshot.IsPortrait;
+            var fit = _frame.GetComponent<QdaoMaster1to1Fit>();
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                fit?.Configure(2200f, 960f);
+                return;
+            }
+
+            const float fw = 1000f;
+            const float fh = 1480f;
+            _portraitSnapshot.PlaceCentered(_frame, fw, fh);
+            fit?.Configure(fw, fh);
+
+            if (_shellImg != null)
+            {
+                var shellRt = _shellImg.rectTransform;
+                _portraitSnapshot.PlaceTopLeft(shellRt, 0f, 0f, fw, fh);
+                var grain = shellRt.Find("PaperGrainOverlay") as RectTransform;
+                if (grain != null) _portraitSnapshot.PlaceTopLeft(grain, 18f, 18f, fw - 36f, fh - 36f);
+                var well = shellRt.Find("InnerChamberWell") as RectTransform;
+                if (well != null) _portraitSnapshot.PlaceTopLeft(well, 22f, 34f, fw - 44f, fh - 58f);
+                var mtn = shellRt.Find("BottomMountain") as RectTransform;
+                if (mtn != null) _portraitSnapshot.PlaceTopLeft(mtn, 24f, fh - 72f, fw - 48f, 62f);
+                var br = shellRt.Find("BlossomBR") as RectTransform;
+                if (br != null) _portraitSnapshot.PlaceTopLeft(br, fw - 151f, fh - 165f, 172f, 170f);
+                var bl = shellRt.Find("BlossomBL") as RectTransform;
+                if (bl != null) _portraitSnapshot.PlaceTopLeft(bl, -20f, fh - 187f, 157f, 192f);
+                var plaque = shellRt.Find("TitlePlaque") as RectTransform;
+                if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 540f) * 0.5f, -58f, 540f, 100f);
+                var trTassel = shellRt.Find("CloseTassel") as RectTransform;
+                if (trTassel != null) _portraitSnapshot.PlaceTopLeft(trTassel, fw - 20f, 35f, 62f, 142f);
+            }
+            if (_titleText != null) _portraitSnapshot.PlaceTopLeft(_titleText.rectTransform, (fw - 380f) * 0.5f, -24f, 380f, 48f);
+            if (_closeBtn != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_closeBtn.transform, fw - 84f, -48f, 104f, 108f);
+
+            for (int i = 0; i < _tabButtons.Count; i++)
+            {
+                int col = i % 3;
+                int row = i / 3;
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_tabButtons[i].transform, 48f + col * 306f, 66f + row * 66f, 292f, 58f);
+            }
+
+            if (_body != null)
+            {
+                float bodyScale = 904f / 2040f;
+                _portraitSnapshot.PlaceTopLeft(_body, 48f, 212f, 2040f, 2320f);
+                _body.localScale = new UnityEngine.Vector3(bodyScale, bodyScale, 1f);
+            }
+
+            if (_status != null) _portraitSnapshot.PlaceTopLeft(_status.rectTransform, 52f, 1270f, 896f, 56f);
+            if (_retryBtn != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_retryBtn.transform, 52f, 1340f, 896f, 74f);
         }
 
         public void Bind(CommerceClient client, PaymentClient payment = null)
@@ -154,6 +226,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         private void Changed()
         {
             if (_disposed || _root == null) return;
+            if (_loadWhenIdle && IsVisible && _client != null && !_client.Busy) { Load(); return; }
             _status.text = _client?.Status ?? UiText.Get(UiTextIds.UI_JUBAOZHAI_0011);
             RefreshButtonStates();
         }
@@ -174,6 +247,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             _countdownHandles = default; _lastCountdownSecond = -1;
             _viewingCreditProfile = null; _reviewOrder = null;
             _cancelOrderButton = null; _stopWaitButton = null;
+            // 离开盘口页后,晚到的参考价不再把玩家拉回去。
+            _lastDepth = null; _depthQuantity = null; _depthPrice = null; _sellQuotaText = null;
             _writeButtons.Clear(); _paymentButtons.Clear(); GameplayUiArt.Clear(_body);
         }
         /// <summary>主线程每帧更新官方收银台服务端倒计时条（仅整秒变化时原地改宽与文本，零重建）。</summary>
@@ -224,50 +299,22 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             if (!IsVisible || _client == null || _client.Busy || string.IsNullOrEmpty(orderId)) return;
             if (_shownOrder?.Order?.OrderId == orderId || _tab == 4) _client.GetOrder(orderId);
         }
-        // 待付款的官方订单:列出当前平台的支付方式。付没付以服务端同步的订单状态为准,这里不改任何资产。
-        private void ShowPayment(CommerceOrderView order)
-        {
-            _paymentLayoutKey = PaymentLayoutKey(order);
-            if (_payment == null || order.Kind != CommerceOrderKind.Official)
-            { Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0012), 24, 490, 1980, 90); return; }
-            if (_payment.PendingOrder == order.OrderId)
-            {
-                Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0013), 24, 490, 1460, 56);
-                _stopWaitButton = Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0014), 1520, 490, 260, _payment.CancelWatching);
-                return;
-            }
-            if (_payment.Channels.Count == 0)
-            {
-                _paymentButtons.Add(Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0015), 24, 490, 300, _payment.ListChannels));
-                return;
-            }
-            int rendered = 0;
-            for (int i = 0; i < _payment.Channels.Count && rendered < 6; i++)
-            {
-                var channel = _payment.Channels[i];
-                if (!OfficialShopCatalogModel.IsChannelAllowedOnPlatform(channel, PaymentClient.Platform)) continue;
-                _paymentButtons.Add(Action(PaymentClient.ChannelName(channel), 24 + rendered * 330, 490, 300, () => _payment.Pay(order.OrderId, channel)));
-                rendered++;
-            }
-            if (rendered == 0)
-            {
-                Text(OfficialShopCatalogModel.PlatformPurchaseComplianceNote(PaymentClient.Platform), 24, 490, 1980, 64, 24);
-            }
-        }
         private void SelectTab(int tab)
         {
-            _tab = tab; _cursor = ""; _afterSku = 0; Load();
+            // 写操作还没有答复时留在这一页,好让玩家看到它成没成。
+            if (_client != null && _client.Busy && _client.HasPendingWrite) { _client.SetStatus(UiText.Get(UiTextIds.GAME_JUBAOZHAI_0004)); return; }
+            _tab = tab == 0 && !IapEnabled ? 1 : tab; _cursor = ""; _officialPage = 0; Load();
         }
         private void Load()
         {
             Clear();
-            if (_client == null) { Changed(); return; }
-            if (_tab == 0) _client.ListSkus(_afterSku);
+            _loadWhenIdle = _client != null && _client.Busy;
+            if (_client == null || _loadWhenIdle) { Changed(); return; }
+            if (_tab == 0) _client.ListSkus();
             else if (_tab == 1 || _tab == 2) _client.BrowseOffers(_tab == 1 ? CommerceOrderKind.Consignment : CommerceOrderKind.AuctionLot, _cursor);
             else if (_tab == 3) ShowMarket();
             else if (_tab == 4) _client.ListOrders(_cursor);
-            else if (_tab == 5) ShowSellForm();
-            else _client.ListRmbConsignments(_cursor);
+            else ShowSellForm();
             Changed();
         }
         private void Text(string value, float x, float y, float w = 1500, float h = 55, float size = 27)
@@ -296,22 +343,21 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         {
             Clear(); _confirmed = action;
             Text(description, 24, 36, 1980, 260, 29);
-            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0017), 24, 350, 300, () => { var send = _confirmed; _confirmed = null; send?.Invoke(); }, true);
+            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0017), 24, 350, 300, () => _confirmed?.Invoke(), true); // 被服务端拒绝后还在这一页,能再点一次
             Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 350, 350, 240, () => SelectTab(_tab)); Changed();
         }
-        private void Pagination()
+        private void Pagination() => Pagination(() => { _cursor = ""; Load(); }, () => { _cursor = _nextCursor; Load(); }, !string.IsNullOrEmpty(_nextCursor));
+        private void Pagination(System.Action first, System.Action next, bool hasNext)
         {
-            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0018), 24, 592, 210, () => { _cursor = ""; _afterSku = 0; Load(); });
+            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0018), 24, 592, 210, first);
             Action(UiText.Get(UiTextIds.UI_BATTLE_0456), 254, 592, 210, Load);
-            var next = Action(UiText.Get(UiTextIds.UI_CORELOOP_0297), 484, 592, 230, () => { _cursor = _nextCursor; _afterSku = _nextSku; Load(); });
-            next.interactable = _tab == 0 ? _nextSku != 0 : !string.IsNullOrEmpty(_nextCursor);
+            Action(UiText.Get(UiTextIds.UI_CORELOOP_0297), 484, 592, 230, next).interactable = hasNext;
         }
         private void OnResponse(IMessage response)
         {
-            if (!IsVisible) return;
+            if (!IsVisible || _loadWhenIdle) return;
             if (response is ListOfficialSkusResponse skus && _tab == 0)
             {
-                _nextSku = skus.NextSkuId;
                 _officialSkus.Clear();
                 for (int i = 0; i < skus.Skus.Count; i++) _officialSkus.Add(skus.Skus[i].Clone());
                 RenderOfficialShopPage();
@@ -341,7 +387,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                         ulong sellerId = offer.Order.SellerPlayerId;
                         Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0019), 1380, y, 240, () => OpenSellerCredit(sellerId, () => SelectTab(_tab)));
                     }
-                    if (_tab == 1)
+                    if (_tab == 1 && offer.Order.SellerPlayerId == me)
+                        Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0025), 1640, y, 370, () => _client.GetOrder(offer.Order.OrderId)); // 自己的买不了,到订单里撤
+                    else if (_tab == 1)
                     {
                         bool lockedToOther = offer.Order.DesignatedBuyerPlayerId != 0 && offer.Order.DesignatedBuyerPlayerId != me;
                         var buyBtn = Action(lockedToOther ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0084) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0020), 1640, y, 370,
@@ -362,7 +410,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 {
                     var order = orders.Orders[i].Clone(); float y = i * 68;
                     string designatedTag = order.DesignatedBuyerPlayerId != 0 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0024,order.DesignatedBuyerPlayerId) : "";
-                    Text(Kind(order.Kind) + " · " + State(order.State) + " · " + Money(order.Amount, order.Currency) + designatedTag, 24, y, 1470);
+                    Text(Kind(order.Kind) + " · " + State(order) + " · " + Money(order.Amount, order.Currency) + designatedTag, 24, y, 1470);
                     Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0025), 1640, y, 370, () => _client.GetOrder(order.OrderId));
                 }
                 if (orders.Orders.Count == 0) Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0026), 24, 24);
@@ -376,17 +424,17 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 _markets.Clear(); foreach (var market in markets.Markets) _markets.Add(market.Clone());
                 _marketPage = 0; ShowMarketCatalog();
             }
-            else if (response is MarketOrderResponse marketOrder && marketOrder.Order != null) _client.ListMarket();
+            else if (response is MarketOrderResponse marketOrder && marketOrder.Order != null) { Clear(); _client.ListMarket(); } // 先清掉确认页,列表没取到也不会再下一单
             else if (response is GetMarketDepthResponse depth) ShowDepth(depth);
             else if (response is GetMarketReferencePriceResponse p50)
             {
                 if (_tab == 3 && _market != null && _lastDepth != null && _market.ItemConfigId == p50.ItemConfigId)
                     ShowDepth(_lastDepth);
             }
-            else if (response is GetPlayerTradeQuotaResponse)
+            else if (response is GetPlayerTradeQuotaResponse tradeQuota)
             {
                 if (_shownOrder?.Order?.Kind == CommerceOrderKind.PlayerTrade) ShowOrder(_shownOrder);
-                else if (_tab == 5 && _confirmed == null && _viewingCreditProfile == null) { Clear(); ShowSellForm(); }
+                else if (_sellQuotaText != null) _sellQuotaText.text = SellQuotaLine(tradeQuota); // 只换这一行:整页重画会丢掉已填的价格
             }
             else if (response is SellerCreditResponse credit && credit.Profile != null)
             {
@@ -404,103 +452,21 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     : (review.CountedForScore ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0028) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0029));
                 ShowSellerCreditModal(review.Profile);
             }
-            else if (response is ListRmbConsignmentsResponse rmbList && _tab == 6)
-            {
-                _nextCursor = rmbList.NextCursor;
-                _rmbListings.Clear();
-                for (int i = 0; i < rmbList.Listings.Count; i++) _rmbListings.Add(rmbList.Listings[i].Clone());
-                if (_rmbSubTab == RmbConsignmentSubTab.Publish || _rmbSubTab == RmbConsignmentSubTab.Income)
-                    _rmbSubTab = RmbConsignmentSubTab.All;
-                RenderRmbListingsPage();
-            }
-            else if (response is ListSellerIncomesResponse incomes)
-            {
-                _rmbSubTab = RmbConsignmentSubTab.Income;
-                Clear();
-                _nextCursor = incomes.NextCursor;
-                EconomyTradeUiViews.RenderRmbSellerIncomes(
-                    _body,
-                    incomes.Incomes,
-                    SelectRmbSubTab,
-                    fen => Confirm(
-                        UiText.Format(UiTextIds.UI_JUBAOZHAI_0030,EconomyFormat.FormatMoney(fen, "CNY")),
-                        () => _client.CreateWithdrawal(fen)),
-                    btn => _writeButtons.Add(btn));
-            }
-            else if (response is RmbConsignmentResponse rmbOne && rmbOne.Listing != null)
-            {
-                _status.text = UiText.Format(UiTextIds.UI_JUBAOZHAI_0031,rmbOne.Listing.ListingId,UiText.Get(TradeStatusText.RmbConsignmentTextId(rmbOne.Listing)));
-                _rmbSubTab = RmbConsignmentSubTab.All;
-                _client.ListRmbConsignments();
-            }
-            else if (response is WithdrawalResponse wd && wd.Withdrawal != null)
-            {
-                Clear();
-                Text(UiText.Format(UiTextIds.UI_JUBAOZHAI_0032,wd.Withdrawal.WithdrawalId,EconomyFormat.FormatMoney(wd.Withdrawal.AmountFen, "CNY"),UiText.Get(TradeStatusText.RmbWithdrawalTextId(wd.Withdrawal.State))),
-                    24, 36, 1960, 260, 27);
-                Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0033), 24, 330, 360, () => _client.ListSellerIncomes());
-                Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0034), 410, 330, 320, () => SelectRmbSubTab(RmbConsignmentSubTab.All));
-            }
             Changed();
-        }
-
-        private void SelectRmbSubTab(RmbConsignmentSubTab subTab)
-        {
-            _rmbSubTab = subTab;
-            if (subTab == RmbConsignmentSubTab.Publish)
-            {
-                Clear();
-                ShowRmbPublishForm();
-                Changed();
-                return;
-            }
-            if (subTab == RmbConsignmentSubTab.Income)
-            {
-                _client?.ListSellerIncomes();
-                return;
-            }
-            if (_rmbListings.Count > 0)
-            {
-                RenderRmbListingsPage();
-                Changed();
-            }
-            else
-            {
-                _client?.ListRmbConsignments(_cursor);
-            }
-        }
-
-        private void RenderRmbListingsPage()
-        {
-            Clear();
-            EconomyTradeUiViews.RenderRmbListings(
-                _body,
-                _rmbListings,
-                _rmbSubTab,
-                _rmbSelectedListingId,
-                _game()?.PlayerId ?? 0,
-                _client?.SellerCredits,
-                SelectRmbSubTab,
-                lid => { _rmbSelectedListingId = lid; RenderRmbListingsPage(); Changed(); },
-                sid => OpenSellerCredit(sid, () => { RenderRmbListingsPage(); Changed(); }),
-                item => Confirm(
-                    UiText.Format(UiTextIds.UI_JUBAOZHAI_0035,item.Title,item.ListingId,EconomyFormat.FormatMoney(item.PriceFen, "CNY")),
-                    () => _client.BuyRmbConsignment(item.ListingId)),
-                item => Confirm(
-                    UiText.Format(UiTextIds.UI_JUBAOZHAI_0036,item.Title,item.ListingId),
-                    () => _client.CancelRmbConsignment(item.ListingId)),
-                btn => _writeButtons.Add(btn));
-            Pagination();
         }
 
         private void RenderOfficialShopPage()
         {
             Clear();
+            const int rows = OfficialShopCatalogModel.RowsPerPage;
+            int count = OfficialShopCatalogModel.SkusInTab(_officialSkus, _officialSubTab, out _).Count;
+            _officialPage = Math.Min(_officialPage, Math.Max(0, count - 1) / rows); // 刷新后商品变少时停在最后一页
             EconomyTradeUiViews.RenderOfficialShop(
                 _body,
                 _officialSubTab,
+                _officialPage,
                 _officialSkus,
-                subTab => { _officialSubTab = subTab; _selectedOfficialSkuId = 0UL; RenderOfficialShopPage(); Changed(); },
+                subTab => { _officialSubTab = subTab; _officialPage = 0; _selectedOfficialSkuId = 0UL; RenderOfficialShopPage(); Changed(); },
                 sku => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0037) + OfficialShopCatalogModel.SkuTitle(sku) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0038) + Money(sku.PriceMinor, sku.Currency)
                     + UiText.Get(UiTextIds.UI_JUBAOZHAI_0039), () => _client.BuySku(sku.SkuId, 1)),
                 () =>
@@ -511,7 +477,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 btn => _writeButtons.Add(btn),
                 selectedSkuId: _selectedOfficialSkuId,
                 onSelectSku: sku => { _selectedOfficialSkuId = sku.SkuId; RenderOfficialShopPage(); Changed(); });
-            Pagination();
+            void Turn(int page) { _officialPage = page; RenderOfficialShopPage(); Changed(); }
+            Pagination(() => Turn(0), () => Turn(_officialPage + 1), (_officialPage + 1) * rows < count);
         }
 
         private void OpenSellerCredit(ulong sellerPlayerId, Action onBack)
@@ -650,7 +617,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     Kind(order.Kind),
                     State(order.State),
                     Money(order.Amount, order.Currency),
-                    _payment,
+                    IapEnabled ? _payment : null,
                     onRefreshOrder: () => _client.GetOrder(order.OrderId),
                     onCancelOrder: () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0045), () => _client.CancelOrder(order.OrderId)),
                     onBackOrders: () => SelectTab(4),
@@ -667,33 +634,38 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             string designatedLine = order.DesignatedBuyerPlayerId != 0
                 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0046) + order.DesignatedBuyerPlayerId.ToString(CultureInfo.InvariantCulture)
                 : "";
-            Text(Kind(order.Kind) + " · " + State(order.State) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0047) + order.OrderId + UiText.Get(UiTextIds.UI_JUBAOZHAI_0048) + Money(order.Amount, order.Currency)
-                + designatedLine
-                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0049) + (order.SellerConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0050) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0051)) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0052) + (order.BuyerConfirmed ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0050) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0051)), 24, 0, 1950, 220);
+            Text(Kind(order.Kind) + " · " + State(order) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0047) + order.OrderId + UiText.Get(UiTextIds.UI_JUBAOZHAI_0048) + Money(order.Amount, order.Currency)
+                + designatedLine, 24, 0, 1950, 220);
 
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0053), 24, 410, 280, () => _client.GetOrder(order.OrderId));
             float nextX = 330f;
-            if (order.State == CommerceOrderState.WaitingConfirmation || order.State == CommerceOrderState.AwaitingPayment)
+            // 走到这里还停在「等待」的只有挂榜中的悬赏求书,发榜人可撤;托管中的到悬赏求书窗里撤,这里分不清是托管中还是有人在交书。
+            if (order.Kind == CommerceOrderKind.SkillBookWanted && order.State == CommerceOrderState.WaitingConfirmation && order.BuyerPlayerId == player)
             {
                 _cancelOrderButton = Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0054), nextX, 410, 280, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0045), () => _client.CancelOrder(order.OrderId)), true);
                 nextX += 306f;
             }
-            bool activeConsignment = order.State != CommerceOrderState.Delivered && order.State != CommerceOrderState.Cancelled
-                && order.State != CommerceOrderState.Refunded && order.State != CommerceOrderState.Settled
-                && order.State != CommerceOrderState.Reversed;
-            if (order.Kind == CommerceOrderKind.Consignment && activeConsignment && order.SellerPlayerId == player)
+            // 有人买下之后(BuyerPlayerId 有值)寄售就撤不了了。
+            if (order.Kind == CommerceOrderKind.Consignment && order.State == CommerceOrderState.Escrowing && order.BuyerPlayerId == 0 && order.SellerPlayerId == player)
             {
                 Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0055), nextX, 410, 280, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0056), () => _client.CancelConsignment(order.OrderId)), true);
                 nextX += 306f;
             }
-            if (order.SellerPlayerId != 0)
+            if (order.Kind == CommerceOrderKind.AuctionLot)
+            {
+                // 出价也是一张竞拍单,拍品号在 RelatedId;拍品自己的 RelatedId 是 0。
+                string lotId = (order.RelatedId is "" or "0") ? order.OrderId : order.RelatedId;
+                Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0022), nextX, 410, 280, () => _client.GetLot(lotId));
+                nextX += 306f;
+            }
+            if (order.SellerPlayerId != 0 && order.SellerPlayerId != player)
             {
                 Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0019), nextX, 410, 260, () => OpenSellerCredit(order.SellerPlayerId, () => ShowOrder(response)));
                 nextX += 286f;
             }
             bool canReviewSeller = order.State == CommerceOrderState.Settled
                 && order.BuyerPlayerId == player && order.SellerPlayerId != 0 && order.SellerPlayerId != player
-                && (order.Kind == CommerceOrderKind.Consignment || order.Kind == CommerceOrderKind.AuctionLot || order.Kind == CommerceOrderKind.RmbConsignment);
+                && (order.Kind == CommerceOrderKind.Consignment || order.Kind == CommerceOrderKind.AuctionLot);
             if (canReviewSeller)
             {
                 Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0057), nextX, 410, 340, () =>
@@ -703,7 +675,6 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     OpenSellerReview(order);
                 }, true);
             }
-            if (order.State == CommerceOrderState.AwaitingPayment) ShowPayment(order);
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0007), 24, 592, 300, () => SelectTab(4));
             RefreshButtonStates();
         }
@@ -727,13 +698,24 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0059) + lot.LotId + UiText.Get(UiTextIds.UI_JUBAOZHAI_0060) + EconomyFormat.FormatCurrency(lot.HighestBid, lot.CurrencyType)
                 + UiText.Get(UiTextIds.UI_JUBAOZHAI_0061) + EconomyFormat.FormatCurrency(lot.MinimumIncrement, lot.CurrencyType)
                 + UiText.Get(UiTextIds.UI_JUBAOZHAI_0062) + EconomyFormat.FormatInteger(lot.EndMs > now ? (lot.EndMs - now) / 1000 : 0) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0063) + UiText.Get(TradeStatusText.AuctionLotTextId(lot)), 24, 20, 1850, 220);
-            var amount = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0064), 24, 260, 620, minimum.ToString(CultureInfo.InvariantCulture));
-            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0065), 690, 300, 320, () => { if (Positive(amount, out var bid)) Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0066) + EconomyFormat.FormatCurrency(bid, lot.CurrencyType) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0067), () => _client.Bid(lot.LotId, bid)); }, true);
+            // 下面两组按钮的条件与服务端一致(go/trade/internal/commerce:PlaceBid 与 engine.go 的 cancel 分支)。
+            bool mine = lot.SellerPlayerId == _game()?.PlayerId;
+            if (!mine && lot.State == "lot_open" && lot.EndMs > now)
+            {
+                var amount = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0064), 24, 260, 620, minimum.ToString(CultureInfo.InvariantCulture));
+                Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0065), 690, 300, 320, () => { if (Positive(amount, out var bid)) Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0066) + EconomyFormat.FormatCurrency(bid, lot.CurrencyType) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0067), () => _client.Bid(lot.LotId, bid)); }, true);
+            }
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0068), 1040, 300, 320, () => _client.GetLot(lot.LotId));
             if (lot.SellerPlayerId != 0) Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0019), 1390, 300, 240, () => OpenSellerCredit(lot.SellerPlayerId, () => ShowLot(lot, now)));
-            if (lot.SellerPlayerId == _game()?.PlayerId) Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0069), 1660, 300, 280, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0070), () => _client.CancelLot(lot.LotId)), true);
-            Action(UiText.Get(UiTextIds.UI_BATTLE_0111), 24, 592, 300, () => SelectTab(2));
+            if (mine && ((lot.State == "lot_open" && lot.HighestBidder == 0) || lot.State == "escrow")) Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0069), 1660, 300, 280, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0070), () => _client.CancelLot(lot.LotId)), true);
+            Action(UiText.Get(UiTextIds.UI_BATTLE_0111), 24, 592, 300, () => SelectTab(_tab == 4 ? 4 : 2));
         }
+
+        private static string SellQuotaLine(GetPlayerTradeQuotaResponse quota)
+            => FaceToFaceTradeDiffModel.FormatQuotaSummary(quota) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0074);
+
+        // 服务端上限:寄售 30 天,竞拍 7 天(go/trade/internal/commerce/engine.go)。
+        private const ulong MaxConsignmentHours = 720, MaxAuctionHours = 168;
 
         private void ShowSellForm()
         {
@@ -746,11 +728,11 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 _client.GetPlayerTradeQuota(0u);
             }
 
-            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0071) + SelectedNameText + "  |  " + MarketP50DisplayModel.DescribeNoticeTier(_selection.ItemUuids.Count > 0 || _selection.PetId != 0), 24, 4, 1520, 44, 23);
+            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0071) + SelectedNameText, 24, 4, 1520, 44, 23);
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0072), 1560, 0, 260, () => OpenSellerCredit(_game()?.PlayerId ?? 0, () => { Clear(); ShowSellForm(); Changed(); }));
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0073), 1840, 0, 240, () => { _quotaRequested = true; _client?.GetPlayerTradeQuota(0u); });
 
-            Text(FaceToFaceTradeDiffModel.FormatQuotaSummary(quota) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0074), 24, 54, 2050, 40, 21);
+            _sellQuotaText = GameplayUiArt.Text(_body, SellQuotaLine(quota), 24, 54, 2050, 40, 21);
 
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0075), 24, 108, 320, () => ShowAssets(false, 0));
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0076), 368, 108, 320, () => ShowAssets(true, 0));
@@ -762,7 +744,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             System.Action<bool> publish = auction =>
             {
                 if (!HasAssets()) { _client.SetStatus(UiText.Get(UiTextIds.UI_JUBAOZHAI_0081)); return; }
-                if (!Positive(price, out var amount) || !Positive(hours, out var hour) || hour > 720) { _client.SetStatus(UiText.Get(UiTextIds.UI_JUBAOZHAI_0082)); return; }
+                ulong maxHours = auction ? MaxAuctionHours : MaxConsignmentHours;
+                if (!Positive(price, out var amount) || !Positive(hours, out var hour) || hour > maxHours) { _client.SetStatus(UiText.Format(UiTextIds.UI_JUBAOZHAI_0082, maxHours)); return; }
                 ulong designatedId = 0;
                 string rawDesignated = (designatedBuyer.text ?? "").Trim();
                 if (!auction && rawDesignated.Length > 0)
@@ -775,10 +758,9 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 if (auction && !Positive(increment, out step)) return;
                 var assets = _selection.Clone();
                 string designatedNote = designatedId != 0 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0084,designatedId) : "";
-                string noticeNote = MarketP50DisplayModel.DescribeNoticeTier(assets.ItemUuids.Count > 0 || assets.PetId != 0);
                 string loadoutWarn = FormatSelectedLoadoutWarning(assets, auction ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0085) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0085));
                 string priceText = UiText.Format(auction ? UiTextIds.UI_JUBAOZHAI_0087 : UiTextIds.UI_JUBAOZHAI_0088, EconomyFormat.FormatSilver(amount));
-                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0086, SelectedNameText, priceText, hour, designatedNote, noticeNote, loadoutWarn),
+                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0086, SelectedNameText, priceText, hour, designatedNote, loadoutWarn),
                     () => { if (auction) _client.CreateLot(assets, 0, amount, step, duration); else _client.Consign(assets, 0, amount, duration, designatedId); });
             };
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0092), 24, 296, 440, () => publish(false), true);
@@ -795,52 +777,6 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 string loadoutWarn = FormatSelectedLoadoutWarning(seller, UiText.Get(UiTextIds.UI_JUBAOZHAI_0097));
                 Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0098, buyer, SelectedNameText, EconomyFormat.FormatSilver(gold), loadoutWarn),
                     () => _client.CreateTrade(buyer, seller, new TradeAssetSelection { CurrencyType = 0, CurrencyAmount = gold }));
-            }, true);
-        }
-
-        private void ShowActivePublishForm()
-        {
-            if (_tab == 6) ShowRmbPublishForm();
-            else ShowSellForm();
-        }
-
-        private void ShowRmbPublishForm()
-        {
-            _rmbSubTab = RmbConsignmentSubTab.Publish;
-            EconomyTradeUiViews.DrawPanelBackdrop(_body, "panel_08_zhenbaoge_rmb", 0.30f);
-            EconomyTradeUiViews.RenderRmbSubTabs(_body, RmbConsignmentSubTab.Publish, SelectRmbSubTab);
-            bool uniqueValuable = _selection.ItemUuids.Count > 0 || _selection.PetId != 0;
-            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0102) + SelectedNameText, 24, 68, 1200, 44, 24);
-            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0075), 1360, 66, 330, () => ShowAssets(false, 0));
-            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0076), 1720, 66, 330, () => ShowAssets(true, 0));
-
-            var titleField = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0103), 24, 146, 520, _selectedName);
-            var priceFenField = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0104), 574, 146, 460, "1000");
-            var designatedBuyer = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0105), 1064, 146, 520);
-
-            Text(UiText.Get(UiTextIds.UI_JUBAOZHAI_0106) + MarketP50DisplayModel.DescribeNoticeTier(uniqueValuable)
-                + UiText.Get(UiTextIds.UI_JUBAOZHAI_0107),
-                24, 266, 2040, 88, 21);
-
-            Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0108), 24, 384, 520, () =>
-            {
-                if (!HasAssets()) { _client.SetStatus(UiText.Get(UiTextIds.UI_JUBAOZHAI_0109)); return; }
-                string title = (titleField.text ?? "").Trim();
-                if (string.IsNullOrEmpty(title)) { _client.SetStatus(UiText.Get(UiTextIds.UI_JUBAOZHAI_0110)); return; }
-                if (!Positive(priceFenField, out ulong priceFen)) return;
-                ulong designatedId = 0;
-                string rawDesignated = (designatedBuyer.text ?? "").Trim();
-                if (rawDesignated.Length > 0 && (!ulong.TryParse(rawDesignated, NumberStyles.None, CultureInfo.InvariantCulture, out designatedId) || designatedId == 0))
-                {
-                    _client.SetStatus(UiText.Get(UiTextIds.UI_JUBAOZHAI_0083));
-                    return;
-                }
-                var assets = _selection.Clone();
-                string noticeNote = MarketP50DisplayModel.DescribeNoticeTier(uniqueValuable, priceFen);
-                string designatedNote = designatedId != 0 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0111,designatedId) : "";
-                string loadoutWarn = FormatSelectedLoadoutWarning(assets, UiText.Get(UiTextIds.UI_JUBAOZHAI_0112));
-                Confirm(UiText.Format(UiTextIds.UI_JUBAOZHAI_0113,title,EconomyFormat.FormatMoney(priceFen, "CNY"),noticeNote,designatedNote,loadoutWarn),
-                    () => _client.CreateRmbConsignment(assets, title, priceFen, designatedId));
             }, true);
         }
 
@@ -890,7 +826,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 {
                     var pet = list[i]; float y = (i - start) * 70;
                     Text(pet.DisplayName + UiText.Get(UiTextIds.UI_JUBAOZHAI_0116) + pet.Level + (pet.IsActive ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0117) : ""), 24, y, 1450);
-                    var button = Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0568), 1600, y, 350, () => { _selection = new TradeAssetSelection { PetId = pet.PetId }; _selectedName = pet.DisplayName; Clear(); ShowActivePublishForm(); Changed(); });
+                    var button = Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0568), 1600, y, 350, () => { _selection = new TradeAssetSelection { PetId = pet.PetId }; _selectedName = pet.DisplayName; Clear(); ShowSellForm(); Changed(); });
                     button.interactable = !pet.IsActive;
                 }
             }
@@ -913,14 +849,14 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                         ? EquipLoadoutModel.ReferencedSchemesOf(loadouts, item.ItemId)
                         : Array.Empty<string>();
                     string loadoutTag = loadoutRefs.Count > 0 ? UiText.Format(UiTextIds.UI_JUBAOZHAI_0119, string.Join("/", loadoutRefs)) : "";
-                    Text(item.Name + " × " + item.Count + (item.MaxStack == 1 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0120) : "")
+                    Text(item.Name + " × " + item.Count + (item.Bound ? UiText.Get(UiTextIds.GAME_SPIRITSHOP_0049) : "") + (item.MaxStack == 1 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0120) : "")
                         + loadoutTag
                         + (held != 0 ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0121) + held + UiText.Get(UiTextIds.UI_JUBAOZHAI_0122) + available : ""), 24, y, 1450);
                     Action selectItem = () =>
                     {
                         _selection = new TradeAssetSelection();
                         if (item.MaxStack == 1) _selection.ItemUuids.Add(item.ItemId); else _selection.Items[item.ConfigId] = available;
-                        _selectedName = item.Name + " × " + available; Clear(); ShowActivePublishForm(); Changed();
+                        _selectedName = item.Name + " × " + available; Clear(); ShowSellForm(); Changed();
                     };
                     var choose = Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0568), 1600, y, 350, () =>
                     {
@@ -936,13 +872,13 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                         }
                         selectItem();
                     });
-                    choose.interactable = available != 0;
+                    choose.interactable = available != 0 && !item.Bound; // 绑定的服务端不收
                 }
             }
             Action(UiText.Get(UiTextIds.UI_CORELOOP_0296), 24, 592, 240, () => ShowAssets(pets, Math.Max(0, page - 1)));
             Action(UiText.Get(UiTextIds.UI_CORELOOP_0297), 294, 592, 240, () => ShowAssets(pets, page + 1));
             Action(UiText.Get(UiTextIds.UI_BATTLE_0456), 564, 592, 240, () => { if (pets) game?.Pets?.RequestList(); else game?.Features?.RequestBag(); ShowAssets(pets, page); });
-            Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 834, 592, 240, () => { Clear(); ShowActivePublishForm(); Changed(); });
+            Action(UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 834, 592, 240, () => { Clear(); ShowSellForm(); Changed(); });
         }
 
         // 市场目录由服务端白名单返回；不让玩家猜测或提交内部编号。
@@ -990,7 +926,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                 Text((order.Side == MarketOrderSide.Buy ? UiText.Get(UiTextIds.UI_JUBAOZHAI_0133) : UiText.Get(UiTextIds.UI_JUBAOZHAI_0134)) + UiText.Get(UiTextIds.UI_JUBAOZHAI_0135) + EconomyFormat.FormatInteger(order.Quantity)
                     + UiText.Get(UiTextIds.UI_JUBAOZHAI_0136) + EconomyFormat.FormatInteger(order.FilledQuantity)
                     + UiText.Get(UiTextIds.UI_JUBAOZHAI_0137) + EconomyFormat.FormatCurrency(order.UnitPrice, order.CurrencyType) + " · " + UiText.Get(TradeStatusText.MarketOrderTextId(order)), 24, y, 1520);
-                Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0138), 1640, y, 370, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0139), () => _client.CancelMarket(order.MarketOrderId)), true);
+                if (order.State is "market_open" or "escrow") // 正在成交和已结束的撤不了
+                    Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0138), 1640, y, 370, () => Confirm(UiText.Get(UiTextIds.UI_JUBAOZHAI_0139), () => _client.CancelMarket(order.MarketOrderId)), true);
             }
             Action(UiText.Get(UiTextIds.UI_JUBAOZHAI_0018), 24, 592, 260, () => _client.ListMarket());
             var next = Action(UiText.Get(UiTextIds.UI_CORELOOP_0297), 314, 592, 260, () => _client.ListMarket(_nextCursor));
@@ -998,6 +935,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         }
         private void ShowDepth(GetMarketDepthResponse response)
         {
+            // 参考价晚到、刷新盘口、改心愿价都会整页重画,已填的数量和单价要留着。
+            string typedQuantity = _depthQuantity != null ? _depthQuantity.text : "1", typedPrice = _depthPrice != null ? _depthPrice.text : "";
             Clear(); if (_market == null) return;
             EnsureWishlistLoaded();
             _lastDepth = response;
@@ -1044,8 +983,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
                     ShowDepth(response);
                 });
 
-            var quantity = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0144), 24, 420, 380, "1");
-            var price = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0145), 434, 420, 440);
+            var quantity = _depthQuantity = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0144), 24, 420, 380, typedQuantity);
+            var price = _depthPrice = Input(UiText.Get(UiTextIds.UI_JUBAOZHAI_0145), 434, 420, 440, typedPrice);
             System.Action<MarketOrderSide> place = side =>
             {
                 if (!Positive(quantity, out var count) || count > uint.MaxValue || !Positive(price, out var unitPrice)) return;
@@ -1081,12 +1020,14 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             CommerceOrderKind.PlayerTrade => UiText.Get(UiTextIds.UI_JUBAOZHAI_0158),
             CommerceOrderKind.Consignment => UiText.Get(UiTextIds.UI_JUBAOZHAI_0004),
             CommerceOrderKind.AuctionLot => UiText.Get(UiTextIds.UI_JUBAOZHAI_0005),
-            CommerceOrderKind.RmbConsignment => UiText.Get(UiTextIds.UI_JUBAOZHAI_0159),
             CommerceOrderKind.MarketMatch => UiText.Get(UiTextIds.UI_JUBAOZHAI_0160),
             // 求购单(kind 7)会出现在发榜人与正在交书的揭榜人的订单里;不认识的新种类不冒充成材料成交。
             CommerceOrderKind.SkillBookWanted => UiText.Get(UiTextIds.UI_JUBAOZHAI_0161),
             _ => UiText.Get(UiTextIds.UI_JUBAOZHAI_0162)
         };
+        // 悬赏求书等人揭榜时也是 WaitingConfirmation,显示「挂榜中」而不是「等待双方确认」。
+        private static string State(CommerceOrderView order) => order.Kind == CommerceOrderKind.SkillBookWanted && order.State == CommerceOrderState.WaitingConfirmation
+            ? UiText.Get(UiTextIds.UI_SKILLS_0122) : State(order.State);
         private static string State(CommerceOrderState state) => state switch {
             CommerceOrderState.WaitingConfirmation => UiText.Get(UiTextIds.UI_JUBAOZHAI_0163), CommerceOrderState.AwaitingPayment => UiText.Get(UiTextIds.UI_JUBAOZHAI_0164), CommerceOrderState.Escrowing => UiText.Get(UiTextIds.UI_JUBAOZHAI_0165),
             CommerceOrderState.Delivering => UiText.Get(UiTextIds.UI_JUBAOZHAI_0166), CommerceOrderState.Delivered => UiText.Get(UiTextIds.UI_JUBAOZHAI_0167), CommerceOrderState.CancelPending => UiText.Get(UiTextIds.UI_JUBAOZHAI_0168),

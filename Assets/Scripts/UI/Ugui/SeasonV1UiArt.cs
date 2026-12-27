@@ -123,7 +123,7 @@ namespace MmorpgClient.UI.Ugui
                 LoadControl("season_badge_corner"), new Color(0.68f, 0.22f, 0.16f, 0.96f), false);
             var label = QdaoUguiFactory.CreateText(name + "Text", bg.transform,
                 0f, 0f, size, size, UiText.Get(UiTextIds.UI_SEASONV1UIART_0001), Mathf.Max(11f, size * 0.56f), BadgeIvoryText, TextAlignmentOptions.Center);
-            label.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             label.raycastTarget = false;
             return bg.rectTransform;
         }
@@ -146,7 +146,7 @@ namespace MmorpgClient.UI.Ugui
             var label = QdaoUguiFactory.CreateText(name + "Label", bg.transform,
                 8f, 0f, Mathf.Max(16f, width - 16f), height, text, fontSize,
                 textColor ?? BadgeIvoryText, TextAlignmentOptions.Center);
-            label.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             label.enableAutoSizing = true;
             label.fontSizeMin = Mathf.Max(11f, fontSize * 0.65f);
             label.fontSizeMax = fontSize;

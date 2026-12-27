@@ -448,6 +448,19 @@ namespace MmorpgClient.UI.Ugui
             ApplyTypography(text, role);
         }
 
+        /// <summary>替代楷书伪粗体 FontStyles.Bold：浅色字保持描边玉影(Title/Primary)，深墨字按强调态使用 Heading/Body SDF 润笔。</summary>
+        public static void ApplyEmphasisTypography(TMP_Text text, bool emphasized = true)
+        {
+            if (text == null) return;
+            float luma = 0.299f * text.color.r + 0.587f * text.color.g + 0.114f * text.color.b;
+            bool lightText = luma >= 0.72f && text.color.a > 0.2f;
+            float size = text.enableAutoSizing && text.fontSizeMax > 0f ? text.fontSizeMax : text.fontSize;
+            QdaoUiTypographyRole role = lightText
+                ? (size >= 38f ? QdaoUiTypographyRole.Title : QdaoUiTypographyRole.Primary)
+                : (emphasized ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
+            ApplyTypography(text, role);
+        }
+
         public static void ResetRuntimeCaches()
         {
             Sprites.Clear();

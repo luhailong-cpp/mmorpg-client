@@ -47,6 +47,26 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         public bool IsStatsVisible => _statsRoot != null && _statsRoot.gameObject.activeSelf;
 
+        public void ApplyOrientation(bool portrait, float topOffset = 0f)
+        {
+            if (_highlightRoot != null)
+            {
+                Rect r = portrait
+                    ? new Rect(BattlePortraitProfile.ReplayHighlightStripRect.x,
+                        BattlePortraitProfile.ReplayHighlightStripRect.y + topOffset,
+                        BattlePortraitProfile.ReplayHighlightStripRect.width,
+                        BattlePortraitProfile.ReplayHighlightStripRect.height)
+                    : HighlightStripRect;
+                _highlightRoot.anchoredPosition = new Vector2(r.x, -r.y);
+                _highlightRoot.sizeDelta = new Vector2(r.width, r.height);
+            }
+            if (_statsRoot != null)
+            {
+                var fit = _statsRoot.GetComponent<QdaoMaster1to1Fit>();
+                if (fit != null) fit.Fit(force: true);
+            }
+        }
+
         public BattleReplayOverlay(UnityEngine.Transform hudParent, Action<int> onJumpRound)
         {
             _onJumpRound = onJumpRound;

@@ -177,6 +177,30 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void WarehouseExpandButtonShowsTheServerQuoteAndHidesWhenNotForSale()
+        {
+            (uint Capacity, ulong Price) asked = default;
+            _window.WarehouseExpandRequested += (capacity, price) => asked = (capacity, price);
+            _window.SetBag(MakeBag(), false, null, false);
+            _window.Show(GameplayPage.Bag);
+            ClickNamed("ToggleWarehouseBag");
+            var warehouse = new BagInfo
+            {
+                Layout = new BagLayoutInfo { BagType = 1, Capacity = 230, CanSort = true },
+                NextExpandPriceDiamond = 70,
+                NextExpandSlots = 30,
+            };
+            _window.SetBag(warehouse, false, null, false);
+            AssertText("扩容+30格 (70灵石)");
+            ClickNamed("ExpandWarehouseBtn");
+            Assert.That(asked, Is.EqualTo((230u, 70ul)));
+
+            warehouse.NextExpandPriceDiamond = 0;
+            _window.SetBag(warehouse, false, null, false);
+            Assert.That(_fixture.GetComponentsInChildren<Button>().Any(b => b.name == "ExpandWarehouseBtn"), Is.False);
+        }
+
+        [Test]
         public void ResetSessionClearsSearchFiltersAndTrackedMissionBeforeAnotherCharacter()
         {
             var missions = MakeMissions(2);

@@ -141,7 +141,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             if (image.sprite == null) image.color = new Color(0.24f, 0.48f, 0.40f, 0.95f);
             label = QdaoUguiFactory.CreateText(name + "_Label", btn.transform, 8f, 0f, w - 16f, h,
                 labelText, fontSize, labelColor, TextAlignmentOptions.Center);
-            label.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             label.enableAutoSizing = true;
             label.fontSizeMin = Mathf.Max(14f, fontSize - 8f);
             label.fontSizeMax = fontSize;
@@ -154,7 +154,7 @@ namespace MmorpgClient.UI.Ugui.Ranked
             bool bold = false, bool wrap = false)
         {
             var tmp = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, text, fontSize, color, alignment);
-            if (bold) tmp.fontStyle = FontStyles.Bold;
+            if (bold) QdaoUguiTheme.ApplyEmphasisTypography(tmp, true);
             if (wrap)
             {
                 tmp.textWrappingMode = TextWrappingModes.Normal;

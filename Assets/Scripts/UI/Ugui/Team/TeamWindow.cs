@@ -19,7 +19,7 @@ namespace MmorpgClient.UI.Ugui.Team
     /// Member and application (or received-invite) lists share one view, driven only by
     /// authoritative state; every button re-checks its permission before emitting an intent.
     /// </summary>
-    public sealed class TeamWindow
+    public sealed partial class TeamWindow
     {
         public const int RowsPerPage = 4;
         public const int MaxMemberCards = 5;
@@ -60,7 +60,7 @@ namespace MmorpgClient.UI.Ugui.Team
         private static readonly Color ErrorInk = QdaoUguiTheme.Html("#9A3B2E");
         private static string BusyHint => UiText.Get(UiTextIds.GAME_TEAM_0019);
         private static TMP_FontAsset _bodyFont;
-        private readonly RectTransform _root, _members, _applications;
+        private readonly RectTransform _root, _frame, _members, _applications;
         private readonly CanvasGroup _frameControls;
         private readonly Image _exactApplicationTitle, _exactRefresh;
         private readonly Image _summaryFallbackPlate, _exactLeaderState, _exactFooterSync, _exactInstruction;
@@ -95,6 +95,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             // All main-panel measurements are original-art pixels (1931×814, opaque width 1738px); lock 1:1 on >=1920px viewports.
             var frame=QdaoUguiFactory.CreateCenteredRect("TeamFrame",_root,1931,814);
+            _frame = frame;
             QdaoMaster1to1.AttachSafeFit(frame,1931f,814f,1744f,814f);
             _frameControls=frame.gameObject.AddComponent<CanvasGroup>();
             Tweening.UiInteractiveFeedback.AttachPopupReveal(frame);

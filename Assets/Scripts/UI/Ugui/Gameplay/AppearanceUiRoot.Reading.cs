@@ -55,7 +55,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var close = AppearanceUiArt.CloseButton(box, "BiographyClose", 1250, 30, 68, HidePanel);
             _biographyPageName = ReadingLabel(box, "BiographyName", "", 440, -6, 480, 62, 38, true);
             _biographyPageName.color = AppearanceUiArt.WarmCream;
-            _biographyPageName.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_biographyPageName, true);
             ReadingLabel(box, "BiographyHeading", UiText.Get(UiTextIds.UI_GAMEPLAY_0189), 110, 134, 1000, 52, 34);
             _biographyPageScroll = MailUiArt.Scroll(box, "BiographyScroll", 110, 202, 1138, 290, out var content);
             _biographyPageBody = ReadingLabel(content, "BiographyBody", "", 0, 0, 1080, 290, 34);
@@ -80,7 +80,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             close = AppearanceUiArt.CloseButton(box, "PortraitClose", 1250, 30, 68, HidePanel);
             _portraitPageName = ReadingLabel(box, "PortraitName", "", 440, -6, 480, 62, 38, true);
             _portraitPageName.color = AppearanceUiArt.WarmCream;
-            _portraitPageName.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_portraitPageName, true);
             _portraitPageImage = QdaoUguiFactory.CreateImage("FullPortrait", box, 300, 118, 760, 564, null);
             _portraitPageImage.preserveAspect = true;
             _portraitPageMissing = ReadingLabel(box, "PortraitMissing", "", 200, 320, 960, 150, 36, true);

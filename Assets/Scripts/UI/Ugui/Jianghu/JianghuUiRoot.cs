@@ -92,6 +92,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
 
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform,
                 QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
 
@@ -124,6 +125,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
         {
             _popupRoot = QdaoUguiFactory.CreateCenteredRect("JianghuIncomingPopup", parent,
                 JianghuDuelWindow.InvitePopupWidth, JianghuDuelWindow.InvitePopupHeight);
+            QdaoMaster1to1.AttachSafeFit(_popupRoot, JianghuDuelWindow.InvitePopupWidth, JianghuDuelWindow.InvitePopupHeight);
             _popupRoot.anchoredPosition = new Vector2(0f, 64f);
             _popupRoot.gameObject.SetActive(false);
 
@@ -153,7 +155,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             _popupTimer = QdaoUguiFactory.CreateText("PopupTimer", _popupRoot, 96f, 244f, 588f, 34f,
                 string.Empty, 22f, QdaoUguiTheme.Html("#B23322"), TextAlignmentOptions.Center);
             _popupTimer.richText = false;
-            QdaoUguiTheme.ApplyTypography(_popupTimer, QdaoUiTypographyRole.Heading);
+            QdaoUguiTheme.ApplyEmphasisTypography(_popupTimer, true);
 
             _popupPrimaryBtn = JianghuDuelWindow.MasterButton(_popupRoot, "PopupPrimaryBtn", UiText.Get(UiTextIds.UI_JIANGHU_0042),
                 74f, 312f, 222f, 58f, HandlePopupPrimary, "btn_primary_compact", primary: true, fontSize: 24f);

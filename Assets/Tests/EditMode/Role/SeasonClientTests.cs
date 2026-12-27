@@ -656,5 +656,30 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(settleView.RetroHonorMaxPoints, Is.EqualTo(12u));
             Assert.That(settleView.RetroHonorNewlyUnlocked, Is.True);
         }
+
+        [Test]
+        public void SavedBuildExpandSendsTheServerPriceAndReloadsWhenItChanged()
+        {
+            ulong price = 70UL;
+            var net = new FakeTransport();
+            net.Responder = (msgId, req) =>
+            {
+                if (msgId == SceneSeasonClientPlayerRpc.ExpandSavedBuildSlotsMessageId)
+                    return (new ExpandSavedBuildSlotsResponse
+                        { ErrorMessage = new TipInfoMessage { Id = (uint)season_error.KSeasonBuildBookmarkPriceChanged } }, null);
+                return (new GetSeasonStateResponse { State = new SeasonStateSnapshot { NextSavedBuildExpandPriceDiamond = price } }, null);
+            };
+            object conn = new object();
+            using var client = new SeasonClient(net, () => conn, () => 10f);
+            Assert.That(client.NextSavedBuildExpandPriceDiamond, Is.Zero, "没收到服务端报价前不能自己编一个价");
+            client.RequestState(force: true);
+            net.Flush();
+
+            price = 80UL;
+            Assert.That(client.ExpandSavedBuildSlots(12u, client.NextSavedBuildExpandPriceDiamond), Is.True);
+            Assert.That(((ExpandSavedBuildSlotsRequest)net.Calls[^1].req).ExpectedPriceDiamond, Is.EqualTo(70UL));
+            net.Flush();
+            Assert.That(client.NextSavedBuildExpandPriceDiamond, Is.EqualTo(80UL));
+        }
     }
 }

@@ -2089,6 +2089,8 @@ namespace MmorpgClient.Game
             (uint)scene_error.KEnterSceneServerBusy => UiText.Get(UiTextIds.GAME_GAMECLIENT_0048),
             // 换图请求没送到 scene 节点(节点正在重启 / 换主)时 gate 推的码,同样是结果未知,口径同上一条。
             (uint)common_error.KServiceUnavailable => UiText.Get(UiTextIds.GAME_GAMECLIENT_0048),
+            // gate 限流写在信封上:这一包没有送到 scene,确定没有执行。
+            (uint)common_error.KRateLimitExceeded => UiText.Get(UiTextIds.GAME_GAMECLIENT_0057),
             // 直达某条分线(跨图寻神秘商人)时 scene_manager 选线预检的三个拒绝,文案与切线面板同一份。
             (uint)scene_error.KEnterSceneSceneFull => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0028),
             (uint)scene_error.KSceneChannelUnavailable => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0030),

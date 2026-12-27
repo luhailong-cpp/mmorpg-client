@@ -458,6 +458,15 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void OnlyGearThatStartedTradableCanBeUnsealed()
+        {
+            Assert.That(EquipmentScreenModel.CanUnseal(new BagItemInfo { ItemId = 1, Bound = true, BoundFromTradable = true }), Is.True);
+            Assert.That(EquipmentScreenModel.CanUnseal(new BagItemInfo { ItemId = 2, Bound = true }), Is.False, "原胚就是绑定的");
+            Assert.That(EquipmentScreenModel.CanUnseal(new BagItemInfo { ItemId = 3 }), Is.False, "本来就可交易");
+            Assert.That(EquipmentScreenModel.CanUnseal(null), Is.False);
+        }
+
+        [Test]
         public void UpgradeTierTargetsFilterByProfileKindHigherLevelAndValidCraftChoiceAcceptsPureSilverUpgrade()
         {
             var lv1Weapon = new BagItemInfo { ItemId = 101, ConfigId = 3101, Count = 1, EquipProfile = 1, EquipKind = 11, EquipLevel = 1 };

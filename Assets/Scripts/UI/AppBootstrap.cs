@@ -144,6 +144,7 @@ namespace MmorpgClient.UI
                 MmorpgClient.UI.Ugui.Skills.SkillUiRoot.Instance?.Bind(GameClient.Skills);
                 MmorpgClient.UI.Ugui.Skills.SkillUiRoot.Instance?.BindCraft(GameClient.SkillCraft);
                 MmorpgClient.UI.Share.MiniGameDeepLinkCoordinator.Attach(this);
+                MmorpgClient.UI.Ugui.Onboarding.StarterOnboardingUiRoot.EnsureSpawned();
             }
             catch (Exception ex)
             {

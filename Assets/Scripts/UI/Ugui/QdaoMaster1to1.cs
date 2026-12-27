@@ -24,15 +24,49 @@ namespace MmorpgClient.UI.Ugui
         public float nativeHeight = 1080f;
         public float visibleWidth;
         public float visibleHeight;
+        public float portraitOverhangWidth = 64f;
+        public float portraitOverhangHeight = 76f;
+        public float portraitOverhangBiasX = -11f;
+        public float portraitOverhangBiasY = -24f;
 
         private RectTransform _rect;
         private Vector2 _lastParentSize = new Vector2(-1f, -1f);
+        private Vector2 _landscapeAnchoredPosition;
+        private bool _capturedLandscapePosition;
+        private int _lastViewportGen = -1;
+        private bool _appliedSafeOffset;
+        private bool _subscribed;
         internal bool SuppressAutoFit;
 
         private void Awake() { _rect = (RectTransform)transform; Fit(force: true); }
-        private void OnEnable() => Fit(force: true);
+        private void OnEnable()
+        {
+            if (!_subscribed)
+            {
+                Viewport.ViewportProfileService.OnViewportChanged += HandleViewportChanged;
+                _subscribed = true;
+            }
+            Fit(force: true);
+        }
+        private void OnDisable()
+        {
+            if (_subscribed)
+            {
+                Viewport.ViewportProfileService.OnViewportChanged -= HandleViewportChanged;
+                _subscribed = false;
+            }
+        }
+        private void OnDestroy()
+        {
+            if (_subscribed)
+            {
+                Viewport.ViewportProfileService.OnViewportChanged -= HandleViewportChanged;
+                _subscribed = false;
+            }
+        }
         private void OnRectTransformDimensionsChange() => Fit(force: false);
         private void LateUpdate() => Fit(force: false);
+        private void HandleViewportChanged(Viewport.ViewportSnapshot _) => Fit(force: true);
 
         public void Configure(float width, float height, float visibleW = 0f, float visibleH = 0f)
         {
@@ -47,8 +81,8 @@ namespace MmorpgClient.UI.Ugui
         {
             if (_rect == null) _rect = transform as RectTransform;
             if (_rect == null || !(_rect.parent is RectTransform parent)) return 1f;
-            var parentSize = parent.rect.size;
-            return ComputeScale(parentSize.x, parentSize.y, nativeWidth, nativeHeight, visibleWidth, visibleHeight);
+            EvaluatePlacement(parent, out float scale, out _, out _);
+            return scale;
         }
 
         public void Fit(bool force = false)
@@ -57,14 +91,81 @@ namespace MmorpgClient.UI.Ugui
             if (_rect == null || !(_rect.parent is RectTransform parent)) return;
             if (!force && SuppressAutoFit) return;
             var parentSize = parent.rect.size;
-            float scale = ComputeScale(parentSize.x, parentSize.y, nativeWidth, nativeHeight, visibleWidth, visibleHeight);
+            int vpGen = Viewport.ViewportProfileService.Current.Generation;
+            EvaluatePlacement(parent, out float scale, out Vector2 targetOffset, out bool useSafeOffset);
+
             bool scaleMatches = Mathf.Abs(_rect.localScale.x - scale) <= 0.0001f
                 && Mathf.Abs(_rect.localScale.y - scale) <= 0.0001f;
-            if (!force && parentSize == _lastParentSize && scaleMatches) return;
+            bool posMatches = (!useSafeOffset && !_appliedSafeOffset)
+                || Vector2.SqrMagnitude(_rect.anchoredPosition - targetOffset) <= 0.01f;
+            if (!force && parentSize == _lastParentSize && vpGen == _lastViewportGen && scaleMatches && posMatches) return;
             _lastParentSize = parentSize;
+            _lastViewportGen = vpGen;
 
             if (!scaleMatches)
                 _rect.localScale = new UnityEngine.Vector3(scale, scale, 1f);
+
+            bool isCenteredAnchor = Mathf.Abs(_rect.anchorMin.x - 0.5f) <= 0.001f
+                && Mathf.Abs(_rect.anchorMin.y - 0.5f) <= 0.001f
+                && Mathf.Abs(_rect.anchorMax.x - 0.5f) <= 0.001f
+                && Mathf.Abs(_rect.anchorMax.y - 0.5f) <= 0.001f;
+            if (isCenteredAnchor)
+            {
+                if (useSafeOffset)
+                {
+                    if (!_appliedSafeOffset)
+                    {
+                        _landscapeAnchoredPosition = _rect.anchoredPosition;
+                        _capturedLandscapePosition = true;
+                    }
+                    _rect.anchoredPosition = targetOffset;
+                    _appliedSafeOffset = true;
+                }
+                else if (_appliedSafeOffset)
+                {
+                    _rect.anchoredPosition = _landscapeAnchoredPosition;
+                    _appliedSafeOffset = false;
+                }
+                else if (force && _capturedLandscapePosition)
+                {
+                    _rect.anchoredPosition = _landscapeAnchoredPosition;
+                }
+            }
+        }
+
+        private void EvaluatePlacement(RectTransform parent, out float scale, out Vector2 centerOffset, out bool useSafeOffset)
+        {
+            var parentSize = parent.rect.size;
+            centerOffset = Vector2.zero;
+            useSafeOffset = false;
+
+            var snap = Viewport.ViewportProfileService.Current;
+            var canvas = parent.GetComponentInParent<Canvas>();
+            RectTransform rootCanvasRt = canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
+
+            if (Viewport.UiSafeFrame.TryComputeParentModalSafeFrame(snap, parent, rootCanvasRt, out var safeFrame))
+            {
+                float effVisW = visibleWidth > 1f
+                    ? visibleWidth + (snap.IsPortrait ? portraitOverhangWidth : 0f)
+                    : nativeWidth + (snap.IsPortrait ? portraitOverhangWidth : 0f);
+                float effVisH = visibleHeight > 1f
+                    ? visibleHeight + (snap.IsPortrait ? portraitOverhangHeight : 0f)
+                    : nativeHeight + (snap.IsPortrait ? portraitOverhangHeight : 0f);
+                scale = ComputeScale(
+                    safeFrame.SafeTopLeftRect.width,
+                    safeFrame.SafeTopLeftRect.height,
+                    nativeWidth,
+                    nativeHeight,
+                    effVisW,
+                    effVisH);
+                centerOffset = snap.IsPortrait
+                    ? safeFrame.CenterOffset + new Vector2(portraitOverhangBiasX * scale, portraitOverhangBiasY * scale)
+                    : safeFrame.CenterOffset;
+                useSafeOffset = true;
+                return;
+            }
+
+            scale = ComputeScale(parentSize.x, parentSize.y, nativeWidth, nativeHeight, visibleWidth, visibleHeight);
         }
 
         /// <summary>纯计算入口（供单元测试与运行时共用）：永不放大 > 1.0，仅在视口小于可见宽高时等比缩。</summary>

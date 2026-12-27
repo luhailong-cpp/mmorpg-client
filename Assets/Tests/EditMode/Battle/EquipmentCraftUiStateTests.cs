@@ -487,5 +487,34 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(Write.Choice.Operation, Is.EqualTo(EquipmentCraftChoice.Types.Operation.InheritEnhance));
             Assert.That(Write.Choice.SourceItemId, Is.EqualTo(7777UL));
         }
+
+        [Test]
+        public void UpgradeTierCommitsOnSilverAloneWhileReforgeStillNeedsAMaterial()
+        {
+            _ui.SelectReforgeAffix(ItemId, 2, 36, allowBoundMaterials: true);
+            var reforge = ((PreviewEquipmentCraftRequest)Last.Request).Choice;
+            Assert.That(reforge, Is.EqualTo(new EquipmentCraftChoice
+            {
+                Operation = EquipmentCraftChoice.Types.Operation.ReforgeAffix,
+                ItemId = ItemId, AffixSlot = 2, AffixId = 36, AllowBoundMaterials = true,
+            }));
+            var withoutMaterial = PreviewFor(reforge);
+            withoutMaterial.Material = null;
+            Last.Respond(new PreviewEquipmentCraftResponse { Preview = withoutMaterial });
+            Assert.That(_ui.CanCommit, Is.False, "重铸必耗材料,服务端没给材料就是坏预览");
+
+            _ui.SelectUpgradeTier(ItemId, 3131);
+            var upgrade = ((PreviewEquipmentCraftRequest)Last.Request).Choice;
+            Assert.That(upgrade, Is.EqualTo(new EquipmentCraftChoice
+            {
+                Operation = EquipmentCraftChoice.Types.Operation.UpgradeTier, ItemId = ItemId, ConfigId = 3131,
+            }));
+            var silverOnly = PreviewFor(upgrade);
+            silverOnly.Material = null;
+            Last.Respond(new PreviewEquipmentCraftResponse { Preview = silverOnly });
+            Assert.That(_ui.CanCommit, Is.True, "升档只收银两,没有材料是正常的");
+            _ui.Commit();
+            Assert.That(Write.Choice, Is.EqualTo(upgrade));
+        }
     }
 }

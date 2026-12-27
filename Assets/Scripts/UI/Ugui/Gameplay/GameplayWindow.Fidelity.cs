@@ -190,7 +190,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             NativeButton(_body, "SortBag", _sorting ? UiText.Get(UiTextIds.UI_GAMEPLAY_0973) : UiText.Get(UiTextIds.UI_GAMEPLAY_0974), "bag-sort", 1005, 700, 158, 54,
                 () => SortRequested?.Invoke(), !_bagLoading && !_sorting && !_equipBusy && _bag?.Layout != null && _bag.Layout.CanSort && _bag.Layout.BagType == 0, 30,
                 letteringTextId: _sorting ? UiTextIds.None : UiTextIds.UI_GAMEPLAY_0974);
-            // B3 背包/仓库切换与仓库扩容入口（仅仓库 bag_type=1 且容量 < 300 且渠道允许付费时展示扩容按钮）
+            // B3 背包/仓库切换与仓库扩容入口。加几格、多少灵石随仓库快照下发，价格 0 = 已到上限或当前不卖；渠道不允许付费时也不展示。
             bool isWarehouse = _bagType == 1u;
             NativeButton(_body, "ToggleWarehouseBag", isWarehouse ? UiText.Get(UiTextIds.UI_GAMEPLAY_0975) : UiText.Get(UiTextIds.UI_GAMEPLAY_0976), "bag-tab-normal", 1172, 700, 118, 54,
                 () =>
@@ -200,12 +200,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     BagRequested?.Invoke(_bagType);
                     Render();
                 }, !_bagLoading, 24);
-            uint whCap = _bag?.Layout?.Capacity ?? 200u;
-            if (isWarehouse && whCap < 300u && MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled)
+            ulong expandPrice = _bag?.NextExpandPriceDiamond ?? 0ul;
+            if (isWarehouse && expandPrice != 0ul && MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled)
             {
-                uint capturedCap = whCap;
-                var expandBtn = NativeButton(_body, "ExpandWarehouseBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0977), "bag-button-primary", 1298, 700, 260, 54,
-                    () => WarehouseExpandRequested?.Invoke(capturedCap), !_bagLoading, 20);
+                uint capturedCap = _bag.Layout?.Capacity ?? 0u;
+                var expandBtn = NativeButton(_body, "ExpandWarehouseBtn", UiText.Format(UiTextIds.UI_GAMEPLAY_0977, _bag.NextExpandSlots, expandPrice), "bag-button-primary", 1298, 700, 260, 54,
+                    () => WarehouseExpandRequested?.Invoke(capturedCap, expandPrice), !_bagLoading, 20);
                 var expIcon = AppearanceUiArt.LoadWarehouseExpandIcon();
                 if (expIcon != null)
                 {

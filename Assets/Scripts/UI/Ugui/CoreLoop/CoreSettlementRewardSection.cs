@@ -1,5 +1,6 @@
 using MmorpgClient.Game;
 using MmorpgClient.Game.CoreLoop;
+using MmorpgClient.Game.Onboarding;
 using MmorpgClient.Game.Season;
 using TMPro;
 using UnityEngine;
@@ -109,9 +110,12 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             if (progressWidth > 0f)
                 CoreLoopUiArt.Image("ProgressFill", body, 22, 166, progressWidth, 7,
                     null, CoreLoopUiArt.Jade);
+            bool highlightStarterClaim = view.ClaimableUnits > 0 &&
+                _game?.Features?.Equipment != null &&
+                !StarterOnboardingModels.HasWornFormalEquipment(_game.Features.Equipment);
             CoreLoopUiArt.Button("Claim", body, 631, 137, 168, 38,
                 UiText.Get(UiTextIds.UI_CORELOOP_0106) + view.ClaimableUnits, _root.OpenMaterialClaim,
-                view.ClaimableUnits > 0, false, 18);
+                view.ClaimableUnits > 0, highlightStarterClaim, 18);
 
             float cursorY = 184f;
             if (hasProgression)

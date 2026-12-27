@@ -2015,6 +2015,7 @@ namespace MmorpgClient.Game.Guild
                 (uint)guild_error.KGuildTrialInviteCooldown => NumberParameter(tip, 0) != null
                     ? UiText.Get(UiTextIds.GAME_GUILD_0194) + NumberParameter(tip, 0) + UiText.Get(UiTextIds.GAME_GUILD_0195) : UiText.Get(UiTextIds.GAME_GUILD_0196),
                 (uint)guild_error.KGuildTrialServiceBusy => UiText.Get(UiTextIds.GAME_GUILD_0197),
+                (uint)guild_error.KGuildEmblemPriceChanged => UiText.GetTip(tip.Id),
                 _ => UiText.Format(UiTextIds.GAME_GUILD_0198,tip.Id)
             };
         }
@@ -2031,14 +2032,15 @@ namespace MmorpgClient.Game.Guild
             return ulong.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out _) ? value : null;
         }
         /// <summary>
-        /// 管理类请求的 tip 处理:除文案外,“目标已不在帮会 / 自己已不在帮会”说明本地快照
+        /// 管理类请求的 tip 处理:除文案外,“目标已不在帮会 / 自己已不在帮会 / 帮徽报价变了”说明本地快照
         /// 已经过时,排队让界面下一帧自动重拉。KGuildBusyRetry 只显示文案——它是业务 tip,
         /// 走的是 success 回调,连接完好,不排队也不置 RequiresReconnect。
         /// </summary>
         private bool AcceptWrite(TipInfoMessage tip)
         {
             bool ok = Accept(tip);
-            if (!ok && (IsTip(tip, guild_error.KGuildTargetNotMember) || IsTip(tip, guild_error.KGuildNotInGuild)))
+            if (!ok && (IsTip(tip, guild_error.KGuildTargetNotMember) || IsTip(tip, guild_error.KGuildNotInGuild)
+                        || IsTip(tip, guild_error.KGuildEmblemPriceChanged)))
                 RefreshQueued = true;
             return ok;
         }
@@ -2147,7 +2149,7 @@ namespace MmorpgClient.Game.Guild
             _syncReads = GuildSyncRead.None; _currentSyncAck = null;
         }
 
-        /// <summary>帮主自愿以个人真实灵石买断本帮永久定制徽记（1..3=180 灵石，4..6=300 灵石，绝不扣帮会资金）。</summary>
+        /// <summary>帮主自愿以个人真实灵石买断本帮永久定制徽记（绝不扣帮会资金）。报价取帮会快照的 EmblemPriceDiamond，原样回传。</summary>
         public void UnlockGuildEmblem(uint emblemId, ulong expectedPriceDiamond)
         {
             if (Info == null || !IsLeader) { Reject(UiText.Get(UiTextIds.GAME_GUILD_0200)); return; }
@@ -2160,7 +2162,7 @@ namespace MmorpgClient.Game.Guild
                 { ClientRequestId = requestKey, EmblemId = emblemId, ExpectedPriceDiamond = expectedPriceDiamond },
                 UnlockGuildEmblemResponse.Parser, response =>
                 {
-                    if (!Accept(response.ErrorMessage)) return;
+                    if (!AcceptWrite(response.ErrorMessage)) return;
                     if (response.Guild != null) Apply(response.Guild);
                     bool charged = response.Status == GuildAssetOrderStatus.Applied;
                     if (!charged) Status = UiText.Get(UiTextIds.GAME_GUILD_0202);

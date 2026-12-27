@@ -237,7 +237,7 @@ namespace MmorpgClient.UI.Ugui
             paper.raycastTarget = true;
             _title = QdaoUguiFactory.CreateText("CategoryTitle", _panel, 56, 22, 340, 46,
                 UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0001), 36, Ink);
-            _title.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_title, true);
             _description = QdaoUguiFactory.CreateText("CategoryDescription", _panel, 56, 70, 500, 30,
                 CategoryDescriptions[0], 22, SecondaryInk);
             _categoryIllustration = QdaoUguiFactory.CreateImage("CategoryIllustration", _panel,
@@ -263,7 +263,7 @@ namespace MmorpgClient.UI.Ugui
                 icon.preserveAspect = true;
                 var name = QdaoUguiFactory.CreateText("CategoryName", tab.transform, 52, 10, 48, 48,
                     CategoryNames[i], 24, Ink, TextAlignmentOptions.Center);
-                name.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(name, true);
                 if (i == (int)WorldHudCategory.Social)
                 {
                     var notice = QdaoUguiFactory.CreateImage("PendingMailOrTeamNotice", tab.transform,
@@ -306,7 +306,7 @@ namespace MmorpgClient.UI.Ugui
             collapsePlate.type = Image.Type.Sliced;
             _topCollapseLabel = QdaoUguiFactory.CreateText("TopCategoryCollapseLabel", _topCollapseButton.transform,
                 4, 0, 40, 68, UiText.Get(UiTextIds.UI_WORLDHUDNAVIGATION_0031), 20, Ink, TextAlignmentOptions.Center);
-            _topCollapseLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_topCollapseLabel, true);
             _topCollapseLabel.enableAutoSizing = true;
             _topCollapseLabel.fontSizeMin = 14;
             _topCollapseLabel.fontSizeMax = 22;
@@ -420,7 +420,7 @@ namespace MmorpgClient.UI.Ugui
                         label.transform.SetAsLastSibling();
                         Place(label.rectTransform, 50f, 16f, 260f, 38f);
                         label.color = MerchantIvory;
-                        label.fontStyle = FontStyles.Bold;
+                        QdaoUguiTheme.ApplyEmphasisTypography(label, true);
                         label.alignment = TextAlignmentOptions.Center;
                         label.enableAutoSizing = true;
                         label.fontSizeMin = 14f;
@@ -459,8 +459,7 @@ namespace MmorpgClient.UI.Ugui
             label.enableAutoSizing = true;
             label.fontSizeMin = 19;
             label.fontSizeMax = 28;
-            label.fontStyle = FontStyles.Bold;
-            label.fontWeight = FontWeight.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             label.color = Ink;
             QdaoUguiTheme.ApplyTypographyAuto(label);
             label.alignment = TextAlignmentOptions.MidlineLeft;

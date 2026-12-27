@@ -660,7 +660,10 @@ namespace MmorpgClient.Game.Guild
         public uint MaterialTradableAdded { get; }
         public bool MaterialPvpLossIneligible { get; }
         public ulong ContributionGain { get; }
+        /// <summary>本人这一局实得的银两,已经按每周额度扣过。</summary>
         public ulong SilverGain { get; }
+        /// <summary>本人这一局因超出每周额度少得的银两;0 = 没被扣。</summary>
+        public ulong SilverOverWeeklyCap { get; }
         public ulong GuildFundsGain { get; }
         public ulong MeritGain { get; }
         public uint StreakAfter { get; }
@@ -699,6 +702,7 @@ namespace MmorpgClient.Game.Guild
             }
             ContributionGain = resp.ContributionGain;
             SilverGain = resp.SilverGain;
+            SilverOverWeeklyCap = resp.SilverOverWeeklyCap;
             GuildFundsGain = resp.GuildFundsGain;
             MeritGain = resp.MeritGain;
             StreakAfter = resp.StreakAfter;
@@ -895,13 +899,22 @@ namespace MmorpgClient.Game.Guild
             _ => UiText.Get(UiTextIds.GAME_GUILD_0261),
         };
 
+        /// <summary>帮战规则只有一行；发追杀令弹窗里的价码、税率、时限都从这里读，与服务端扣款用的是同一张表。</summary>
+        private static GuildWarRuleTable WarRule => GuildWarRuleTableManager.Instance.FindById(1u) ?? new GuildWarRuleTable();
+
+        private static string BountyTaxPercent => (WarRule.BountyTaxBps / 100m).ToString("0.##", CultureInfo.InvariantCulture);
+
         public static string BountyTierLabel(GuildWarBountyTier tier) => tier switch
         {
-            GuildWarBountyTier.NormalSilver => UiText.Get(UiTextIds.GAME_GUILD_0262),
-            GuildWarBountyTier.HeavySilver => UiText.Get(UiTextIds.GAME_GUILD_0263),
-            GuildWarBountyTier.GuildPublic => UiText.Get(UiTextIds.GAME_GUILD_0264),
+            GuildWarBountyTier.NormalSilver => UiText.Format(UiTextIds.GAME_GUILD_0262, GuildClient.FormatAmount(WarRule.BountyNormalSilver), BountyTaxPercent),
+            GuildWarBountyTier.HeavySilver => UiText.Format(UiTextIds.GAME_GUILD_0263, GuildClient.FormatAmount(WarRule.BountyHeavySilver), BountyTaxPercent),
+            GuildWarBountyTier.GuildPublic => UiText.Format(UiTextIds.GAME_GUILD_0264, GuildClient.FormatAmount(WarRule.BountyPublicFunds)),
             _ => UiText.Get(UiTextIds.GAME_GUILD_0265),
         };
+
+        /// <summary>发追杀令弹窗的规则说明：税率、几小时过期、反杀几人撕单。</summary>
+        public static string BountyRulesText() => UiText.Format(UiTextIds.UI_GUILD_0181,
+            BountyTaxPercent, (WarRule.BountyTtlSec / 3600m).ToString("0.##", CultureInfo.InvariantCulture), WarRule.BountyCounterKillTear);
 
         public static string BountyStatusLabel(GuildWarBountyStatus status) => status switch
         {

@@ -279,7 +279,6 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _hudRoot = CreateDesignRoot("HudRoot", _canvasGo.transform);
             QdaoUguiFactory.ConfigureHudCanvas(_hudRoot);
             var windowRoot = CreateDesignRoot("WindowRoot", _canvasGo.transform);
-            Viewport.UiViewportHost.Attach(_canvasGo, windowRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             var toastRoot = CreateDesignRoot("ToastRoot", _canvasGo.transform);
 
             _entryButton = BattleUiWidgets.CreateFramedTextButton("AttributeEntry", _hudRoot,
@@ -296,6 +295,47 @@ namespace MmorpgClient.UI.Ugui.Attribute
 
             _toastText = QdaoUguiFactory.CreateText("Toast", toastRoot, 680f, 210f, 1200f, 56f,
                 string.Empty, 26f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+
+            Viewport.UiViewportHost.Attach(_canvasGo, windowRoot, Viewport.UiViewportLayoutKind.NativeDual,
+                snapshot => ApplyViewportLayout(snapshot, toastRoot));
+        }
+
+        private void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot, RectTransform toastRoot)
+        {
+            _panel?.ApplyViewportLayout(snapshot);
+
+            if (_support?.Root != null)
+            {
+                var supRt = _support.Root;
+                if (snapshot.IsPortrait)
+                {
+                    var safeFrame = Viewport.UiSafeFrame.ComputeCanvasModalSafeFrame(snapshot, snapshot.DesignWidthPx, snapshot.DesignHeightPx);
+                    float s = Mathf.Clamp(Mathf.Min(safeFrame.SafeTopLeftRect.width / 2360f, safeFrame.SafeTopLeftRect.height / 1020f), 0.38f, 1f);
+                    supRt.anchorMin = supRt.anchorMax = supRt.pivot = new Vector2(0.5f, 0.5f);
+                    supRt.sizeDelta = new Vector2(2560f, 1080f);
+                    supRt.anchoredPosition = safeFrame.CenterOffset;
+                    supRt.localScale = new UnityEngine.Vector3(s, s, 1f);
+                }
+                else
+                {
+                    supRt.anchorMin = supRt.anchorMax = new Vector2(0f, 1f);
+                    supRt.pivot = new Vector2(0f, 1f);
+                    supRt.anchoredPosition = Vector2.zero;
+                    supRt.sizeDelta = new Vector2(2560f, 1080f);
+                    supRt.localScale = UnityEngine.Vector3.one;
+                }
+            }
+
+            if (toastRoot != null && _toastText != null)
+            {
+                toastRoot.sizeDelta = new Vector2(snapshot.DesignWidthPx, snapshot.DesignHeightPx);
+                float tw = Mathf.Min(1200f, snapshot.DesignWidthPx - 96f);
+                float ty = snapshot.IsPortrait
+                    ? Mathf.Max(210f, Viewport.UiSafeFrame.ComputeTopHeaderSafeBand(snapshot).BelowCapsuleTopPx + 96f)
+                    : 210f;
+                _toastText.rectTransform.anchoredPosition = new Vector2((snapshot.DesignWidthPx - tw) * 0.5f, -ty);
+                _toastText.rectTransform.sizeDelta = new Vector2(tw, 56f);
+            }
         }
 
         private static RectTransform CreateDesignRoot(string name, UnityEngine.Transform parent)

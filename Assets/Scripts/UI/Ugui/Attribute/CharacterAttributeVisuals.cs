@@ -193,7 +193,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             Panel(name + "ValuePlate", parent, x + 150f, y, width - 150f, 70f, "stat_field");
             var val = QdaoUguiFactory.CreateText(name + "Value", parent, x + 170f, y,
                 width - 192f, 70f, "—", 32f, QdaoTeamWindowShell.Ink);
-            QdaoUguiTheme.ApplyTypography(val, QdaoUiTypographyRole.Heading);
+            QdaoUguiTheme.ApplyEmphasisTypography(val, true);
             return val;
         }
 

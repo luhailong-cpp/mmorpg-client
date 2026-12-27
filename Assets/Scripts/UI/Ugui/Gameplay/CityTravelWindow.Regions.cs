@@ -300,15 +300,21 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cityPreviewStatus.text = _status != null ? _status.text : "";
 
             // 景致按钮动态排布（只显示已交付的景致，紧凑左对齐）
-            float appCursorX = 1336f;
+            float appCursorX = _isPortraitLayout ? 24f : 1336f;
+            float appPosY = _isPortraitLayout
+                ? (_cityPreviewAppearanceButtons.Count > 0 && _cityPreviewAppearanceButtons[0] != null
+                    ? -((RectTransform)_cityPreviewAppearanceButtons[0].transform).anchoredPosition.y
+                    : 954f)
+                : 558f;
+            float appStepX = _isPortraitLayout ? 136f : 110f;
             for (int i = 0; i < AppearanceIds.Length && i < _cityPreviewAppearanceButtons.Count; ++i)
             {
                 bool delivered = !string.IsNullOrEmpty(_selected.TexturePath(AppearanceIds[i]));
                 var btn = _cityPreviewAppearanceButtons[i];
                 btn.gameObject.SetActive(delivered);
                 if (!delivered) continue;
-                ((RectTransform)btn.transform).anchoredPosition = new Vector2(appCursorX, -558f);
-                appCursorX += 110f;
+                ((RectTransform)btn.transform).anchoredPosition = new Vector2(appCursorX, -appPosY);
+                appCursorX += appStepX;
                 btn.interactable = !_busy;
                 SetTab(btn, _appearance == AppearanceIds[i]);
             }

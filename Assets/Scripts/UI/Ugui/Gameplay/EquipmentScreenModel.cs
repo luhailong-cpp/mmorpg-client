@@ -451,6 +451,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             && (item.EquipProfile == 1u || item.EquipProfile == 2u)
             && item.EquipKind != 0 && item.EquipLevel < 80u;
 
+        /// <summary>解封只认原胚可交易、后来才绑定的装备;原胚就是绑定的,服务端一律不受理。</summary>
+        public static bool CanUnseal(BagItemInfo item) => item != null && item.Bound && item.BoundFromTradable;
+
         /// <summary>从服务端打造规则中筛出同类型、同部位且等级高于当前装备的可升档目标模板。</summary>
         public static List<BagItemInfo> FindUpgradeTierTargets(BagItemInfo item, GetEquipmentCraftRulesResponse rules)
         {

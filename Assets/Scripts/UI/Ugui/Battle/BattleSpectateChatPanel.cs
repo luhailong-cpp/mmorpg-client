@@ -61,6 +61,20 @@ namespace MmorpgClient.UI.Ugui.Battle
         public bool IsDrawerVisible => _panel != null && _panel.gameObject.activeSelf;
         public RectTransform ButtonRoot => _toggleButton.Rect;
 
+        public void ApplyLayout(Rect buttonRect, Rect panelRect)
+        {
+            if (_toggleButton?.Rect != null)
+            {
+                _toggleButton.Rect.anchoredPosition = new Vector2(buttonRect.x, -buttonRect.y);
+                _toggleButton.Rect.sizeDelta = new Vector2(buttonRect.width, buttonRect.height);
+            }
+            if (_panel != null)
+            {
+                _panel.anchoredPosition = new Vector2(panelRect.x, -panelRect.y);
+                _panel.sizeDelta = new Vector2(panelRect.width, panelRect.height);
+            }
+        }
+
         public BattleSpectateChatPanel(UnityEngine.Transform parent, Action<string> showToast = null)
         {
             _showToast = showToast;

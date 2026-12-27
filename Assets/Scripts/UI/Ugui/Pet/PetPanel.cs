@@ -284,11 +284,13 @@ namespace MmorpgClient.UI.Ugui.Pet
                 else if (i == 1) tab.Button.onClick.AddListener(() =>
                 {
                     _detailsRoot.gameObject.SetActive(false);
+                    _squadPresetsRoot.gameObject.SetActive(false);
                     _archivePreview.gameObject.SetActive(false);
+                    _shop?.Hide();
                 });
                 else if (i == 2) tab.Button.onClick.AddListener(OpenSkills);
                 else if (i == 3) tab.Button.onClick.AddListener(OpenShop);
-                else if (i == 4) tab.Button.onClick.AddListener(() => _archivePreview.gameObject.SetActive(true));
+                else if (i == 4) tab.Button.onClick.AddListener(ShowArchive);
                 else if (i == 5) tab.Button.onClick.AddListener(StartWildCapture);
                 else
                 {
@@ -311,7 +313,18 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (PendingDelta() > 0) { SetStatus(UiText.Get(UiTextIds.UI_PET_0189), true); return; }
             _archivePreview.gameObject.SetActive(false);
             _detailsRoot.gameObject.SetActive(false);
+            if (_squadPresetsRoot != null) _squadPresetsRoot.gameObject.SetActive(false);
             _shop.Show();
+        }
+
+        private void ShowArchive()
+        {
+            if (_archivePreview == null) return;
+            _detailsRoot.gameObject.SetActive(false);
+            if (_squadPresetsRoot != null) _squadPresetsRoot.gameObject.SetActive(false);
+            _shop?.Hide();
+            _archivePreview.gameObject.SetActive(true);
+            _archivePreview.transform.SetAsLastSibling();
         }
 
         private void StartWildCapture()
@@ -357,8 +370,10 @@ namespace MmorpgClient.UI.Ugui.Pet
             if (_squadPresetsRoot == null) return;
             _detailsRoot.gameObject.SetActive(false);
             _archivePreview.gameObject.SetActive(false);
+            _shop?.Hide();
             RenderSquadPresets();
             _squadPresetsRoot.gameObject.SetActive(true);
+            _squadPresetsRoot.SetAsLastSibling();
         }
 
         private void RenderSquadPresets()
@@ -374,6 +389,7 @@ namespace MmorpgClient.UI.Ugui.Pet
             uint effective = _list != null && _list.EffectiveSquadPresetSlots > 0u ? _list.EffectiveSquadPresetSlots : unlocked;
             uint maxSlots = _list != null && _list.MaxSquadPresetSlots > 0u ? _list.MaxSquadPresetSlots : 5u;
             bool allowIap = MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled;
+            ulong nextSlotPrice = _list?.NextSquadSlotPriceDiamond ?? 0ul; // 0 = 已到上限或当前不卖
 
             for (uint slot = 1u; slot <= maxSlots; slot++)
             {
@@ -412,11 +428,11 @@ namespace MmorpgClient.UI.Ugui.Pet
                         _owner.Client?.SaveSquadPreset(capturedSlot, preset?.Tag ?? 0u, ids, summonFirst: true);
                     });
                 }
-                else if (allowIap && slot == unlocked + 1u)
+                else if (allowIap && nextSlotPrice != 0ul && slot == unlocked + 1u)
                 {
                     uint capturedUnlocked = unlocked;
-                    var unlockBtn = CreateAction($"UnlockSquad_{slot}", row, 840f, 14f, 282f, 56f, UiText.Get(UiTextIds.UI_PET_0206), true);
-                    unlockBtn.Button.onClick.AddListener(() => _owner.Client?.UnlockSquadPresetSlot(capturedUnlocked, 60ul));
+                    var unlockBtn = CreateAction($"UnlockSquad_{slot}", row, 840f, 14f, 282f, 56f, UiText.Format(UiTextIds.UI_PET_0206, nextSlotPrice), true);
+                    unlockBtn.Button.onClick.AddListener(() => _owner.Client?.UnlockSquadPresetSlot(capturedUnlocked, nextSlotPrice));
                 }
             }
         }
@@ -454,6 +470,8 @@ namespace MmorpgClient.UI.Ugui.Pet
         private void ShowDetails()
         {
             if (_archivePreview != null) _archivePreview.gameObject.SetActive(false);
+            if (_squadPresetsRoot != null) _squadPresetsRoot.gameObject.SetActive(false);
+            _shop?.Hide();
             var pet = FindPet(_selectedPetId);
             if (pet == null) { SetStatus(UiText.Get(UiTextIds.UI_PET_0188), true); return; }
             _detailText.text = UiText.Format(UiTextIds.UI_PET_0209,pet.DisplayName,pet.Level,pet.Growth / 100f) +

@@ -334,7 +334,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             }
 
             var copyBtn = CharacterAttributeVisuals.Button("LoadoutCopyBtn", _contentRoot,
-                754f, 58f, 148f, 36f, UiText.Get(UiTextIds.UI_SKILLS_0280), false, 17f);
+                754f, 58f, 142f, 36f, UiText.Get(UiTextIds.UI_SKILLS_0280), false, 17f);
             StyleCustomControl(copyBtn, null, "guild_button_secondary", Ink);
             copyBtn.SetInteractable(canWrite && HasOtherCopyableScheme(loadout));
             copyBtn.Button.onClick.AddListener(() =>
@@ -345,8 +345,31 @@ namespace MmorpgClient.UI.Ugui.Skills
                 Rebuild();
             });
 
-            _subHeaderText = CreateText("LoadoutSubHeader", _contentRoot, 912f, 58f, 430f, 36f,
-                FormatSubHeader(loadout), 17f, JadeInk);
+            string wuxingLabel = UiText.Format(
+                UiTextIds.GAME_WUXING_LOADOUT_LINK_FMT,
+                EquipLoadoutModel.FormatLinkedWuxingLabel(_draft.WuxingElement, _draft.YinyangStance));
+            var wuxingBtn = CharacterAttributeVisuals.Button("LoadoutWuxingCycleBtn", _contentRoot,
+                902f, 58f, 204f, 36f, wuxingLabel, false, 16f);
+            StyleCustomControl(wuxingBtn, null, "guild_button_secondary", _draft.WuxingElement != 0u ? JadeInk : Ink);
+            wuxingBtn.SetInteractable(canWrite);
+            wuxingBtn.Button.onClick.AddListener(() =>
+            {
+                if (!CanWrite) return;
+                var season = Game.Season.SeasonClient.Instance;
+                uint mask = season?.UnlockedWuxingMask ?? 0u;
+                uint lv = _state?.Snapshot?.PlayerLevel ?? 0u;
+                bool newbieFree = lv > 0u && lv < (season?.WuxingFreeBelowLevel ?? Game.CoreLoop.WuxingExpansionModels.UnlockFreeBelowLevel);
+                var next = EquipLoadoutModel.CycleLinkedWuxing(mask, newbieFree, _draft.WuxingElement, _draft.YinyangStance);
+                _draft.SetWuxingAffinity(next.element, next.stance);
+                _notice = wuxingLabel = UiText.Format(
+                    UiTextIds.GAME_WUXING_LOADOUT_LINK_FMT,
+                    EquipLoadoutModel.FormatLinkedWuxingLabel(next.element, next.stance));
+                _noticeError = false;
+                Rebuild();
+            });
+
+            _subHeaderText = CreateText("LoadoutSubHeader", _contentRoot, 1114f, 58f, 228f, 36f,
+                FormatSubHeader(loadout), 16f, JadeInk);
         }
 
         private void BuildAttributeBoxRow(SkillLoadoutView loadout, bool canWrite)
@@ -634,7 +657,8 @@ namespace MmorpgClient.UI.Ugui.Skills
 
             bool permanentMode = loadout.IsPermanentBuyoutMode;
             CreateText("RentStep1Title", modal.transform, 28f, 148f, 884f, 30f,
-                UiText.Format(UiTextIds.UI_SKILLS_0318,loadout.RentUnitPriceDiamond,loadout.RentPeriodDays),
+                loadout.RentUnitPriceDiamond == 0UL ? UiText.Get(UiTextIds.UI_GAMEPLAY_0298) // 当前不卖，不能报成 0 灵石
+                    : UiText.Format(UiTextIds.UI_SKILLS_0318,loadout.RentUnitPriceDiamond,loadout.RentPeriodDays),
                 19f, JadeInk, bold: true);
 
             for (uint t = 1u; t <= SkillLoadoutRentPlanner.MaxRentedExtraSlots; t++)
@@ -961,6 +985,8 @@ namespace MmorpgClient.UI.Ugui.Skills
                 UpdateAttributeAllocation = _draft.AttributesDirty,
                 AttributeAllocated = new Dictionary<uint, uint>(_draft.AttributeAllocated),
                 ResetAttributeIfNeeded = _draft.ResetAttributeIfNeeded,
+                WuxingElement = _draft.WuxingElement,
+                YinyangStance = _draft.YinyangStance,
             };
             _source.SaveLoadout(args, (ok, message) => CompleteWrite(operation, ok, message, UiText.Get(UiTextIds.UI_SKILLS_0346)));
         }
@@ -1039,7 +1065,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft, bool bold = false)
         {
             var t = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, value, size, color, align);
-            t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(t, bold);
             t.richText = false;
             t.raycastTarget = false;
             return t;

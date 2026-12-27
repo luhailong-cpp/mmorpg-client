@@ -87,7 +87,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             float size = 42, Color? color = null, bool wrap = false, TextAlignmentOptions alignment = TextAlignmentOptions.MidlineLeft)
         {
             var label = Text(parent, value, x, y, w, h, size, color, wrap, alignment);
-            QdaoUguiTheme.ApplyTypography(label, QdaoUiTypographyRole.Heading);
+            QdaoUguiTheme.ApplyEmphasisTypography(label, true);
             return label;
         }
 

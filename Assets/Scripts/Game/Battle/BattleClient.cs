@@ -67,6 +67,9 @@ namespace MmorpgClient.Game.Battle
         /// <summary>Preparing 相位超时(秒):gather 失败无下文时收敛回 None(补偿矩阵 §3.2)。</summary>
         public const double PreparingTimeoutSeconds = 15.0;
 
+        /// <summary>开放约战票的有效期(秒),与服务端 openChallengeShareTTLMs 一致。只用来决定续测速续到什么时候。</summary>
+        public const double OpenDuelTicketSeconds = 600.0;
+
         /// <summary>
         /// 最后一回合播完、已出胜负之后,等 scene 结算包(NotifyBattleEnd)的时限(秒)。直连在最后一回合帧之后就正常收尾了,
         /// 这段时间客户端无事可做,战斗屏留着等结算面板;到点还没等到就按已收场处理(收屏),结算包晚到照样弹面板。
@@ -128,6 +131,7 @@ namespace MmorpgClient.Game.Battle
         private int _queuePollSequence;
         private bool _joinSent;
         private double _refreshProbeAt;
+        private (ulong ChallengeId, ulong PlayerId, double Until) _openDuel; // 最近发出去、还在等人来应的开放约战票
         public IMatchJoinRecovery QueueRecovery { get; set; }
         public Func<bool> QueueSessionReady { get; set; }
         private bool QueueTransportReady => _net.IsReady && MyPlayerId != 0 && (QueueSessionReady?.Invoke() ?? true);
@@ -482,10 +486,14 @@ namespace MmorpgClient.Game.Battle
                 if (_cancelRequested) SendGlobalCancellation(); else PollQueueStatus();
             }
             _lastTransportReady = queueReady;
-            if (_globalQueue && !_cancelRequested && !_joinOutcomeUnknown && Phase == BattlePhase.Queued && queueReady && _now >= _refreshProbeAt && RegionProbe != null && !RegionProbe.Busy)
+            // 服务端只认两分钟内的测速,排队时和约战卡发出去等人来应的时候都要接着测。约战这边没人在等结果,没测成就下一轮再测,不弹提示。
+            bool queuedForMatch = _globalQueue && !_cancelRequested && !_joinOutcomeUnknown && Phase == BattlePhase.Queued;
+            bool waitingForOpenDuel = Phase == BattlePhase.None && _openDuel.PlayerId == MyPlayerId && _now < _openDuel.Until;
+            if ((queuedForMatch || waitingForOpenDuel) && queueReady && _now >= _refreshProbeAt && RegionProbe != null && !RegionProbe.Busy)
             {
                 _refreshProbeAt = _now + 25;
-                RegionProbe.Prepare(_ => { }, error => OnError?.Invoke(error));
+                if (queuedForMatch) RegionProbe.Prepare(_ => { }, error => OnError?.Invoke(error));
+                else RegionProbe.Prepare(_ => { }, null);
             }
 
             // 补拉遇传输错误后的自动重拉(见 MaxStatePullRetries)。到点时直连已不就绪(断开 / 改服务别的局):
@@ -1023,6 +1031,7 @@ namespace MmorpgClient.Game.Battle
                         OnError?.Invoke(msg);
                         return;
                     }
+                    _openDuel = (cid, req.PlayerId, _now + OpenDuelTicketSeconds);
                     onCreated?.Invoke(cid);
                 },
                 err =>
@@ -1685,6 +1694,7 @@ namespace MmorpgClient.Game.Battle
             // 发起者:对方应战成功 → 进入 gather 等 NotifyBattleStart
             //(应战者一侧已在 RespondChallenge 响应回调里进入 Preparing,此处 Phase 已非 None)
             if (ev.Accepted && Phase == BattlePhase.None) EnterPreparing();
+            if (ev.Accepted && ev.ChallengeId == _openDuel.ChallengeId) _openDuel = default;
             OnChallengeResult?.Invoke(ev);
         }
 

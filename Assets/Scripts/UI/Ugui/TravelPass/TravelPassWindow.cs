@@ -109,7 +109,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
                     32f,
                     hasDedicatedTitlePlate ? Ink : Cream,
                     alignment: TextAlignmentOptions.Center);
-                _titleText.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(_titleText, true);
                 _titleText.raycastTarget = false;
                 var fallbackClose = Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1692f, 42f, 110f, 66f, Hide, fontSize: 25f);
                 fallbackClose.name = CloseButtonName;
@@ -118,7 +118,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             // 双余额独立展示：严禁把绑定灵石混算成可解锁额度；排在居中翠玉匾下方宣纸顶栏
             _diamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0002), 56f, 100f, 300f, 40f, 26f, Ink);
             _diamondText.name = "TravelPassDiamondBalance";
-            _diamondText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_diamondText, true);
             _diamondText.raycastTarget = false;
 
             _bindDiamondText = Text(_frame, UiText.Get(UiTextIds.UI_TRAVELPASS_0002), 368f, 104f, 780f, 34f, 20f, Muted);
@@ -153,7 +153,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             var promise = Text(bannerBg.transform,
                 UiText.Get(UiTextIds.UI_TRAVELPASS_0004),
                 ProgressTrackX, 16f, 1120f, 34f, 19f, JadeAccent);
-            promise.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(promise, true);
             promise.raycastTarget = false;
 
             _progressText = Text(bannerBg.transform, UiText.Get(UiTextIds.UI_TRAVELPASS_0005),
@@ -519,7 +519,7 @@ namespace MmorpgClient.UI.Ugui.TravelPass
             string tierBadge = UiText.Format(UiTextIds.UI_TRAVELPASS_0024,tier.TierIndex,tier.RequiredPoints);
             var badgeTxt = Text(rowBg.transform, tierBadge, 20f, 10f, RowColFreeX - 36f, h - 20f, 24f,
                 tier.Reached ? JadeAccent : Muted, alignment: TextAlignmentOptions.Center, wrap: true);
-            badgeTxt.fontStyle = tier.Reached ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(badgeTxt, tier.Reached);
             badgeTxt.raycastTarget = false;
 
             // 中栏（328..1016）：免费轨（使用切片原图时不再叠加实心遮挡底框，保留原图竖线与纸面质感）

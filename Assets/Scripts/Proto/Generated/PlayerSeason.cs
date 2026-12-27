@@ -48,7 +48,7 @@ public static partial class PlayerSeasonReflection {
           "bWVSEGhvbm9yX3RpdGxlX25hbWUijgEKFVNlYXNvbldlZWtseUFmZml4Vmll",
           "dxISCgp3ZWVrX2luZGV4GAEgASgNEhAKCGFmZml4X2lkGAIgASgNEhwKFHJl",
           "Y29tbWVuZGVkX3NlYWxfaWRzGAYgAygNSgQIAxAESgQIBBAFSgQIBRAGUgRu",
-          "YW1lUgtkZXNjcmlwdGlvblIMc3RyYXRlZ3lfdGlwIsMJChNTZWFzb25TdGF0",
+          "YW1lUgtkZXNjcmlwdGlvblIMc3RyYXRlZ3lfdGlwIvMKChNTZWFzb25TdGF0",
           "ZVNuYXBzaG90EhEKCWF2YWlsYWJsZRgBIAEoCBIaChJ1bmF2YWlsYWJsZV9y",
           "ZWFzb24YAiABKAkSEQoJc2Vhc29uX2lkGAMgASgNEhQKDHN0YXJ0c19hdF9t",
           "cxgGIAEoBBISCgplbmRzX2F0X21zGAcgASgEEhUKDXNlcnZlcl9ub3dfbXMY",
@@ -74,134 +74,148 @@ public static partial class PlayerSeasonReflection {
           "cm9faG9ub3JfdGFyZ2V0X3NlYXNvbl9pZBgmIAEoDRIjChtyZXRyb19ob25v",
           "cl90YXJnZXRfZXhwbGljaXQYJyABKAgSHAoUc2F2ZWRfYnVpbGRfY2FwYWNp",
           "dHkYKCABKA0SIAoYbWF4X3NhdmVkX2J1aWxkX2NhcGFjaXR5GCkgASgNEi0K",
-          "JW5leHRfc2F2ZWRfYnVpbGRfZXhwYW5kX3ByaWNlX2RpYW1vbmQYKiABKARK",
-          "BAgEEAVKBAgFEAZSC3NlYXNvbl9uYW1lUgtzZWFzb25fZGVzYyLkAgocU2F2",
-          "ZWRCYXR0bGVCdWlsZEJvb2ttYXJrVmlldxITCgtib29rbWFya19pZBgBIAEo",
-          "BBINCgV0aXRsZRgCIAEoCRIYChBzb3VyY2VfYmF0dGxlX2lkGAMgASgEEhgK",
-          "EHNvdXJjZV9wbGF5ZXJfaWQYBCABKAQSGgoSc291cmNlX3BsYXllcl9uYW1l",
-          "GAUgASgJEhAKCGNsYXNzX2lkGAYgASgNEhQKDGZvcm1hdGlvbl9pZBgHIAEo",
-          "DRIWCg5zZWFzb25fc2VhbF9pZBgIIAEoDRIbChNhY3RpdmVfcGV0X3RhYmxl",
-          "X2lkGAkgASgNEhcKD2FjdGl2ZV9wZXRfbmFtZRgKIAEoCRIXCg9za2lsbF90",
-          "YWJsZV9pZHMYCyADKA0SGAoQd3V4aW5nX3NpZ2lsX2lkcxgMIAMoDRITCgtz",
-          "YXZlZF9hdF9tcxgNIAEoBBISCgpwaW5fcmVwbGF5GA4gASgIIjMKG0VxdWlw",
-          "V3V4aW5nRm9ybWF0aW9uUmVxdWVzdBIUCgxmb3JtYXRpb25faWQYASABKA0i",
-          "igEKHEVxdWlwV3V4aW5nRm9ybWF0aW9uUmVzcG9uc2USJgoNZXJyb3JfbWVz",
-          "c2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEh0KFWVxdWlwcGVkX2Zvcm1h",
-          "dGlvbl9pZBgCIAEoDRIjCgVzdGF0ZRgDIAEoCzIULlNlYXNvblN0YXRlU25h",
-          "cHNob3Qi7gEKG1d1eGluZ1Rvd2VyTGVhZGVyYm9hcmRFbnRyeRIMCgRyYW5r",
-          "GAEgASgNEhEKCXBsYXllcl9pZBgCIAEoBBITCgtwbGF5ZXJfbmFtZRgDIAEo",
-          "CRISCgpiZXN0X2Zsb29yGAQgASgNEhMKC2Jlc3Rfcm91bmRzGAUgASgNEhQK",
-          "DGZvcm1hdGlvbl9pZBgGIAEoDRIRCglzaWdpbF9pZHMYByADKA0SFwoPdXNl",
-          "X2ZyZWVfcHJlc2V0GAggASgIEhkKEXJlc29uYW5jZV9lbGVtZW50GAkgASgN",
-          "EhMKC2FjaGlldmVkX21zGAogASgEIvsGChhXdXhpbmdUb3dlclN0YXRlU25h",
-          "cHNob3QSEAoId2Vla19rZXkYASABKA0SEgoKcnVuX2FjdGl2ZRgCIAEoCBIO",
-          "CgZydW5faWQYAyABKAQSFQoNY3VycmVudF9mbG9vchgEIAEoDRISCgptYXhf",
-          "Zmxvb3JzGAUgASgNEiAKGGN1cnJlbnRfZmxvb3JfZHVuZ2Vvbl9pZBgGIAEo",
-          "DRIlCh1jdXJyZW50X2Zsb29yX2xleWxpbmVfZWxlbWVudBgHIAEoDRIYChBy",
-          "dW5fdG90YWxfcm91bmRzGAggASgNEhgKEGFjdGl2ZV9zaWdpbF9pZHMYCSAD",
-          "KA0SHwoXcGVuZGluZ19vZmZlcl9zaWdpbF9pZHMYCiADKA0SGwoTd2Vla2x5",
-          "X2NsZWFyZWRfbWFzaxgLIAEoDRIZChF3ZWVrbHlfYmVzdF9mbG9vchgMIAEo",
-          "DRIaChJ3ZWVrbHlfYmVzdF9yb3VuZHMYDSABKA0SEAoIcmV2aXNpb24YDiAB",
-          "KAQSOAoSd2Vla2x5X2xlYWRlcmJvYXJkGA8gAygLMhwuV3V4aW5nVG93ZXJM",
-          "ZWFkZXJib2FyZEVudHJ5EhQKDHJ1bl93ZWVrX2tleRgQIAEoDRIVCg1yZWFs",
-          "bV92ZXJzaW9uGBEgASgNEhcKD3VzZV9mcmVlX3ByZXNldBgSIAEoCBIbChNj",
-          "aGFyYWN0ZXJfcHJlc2V0X2lkGBMgASgNEhUKDXBldF9wcmVzZXRfaWQYFCAB",
-          "KA0SGQoRY3VycmVudF9ub2RlX2tpbmQYFSABKA0SGgoScGVuZGluZ19ldmVu",
-          "dF9raW5kGBYgASgNEiAKGGFjdGl2ZV9yZXNvbmFuY2VfZWxlbWVudBgXIAEo",
-          "DRIZChFyb3V0ZV9jaG9pY2VfbWFzaxgYIAEoDRIYChBiZXN0X3JvdW5kc19z",
-          "ZWxmGBkgASgNEhoKEmJlc3Rfcm91bmRzX3ByZXNldBgaIAEoDRIgChh3ZWVr",
-          "bHlfYmVzdF9mbG9vcl9wcmVzZXQYGyABKA0SIQoZd2Vla2x5X2Jlc3Rfcm91",
-          "bmRzX3ByZXNldBgcIAEoDRI/Chl3ZWVrbHlfbGVhZGVyYm9hcmRfcHJlc2V0",
-          "GB0gAygLMhwuV3V4aW5nVG93ZXJMZWFkZXJib2FyZEVudHJ5EhYKDmFkX3Jl",
-          "cm9sbF91c2VkGB4gASgIIhwKGkdldFd1eGluZ1Rvd2VyU3RhdGVSZXF1ZXN0",
-          "Im8KG0dldFd1eGluZ1Rvd2VyU3RhdGVSZXNwb25zZRImCg1lcnJvcl9tZXNz",
-          "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiABKAsyGS5X",
-          "dXhpbmdUb3dlclN0YXRlU25hcHNob3QiaQoaU3RhcnRXdXhpbmdUb3dlclJ1",
-          "blJlcXVlc3QSFwoPdXNlX2ZyZWVfcHJlc2V0GAEgASgIEhsKE2NoYXJhY3Rl",
-          "cl9wcmVzZXRfaWQYAiABKA0SFQoNcGV0X3ByZXNldF9pZBgDIAEoDSJvChtT",
-          "dGFydFd1eGluZ1Rvd2VyUnVuUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgB",
-          "IAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0YXRlGAIgASgLMhkuV3V4aW5n",
-          "VG93ZXJTdGF0ZVNuYXBzaG90IkgKG1BpY2tXdXhpbmdUb3dlclNpZ2lsUmVx",
-          "dWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQSEAoIc2lnaWxfaWQYAiAB",
-          "KA0icAocUGlja1d1eGluZ1Rvd2VyU2lnaWxSZXNwb25zZRImCg1lcnJvcl9t",
-          "ZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiABKAsy",
-          "GS5XdXhpbmdUb3dlclN0YXRlU25hcHNob3QiNwocQWJhbmRvbld1eGluZ1Rv",
-          "d2VyUnVuUmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQicQodQWJh",
-          "bmRvbld1eGluZ1Rvd2VyUnVuUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgB",
-          "IAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0YXRlGAIgASgLMhkuV3V4aW5n",
-          "VG93ZXJTdGF0ZVNuYXBzaG90IkkKHkNob29zZVd1eGluZ1JlYWxtQnJhbmNo",
-          "UmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQSDgoGYnJhbmNoGAIg",
-          "ASgNInMKH0Nob29zZVd1eGluZ1JlYWxtQnJhbmNoUmVzcG9uc2USJgoNZXJy",
-          "b3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0YXRlGAIg",
-          "ASgLMhkuV3V4aW5nVG93ZXJTdGF0ZVNuYXBzaG90ImcKHlJlc29sdmVXdXhp",
-          "bmdSZWFsbUV2ZW50UmVxdWVzdBIXCg9leHBlY3RlZF9ydW5faWQYASABKAQS",
-          "FAoMb3B0aW9uX2luZGV4GAIgASgNEhYKDnRhcmdldF9ib29uX2lkGAMgASgN",
-          "IowBCh9SZXNvbHZlV3V4aW5nUmVhbG1FdmVudFJlc3BvbnNlEiYKDWVycm9y",
-          "X21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIoCgVzdGF0ZRgCIAEo",
-          "CzIZLld1eGluZ1Rvd2VyU3RhdGVTbmFwc2hvdBIXCg9ncmFudGVkX2Jvb25f",
-          "aWQYAyABKA0iUQoeU2F2ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXF1ZXN0Ei8K",
-          "CGJvb2ttYXJrGAEgASgLMh0uU2F2ZWRCYXR0bGVCdWlsZEJvb2ttYXJrVmll",
-          "dyKtAQofU2F2ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXNwb25zZRImCg1lcnJv",
-          "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USLAoFc2F2ZWQYAiAB",
-          "KAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21hcmtWaWV3EjQKDWFsbF9ib29r",
-          "bWFya3MYAyADKAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21hcmtWaWV3IjcK",
-          "IERlbGV0ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXF1ZXN0EhMKC2Jvb2ttYXJr",
-          "X2lkGAEgASgEIoEBCiFEZWxldGVCYXR0bGVCdWlsZEJvb2ttYXJrUmVzcG9u",
-          "c2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEjQK",
-          "DWFsbF9ib29rbWFya3MYAiADKAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21h",
-          "cmtWaWV3IhcKFUdldFNlYXNvblN0YXRlUmVxdWVzdCJlChZHZXRTZWFzb25T",
-          "dGF0ZVJlc3BvbnNlEiYKDWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZv",
-          "TWVzc2FnZRIjCgVzdGF0ZRgCIAEoCzIULlNlYXNvblN0YXRlU25hcHNob3Qi",
-          "PAoWRXF1aXBTZWFzb25TZWFsUmVxdWVzdBIRCglzZWFzb25faWQYASABKA0S",
-          "DwoHc2VhbF9pZBgCIAEoDSJmChdFcXVpcFNlYXNvblNlYWxSZXNwb25zZRIm",
-          "Cg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoFc3Rh",
-          "dGUYAiABKAsyFC5TZWFzb25TdGF0ZVNuYXBzaG90Ip0BChhDYXRjaHVwU2Vh",
-          "c29uU2VhbFJlcXVlc3QSGQoRY2xpZW50X3JlcXVlc3RfaWQYASABKAQSEQoJ",
-          "c2Vhc29uX2lkGAIgASgNEhUKDXBvaW50c190b19idXkYAyABKA0SHgoWZXhw",
-          "ZWN0ZWRfY3VycmVuY3lfdHlwZRgEIAEoDRIcChRleHBlY3RlZF90b3RhbF9w",
-          "cmljZRgFIAEoBCKoAQoZQ2F0Y2h1cFNlYXNvblNlYWxSZXNwb25zZRImCg1l",
-          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USIwoFc3RhdGUY",
-          "AiABKAsyFC5TZWFzb25TdGF0ZVNuYXBzaG90EhAKCHJlcGxheWVkGAMgASgI",
-          "EhQKDGFkZGVkX3BvaW50cxgEIAEoDRIWCg5zcGVudF9jdXJyZW5jeRgFIAEo",
-          "BCIvChpTZXRSZXRyb0hvbm9yVGFyZ2V0UmVxdWVzdBIRCglzZWFzb25faWQY",
-          "ASABKA0iagobU2V0UmV0cm9Ib25vclRhcmdldFJlc3BvbnNlEiYKDWVycm9y",
-          "X21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIjCgVzdGF0ZRgCIAEo",
-          "CzIULlNlYXNvblN0YXRlU25hcHNob3QidAocRXhwYW5kU2F2ZWRCdWlsZFNs",
-          "b3RzUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIZChFleHBl",
-          "Y3RlZF9jYXBhY2l0eRgCIAEoDRIeChZleHBlY3RlZF9wcmljZV9kaWFtb25k",
-          "GAMgASgEItoBCh1FeHBhbmRTYXZlZEJ1aWxkU2xvdHNSZXNwb25zZRImCg1l",
-          "cnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USEAoIcmVwbGF5",
-          "ZWQYAiABKAgSFAoMbmV3X2NhcGFjaXR5GAMgASgNEhQKDG1heF9jYXBhY2l0",
-          "eRgEIAEoDRIVCg1zcGVudF9kaWFtb25kGAUgASgEEhcKD2RpYW1vbmRfYmFs",
-          "YW5jZRgGIAEoBBIjCgVzdGF0ZRgHIAEoCzIULlNlYXNvblN0YXRlU25hcHNo",
-          "b3QyyAkKF1NjZW5lU2Vhc29uQ2xpZW50UGxheWVyEkEKDkdldFNlYXNvblN0",
-          "YXRlEhYuR2V0U2Vhc29uU3RhdGVSZXF1ZXN0GhcuR2V0U2Vhc29uU3RhdGVS",
-          "ZXNwb25zZRJECg9FcXVpcFNlYXNvblNlYWwSFy5FcXVpcFNlYXNvblNlYWxS",
-          "ZXF1ZXN0GhguRXF1aXBTZWFzb25TZWFsUmVzcG9uc2USSgoRQ2F0Y2h1cFNl",
-          "YXNvblNlYWwSGS5DYXRjaHVwU2Vhc29uU2VhbFJlcXVlc3QaGi5DYXRjaHVw",
-          "U2Vhc29uU2VhbFJlc3BvbnNlElMKFEVxdWlwV3V4aW5nRm9ybWF0aW9uEhwu",
-          "RXF1aXBXdXhpbmdGb3JtYXRpb25SZXF1ZXN0Gh0uRXF1aXBXdXhpbmdGb3Jt",
-          "YXRpb25SZXNwb25zZRJQChNHZXRXdXhpbmdUb3dlclN0YXRlEhsuR2V0V3V4",
-          "aW5nVG93ZXJTdGF0ZVJlcXVlc3QaHC5HZXRXdXhpbmdUb3dlclN0YXRlUmVz",
-          "cG9uc2USUAoTU3RhcnRXdXhpbmdUb3dlclJ1bhIbLlN0YXJ0V3V4aW5nVG93",
-          "ZXJSdW5SZXF1ZXN0GhwuU3RhcnRXdXhpbmdUb3dlclJ1blJlc3BvbnNlElMK",
-          "FFBpY2tXdXhpbmdUb3dlclNpZ2lsEhwuUGlja1d1eGluZ1Rvd2VyU2lnaWxS",
-          "ZXF1ZXN0Gh0uUGlja1d1eGluZ1Rvd2VyU2lnaWxSZXNwb25zZRJWChVBYmFu",
-          "ZG9uV3V4aW5nVG93ZXJSdW4SHS5BYmFuZG9uV3V4aW5nVG93ZXJSdW5SZXF1",
-          "ZXN0Gh4uQWJhbmRvbld1eGluZ1Rvd2VyUnVuUmVzcG9uc2USXAoXU2F2ZUJh",
-          "dHRsZUJ1aWxkQm9va21hcmsSHy5TYXZlQmF0dGxlQnVpbGRCb29rbWFya1Jl",
-          "cXVlc3QaIC5TYXZlQmF0dGxlQnVpbGRCb29rbWFya1Jlc3BvbnNlEmIKGURl",
-          "bGV0ZUJhdHRsZUJ1aWxkQm9va21hcmsSIS5EZWxldGVCYXR0bGVCdWlsZEJv",
-          "b2ttYXJrUmVxdWVzdBoiLkRlbGV0ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXNw",
-          "b25zZRJQChNTZXRSZXRyb0hvbm9yVGFyZ2V0EhsuU2V0UmV0cm9Ib25vclRh",
-          "cmdldFJlcXVlc3QaHC5TZXRSZXRyb0hvbm9yVGFyZ2V0UmVzcG9uc2USXAoX",
-          "Q2hvb3NlV3V4aW5nUmVhbG1CcmFuY2gSHy5DaG9vc2VXdXhpbmdSZWFsbUJy",
-          "YW5jaFJlcXVlc3QaIC5DaG9vc2VXdXhpbmdSZWFsbUJyYW5jaFJlc3BvbnNl",
-          "ElwKF1Jlc29sdmVXdXhpbmdSZWFsbUV2ZW50Eh8uUmVzb2x2ZVd1eGluZ1Jl",
-          "YWxtRXZlbnRSZXF1ZXN0GiAuUmVzb2x2ZVd1eGluZ1JlYWxtRXZlbnRSZXNw",
-          "b25zZRJWChVFeHBhbmRTYXZlZEJ1aWxkU2xvdHMSHS5FeHBhbmRTYXZlZEJ1",
-          "aWxkU2xvdHNSZXF1ZXN0Gh4uRXhwYW5kU2F2ZWRCdWlsZFNsb3RzUmVzcG9u",
-          "c2UaCoCowwEBiKjDAQFCDloFc2NlbmWAAQGY1GEDYgZwcm90bzM="));
+          "JW5leHRfc2F2ZWRfYnVpbGRfZXhwYW5kX3ByaWNlX2RpYW1vbmQYKiABKAQS",
+          "FgoOd3V4aW5nX2VsZW1lbnQYKyABKA0SFgoOeWlueWFuZ19zdGFuY2UYLCAB",
+          "KA0SHAoUdW5sb2NrZWRfd3V4aW5nX21hc2sYLSABKA0SHwoXd3V4aW5nX3Vu",
+          "bG9ja19jb3N0X2dvbGQYLiABKAQSHwoXd3V4aW5nX2ZyZWVfYmVsb3dfbGV2",
+          "ZWwYLyABKA0SHgoWZ29sZF93aXRoX2JpbmRfYmFsYW5jZRgwIAEoBEoECAQQ",
+          "BUoECAUQBlILc2Vhc29uX25hbWVSC3NlYXNvbl9kZXNjIpQDChxTYXZlZEJh",
+          "dHRsZUJ1aWxkQm9va21hcmtWaWV3EhMKC2Jvb2ttYXJrX2lkGAEgASgEEg0K",
+          "BXRpdGxlGAIgASgJEhgKEHNvdXJjZV9iYXR0bGVfaWQYAyABKAQSGAoQc291",
+          "cmNlX3BsYXllcl9pZBgEIAEoBBIaChJzb3VyY2VfcGxheWVyX25hbWUYBSAB",
+          "KAkSEAoIY2xhc3NfaWQYBiABKA0SFAoMZm9ybWF0aW9uX2lkGAcgASgNEhYK",
+          "DnNlYXNvbl9zZWFsX2lkGAggASgNEhsKE2FjdGl2ZV9wZXRfdGFibGVfaWQY",
+          "CSABKA0SFwoPYWN0aXZlX3BldF9uYW1lGAogASgJEhcKD3NraWxsX3RhYmxl",
+          "X2lkcxgLIAMoDRIYChB3dXhpbmdfc2lnaWxfaWRzGAwgAygNEhMKC3NhdmVk",
+          "X2F0X21zGA0gASgEEhIKCnBpbl9yZXBsYXkYDiABKAgSFgoOd3V4aW5nX2Vs",
+          "ZW1lbnQYDyABKA0SFgoOeWlueWFuZ19zdGFuY2UYECABKA0iMwobRXF1aXBX",
+          "dXhpbmdGb3JtYXRpb25SZXF1ZXN0EhQKDGZvcm1hdGlvbl9pZBgBIAEoDSKK",
+          "AQocRXF1aXBXdXhpbmdGb3JtYXRpb25SZXNwb25zZRImCg1lcnJvcl9tZXNz",
+          "YWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USHQoVZXF1aXBwZWRfZm9ybWF0",
+          "aW9uX2lkGAIgASgNEiMKBXN0YXRlGAMgASgLMhQuU2Vhc29uU3RhdGVTbmFw",
+          "c2hvdCLuAQobV3V4aW5nVG93ZXJMZWFkZXJib2FyZEVudHJ5EgwKBHJhbmsY",
+          "ASABKA0SEQoJcGxheWVyX2lkGAIgASgEEhMKC3BsYXllcl9uYW1lGAMgASgJ",
+          "EhIKCmJlc3RfZmxvb3IYBCABKA0SEwoLYmVzdF9yb3VuZHMYBSABKA0SFAoM",
+          "Zm9ybWF0aW9uX2lkGAYgASgNEhEKCXNpZ2lsX2lkcxgHIAMoDRIXCg91c2Vf",
+          "ZnJlZV9wcmVzZXQYCCABKAgSGQoRcmVzb25hbmNlX2VsZW1lbnQYCSABKA0S",
+          "EwoLYWNoaWV2ZWRfbXMYCiABKAQi+wYKGFd1eGluZ1Rvd2VyU3RhdGVTbmFw",
+          "c2hvdBIQCgh3ZWVrX2tleRgBIAEoDRISCgpydW5fYWN0aXZlGAIgASgIEg4K",
+          "BnJ1bl9pZBgDIAEoBBIVCg1jdXJyZW50X2Zsb29yGAQgASgNEhIKCm1heF9m",
+          "bG9vcnMYBSABKA0SIAoYY3VycmVudF9mbG9vcl9kdW5nZW9uX2lkGAYgASgN",
+          "EiUKHWN1cnJlbnRfZmxvb3JfbGV5bGluZV9lbGVtZW50GAcgASgNEhgKEHJ1",
+          "bl90b3RhbF9yb3VuZHMYCCABKA0SGAoQYWN0aXZlX3NpZ2lsX2lkcxgJIAMo",
+          "DRIfChdwZW5kaW5nX29mZmVyX3NpZ2lsX2lkcxgKIAMoDRIbChN3ZWVrbHlf",
+          "Y2xlYXJlZF9tYXNrGAsgASgNEhkKEXdlZWtseV9iZXN0X2Zsb29yGAwgASgN",
+          "EhoKEndlZWtseV9iZXN0X3JvdW5kcxgNIAEoDRIQCghyZXZpc2lvbhgOIAEo",
+          "BBI4ChJ3ZWVrbHlfbGVhZGVyYm9hcmQYDyADKAsyHC5XdXhpbmdUb3dlckxl",
+          "YWRlcmJvYXJkRW50cnkSFAoMcnVuX3dlZWtfa2V5GBAgASgNEhUKDXJlYWxt",
+          "X3ZlcnNpb24YESABKA0SFwoPdXNlX2ZyZWVfcHJlc2V0GBIgASgIEhsKE2No",
+          "YXJhY3Rlcl9wcmVzZXRfaWQYEyABKA0SFQoNcGV0X3ByZXNldF9pZBgUIAEo",
+          "DRIZChFjdXJyZW50X25vZGVfa2luZBgVIAEoDRIaChJwZW5kaW5nX2V2ZW50",
+          "X2tpbmQYFiABKA0SIAoYYWN0aXZlX3Jlc29uYW5jZV9lbGVtZW50GBcgASgN",
+          "EhkKEXJvdXRlX2Nob2ljZV9tYXNrGBggASgNEhgKEGJlc3Rfcm91bmRzX3Nl",
+          "bGYYGSABKA0SGgoSYmVzdF9yb3VuZHNfcHJlc2V0GBogASgNEiAKGHdlZWts",
+          "eV9iZXN0X2Zsb29yX3ByZXNldBgbIAEoDRIhChl3ZWVrbHlfYmVzdF9yb3Vu",
+          "ZHNfcHJlc2V0GBwgASgNEj8KGXdlZWtseV9sZWFkZXJib2FyZF9wcmVzZXQY",
+          "HSADKAsyHC5XdXhpbmdUb3dlckxlYWRlcmJvYXJkRW50cnkSFgoOYWRfcmVy",
+          "b2xsX3VzZWQYHiABKAgiHAoaR2V0V3V4aW5nVG93ZXJTdGF0ZVJlcXVlc3Qi",
+          "bwobR2V0V3V4aW5nVG93ZXJTdGF0ZVJlc3BvbnNlEiYKDWVycm9yX21lc3Nh",
+          "Z2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIoCgVzdGF0ZRgCIAEoCzIZLld1",
+          "eGluZ1Rvd2VyU3RhdGVTbmFwc2hvdCJpChpTdGFydFd1eGluZ1Rvd2VyUnVu",
+          "UmVxdWVzdBIXCg91c2VfZnJlZV9wcmVzZXQYASABKAgSGwoTY2hhcmFjdGVy",
+          "X3ByZXNldF9pZBgCIAEoDRIVCg1wZXRfcHJlc2V0X2lkGAMgASgNIm8KG1N0",
+          "YXJ0V3V4aW5nVG93ZXJSdW5SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
+          "ASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiABKAsyGS5XdXhpbmdU",
+          "b3dlclN0YXRlU25hcHNob3QiSAobUGlja1d1eGluZ1Rvd2VyU2lnaWxSZXF1",
+          "ZXN0EhcKD2V4cGVjdGVkX3J1bl9pZBgBIAEoBBIQCghzaWdpbF9pZBgCIAEo",
+          "DSJwChxQaWNrV3V4aW5nVG93ZXJTaWdpbFJlc3BvbnNlEiYKDWVycm9yX21l",
+          "c3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIoCgVzdGF0ZRgCIAEoCzIZ",
+          "Lld1eGluZ1Rvd2VyU3RhdGVTbmFwc2hvdCI3ChxBYmFuZG9uV3V4aW5nVG93",
+          "ZXJSdW5SZXF1ZXN0EhcKD2V4cGVjdGVkX3J1bl9pZBgBIAEoBCJxCh1BYmFu",
+          "ZG9uV3V4aW5nVG93ZXJSdW5SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEg",
+          "ASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiABKAsyGS5XdXhpbmdU",
+          "b3dlclN0YXRlU25hcHNob3QiSQoeQ2hvb3NlV3V4aW5nUmVhbG1CcmFuY2hS",
+          "ZXF1ZXN0EhcKD2V4cGVjdGVkX3J1bl9pZBgBIAEoBBIOCgZicmFuY2gYAiAB",
+          "KA0icwofQ2hvb3NlV3V4aW5nUmVhbG1CcmFuY2hSZXNwb25zZRImCg1lcnJv",
+          "cl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USKAoFc3RhdGUYAiAB",
+          "KAsyGS5XdXhpbmdUb3dlclN0YXRlU25hcHNob3QiZwoeUmVzb2x2ZVd1eGlu",
+          "Z1JlYWxtRXZlbnRSZXF1ZXN0EhcKD2V4cGVjdGVkX3J1bl9pZBgBIAEoBBIU",
+          "CgxvcHRpb25faW5kZXgYAiABKA0SFgoOdGFyZ2V0X2Jvb25faWQYAyABKA0i",
+          "jAEKH1Jlc29sdmVXdXhpbmdSZWFsbUV2ZW50UmVzcG9uc2USJgoNZXJyb3Jf",
+          "bWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEigKBXN0YXRlGAIgASgL",
+          "MhkuV3V4aW5nVG93ZXJTdGF0ZVNuYXBzaG90EhcKD2dyYW50ZWRfYm9vbl9p",
+          "ZBgDIAEoDSJRCh5TYXZlQmF0dGxlQnVpbGRCb29rbWFya1JlcXVlc3QSLwoI",
+          "Ym9va21hcmsYASABKAsyHS5TYXZlZEJhdHRsZUJ1aWxkQm9va21hcmtWaWV3",
+          "Iq0BCh9TYXZlQmF0dGxlQnVpbGRCb29rbWFya1Jlc3BvbnNlEiYKDWVycm9y",
+          "X21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIsCgVzYXZlZBgCIAEo",
+          "CzIdLlNhdmVkQmF0dGxlQnVpbGRCb29rbWFya1ZpZXcSNAoNYWxsX2Jvb2tt",
+          "YXJrcxgDIAMoCzIdLlNhdmVkQmF0dGxlQnVpbGRCb29rbWFya1ZpZXciNwog",
+          "RGVsZXRlQmF0dGxlQnVpbGRCb29rbWFya1JlcXVlc3QSEwoLYm9va21hcmtf",
+          "aWQYASABKAQigQEKIURlbGV0ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXNwb25z",
+          "ZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2USNAoN",
+          "YWxsX2Jvb2ttYXJrcxgCIAMoCzIdLlNhdmVkQmF0dGxlQnVpbGRCb29rbWFy",
+          "a1ZpZXciFwoVR2V0U2Vhc29uU3RhdGVSZXF1ZXN0ImUKFkdldFNlYXNvblN0",
+          "YXRlUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9N",
+          "ZXNzYWdlEiMKBXN0YXRlGAIgASgLMhQuU2Vhc29uU3RhdGVTbmFwc2hvdCI8",
+          "ChZFcXVpcFNlYXNvblNlYWxSZXF1ZXN0EhEKCXNlYXNvbl9pZBgBIAEoDRIP",
+          "CgdzZWFsX2lkGAIgASgNImYKF0VxdWlwU2Vhc29uU2VhbFJlc3BvbnNlEiYK",
+          "DWVycm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIjCgVzdGF0",
+          "ZRgCIAEoCzIULlNlYXNvblN0YXRlU25hcHNob3QinQEKGENhdGNodXBTZWFz",
+          "b25TZWFsUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgBIAEoBBIRCglz",
+          "ZWFzb25faWQYAiABKA0SFQoNcG9pbnRzX3RvX2J1eRgDIAEoDRIeChZleHBl",
+          "Y3RlZF9jdXJyZW5jeV90eXBlGAQgASgNEhwKFGV4cGVjdGVkX3RvdGFsX3By",
+          "aWNlGAUgASgEIqgBChlDYXRjaHVwU2Vhc29uU2VhbFJlc3BvbnNlEiYKDWVy",
+          "cm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIjCgVzdGF0ZRgC",
+          "IAEoCzIULlNlYXNvblN0YXRlU25hcHNob3QSEAoIcmVwbGF5ZWQYAyABKAgS",
+          "FAoMYWRkZWRfcG9pbnRzGAQgASgNEhYKDnNwZW50X2N1cnJlbmN5GAUgASgE",
+          "Ii8KGlNldFJldHJvSG9ub3JUYXJnZXRSZXF1ZXN0EhEKCXNlYXNvbl9pZBgB",
+          "IAEoDSJqChtTZXRSZXRyb0hvbm9yVGFyZ2V0UmVzcG9uc2USJgoNZXJyb3Jf",
+          "bWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEiMKBXN0YXRlGAIgASgL",
+          "MhQuU2Vhc29uU3RhdGVTbmFwc2hvdCJ0ChxFeHBhbmRTYXZlZEJ1aWxkU2xv",
+          "dHNSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0X2lkGAEgASgEEhkKEWV4cGVj",
+          "dGVkX2NhcGFjaXR5GAIgASgNEh4KFmV4cGVjdGVkX3ByaWNlX2RpYW1vbmQY",
+          "AyABKAQi2gEKHUV4cGFuZFNhdmVkQnVpbGRTbG90c1Jlc3BvbnNlEiYKDWVy",
+          "cm9yX21lc3NhZ2UYASABKAsyDy5UaXBJbmZvTWVzc2FnZRIQCghyZXBsYXll",
+          "ZBgCIAEoCBIUCgxuZXdfY2FwYWNpdHkYAyABKA0SFAoMbWF4X2NhcGFjaXR5",
+          "GAQgASgNEhUKDXNwZW50X2RpYW1vbmQYBSABKAQSFwoPZGlhbW9uZF9iYWxh",
+          "bmNlGAYgASgEEiMKBXN0YXRlGAcgASgLMhQuU2Vhc29uU3RhdGVTbmFwc2hv",
+          "dCJQCh5Db25maWd1cmVXdXhpbmdBZmZpbml0eVJlcXVlc3QSFgoOd3V4aW5n",
+          "X2VsZW1lbnQYASABKA0SFgoOeWlueWFuZ19zdGFuY2UYAiABKA0i0AEKH0Nv",
+          "bmZpZ3VyZVd1eGluZ0FmZmluaXR5UmVzcG9uc2USJgoNZXJyb3JfbWVzc2Fn",
+          "ZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEhYKDnd1eGluZ19lbGVtZW50GAIg",
+          "ASgNEhYKDnlpbnlhbmdfc3RhbmNlGAMgASgNEhwKFHVubG9ja2VkX3d1eGlu",
+          "Z19tYXNrGAQgASgNEhIKCmdvbGRfc3BlbnQYBSABKAQSIwoFc3RhdGUYBiAB",
+          "KAsyFC5TZWFzb25TdGF0ZVNuYXBzaG90MqYKChdTY2VuZVNlYXNvbkNsaWVu",
+          "dFBsYXllchJBCg5HZXRTZWFzb25TdGF0ZRIWLkdldFNlYXNvblN0YXRlUmVx",
+          "dWVzdBoXLkdldFNlYXNvblN0YXRlUmVzcG9uc2USRAoPRXF1aXBTZWFzb25T",
+          "ZWFsEhcuRXF1aXBTZWFzb25TZWFsUmVxdWVzdBoYLkVxdWlwU2Vhc29uU2Vh",
+          "bFJlc3BvbnNlEkoKEUNhdGNodXBTZWFzb25TZWFsEhkuQ2F0Y2h1cFNlYXNv",
+          "blNlYWxSZXF1ZXN0GhouQ2F0Y2h1cFNlYXNvblNlYWxSZXNwb25zZRJTChRF",
+          "cXVpcFd1eGluZ0Zvcm1hdGlvbhIcLkVxdWlwV3V4aW5nRm9ybWF0aW9uUmVx",
+          "dWVzdBodLkVxdWlwV3V4aW5nRm9ybWF0aW9uUmVzcG9uc2USUAoTR2V0V3V4",
+          "aW5nVG93ZXJTdGF0ZRIbLkdldFd1eGluZ1Rvd2VyU3RhdGVSZXF1ZXN0Ghwu",
+          "R2V0V3V4aW5nVG93ZXJTdGF0ZVJlc3BvbnNlElAKE1N0YXJ0V3V4aW5nVG93",
+          "ZXJSdW4SGy5TdGFydFd1eGluZ1Rvd2VyUnVuUmVxdWVzdBocLlN0YXJ0V3V4",
+          "aW5nVG93ZXJSdW5SZXNwb25zZRJTChRQaWNrV3V4aW5nVG93ZXJTaWdpbBIc",
+          "LlBpY2tXdXhpbmdUb3dlclNpZ2lsUmVxdWVzdBodLlBpY2tXdXhpbmdUb3dl",
+          "clNpZ2lsUmVzcG9uc2USVgoVQWJhbmRvbld1eGluZ1Rvd2VyUnVuEh0uQWJh",
+          "bmRvbld1eGluZ1Rvd2VyUnVuUmVxdWVzdBoeLkFiYW5kb25XdXhpbmdUb3dl",
+          "clJ1blJlc3BvbnNlElwKF1NhdmVCYXR0bGVCdWlsZEJvb2ttYXJrEh8uU2F2",
+          "ZUJhdHRsZUJ1aWxkQm9va21hcmtSZXF1ZXN0GiAuU2F2ZUJhdHRsZUJ1aWxk",
+          "Qm9va21hcmtSZXNwb25zZRJiChlEZWxldGVCYXR0bGVCdWlsZEJvb2ttYXJr",
+          "EiEuRGVsZXRlQmF0dGxlQnVpbGRCb29rbWFya1JlcXVlc3QaIi5EZWxldGVC",
+          "YXR0bGVCdWlsZEJvb2ttYXJrUmVzcG9uc2USUAoTU2V0UmV0cm9Ib25vclRh",
+          "cmdldBIbLlNldFJldHJvSG9ub3JUYXJnZXRSZXF1ZXN0GhwuU2V0UmV0cm9I",
+          "b25vclRhcmdldFJlc3BvbnNlElwKF0Nob29zZVd1eGluZ1JlYWxtQnJhbmNo",
+          "Eh8uQ2hvb3NlV3V4aW5nUmVhbG1CcmFuY2hSZXF1ZXN0GiAuQ2hvb3NlV3V4",
+          "aW5nUmVhbG1CcmFuY2hSZXNwb25zZRJcChdSZXNvbHZlV3V4aW5nUmVhbG1F",
+          "dmVudBIfLlJlc29sdmVXdXhpbmdSZWFsbUV2ZW50UmVxdWVzdBogLlJlc29s",
+          "dmVXdXhpbmdSZWFsbUV2ZW50UmVzcG9uc2USVgoVRXhwYW5kU2F2ZWRCdWls",
+          "ZFNsb3RzEh0uRXhwYW5kU2F2ZWRCdWlsZFNsb3RzUmVxdWVzdBoeLkV4cGFu",
+          "ZFNhdmVkQnVpbGRTbG90c1Jlc3BvbnNlElwKF0NvbmZpZ3VyZVd1eGluZ0Fm",
+          "ZmluaXR5Eh8uQ29uZmlndXJlV3V4aW5nQWZmaW5pdHlSZXF1ZXN0GiAuQ29u",
+          "ZmlndXJlV3V4aW5nQWZmaW5pdHlSZXNwb25zZRoKgKjDAQGIqMMBAUIOWgVz",
+          "Y2VuZYABAZjUYQNiBnByb3RvMw=="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -209,8 +223,8 @@ public static partial class PlayerSeasonReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::SeasonSkillSummary), global::SeasonSkillSummary.Parser, new[]{ "SkillTableId", "IconKey", "TargetTeam", "MaxTargets", "ManaPercent", "CooldownRounds", "UnlockLevel", "MaxRank", "EffectiveRank", "Unlocked", "AbilityKind", "CasterMask", "ActionTags" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SeasonHonorView), global::SeasonHonorView.Parser, new[]{ "SeasonId", "HonorBadgeIconKey", "ProgressPoints", "MaxPoints", "Unlocked", "IsCurrentSeason", "IsRetroTarget", "RetroProgressPoints" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SeasonWeeklyAffixView), global::SeasonWeeklyAffixView.Parser, new[]{ "WeekIndex", "AffixId", "RecommendedSealIds" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonStateSnapshot), global::SeasonStateSnapshot.Parser, new[]{ "Available", "UnavailableReason", "SeasonId", "StartsAtMs", "EndsAtMs", "ServerNowMs", "EquippedSealId", "ProgressPoints", "MaxPoints", "BattlePoints", "CatchupPoints", "CurrentMaxHealthBps", "CapMaxHealthBps", "CurrentDefenseBps", "CapDefenseBps", "PveWinPoints", "PvpWinPoints", "PvpOtherPoints", "CatchupCurrencyType", "CatchupPricePerPoint", "CatchupRemainingTotalPrice", "CurrencyBalance", "CanSwitchSeal", "CanCatchup", "ActionUnavailableReason", "Revision", "Seals", "SeasonSkills", "EquippedFormationId", "SavedBuilds", "Honors", "WeeklyAffix", "SeasonTerm", "CycleIndex", "CyclePoolSize", "RetroHonorTargetSeasonId", "RetroHonorTargetExplicit", "SavedBuildCapacity", "MaxSavedBuildCapacity", "NextSavedBuildExpandPriceDiamond" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SavedBattleBuildBookmarkView), global::SavedBattleBuildBookmarkView.Parser, new[]{ "BookmarkId", "Title", "SourceBattleId", "SourcePlayerId", "SourcePlayerName", "ClassId", "FormationId", "SeasonSealId", "ActivePetTableId", "ActivePetName", "SkillTableIds", "WuxingSigilIds", "SavedAtMs", "PinReplay" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SeasonStateSnapshot), global::SeasonStateSnapshot.Parser, new[]{ "Available", "UnavailableReason", "SeasonId", "StartsAtMs", "EndsAtMs", "ServerNowMs", "EquippedSealId", "ProgressPoints", "MaxPoints", "BattlePoints", "CatchupPoints", "CurrentMaxHealthBps", "CapMaxHealthBps", "CurrentDefenseBps", "CapDefenseBps", "PveWinPoints", "PvpWinPoints", "PvpOtherPoints", "CatchupCurrencyType", "CatchupPricePerPoint", "CatchupRemainingTotalPrice", "CurrencyBalance", "CanSwitchSeal", "CanCatchup", "ActionUnavailableReason", "Revision", "Seals", "SeasonSkills", "EquippedFormationId", "SavedBuilds", "Honors", "WeeklyAffix", "SeasonTerm", "CycleIndex", "CyclePoolSize", "RetroHonorTargetSeasonId", "RetroHonorTargetExplicit", "SavedBuildCapacity", "MaxSavedBuildCapacity", "NextSavedBuildExpandPriceDiamond", "WuxingElement", "YinyangStance", "UnlockedWuxingMask", "WuxingUnlockCostGold", "WuxingFreeBelowLevel", "GoldWithBindBalance" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SavedBattleBuildBookmarkView), global::SavedBattleBuildBookmarkView.Parser, new[]{ "BookmarkId", "Title", "SourceBattleId", "SourcePlayerId", "SourcePlayerName", "ClassId", "FormationId", "SeasonSealId", "ActivePetTableId", "ActivePetName", "SkillTableIds", "WuxingSigilIds", "SavedAtMs", "PinReplay", "WuxingElement", "YinyangStance" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipWuxingFormationRequest), global::EquipWuxingFormationRequest.Parser, new[]{ "FormationId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipWuxingFormationResponse), global::EquipWuxingFormationResponse.Parser, new[]{ "ErrorMessage", "EquippedFormationId", "State" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::WuxingTowerLeaderboardEntry), global::WuxingTowerLeaderboardEntry.Parser, new[]{ "Rank", "PlayerId", "PlayerName", "BestFloor", "BestRounds", "FormationId", "SigilIds", "UseFreePreset", "ResonanceElement", "AchievedMs" }, null, null, null, null),
@@ -240,7 +254,9 @@ public static partial class PlayerSeasonReflection {
           new pbr::GeneratedClrTypeInfo(typeof(global::SetRetroHonorTargetRequest), global::SetRetroHonorTargetRequest.Parser, new[]{ "SeasonId" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::SetRetroHonorTargetResponse), global::SetRetroHonorTargetResponse.Parser, new[]{ "ErrorMessage", "State" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::ExpandSavedBuildSlotsRequest), global::ExpandSavedBuildSlotsRequest.Parser, new[]{ "ClientRequestId", "ExpectedCapacity", "ExpectedPriceDiamond" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::ExpandSavedBuildSlotsResponse), global::ExpandSavedBuildSlotsResponse.Parser, new[]{ "ErrorMessage", "Replayed", "NewCapacity", "MaxCapacity", "SpentDiamond", "DiamondBalance", "State" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(typeof(global::ExpandSavedBuildSlotsResponse), global::ExpandSavedBuildSlotsResponse.Parser, new[]{ "ErrorMessage", "Replayed", "NewCapacity", "MaxCapacity", "SpentDiamond", "DiamondBalance", "State" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::ConfigureWuxingAffinityRequest), global::ConfigureWuxingAffinityRequest.Parser, new[]{ "WuxingElement", "YinyangStance" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::ConfigureWuxingAffinityResponse), global::ConfigureWuxingAffinityResponse.Parser, new[]{ "ErrorMessage", "WuxingElement", "YinyangStance", "UnlockedWuxingMask", "GoldSpent", "State" }, null, null, null, null)
         }));
   }
   #endregion
@@ -2344,6 +2360,12 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     savedBuildCapacity_ = other.savedBuildCapacity_;
     maxSavedBuildCapacity_ = other.maxSavedBuildCapacity_;
     nextSavedBuildExpandPriceDiamond_ = other.nextSavedBuildExpandPriceDiamond_;
+    wuxingElement_ = other.wuxingElement_;
+    yinyangStance_ = other.yinyangStance_;
+    unlockedWuxingMask_ = other.unlockedWuxingMask_;
+    wuxingUnlockCostGold_ = other.wuxingUnlockCostGold_;
+    wuxingFreeBelowLevel_ = other.wuxingFreeBelowLevel_;
+    goldWithBindBalance_ = other.goldWithBindBalance_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -2871,6 +2893,96 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     }
   }
 
+  /// <summary>Field number for the "wuxing_element" field.</summary>
+  public const int WuxingElementFieldNumber = 43;
+  private uint wuxingElement_;
+  /// <summary>
+  /// 当前生效本命五行（1金/2木/3水/4火/5土，未手动选定时按门派返回自然初值）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WuxingElement {
+    get { return wuxingElement_; }
+    set {
+      wuxingElement_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "yinyang_stance" field.</summary>
+  public const int YinyangStanceFieldNumber = 44;
+  private uint yinyangStance_;
+  /// <summary>
+  /// 当前生效阴阳攻守拨片（1=阳势·攻破招，2=阴势·守化劲）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint YinyangStance {
+    get { return yinyangStance_; }
+    set {
+      yinyangStance_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "unlocked_wuxing_mask" field.</summary>
+  public const int UnlockedWuxingMaskFieldNumber = 45;
+  private uint unlockedWuxingMask_;
+  /// <summary>
+  /// 当前生效已参悟五行位图（bit0..4 对应 1..5；level &lt; 30 时返回 0x1F 全部免费可切）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint UnlockedWuxingMask {
+    get { return unlockedWuxingMask_; }
+    set {
+      unlockedWuxingMask_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "wuxing_unlock_cost_gold" field.</summary>
+  public const int WuxingUnlockCostGoldFieldNumber = 46;
+  private ulong wuxingUnlockCostGold_;
+  /// <summary>
+  /// 当前等级参悟新五行的银两单价（level &lt; 30 为 0；>= 30 为 2000，优先扣绑定银两）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong WuxingUnlockCostGold {
+    get { return wuxingUnlockCostGold_; }
+    set {
+      wuxingUnlockCostGold_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "wuxing_free_below_level" field.</summary>
+  public const int WuxingFreeBelowLevelFieldNumber = 47;
+  private uint wuxingFreeBelowLevel_;
+  /// <summary>
+  /// 新手免费任意切换五行的等级上限（30，即 &lt; 30 级 0 银两）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WuxingFreeBelowLevel {
+    get { return wuxingFreeBelowLevel_; }
+    set {
+      wuxingFreeBelowLevel_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "gold_with_bind_balance" field.</summary>
+  public const int GoldWithBindBalanceFieldNumber = 48;
+  private ulong goldWithBindBalance_;
+  /// <summary>
+  /// 当前可用银两总余额（绑定银两 + 流通银两）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GoldWithBindBalance {
+    get { return goldWithBindBalance_; }
+    set {
+      goldWithBindBalance_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -2926,6 +3038,12 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     if (SavedBuildCapacity != other.SavedBuildCapacity) return false;
     if (MaxSavedBuildCapacity != other.MaxSavedBuildCapacity) return false;
     if (NextSavedBuildExpandPriceDiamond != other.NextSavedBuildExpandPriceDiamond) return false;
+    if (WuxingElement != other.WuxingElement) return false;
+    if (YinyangStance != other.YinyangStance) return false;
+    if (UnlockedWuxingMask != other.UnlockedWuxingMask) return false;
+    if (WuxingUnlockCostGold != other.WuxingUnlockCostGold) return false;
+    if (WuxingFreeBelowLevel != other.WuxingFreeBelowLevel) return false;
+    if (GoldWithBindBalance != other.GoldWithBindBalance) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -2973,6 +3091,12 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     if (SavedBuildCapacity != 0) hash ^= SavedBuildCapacity.GetHashCode();
     if (MaxSavedBuildCapacity != 0) hash ^= MaxSavedBuildCapacity.GetHashCode();
     if (NextSavedBuildExpandPriceDiamond != 0UL) hash ^= NextSavedBuildExpandPriceDiamond.GetHashCode();
+    if (WuxingElement != 0) hash ^= WuxingElement.GetHashCode();
+    if (YinyangStance != 0) hash ^= YinyangStance.GetHashCode();
+    if (UnlockedWuxingMask != 0) hash ^= UnlockedWuxingMask.GetHashCode();
+    if (WuxingUnlockCostGold != 0UL) hash ^= WuxingUnlockCostGold.GetHashCode();
+    if (WuxingFreeBelowLevel != 0) hash ^= WuxingFreeBelowLevel.GetHashCode();
+    if (GoldWithBindBalance != 0UL) hash ^= GoldWithBindBalance.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -3139,6 +3263,30 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
       output.WriteRawTag(208, 2);
       output.WriteUInt64(NextSavedBuildExpandPriceDiamond);
     }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(216, 2);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(224, 2);
+      output.WriteUInt32(YinyangStance);
+    }
+    if (UnlockedWuxingMask != 0) {
+      output.WriteRawTag(232, 2);
+      output.WriteUInt32(UnlockedWuxingMask);
+    }
+    if (WuxingUnlockCostGold != 0UL) {
+      output.WriteRawTag(240, 2);
+      output.WriteUInt64(WuxingUnlockCostGold);
+    }
+    if (WuxingFreeBelowLevel != 0) {
+      output.WriteRawTag(248, 2);
+      output.WriteUInt32(WuxingFreeBelowLevel);
+    }
+    if (GoldWithBindBalance != 0UL) {
+      output.WriteRawTag(128, 3);
+      output.WriteUInt64(GoldWithBindBalance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -3297,6 +3445,30 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
       output.WriteRawTag(208, 2);
       output.WriteUInt64(NextSavedBuildExpandPriceDiamond);
     }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(216, 2);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(224, 2);
+      output.WriteUInt32(YinyangStance);
+    }
+    if (UnlockedWuxingMask != 0) {
+      output.WriteRawTag(232, 2);
+      output.WriteUInt32(UnlockedWuxingMask);
+    }
+    if (WuxingUnlockCostGold != 0UL) {
+      output.WriteRawTag(240, 2);
+      output.WriteUInt64(WuxingUnlockCostGold);
+    }
+    if (WuxingFreeBelowLevel != 0) {
+      output.WriteRawTag(248, 2);
+      output.WriteUInt32(WuxingFreeBelowLevel);
+    }
+    if (GoldWithBindBalance != 0UL) {
+      output.WriteRawTag(128, 3);
+      output.WriteUInt64(GoldWithBindBalance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -3418,6 +3590,24 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     }
     if (NextSavedBuildExpandPriceDiamond != 0UL) {
       size += 2 + pb::CodedOutputStream.ComputeUInt64Size(NextSavedBuildExpandPriceDiamond);
+    }
+    if (WuxingElement != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(YinyangStance);
+    }
+    if (UnlockedWuxingMask != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(UnlockedWuxingMask);
+    }
+    if (WuxingUnlockCostGold != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(WuxingUnlockCostGold);
+    }
+    if (WuxingFreeBelowLevel != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(WuxingFreeBelowLevel);
+    }
+    if (GoldWithBindBalance != 0UL) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt64Size(GoldWithBindBalance);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -3545,6 +3735,24 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
     }
     if (other.NextSavedBuildExpandPriceDiamond != 0UL) {
       NextSavedBuildExpandPriceDiamond = other.NextSavedBuildExpandPriceDiamond;
+    }
+    if (other.WuxingElement != 0) {
+      WuxingElement = other.WuxingElement;
+    }
+    if (other.YinyangStance != 0) {
+      YinyangStance = other.YinyangStance;
+    }
+    if (other.UnlockedWuxingMask != 0) {
+      UnlockedWuxingMask = other.UnlockedWuxingMask;
+    }
+    if (other.WuxingUnlockCostGold != 0UL) {
+      WuxingUnlockCostGold = other.WuxingUnlockCostGold;
+    }
+    if (other.WuxingFreeBelowLevel != 0) {
+      WuxingFreeBelowLevel = other.WuxingFreeBelowLevel;
+    }
+    if (other.GoldWithBindBalance != 0UL) {
+      GoldWithBindBalance = other.GoldWithBindBalance;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -3726,6 +3934,30 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
         }
         case 336: {
           NextSavedBuildExpandPriceDiamond = input.ReadUInt64();
+          break;
+        }
+        case 344: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 352: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
+        case 360: {
+          UnlockedWuxingMask = input.ReadUInt32();
+          break;
+        }
+        case 368: {
+          WuxingUnlockCostGold = input.ReadUInt64();
+          break;
+        }
+        case 376: {
+          WuxingFreeBelowLevel = input.ReadUInt32();
+          break;
+        }
+        case 384: {
+          GoldWithBindBalance = input.ReadUInt64();
           break;
         }
       }
@@ -3910,6 +4142,30 @@ public sealed partial class SeasonStateSnapshot : pb::IMessage<SeasonStateSnapsh
           NextSavedBuildExpandPriceDiamond = input.ReadUInt64();
           break;
         }
+        case 344: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 352: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
+        case 360: {
+          UnlockedWuxingMask = input.ReadUInt32();
+          break;
+        }
+        case 368: {
+          WuxingUnlockCostGold = input.ReadUInt64();
+          break;
+        }
+        case 376: {
+          WuxingFreeBelowLevel = input.ReadUInt32();
+          break;
+        }
+        case 384: {
+          GoldWithBindBalance = input.ReadUInt64();
+          break;
+        }
       }
     }
   }
@@ -3966,6 +4222,8 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
     wuxingSigilIds_ = other.wuxingSigilIds_.Clone();
     savedAtMs_ = other.savedAtMs_;
     pinReplay_ = other.pinReplay_;
+    wuxingElement_ = other.wuxingElement_;
+    yinyangStance_ = other.yinyangStance_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -4141,6 +4399,30 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
     }
   }
 
+  /// <summary>Field number for the "wuxing_element" field.</summary>
+  public const int WuxingElementFieldNumber = 15;
+  private uint wuxingElement_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WuxingElement {
+    get { return wuxingElement_; }
+    set {
+      wuxingElement_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "yinyang_stance" field.</summary>
+  public const int YinyangStanceFieldNumber = 16;
+  private uint yinyangStance_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint YinyangStance {
+    get { return yinyangStance_; }
+    set {
+      yinyangStance_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -4170,6 +4452,8 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
     if(!wuxingSigilIds_.Equals(other.wuxingSigilIds_)) return false;
     if (SavedAtMs != other.SavedAtMs) return false;
     if (PinReplay != other.PinReplay) return false;
+    if (WuxingElement != other.WuxingElement) return false;
+    if (YinyangStance != other.YinyangStance) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -4191,6 +4475,8 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
     hash ^= wuxingSigilIds_.GetHashCode();
     if (SavedAtMs != 0UL) hash ^= SavedAtMs.GetHashCode();
     if (PinReplay != false) hash ^= PinReplay.GetHashCode();
+    if (WuxingElement != 0) hash ^= WuxingElement.GetHashCode();
+    if (YinyangStance != 0) hash ^= YinyangStance.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -4259,6 +4545,14 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
       output.WriteRawTag(112);
       output.WriteBool(PinReplay);
     }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(120);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(128, 1);
+      output.WriteUInt32(YinyangStance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -4319,6 +4613,14 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
       output.WriteRawTag(112);
       output.WriteBool(PinReplay);
     }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(120);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(128, 1);
+      output.WriteUInt32(YinyangStance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -4366,6 +4668,12 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
     }
     if (PinReplay != false) {
       size += 1 + 1;
+    }
+    if (WuxingElement != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      size += 2 + pb::CodedOutputStream.ComputeUInt32Size(YinyangStance);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -4416,6 +4724,12 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
     }
     if (other.PinReplay != false) {
       PinReplay = other.PinReplay;
+    }
+    if (other.WuxingElement != 0) {
+      WuxingElement = other.WuxingElement;
+    }
+    if (other.YinyangStance != 0) {
+      YinyangStance = other.YinyangStance;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -4494,6 +4808,14 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
           PinReplay = input.ReadBool();
           break;
         }
+        case 120: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 128: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -4569,6 +4891,14 @@ public sealed partial class SavedBattleBuildBookmarkView : pb::IMessage<SavedBat
         }
         case 112: {
           PinReplay = input.ReadBool();
+          break;
+        }
+        case 120: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 128: {
+          YinyangStance = input.ReadUInt32();
           break;
         }
       }
@@ -12817,7 +13147,7 @@ public sealed partial class SetRetroHonorTargetResponse : pb::IMessage<SetRetroH
 }
 
 /// <summary>
-/// 扩容战报与配装收藏夹容量（12 -> 24 -> 36 -> 48，每次 +12 条、60 真实灵石，零战力纯收藏便利）。
+/// 扩容战报与配装收藏夹容量（12 -> 24 -> 36 -> 48，每次 +12 条，零战力纯收藏便利）。真实灵石价见快照的 next_saved_build_expand_price_diamond。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class ExpandSavedBuildSlotsRequest : pb::IMessage<ExpandSavedBuildSlotsRequest>
@@ -13516,6 +13846,653 @@ public sealed partial class ExpandSavedBuildSlotsResponse : pb::IMessage<ExpandS
           break;
         }
         case 58: {
+          if (state_ == null) {
+            State = new global::SeasonStateSnapshot();
+          }
+          input.ReadMessage(State);
+          break;
+        }
+      }
+    }
+  }
+  #endif
+
+}
+
+/// <summary>
+/// 战外参悟或切换本命五行与阴阳攻守拨片（docs/planning/wuxing-affinity-yinyang-dial-v1.md）：
+/// - 同五行内拨动 yinyang_stance（1=阳势, 2=阴势）或切换至已参悟五行永久 0 银两；
+/// - level &lt; 30 免费任意切换全部 5 行；level >= 30 首次参悟未解锁五行一次性扣 2000 银两（优先扣绑定银两）并永久置位。
+/// </summary>
+[global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+public sealed partial class ConfigureWuxingAffinityRequest : pb::IMessage<ConfigureWuxingAffinityRequest>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    , pb::IBufferMessage
+#endif
+{
+  private static readonly pb::MessageParser<ConfigureWuxingAffinityRequest> _parser = new pb::MessageParser<ConfigureWuxingAffinityRequest>(() => new ConfigureWuxingAffinityRequest());
+  private pb::UnknownFieldSet _unknownFields;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pb::MessageParser<ConfigureWuxingAffinityRequest> Parser { get { return _parser; } }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pbr::MessageDescriptor Descriptor {
+    get { return global::PlayerSeasonReflection.Descriptor.MessageTypes[36]; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  pbr::MessageDescriptor pb::IMessage.Descriptor {
+    get { return Descriptor; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ConfigureWuxingAffinityRequest() {
+    OnConstruction();
+  }
+
+  partial void OnConstruction();
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ConfigureWuxingAffinityRequest(ConfigureWuxingAffinityRequest other) : this() {
+    wuxingElement_ = other.wuxingElement_;
+    yinyangStance_ = other.yinyangStance_;
+    _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ConfigureWuxingAffinityRequest Clone() {
+    return new ConfigureWuxingAffinityRequest(this);
+  }
+
+  /// <summary>Field number for the "wuxing_element" field.</summary>
+  public const int WuxingElementFieldNumber = 1;
+  private uint wuxingElement_;
+  /// <summary>
+  /// 1..5（金/木/水/火/土）；传 0 表示保持当前本命五行不变
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WuxingElement {
+    get { return wuxingElement_; }
+    set {
+      wuxingElement_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "yinyang_stance" field.</summary>
+  public const int YinyangStanceFieldNumber = 2;
+  private uint yinyangStance_;
+  /// <summary>
+  /// 1..2（1=阳势, 2=阴势）；传 0 表示保持当前阴阳姿态不变
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint YinyangStance {
+    get { return yinyangStance_; }
+    set {
+      yinyangStance_ = value;
+    }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override bool Equals(object other) {
+    return Equals(other as ConfigureWuxingAffinityRequest);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Equals(ConfigureWuxingAffinityRequest other) {
+    if (ReferenceEquals(other, null)) {
+      return false;
+    }
+    if (ReferenceEquals(other, this)) {
+      return true;
+    }
+    if (WuxingElement != other.WuxingElement) return false;
+    if (YinyangStance != other.YinyangStance) return false;
+    return Equals(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override int GetHashCode() {
+    int hash = 1;
+    if (WuxingElement != 0) hash ^= WuxingElement.GetHashCode();
+    if (YinyangStance != 0) hash ^= YinyangStance.GetHashCode();
+    if (_unknownFields != null) {
+      hash ^= _unknownFields.GetHashCode();
+    }
+    return hash;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override string ToString() {
+    return pb::JsonFormatter.ToDiagnosticString(this);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void WriteTo(pb::CodedOutputStream output) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    output.WriteRawMessage(this);
+  #else
+    if (WuxingElement != 0) {
+      output.WriteRawTag(8);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(16);
+      output.WriteUInt32(YinyangStance);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(output);
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+    if (WuxingElement != 0) {
+      output.WriteRawTag(8);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(16);
+      output.WriteUInt32(YinyangStance);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(ref output);
+    }
+  }
+  #endif
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public int CalculateSize() {
+    int size = 0;
+    if (WuxingElement != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YinyangStance);
+    }
+    if (_unknownFields != null) {
+      size += _unknownFields.CalculateSize();
+    }
+    return size;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(ConfigureWuxingAffinityRequest other) {
+    if (other == null) {
+      return;
+    }
+    if (other.WuxingElement != 0) {
+      WuxingElement = other.WuxingElement;
+    }
+    if (other.YinyangStance != 0) {
+      YinyangStance = other.YinyangStance;
+    }
+    _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(pb::CodedInputStream input) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    input.ReadRawMessage(this);
+  #else
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+          break;
+        case 8: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 16: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
+      }
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+          break;
+        case 8: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 16: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
+      }
+    }
+  }
+  #endif
+
+}
+
+[global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+public sealed partial class ConfigureWuxingAffinityResponse : pb::IMessage<ConfigureWuxingAffinityResponse>
+#if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    , pb::IBufferMessage
+#endif
+{
+  private static readonly pb::MessageParser<ConfigureWuxingAffinityResponse> _parser = new pb::MessageParser<ConfigureWuxingAffinityResponse>(() => new ConfigureWuxingAffinityResponse());
+  private pb::UnknownFieldSet _unknownFields;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pb::MessageParser<ConfigureWuxingAffinityResponse> Parser { get { return _parser; } }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public static pbr::MessageDescriptor Descriptor {
+    get { return global::PlayerSeasonReflection.Descriptor.MessageTypes[37]; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  pbr::MessageDescriptor pb::IMessage.Descriptor {
+    get { return Descriptor; }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ConfigureWuxingAffinityResponse() {
+    OnConstruction();
+  }
+
+  partial void OnConstruction();
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ConfigureWuxingAffinityResponse(ConfigureWuxingAffinityResponse other) : this() {
+    errorMessage_ = other.errorMessage_ != null ? other.errorMessage_.Clone() : null;
+    wuxingElement_ = other.wuxingElement_;
+    yinyangStance_ = other.yinyangStance_;
+    unlockedWuxingMask_ = other.unlockedWuxingMask_;
+    goldSpent_ = other.goldSpent_;
+    state_ = other.state_ != null ? other.state_.Clone() : null;
+    _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ConfigureWuxingAffinityResponse Clone() {
+    return new ConfigureWuxingAffinityResponse(this);
+  }
+
+  /// <summary>Field number for the "error_message" field.</summary>
+  public const int ErrorMessageFieldNumber = 1;
+  private global::TipInfoMessage errorMessage_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::TipInfoMessage ErrorMessage {
+    get { return errorMessage_; }
+    set {
+      errorMessage_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "wuxing_element" field.</summary>
+  public const int WuxingElementFieldNumber = 2;
+  private uint wuxingElement_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WuxingElement {
+    get { return wuxingElement_; }
+    set {
+      wuxingElement_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "yinyang_stance" field.</summary>
+  public const int YinyangStanceFieldNumber = 3;
+  private uint yinyangStance_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint YinyangStance {
+    get { return yinyangStance_; }
+    set {
+      yinyangStance_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "unlocked_wuxing_mask" field.</summary>
+  public const int UnlockedWuxingMaskFieldNumber = 4;
+  private uint unlockedWuxingMask_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint UnlockedWuxingMask {
+    get { return unlockedWuxingMask_; }
+    set {
+      unlockedWuxingMask_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "gold_spent" field.</summary>
+  public const int GoldSpentFieldNumber = 5;
+  private ulong goldSpent_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public ulong GoldSpent {
+    get { return goldSpent_; }
+    set {
+      goldSpent_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "state" field.</summary>
+  public const int StateFieldNumber = 6;
+  private global::SeasonStateSnapshot state_;
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public global::SeasonStateSnapshot State {
+    get { return state_; }
+    set {
+      state_ = value;
+    }
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override bool Equals(object other) {
+    return Equals(other as ConfigureWuxingAffinityResponse);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public bool Equals(ConfigureWuxingAffinityResponse other) {
+    if (ReferenceEquals(other, null)) {
+      return false;
+    }
+    if (ReferenceEquals(other, this)) {
+      return true;
+    }
+    if (!object.Equals(ErrorMessage, other.ErrorMessage)) return false;
+    if (WuxingElement != other.WuxingElement) return false;
+    if (YinyangStance != other.YinyangStance) return false;
+    if (UnlockedWuxingMask != other.UnlockedWuxingMask) return false;
+    if (GoldSpent != other.GoldSpent) return false;
+    if (!object.Equals(State, other.State)) return false;
+    return Equals(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override int GetHashCode() {
+    int hash = 1;
+    if (errorMessage_ != null) hash ^= ErrorMessage.GetHashCode();
+    if (WuxingElement != 0) hash ^= WuxingElement.GetHashCode();
+    if (YinyangStance != 0) hash ^= YinyangStance.GetHashCode();
+    if (UnlockedWuxingMask != 0) hash ^= UnlockedWuxingMask.GetHashCode();
+    if (GoldSpent != 0UL) hash ^= GoldSpent.GetHashCode();
+    if (state_ != null) hash ^= State.GetHashCode();
+    if (_unknownFields != null) {
+      hash ^= _unknownFields.GetHashCode();
+    }
+    return hash;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public override string ToString() {
+    return pb::JsonFormatter.ToDiagnosticString(this);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void WriteTo(pb::CodedOutputStream output) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    output.WriteRawMessage(this);
+  #else
+    if (errorMessage_ != null) {
+      output.WriteRawTag(10);
+      output.WriteMessage(ErrorMessage);
+    }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(16);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(24);
+      output.WriteUInt32(YinyangStance);
+    }
+    if (UnlockedWuxingMask != 0) {
+      output.WriteRawTag(32);
+      output.WriteUInt32(UnlockedWuxingMask);
+    }
+    if (GoldSpent != 0UL) {
+      output.WriteRawTag(40);
+      output.WriteUInt64(GoldSpent);
+    }
+    if (state_ != null) {
+      output.WriteRawTag(50);
+      output.WriteMessage(State);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(output);
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+    if (errorMessage_ != null) {
+      output.WriteRawTag(10);
+      output.WriteMessage(ErrorMessage);
+    }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(16);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(24);
+      output.WriteUInt32(YinyangStance);
+    }
+    if (UnlockedWuxingMask != 0) {
+      output.WriteRawTag(32);
+      output.WriteUInt32(UnlockedWuxingMask);
+    }
+    if (GoldSpent != 0UL) {
+      output.WriteRawTag(40);
+      output.WriteUInt64(GoldSpent);
+    }
+    if (state_ != null) {
+      output.WriteRawTag(50);
+      output.WriteMessage(State);
+    }
+    if (_unknownFields != null) {
+      _unknownFields.WriteTo(ref output);
+    }
+  }
+  #endif
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public int CalculateSize() {
+    int size = 0;
+    if (errorMessage_ != null) {
+      size += 1 + pb::CodedOutputStream.ComputeMessageSize(ErrorMessage);
+    }
+    if (WuxingElement != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YinyangStance);
+    }
+    if (UnlockedWuxingMask != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(UnlockedWuxingMask);
+    }
+    if (GoldSpent != 0UL) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt64Size(GoldSpent);
+    }
+    if (state_ != null) {
+      size += 1 + pb::CodedOutputStream.ComputeMessageSize(State);
+    }
+    if (_unknownFields != null) {
+      size += _unknownFields.CalculateSize();
+    }
+    return size;
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(ConfigureWuxingAffinityResponse other) {
+    if (other == null) {
+      return;
+    }
+    if (other.errorMessage_ != null) {
+      if (errorMessage_ == null) {
+        ErrorMessage = new global::TipInfoMessage();
+      }
+      ErrorMessage.MergeFrom(other.ErrorMessage);
+    }
+    if (other.WuxingElement != 0) {
+      WuxingElement = other.WuxingElement;
+    }
+    if (other.YinyangStance != 0) {
+      YinyangStance = other.YinyangStance;
+    }
+    if (other.UnlockedWuxingMask != 0) {
+      UnlockedWuxingMask = other.UnlockedWuxingMask;
+    }
+    if (other.GoldSpent != 0UL) {
+      GoldSpent = other.GoldSpent;
+    }
+    if (other.state_ != null) {
+      if (state_ == null) {
+        State = new global::SeasonStateSnapshot();
+      }
+      State.MergeFrom(other.State);
+    }
+    _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+  }
+
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public void MergeFrom(pb::CodedInputStream input) {
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    input.ReadRawMessage(this);
+  #else
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+          break;
+        case 10: {
+          if (errorMessage_ == null) {
+            ErrorMessage = new global::TipInfoMessage();
+          }
+          input.ReadMessage(ErrorMessage);
+          break;
+        }
+        case 16: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 24: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
+        case 32: {
+          UnlockedWuxingMask = input.ReadUInt32();
+          break;
+        }
+        case 40: {
+          GoldSpent = input.ReadUInt64();
+          break;
+        }
+        case 50: {
+          if (state_ == null) {
+            State = new global::SeasonStateSnapshot();
+          }
+          input.ReadMessage(State);
+          break;
+        }
+      }
+    }
+  #endif
+  }
+
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+    uint tag;
+    while ((tag = input.ReadTag()) != 0) {
+    if ((tag & 7) == 4) {
+      // Abort on any end group tag.
+      return;
+    }
+    switch(tag) {
+        default:
+          _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+          break;
+        case 10: {
+          if (errorMessage_ == null) {
+            ErrorMessage = new global::TipInfoMessage();
+          }
+          input.ReadMessage(ErrorMessage);
+          break;
+        }
+        case 16: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 24: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
+        case 32: {
+          UnlockedWuxingMask = input.ReadUInt32();
+          break;
+        }
+        case 40: {
+          GoldSpent = input.ReadUInt64();
+          break;
+        }
+        case 50: {
           if (state_ == null) {
             State = new global::SeasonStateSnapshot();
           }

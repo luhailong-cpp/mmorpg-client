@@ -142,16 +142,17 @@ namespace MmorpgClient.UI.Ugui.Jianghu
             }
 
             // 右上青玉关闭钮
+            Button closeBtn;
             var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
             if (closeSp != null)
             {
-                var closeBtn = QdaoUguiFactory.CreateArtButton("JianghuClose", _frame, MasterWidth - 148f, -8f, 108f, 112f, closeSp, out var cImg);
+                closeBtn = QdaoUguiFactory.CreateArtButton("JianghuClose", _frame, MasterWidth - 148f, -8f, 108f, 112f, closeSp, out var cImg);
                 cImg.preserveAspect = true;
                 closeBtn.onClick.AddListener(Hide);
             }
             else
             {
-                var closeBtn = QdaoUguiFactory.CreateHitButton("JianghuClose", _frame, 1542f, 26f, 98f, 96f);
+                closeBtn = QdaoUguiFactory.CreateHitButton("JianghuClose", _frame, 1542f, 26f, 98f, 96f);
                 closeBtn.onClick.AddListener(Hide);
             }
 
@@ -194,6 +195,7 @@ namespace MmorpgClient.UI.Ugui.Jianghu
                 1366f, 98f, 166f, 60f, () => _client?.RefreshAll(force: true),
                 "btn_refresh_small", primary: false, fontSize: 25f);
             refreshBtn.name = "JianghuRefresh";
+            closeBtn.transform.SetAsLastSibling();
 
             // 3 个同源母图页签（y=164..234，完整保留外圈亮金双边，切换页面零跳动）
             string[] tabTitles = { UiText.Get(UiTextIds.UI_JIANGHU_0006), UiText.Get(UiTextIds.UI_JIANGHU_0007), UiText.Get(UiTextIds.UI_JIANGHU_0008) };

@@ -29,12 +29,15 @@ namespace MmorpgClient.UI.Ugui.Team
         public TeamInvitationSource Source { get; private set; }
         public string Query => _search.text.Trim();
         public int PageIndex { get; private set; }
-        private readonly RectTransform _root, _list;
+        private readonly RectTransform _root, _frame, _list;
+        private readonly Image _shellImg, _listBg;
         private readonly TMP_InputField _search, _manualId;
-        private readonly TMP_Text _notice, _status, _page;
-        private readonly Button _close, _refresh, _searchButton, _previous, _next, _manualInvite, _create;
+        private readonly TMP_Text _titleText, _subtitleHint, _searchLabel, _manualLabel, _notice, _status, _page;
+        private readonly Button _close, _refresh, _searchButton, _previous, _next, _manualInvite, _create, _backBtn;
         private readonly Dictionary<TeamInvitationSource, Button> _tabs = new();
         private readonly List<TeamRole> _candidates = new();
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
+        private bool _isPortraitLayout;
         private TeamUiState _state;
         private string _directoryStatus = "", _localStatus = "", _activeQuery = "";
         private bool _loading, _hasMore;
@@ -52,6 +55,8 @@ namespace MmorpgClient.UI.Ugui.Team
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("TeamInvitationFrame", _root, 2200, 916);
+            _frame = frame;
+            QdaoMaster1to1.AttachSafeFit(frame, 2200f, 916f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 2200f, 916f, QdaoWindowShellKind.CoreWide, 1044f,
                 UiText.Get(UiTextIds.UI_TEAM_0052), Hide,
@@ -61,13 +66,15 @@ namespace MmorpgClient.UI.Ugui.Team
                 titleFontMax: 42f, titleFontMin: 24f);
             if (shell.Mounted)
             {
+                _shellImg = shell.ShellImage;
+                _titleText = shell.TitleText;
                 _close = shell.CloseButton;
             }
             else
             {
-                TeamUiArt.Art(frame, "main_frame", 0, 0, 2200, 916);
+                _shellImg = TeamUiArt.Art(frame, "main_frame", 0, 0, 2200, 916);
                 TeamUiArt.Art(frame, "title_plate", 680, -46, 840, 148);
-                TeamUiArt.Text(frame, UiText.Get(UiTextIds.UI_TEAM_0052), 778, -22, 644, 96, 60,
+                _titleText = TeamUiArt.Text(frame, UiText.Get(UiTextIds.UI_TEAM_0052), 778, -22, 644, 96, 60,
                     TeamUiArt.Cream, TextAlignmentOptions.Center);
                 TeamUiArt.Art(frame, "lantern", 42, -20, 52, 98, true);
                 TeamUiArt.Art(frame, "close_tassel", 2107, 91, 33, 91, true);
@@ -80,17 +87,17 @@ namespace MmorpgClient.UI.Ugui.Team
                 _tabs[source] = Control(frame, "TeamInvitationTab_" + source, SourceName(source),
                     88 + index++ * 330, 110, 306, 62, () => SelectSource(captured), size: 30);
             }
-            Label(frame, UiText.Get(UiTextIds.UI_TEAM_0053), 1478, 114, 620, 54, 28, Muted, TextAlignmentOptions.MidlineRight);
-            Label(frame, UiText.Get(UiTextIds.UI_TEAM_0054), 88, 190, 180, 54, 28, Jade);
+            _subtitleHint = Label(frame, UiText.Get(UiTextIds.UI_TEAM_0053), 1478, 114, 620, 54, 28, Muted, TextAlignmentOptions.MidlineRight);
+            _searchLabel = Label(frame, UiText.Get(UiTextIds.UI_TEAM_0054), 88, 190, 180, 54, 28, Jade);
             _search = Input(frame, "TeamInvitationSearch", 280, 184, 1176, 64, UiText.Get(UiTextIds.UI_TEAM_0055), 64);
             _search.onSubmit.AddListener(_ => RequestRefresh());
             _searchButton = Control(frame, "SearchTeamInvitations", UiText.Get(UiTextIds.UI_TEAM_0056), 1480, 184, 272, 64, RequestRefresh, true);
             _refresh = Control(frame, "RefreshTeamInvitations", UiText.Get(UiTextIds.UI_BATTLE_0456), 1776, 184, 336, 64, RequestRefresh);
             _notice = Label(frame, "", 88, 258, 2024, 46, 25, Muted);
             _notice.name = "TeamInvitationNotice";
-            QdaoWindowShellV3.CreatePaperCard(frame, "TeamInvitationListBg", 82f, 308f, 2036f, 430f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _listBg = QdaoWindowShellV3.CreatePaperCard(frame, "TeamInvitationListBg", 82f, 308f, 2036f, 430f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
             _list = QdaoUguiFactory.CreateRect("TeamInvitationCandidates", frame, 88, 314, 2024, 418);
-            Label(frame, UiText.Get(UiTextIds.UI_TEAM_0057), 196, 756, 160, 50, 26, Jade);
+            _manualLabel = Label(frame, UiText.Get(UiTextIds.UI_TEAM_0057), 196, 756, 160, 50, 26, Jade);
             _manualId = Input(frame, "TeamInvitationPlayerId", 364, 748, 412, 60, UiText.Get(UiTextIds.UI_SOCIAL_0003), 20);
             _manualId.contentType = TMP_InputField.ContentType.IntegerNumber;
             _manualInvite = Control(frame, "InviteTeamById", UiText.Get(UiTextIds.UI_GUILD_0367), 794, 748, 236, 60, InviteById, true, size: 27);
@@ -101,7 +108,7 @@ namespace MmorpgClient.UI.Ugui.Team
             _status.name = "TeamInvitationStatus";
             _create = Control(frame, "CreateTeamForInvitation", UiText.Get(UiTextIds.UI_TEAM_0058), 1614, 816, 258, 58,
                 () => { if (CanCreate) CreateRequested?.Invoke(); }, true, size: 27);
-            Control(frame, "BackFromTeamInvitations", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 1894, 816, 218, 58, Hide, size: 27);
+            _backBtn = Control(frame, "BackFromTeamInvitations", UiText.Get(UiTextIds.UI_GAMEPLAY_0140), 1894, 816, 218, 58, Hide, size: 27);
         }
 
         public static string SourceName(TeamInvitationSource source) => source switch
@@ -269,31 +276,37 @@ namespace MmorpgClient.UI.Ugui.Team
                 : _state.IsFull ? UiText.Get(UiTextIds.UI_TEAM_0079) : UiText.Get(UiTextIds.UI_TEAM_0080);
             if (visible.Count == 0)
             {
-                TeamUiArt.Art(_list, "application_card", 0, 0, 2024, 420);
-                Label(_list, _loading ? UiText.Get(UiTextIds.UI_TEAM_0081) : UiText.Get(UiTextIds.UI_TEAM_0082), 200, 128, 1624, 72, 40, Jade, TextAlignmentOptions.Center);
+                float emptyW = _isPortraitLayout ? 888f : 2024f;
+                float emptyH = _isPortraitLayout ? 788f : 420f;
+                TeamUiArt.Art(_list, "application_card", 0, 0, emptyW, emptyH);
+                Label(_list, _loading ? UiText.Get(UiTextIds.UI_TEAM_0081) : UiText.Get(UiTextIds.UI_TEAM_0082), 40, emptyH * 0.34f, emptyW - 80, 72, 36, Jade, TextAlignmentOptions.Center);
                 Label(_list, query.Length > 0 ? UiText.Get(UiTextIds.UI_TEAM_0083)
                     : Source == TeamInvitationSource.Friends ? UiText.Get(UiTextIds.UI_TEAM_0084)
                     : Source == TeamInvitationSource.Nearby ? UiText.Get(UiTextIds.UI_TEAM_0085)
                     : Source == TeamInvitationSource.Chat ? UiText.Get(UiTextIds.UI_TEAM_0086)
-                    : _hasMore ? UiText.Get(UiTextIds.UI_TEAM_0087) : UiText.Get(UiTextIds.UI_TEAM_0088), 180, 214, 1664, 56, 28, Muted, TextAlignmentOptions.Center);
+                    : _hasMore ? UiText.Get(UiTextIds.UI_TEAM_0087) : UiText.Get(UiTextIds.UI_TEAM_0088), 40, emptyH * 0.52f, emptyW - 80, 56, 25, Muted, TextAlignmentOptions.Center);
             }
             for (int i = 0; i < PageSize && PageIndex * PageSize + i < visible.Count; i++)
             {
                 var role = visible[PageIndex * PageSize + i];
-                var row = QdaoUguiFactory.CreateRect("TeamInvitationCandidate_" + role.PlayerId, _list,
-                    i % 2 * 1028, i / 2 * 144, 996, 132);
-                TeamUiArt.Art(row, "application_card", 0, 0, 996, 132);
+                float rowW = _isPortraitLayout ? 888f : 996f;
+                float rowH = _isPortraitLayout ? 124f : 132f;
+                float rx = _isPortraitLayout ? 0f : (i % 2 * 1028f);
+                float ry = _isPortraitLayout ? (i * 132f) : (i / 2 * 144f);
+                var row = QdaoUguiFactory.CreateRect("TeamInvitationCandidate_" + role.PlayerId, _list, rx, ry, rowW, rowH);
+                TeamUiArt.Art(row, "application_card", 0, 0, rowW, rowH);
                 Portrait(row, role);
-                Label(row, TeamViewMapper.DisplayName(role), 142, 7, 568, 49, 30, Jade);
+                float textW = rowW - 392f;
+                Label(row, TeamViewMapper.DisplayName(role), 136, 6, textW, 46, 29, Jade);
                 string details = (role.Level > 0 ? UiText.Format(UiTextIds.UI_GUILD_0374, role.Level) : "") +
                     (!string.IsNullOrEmpty(role.SchoolName) ? "  " + role.SchoolName : "") +
                     (!role.OnlineStatusKnown ? UiText.Get(UiTextIds.UI_TEAM_0089) : role.IsOnline ? UiText.Get(UiTextIds.UI_TEAM_0090) : UiText.Get(UiTextIds.UI_TEAM_0091));
-                Label(row, details.Trim(), 142, 50, 568, 42, 23, Muted);
-                Label(row, UiText.Get(UiTextIds.UI_JUBAOZHAI_0297) + role.PlayerId, 142, 87, 568, 37, 22, Muted);
+                Label(row, details.Trim(), 136, 48, textW, 38, 22, Muted);
+                Label(row, UiText.Get(UiTextIds.UI_JUBAOZHAI_0297) + role.PlayerId, 136, 84, textW, 34, 21, Muted);
                 string reason = InvitationBlockReason(role);
                 ulong id = role.PlayerId;
-                Control(row, "InviteCandidate_" + id, reason ?? UiText.Get(UiTextIds.UI_TEAM_0092), 736, 33, 232, 66,
-                    () => InviteCandidate(id), reason == null, enabled: reason == null, size: 26);
+                Control(row, "InviteCandidate_" + id, reason ?? UiText.Get(UiTextIds.UI_TEAM_0092), rowW - 236f, (rowH - 64f) * 0.5f, 216, 64,
+                    () => InviteCandidate(id), reason == null, enabled: reason == null, size: 25);
             }
             if (rowFocus && EventSystem.current != null)
             {
@@ -361,7 +374,8 @@ namespace MmorpgClient.UI.Ugui.Team
         private static TMP_InputField Input(UnityEngine.Transform parent, string name, float x, float y, float w, float h,
             string hint, int limit)
         {
-            TeamUiArt.Art(parent, "application_card", x, y, w, h);
+            var bg = TeamUiArt.Art(parent, "application_card", x, y, w, h);
+            bg.name = name + "CardBg";
             var input = QdaoUguiFactory.CreateInputField(name, parent, x + 16, y, w - 32, h, hint, limit);
             input.textComponent.fontSize = 28;
             input.textComponent.richText = false;
@@ -375,6 +389,90 @@ namespace MmorpgClient.UI.Ugui.Team
                 QdaoUguiTheme.ApplyTypographyAuto(placeholder);
             }
             return input;
+        }
+
+        public void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_frame == null) return;
+            bool wasPortrait = _isPortraitLayout;
+            _isPortraitLayout = snapshot.IsPortrait;
+            var fit = _frame.GetComponent<QdaoMaster1to1Fit>();
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                if (_subtitleHint != null) _subtitleHint.gameObject.SetActive(true);
+                fit?.Configure(2200f, 916f);
+                if (wasPortrait && IsVisible) Render();
+                return;
+            }
+
+            const float fw = 1000f;
+            const float fh = 1480f;
+            _portraitSnapshot.PlaceCentered(_frame, fw, fh);
+            fit?.Configure(fw, fh);
+
+            if (_shellImg != null)
+            {
+                var shellRt = _shellImg.rectTransform;
+                _portraitSnapshot.PlaceTopLeft(shellRt, 0f, 0f, fw, fh);
+                var grain = shellRt.Find("PaperGrainOverlay") as RectTransform;
+                if (grain != null) _portraitSnapshot.PlaceTopLeft(grain, 18f, 18f, fw - 36f, fh - 36f);
+                var well = shellRt.Find("InnerChamberWell") as RectTransform;
+                if (well != null) _portraitSnapshot.PlaceTopLeft(well, 22f, 34f, fw - 44f, fh - 58f);
+                var mtn = shellRt.Find("BottomMountain") as RectTransform;
+                if (mtn != null) _portraitSnapshot.PlaceTopLeft(mtn, 24f, fh - 72f, fw - 48f, 62f);
+                var br = shellRt.Find("BlossomBR") as RectTransform;
+                if (br != null) _portraitSnapshot.PlaceTopLeft(br, fw - 151f, fh - 165f, 172f, 170f);
+                var bl = shellRt.Find("BlossomBL") as RectTransform;
+                if (bl != null) _portraitSnapshot.PlaceTopLeft(bl, -20f, fh - 187f, 157f, 192f);
+                var plaque = shellRt.Find("TitlePlaque") as RectTransform;
+                if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 540f) * 0.5f, -58f, 540f, 100f);
+                var trTassel = shellRt.Find("CloseTassel") as RectTransform;
+                if (trTassel != null) _portraitSnapshot.PlaceTopLeft(trTassel, fw - 20f, 35f, 62f, 142f);
+            }
+            if (_titleText != null) _portraitSnapshot.PlaceTopLeft(_titleText.rectTransform, (fw - 380f) * 0.5f, -24f, 380f, 48f);
+            if (_close != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_close.transform, fw - 84f, -48f, 104f, 108f);
+            if (_subtitleHint != null) _subtitleHint.gameObject.SetActive(false);
+
+            int idx = 0;
+            foreach (var kv in _tabs)
+            {
+                int col = idx % 2;
+                int row = idx / 2;
+                _portraitSnapshot.PlaceTopLeft((RectTransform)kv.Value.transform, 52f + col * 456f, 64f + row * 70f, 440f, 60f);
+                idx++;
+            }
+
+            if (_searchLabel != null) _portraitSnapshot.PlaceTopLeft(_searchLabel.rectTransform, 52f, 212f, 124f, 56f);
+            PlaceInputWithCard(_search, "TeamInvitationSearchCardBg", 180f, 210f, 440f, 60f);
+            if (_searchButton != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_searchButton.transform, 632f, 210f, 150f, 60f);
+            if (_refresh != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_refresh.transform, 794f, 210f, 154f, 60f);
+            if (_notice != null) _portraitSnapshot.PlaceTopLeft(_notice.rectTransform, 56f, 278f, 888f, 38f);
+
+            if (_listBg != null) _portraitSnapshot.PlaceTopLeft(_listBg.rectTransform, 48f, 322f, 904f, 806f);
+            if (_list != null) _portraitSnapshot.PlaceTopLeft(_list, 56f, 330f, 888f, 790f);
+
+            if (_manualLabel != null) _portraitSnapshot.PlaceTopLeft(_manualLabel.rectTransform, 56f, 1146f, 156f, 56f);
+            PlaceInputWithCard(_manualId, "TeamInvitationPlayerIdCardBg", 220f, 1144f, 484f, 60f);
+            if (_manualInvite != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_manualInvite.transform, 718f, 1144f, 226f, 60f);
+
+            if (_previous != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_previous.transform, 56f, 1218f, 236f, 64f);
+            if (_page != null) _portraitSnapshot.PlaceTopLeft(_page.rectTransform, 304f, 1222f, 392f, 56f);
+            if (_next != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_next.transform, 708f, 1218f, 236f, 64f);
+
+            if (_status != null) _portraitSnapshot.PlaceTopLeft(_status.rectTransform, 56f, 1300f, 432f, 64f);
+            if (_create != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_create.transform, 500f, 1296f, 216f, 72f);
+            if (_backBtn != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_backBtn.transform, 728f, 1296f, 216f, 72f);
+
+            if (IsVisible) Render();
+        }
+
+        private void PlaceInputWithCard(TMP_InputField input, string cardName, float x, float y, float w, float h)
+        {
+            var card = _frame.Find(cardName) as RectTransform;
+            if (card != null) _portraitSnapshot.PlaceTopLeft(card, x, y, w, h);
+            if (input != null) _portraitSnapshot.PlaceTopLeft((RectTransform)input.transform, x + 16f, y, w - 32f, h);
         }
     }
 }

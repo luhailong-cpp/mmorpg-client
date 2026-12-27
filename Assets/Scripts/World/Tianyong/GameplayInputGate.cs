@@ -10,6 +10,8 @@ namespace MmorpgClient.World.Tianyong
     {
         private static int _explicitBlockers;
 
+        public static bool HasActiveModalBlocker => _explicitBlockers > 0;
+
         public static bool IsKeyboardBlocked
         {
             get

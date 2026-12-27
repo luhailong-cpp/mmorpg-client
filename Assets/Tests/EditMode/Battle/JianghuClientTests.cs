@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Jianghu;
+using MmorpgClient.Localization;
 using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
@@ -105,7 +107,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
 
             // Ensure all localized messages adhere strictly to soft wuxia compliance.
             string[] banned = { "杀人", "强杀", "监狱", "认怂" };
-            for (uint tip = 40000; tip <= 40013; tip++)
+            for (uint tip = 40000; tip <= 40014; tip++)
             {
                 string text = JianghuModels.DescribeTip(tip);
                 foreach (string word in banned)
@@ -348,6 +350,271 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(client.Grudges.Count, Is.EqualTo(0));
             Assert.That(client.GuildWall, Is.Null);
         }
+
+        [Test]
+        public void RefuseStrangers_FollowsTheServersAnswer_AndARefusalKeepsTheOldSetting()
+        {
+            var net = new FakeTransport();
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            net.Responder = (_, req) => (new global::SetJianghuRefuseStrangersResponse
+            {
+                Profile = new global::JianghuProfileView
+                {
+                    DuelRefuseStrangers = ((global::SetJianghuRefuseStrangersRequest)req).RefuseStrangers,
+                },
+            }, null);
+
+            bool? ok = null;
+            Assert.That(client.SetRefuseStrangers(true, r => ok = r), Is.True);
+            Assert.That(client.Profile, Is.Null, "没有回包之前不先显示成已开启");
+            net.Flush();
+            Assert.That(ok, Is.True);
+            Assert.That(client.Profile.DuelRefuseStrangers, Is.True);
+
+            Assert.That(client.SetRefuseStrangers(false), Is.False, "连点");
+            Assert.That(client.Status, Is.EqualTo(JianghuClient.TooFastMessage));
+            Assert.That(net.Calls.Count, Is.EqualTo(1));
+
+            now += 1f;
+            net.Responder = (_, req) => (new global::SetJianghuRefuseStrangersResponse
+            {
+                ErrorMessage = new global::TipInfoMessage { Id = (uint)global::jianghu_error.KJianghuServiceBusy },
+            }, null);
+            Assert.That(client.SetRefuseStrangers(false, r => ok = r), Is.True);
+            net.Flush();
+            Assert.That(ok, Is.False);
+            Assert.That(client.LastErrorTipId, Is.EqualTo((uint)global::jianghu_error.KJianghuServiceBusy));
+            Assert.That(client.Profile.DuelRefuseStrangers, Is.True);
+        }
+
+        [Test]
+        public void CreateInvite_RejectsBadTargetsWithoutAsking_AndDropsEmptySeats()
+        {
+            var net = new FakeTransport { PlayerId = 8001 };
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            const global::Match.JianghuWritTier silver = global::Match.JianghuWritTier.Silver;
+
+            bool? ok = null;
+            Assert.That(client.CreateDuelInvite(0, silver, completed: r => ok = r), Is.False);
+            Assert.That(ok, Is.False);
+            Assert.That(client.CreateDuelInvite(8001, silver), Is.False, "不能向自己下战书");
+            Assert.That(client.CreateDuelInvite(9001, global::Match.JianghuWritTier.Unspecified), Is.False);
+            Assert.That(client.LastErrorTipId, Is.EqualTo((uint)global::common_error.KInvalidParameter));
+            Assert.That(net.Calls, Is.Empty);
+
+            net.Responder = (_, req) => (new global::Match.CreateJianghuDuelInviteResponse
+            {
+                Invite = Invite(55001, global::Match.JianghuDuelInviteState.AwaitingChallengerTeam),
+            }, null);
+            Assert.That(client.CreateDuelInvite(9001, silver, new ulong[] { 8001, 0, 8003 },
+                new ulong[] { 0, 9001, 9002 }, r => ok = r), Is.True);
+            net.Flush();
+            var sent = (global::Match.CreateJianghuDuelInviteRequest)net.Calls[0].req;
+            Assert.That(sent.ChallengerMemberIds.ToArray(), Is.EqualTo(new ulong[] { 8001, 8003 }));
+            Assert.That(sent.TargetMemberIds.ToArray(), Is.EqualTo(new ulong[] { 9001, 9002 }));
+            Assert.That(ok, Is.True);
+            Assert.That(client.ActiveInvites.Single().DuelInviteId, Is.EqualTo(55001UL));
+            Assert.That(client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_JIANGHU_0018)));
+
+            now += 1f;
+            net.Responder = (_, req) => (new global::Match.CreateJianghuDuelInviteResponse
+            {
+                ErrorMessage = new global::TipInfoMessage { Id = (uint)global::jianghu_error.KJianghuSameTargetCooldown },
+            }, null);
+            Assert.That(client.CreateDuelInvite(9001, silver, completed: r => ok = r), Is.True);
+            net.Flush();
+            Assert.That(ok, Is.False);
+            Assert.That(client.LastErrorTipId, Is.EqualTo((uint)global::jianghu_error.KJianghuSameTargetCooldown));
+            Assert.That(client.ActiveInvites.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void RespondInvite_KeepsItWhenTheAnswerMayBeLost_AndRemovesItOnceSettled()
+        {
+            var net = new FakeTransport { PlayerId = 8001 };
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            bool Answer(ulong id, bool accept, global::Match.RespondJianghuDuelInviteResponse reply, string error = null)
+            {
+                now += 1f;
+                bool? ok = null;
+                net.Responder = (_, req) => (reply, error);
+                Assert.That(client.RespondDuelInvite(id, accept, r => ok = r), Is.True);
+                net.Flush();
+                return ok.Value;
+            }
+
+            PushInvite(net, Invite(55001, global::Match.JianghuDuelInviteState.PendingTarget));
+            Assert.That(Answer(55001, true, null, OutstandingCalls.TimeoutDetail), Is.False);
+            Assert.That(client.PendingActionInvite?.DuelInviteId, Is.EqualTo(55001UL), "结果不明，还能再答一次");
+
+            const uint expired = (uint)global::jianghu_error.KJianghuInvitePendingOrExpired;
+            Assert.That(Answer(55001, true, new global::Match.RespondJianghuDuelInviteResponse
+            {
+                ErrorMessage = new global::TipInfoMessage { Id = expired },
+            }), Is.False);
+            Assert.That(client.LastErrorTipId, Is.EqualTo(expired));
+            Assert.That(client.ActiveInvites, Is.Empty, "服务端说已处理或过期，不再留着问");
+
+            PushInvite(net, Invite(55002, global::Match.JianghuDuelInviteState.PendingTarget));
+            Assert.That(Answer(55002, false, new global::Match.RespondJianghuDuelInviteResponse
+            {
+                Invite = Invite(55002, global::Match.JianghuDuelInviteState.Declined),
+            }), Is.True);
+            Assert.That(client.ActiveInvites, Is.Empty);
+
+            PushInvite(net, Invite(55003, global::Match.JianghuDuelInviteState.PendingTarget));
+            var waiting = Invite(55003, global::Match.JianghuDuelInviteState.AwaitingTargetTeam);
+            waiting.TargetMembers.Add(new global::Match.JianghuDuelMemberView { PlayerId = 8001, Confirmed = true });
+            waiting.TargetMembers.Add(new global::Match.JianghuDuelMemberView { PlayerId = 8002 });
+            Assert.That(Answer(55003, true, new global::Match.RespondJianghuDuelInviteResponse { Invite = waiting }), Is.True);
+            Assert.That(client.ActiveInvites.Count, Is.EqualTo(1));
+            Assert.That(client.PendingActionInvite, Is.Null, "队长已经应战，剩下的等队员");
+
+            net.Push(MatchServiceRpc.NotifyJianghuDuelStatusMessageId, new global::Match.JianghuDuelStatusS2C
+            {
+                Invite = Invite(55003, global::Match.JianghuDuelInviteState.Aborted),
+                ReasonCode = "team_changed",
+            });
+            Assert.That(client.ActiveInvites, Is.Empty);
+            Assert.That(client.Status, Is.EqualTo(JianghuModels.FormatStatusReason("team_changed")));
+        }
+
+        [Test]
+        public void LaterOnSeveralInvites_NoneComesBackUntilTheServerAsksAgain()
+        {
+            var net = new FakeTransport { PlayerId = 8001 };
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            var asCaptain = Invite(55001, global::Match.JianghuDuelInviteState.PendingTarget);
+            var asMember = Invite(55002, global::Match.JianghuDuelInviteState.AwaitingChallengerTeam);
+            asMember.TargetCaptainId = 9001;
+            asMember.ChallengerMembers.Add(new global::Match.JianghuDuelMemberView { PlayerId = 8001 });
+            PushInvite(net, asCaptain);
+            PushInvite(net, asMember);
+
+            ulong first = client.PendingActionInvite.DuelInviteId;
+            client.SuppressPopupFor(first);
+            Assert.That(client.PendingActionInvite, Is.Not.Null, "另一张还等着答复");
+            Assert.That(client.PendingActionInvite.DuelInviteId, Is.Not.EqualTo(first));
+            client.SuppressPopupFor(client.PendingActionInvite.DuelInviteId);
+            Assert.That(client.PendingActionInvite, Is.Null, "两张都点了稍后，不能来回弹");
+
+            PushInvite(net, asCaptain);
+            Assert.That(client.PendingActionInvite?.DuelInviteId, Is.EqualTo(55001UL));
+            now += 31f;
+            Assert.That(client.PendingActionInvite, Is.Null, "过了时限就不再问");
+        }
+
+        [Test]
+        public void Writes_AreRefusedInBattle_AndWhileAnotherIsOnTheWay()
+        {
+            var net = new FakeTransport();
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            var writes = new Func<Action<bool>, bool>[]
+            {
+                done => client.SetRefuseStrangers(true, done),
+                done => client.ClearDefeatMark(global::JianghuClearMarkMode.Silver, done),
+                done => client.CreateDuelInvite(9001, global::Match.JianghuWritTier.Silver, completed: done),
+                done => client.ConfirmTeamMember(55001, true, done),
+                done => client.RespondDuelInvite(55001, true, done),
+                done => client.DismissGrudge(9001, done),
+            };
+
+            client.InBattle = true;
+            foreach (var write in writes)
+            {
+                bool? ok = null;
+                Assert.That(write(r => ok = r), Is.False);
+                Assert.That(ok, Is.False);
+                Assert.That(client.Status, Is.EqualTo(UiText.Get(UiTextIds.GAME_JIANGHU_0037)));
+            }
+            Assert.That(net.Calls, Is.Empty);
+
+            client.InBattle = false;
+            net.Responder = (_, req) => (new global::SetJianghuRefuseStrangersResponse(), null);
+            Assert.That(writes[0](null), Is.True);
+            now += 1f; // 间隔已经够了，拦住后面几笔的是“上一笔还没回来”
+            foreach (var write in writes) Assert.That(write(null), Is.False);
+            Assert.That(net.Calls.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ClearDefeatMark_WithNothingToClear_NeverReachesTheServer()
+        {
+            var net = new FakeTransport();
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            net.Responder = (_, req) => (new global::GetJianghuProfileResponse { Profile = new global::JianghuProfileView() }, null);
+            client.RequestProfile(true);
+            net.Flush();
+
+            bool? ok = null;
+            Assert.That(client.ClearDefeatMark(global::JianghuClearMarkMode.ItemCharm, r => ok = r), Is.False);
+            Assert.That(ok, Is.False);
+            Assert.That(client.LastErrorTipId, Is.EqualTo((uint)global::jianghu_error.KJianghuNoActiveDefeatMark));
+            Assert.That(net.Calls.Count, Is.EqualTo(1), "只有读档案那一次");
+        }
+
+        [Test]
+        public void ReadsWithinOneSecond_AreMergedAndSentOnALaterTick()
+        {
+            var net = new FakeTransport();
+            float now = 10f;
+            using var client = new JianghuClient(net, () => net, () => now);
+            net.Responder = (msgId, req) =>
+            {
+                if (msgId == SceneJianghuClientPlayerRpc.GetJianghuProfileMessageId)
+                    return (new global::GetJianghuProfileResponse { Profile = new global::JianghuProfileView() }, null);
+                return (new global::Match.ListJianghuGrudgesResponse(), null);
+            };
+
+            client.RequestProfile();
+            client.RequestGrudges();
+            net.Flush();
+            Assert.That(net.Calls.Count, Is.EqualTo(2));
+
+            now += 0.2f;
+            client.RequestProfile();
+            client.RequestProfile();
+            client.RequestGrudges();
+            client.Tick();
+            Assert.That(net.Calls.Count, Is.EqualTo(2));
+
+            now += 1f;
+            client.Tick();
+            net.Flush();
+            client.Tick();
+            Assert.That(net.Calls.Count, Is.EqualTo(4), "两种查询各补一次");
+        }
+
+        /// <summary>服务端还会回别的模块的码（对方不在线、正在战斗），不能只给玩家看编号。</summary>
+        [TestCase((uint)global::jianghu_error.KJianghuDuelSilverFeePending)]
+        [TestCase((uint)global::match_error.KMatchChallengeTargetOffline)]
+        [TestCase((uint)global::match_error.KMatchChallengeTargetBusy)]
+        public void RefusalsWithoutTheirOwnWording_UseTheServersText(uint tip)
+        {
+            Assert.That(UiText.TryGetTip(tip, out string shared), Is.True);
+            Assert.That(JianghuModels.DescribeTip(tip), Is.EqualTo(shared));
+            Assert.That(JianghuModels.DescribeTip(9999999u), Does.Contain("9999999"), "两边都没有的码照旧露编号，方便查");
+        }
+
+        /// <summary>递到我（8001）手上的战书，还剩 30 秒。</summary>
+        private static global::Match.JianghuDuelInviteView Invite(ulong id, global::Match.JianghuDuelInviteState state) => new()
+        {
+            DuelInviteId = id,
+            State = state,
+            ChallengerCaptainId = 7001,
+            TargetCaptainId = 8001,
+            ServerTimeMs = 1790000000000UL,
+            ExpiresAtMs = 1790000030000UL,
+        };
+
+        private static void PushInvite(FakeTransport net, global::Match.JianghuDuelInviteView invite)
+            => net.Push(MatchServiceRpc.NotifyJianghuDuelInviteMessageId, new global::Match.JianghuDuelInviteS2C { Invite = invite });
 
         [Test]
         public void Master1to1SameSourceAssets_LayoutManifestAndZeroStaticDrift_AreIntact()

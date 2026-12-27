@@ -175,9 +175,6 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
             Assert.That(valid.HideReferenceCurve, Is.False);
             Assert.That(valid.Headline, Does.Contain("24,800 银两"));
             Assert.That(valid.SampleText, Does.Contain("26 笔"));
-
-            Assert.That(MarketP50DisplayModel.DescribeNoticeTier(false, 2000), Does.Contain("0–2 小时"));
-            Assert.That(MarketP50DisplayModel.DescribeNoticeTier(true, 2000), Does.Contain("48 小时"));
         }
 
         [Test]
@@ -271,47 +268,6 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
         }
 
         [Test]
-        public void CommerceClientRmbConsignmentAndWithdrawalFollowDurableRecoveryContract()
-        {
-            var net = new JubaozhaiFakeTransport();
-            var store = new MemoryRecovery();
-            object connection = new();
-            using var client = new CommerceClient(net, store, () => connection);
-
-            // 1) CreateRmbConsignment forwards designated buyer and clears recovery on RmbConsignmentResponse
-            var assets = new TradeAssetSelection();
-            assets.ItemUuids.Add(99001);
-            client.CreateRmbConsignment(assets, "青云灵剑 +10", 12800, designatedBuyerPlayerId: 8888);
-            Assert.That(client.HasPendingWrite, Is.True);
-            var createReq = (CreateRmbConsignmentRequest)net.LastRequest;
-            Assert.That(createReq.PriceFen, Is.EqualTo(12800UL));
-            Assert.That(createReq.DesignatedBuyerPlayerId, Is.EqualTo(8888UL));
-            net.Reply(new RmbConsignmentResponse { Listing = new RmbConsignmentView { ListingId = 701, Title = "青云灵剑 +10", PriceFen = 12800, DesignatedOnly = true } });
-            Assert.That(client.HasPendingWrite, Is.False);
-
-            // 2) ListRmbConsignments + BuyRmbConsignment + ListSellerIncomes + CreateWithdrawal
-            client.ListRmbConsignments();
-            net.Reply(new ListRmbConsignmentsResponse { Listings = { new RmbConsignmentView { ListingId = 701, PriceFen = 12800 } } });
-            Assert.That(client.Busy, Is.False);
-
-            client.BuyRmbConsignment(701);
-            Assert.That(client.HasPendingWrite, Is.True);
-            net.Reply(new CommerceOrderResponse { Order = new CommerceOrderView { OrderId = "rmb:701", State = CommerceOrderState.AwaitingPayment } });
-            Assert.That(client.HasPendingWrite, Is.False);
-
-            client.ListSellerIncomes();
-            net.Reply(new ListSellerIncomesResponse { Incomes = { new RmbSellerIncome { OrderId = "rmb:701", NetFen = 12000, DisputeFrozenFen = 3000, DisputeCaseId = "DISP-1" } } });
-            Assert.That(client.Busy, Is.False);
-
-            client.CreateWithdrawal(5000);
-            Assert.That(client.HasPendingWrite, Is.True);
-            var wdReq = (CreateWithdrawalRequest)net.LastRequest;
-            Assert.That(wdReq.AmountFen, Is.EqualTo(5000UL));
-            net.Reply(new WithdrawalResponse { Withdrawal = new RmbWithdrawalView { WithdrawalId = "wd:1", AmountFen = 5000, State = "PENDING" } });
-            Assert.That(client.HasPendingWrite, Is.False);
-        }
-
-        [Test]
         public void AllNineteenEconomyTradeV1SlicesAndMetasExistInResources()
         {
             string assetsDir = ResolveAssetsDirectory();
@@ -375,63 +331,8 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
         }
 
         [Test]
-        public void RmbConsignmentViewModelFiltersTabsAndSummarizesDisputeFrozenIncomes()
-        {
-            var listings = new[]
-            {
-                new RmbConsignmentView { ListingId = 1, AssetKind = "ITEM", PriceFen = 2800, Phase = "SALE", DesignatedOnly = false },
-                new RmbConsignmentView { ListingId = 2, AssetKind = "PET", PriceFen = 68800, Phase = "NOTICE", DesignatedOnly = true },
-                new RmbConsignmentView { ListingId = 3, AssetKind = "ITEM", PriceFen = 28600, Phase = "NOTICE", DesignatedOnly = false },
-            };
-
-            Assert.That(RmbConsignmentViewModel.FilterListings(listings, RmbConsignmentSubTab.All).Count, Is.EqualTo(3));
-            Assert.That(RmbConsignmentViewModel.FilterListings(listings, RmbConsignmentSubTab.PublicNotice).Count, Is.EqualTo(2));
-            var designated = RmbConsignmentViewModel.FilterListings(listings, RmbConsignmentSubTab.DesignatedOnly);
-            Assert.That(designated.Count, Is.EqualTo(1));
-            Assert.That(designated[0].ListingId, Is.EqualTo(2UL));
-            Assert.That(RmbConsignmentViewModel.IsUniqueValuable(listings[0]), Is.False);
-            Assert.That(RmbConsignmentViewModel.IsUniqueValuable(listings[1]), Is.True);
-            Assert.That(RmbConsignmentViewModel.IsUniqueValuable(listings[2]), Is.True);
-
-            var incomes = new[]
-            {
-                new RmbSellerIncome { OrderId = "ZBG-1", NetFen = 38600, PaidFen = 0, ReservedFen = 0, DisputeFrozenFen = 0 },
-                new RmbSellerIncome { OrderId = "ZBG-2", NetFen = 12000, PaidFen = 0, ReservedFen = 12000, DisputeFrozenFen = 0 },
-                new RmbSellerIncome { OrderId = "ZBG-3", NetFen = 9800, PaidFen = 0, ReservedFen = 0, DisputeFrozenFen = 9800, DisputeCaseId = "DISP-20261125" },
-            };
-            var summary = RmbConsignmentViewModel.SummarizeIncomes(incomes);
-            Assert.That(summary.WithdrawableFen, Is.EqualTo(38600UL));
-            Assert.That(summary.ReservedFen, Is.EqualTo(12000UL));
-            Assert.That(summary.DisputeFrozenFen, Is.EqualTo(9800UL));
-            Assert.That(summary.FirstDisputeCaseId, Is.EqualTo("DISP-20261125"));
-            Assert.That(RmbConsignmentViewModel.FormatIncomeRowStatus(incomes[0]), Is.EqualTo("可提现"));
-            Assert.That(RmbConsignmentViewModel.FormatIncomeRowStatus(incomes[1]), Is.EqualTo("结算期预留"));
-            Assert.That(RmbConsignmentViewModel.FormatIncomeRowStatus(incomes[2]), Is.EqualTo("争议冻结"));
-        }
-
-        [Test]
         public void TradeStatusCodesShowLocalizedTextAndUnknownCodesShowProcessing()
         {
-            // 服务端会下发的全部码，以 docs/design/jubaozhai-rmb-consignment-plan.md §3.13 码表为准。
-            var known = new List<RmbConsignmentView>();
-            // 商城视图：LISTED 时按 phase 细分，其余 phase = state。
-            foreach (var phase in new[] { "PUBLIC_NOTICE", "ON_SALE", "ENDED" })
-                known.Add(new RmbConsignmentView { State = "LISTED", Phase = phase });
-            foreach (var state in new[] { "LOCKED", "SOLD", "RETURNING", "RETURNED", "MANUAL", "FORFEITED" })
-                known.Add(new RmbConsignmentView { State = state, Phase = state });
-            // trade 本地视图：ESCROWING 时按合同阶段细分，其余 state 直接是结论；撤单受理回包两个字段都是 CANCEL_PENDING。
-            foreach (var stage in new[] { "rmb_escrow", "rmb_freezing", "rmb_ready", "rmb_registering", "rmb_listed", "rmb_delivery",
-                         "rmb_delivered", "rmb_refund", "rmb_return", "rmb_returned", "manual" })
-                known.Add(new RmbConsignmentView { State = "ESCROWING", Phase = stage });
-            known.Add(new RmbConsignmentView { State = "CANCEL_PENDING", Phase = "rmb_registering" });
-            known.Add(new RmbConsignmentView { State = "CANCEL_PENDING", Phase = "CANCEL_PENDING" });
-            known.Add(new RmbConsignmentView { State = "RETURNED", Phase = "rmb_returned" });
-            known.Add(new RmbConsignmentView { State = "SOLD", Phase = "rmb_delivered" });
-            known.Add(new RmbConsignmentView { State = "MANUAL", Phase = "manual" });
-            foreach (var item in known)
-                AssertLocalizedStatus(TradeStatusText.RmbConsignmentTextId(item), item.State + "/" + item.Phase);
-            foreach (var state in new[] { "REQUESTED", "PAID", "FAILED" })
-                AssertLocalizedStatus(TradeStatusText.RmbWithdrawalTextId(state), state);
             // 材料市场挂单与竞拍拍品的 state 是合同阶段名。
             foreach (var stage in new[] { "escrow", "market_open", "market_wait", "return", "done", "manual" })
                 AssertLocalizedStatus(TradeStatusText.MarketOrderTextId(new MarketOrderView { State = stage }), stage);
@@ -443,34 +344,16 @@ namespace MmorpgClient.Tests.EditMode.Jubaozhai
             Assert.That(UiText.Get(TradeStatusText.AuctionLotTextId(new AuctionLotView { State = "done", OrderState = CommerceOrderState.Cancelled, HighestBidder = 9 })), Is.EqualTo("已退回"));
             Assert.That(UiText.Get(TradeStatusText.MarketOrderTextId(new MarketOrderView { State = "done", OrderState = CommerceOrderState.Settled, Quantity = 10, FilledQuantity = 10 })), Is.EqualTo("已成交"));
             Assert.That(UiText.Get(TradeStatusText.MarketOrderTextId(new MarketOrderView { State = "done", OrderState = CommerceOrderState.Cancelled, Quantity = 10, FilledQuantity = 3 })), Is.EqualTo("已退回"));
-            // 没带 order_state（Java 版补上之前）显示中性的「已结束」；没走到 done 时 order_state 不影响阶段文字。
+            // 没带 order_state 显示中性的「已结束」；没走到 done 时 order_state 不影响阶段文字。
             Assert.That(UiText.Get(TradeStatusText.MarketOrderTextId(new MarketOrderView { State = "done" })), Is.EqualTo("已结束"));
             Assert.That(UiText.Get(TradeStatusText.AuctionLotTextId(new AuctionLotView { State = "lot_open", OrderState = CommerceOrderState.Escrowing })), Is.EqualTo("竞拍中"));
 
-            // state 是结论时优先于 phase：撤单受理后合同阶段还停在旧阶段，也要显示「撤回中」。
-            uint cancelling = TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "CANCEL_PENDING", Phase = "CANCEL_PENDING" });
-            Assert.That(UiText.Get(cancelling), Is.EqualTo("撤回中"));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "CANCEL_PENDING", Phase = "rmb_registering" }), Is.EqualTo(cancelling));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "ESCROWING", Phase = "rmb_registering" }), Is.Not.EqualTo(cancelling));
-            Assert.That(UiText.Get(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "LISTED", Phase = "PUBLIC_NOTICE" })), Is.EqualTo("公示中"));
-
             // 不认识的码一律显示「处理中」，不显示原码。
             Assert.That(UiText.Get(TradeStatusText.UnknownTextId), Is.EqualTo("处理中"));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(null), Is.EqualTo(TradeStatusText.UnknownTextId));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView()), Is.EqualTo(TradeStatusText.UnknownTextId));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "LISTED", Phase = "PAUSED" }), Is.EqualTo(TradeStatusText.UnknownTextId));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "SUSPENDED", Phase = "SUSPENDED" }), Is.EqualTo(TradeStatusText.UnknownTextId));
-            Assert.That(TradeStatusText.RmbConsignmentTextId(new RmbConsignmentView { State = "ESCROWING", Phase = "rmb_future_stage" }), Is.EqualTo(TradeStatusText.UnknownTextId));
-            Assert.That(TradeStatusText.RmbWithdrawalTextId("REVERSED"), Is.EqualTo(TradeStatusText.UnknownTextId));
-            Assert.That(TradeStatusText.RmbWithdrawalTextId(null), Is.EqualTo(TradeStatusText.UnknownTextId));
             Assert.That(TradeStatusText.AuctionLotTextId(new AuctionLotView { State = "lot_paused" }), Is.EqualTo(TradeStatusText.UnknownTextId));
             Assert.That(TradeStatusText.AuctionLotTextId(null), Is.EqualTo(TradeStatusText.UnknownTextId));
             Assert.That(TradeStatusText.MarketOrderTextId(new MarketOrderView()), Is.EqualTo(TradeStatusText.UnknownTextId));
             Assert.That(TradeStatusText.MarketOrderTextId(null), Is.EqualTo(TradeStatusText.UnknownTextId));
-
-            // 公示期判断不回归：已知码里只有商城 LISTED + PUBLIC_NOTICE 算公示期。
-            foreach (var item in known)
-                Assert.That(RmbConsignmentViewModel.IsInNoticePhase(item), Is.EqualTo(item.Phase == "PUBLIC_NOTICE"), item.State + "/" + item.Phase);
         }
 
         private static void AssertLocalizedStatus(uint textId, string code)

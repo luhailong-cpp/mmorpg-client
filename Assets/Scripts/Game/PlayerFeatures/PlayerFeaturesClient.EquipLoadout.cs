@@ -90,7 +90,9 @@ namespace MmorpgClient.Game.PlayerFeatures
             uint linkedSkillSchemeId = 0,
             uint linkedAttributeSchemeId = 0,
             ulong linkedPetId = 0UL,
-            uint linkedFormationId = 0u)
+            uint linkedFormationId = 0u,
+            uint linkedWuxingElement = 0u,
+            uint linkedYinyangStance = 0u)
         {
             if (!PrepareRequest(out var playerId)) return;
             if (BusyEquipLoadout || BusyEquipLoadoutUnlock) return;
@@ -114,6 +116,8 @@ namespace MmorpgClient.Game.PlayerFeatures
                 LinkedAttributeSchemeId = linkedAttributeSchemeId,
                 LinkedPetId = linkedPetId,
                 LinkedFormationId = linkedFormationId,
+                LinkedWuxingElement = linkedWuxingElement,
+                LinkedYinyangStance = linkedWuxingElement != 0u ? linkedYinyangStance : 0u,
                 StateVersion = _equipLoadouts.StateVersion,
                 RequestId = Guid.NewGuid().ToString("N"),
             };
@@ -216,6 +220,7 @@ namespace MmorpgClient.Game.PlayerFeatures
                     for (int i = 0; i < response.LinkedNotices.Count; ++i)
                         _lastLoadoutLinkedNotices.Add(UiText.ResolveServerText(response.LinkedNotices[i]));
                     EquipLoadoutError = string.Empty;
+                    if (applyLinkedSchemes) Season.SeasonClient.Instance?.RequestState(force: true);
                     OnChanged?.Invoke();
                     if (IsCurrent(epoch, playerId)) OnEquipLoadoutSwitched?.Invoke(response);
                 },

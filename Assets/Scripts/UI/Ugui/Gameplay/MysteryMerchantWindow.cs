@@ -117,12 +117,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// <summary>已经点过一次「购买」、正在等第二次点击确认的商品 id;没有为 0。</summary>
         public uint ArmedGoodsId => _armedQuote.GoodsId;
 
-        private readonly RectTransform _root, _list;
+        private readonly RectTransform _root, _frame, _list;
         private readonly Image _frameArt, _titleArt, _shelfArt, _crossMapSeal;
         private readonly TMP_Text _title, _headline, _status, _balance, _pageLabel;
-        private readonly Button _previous, _next, _travel, _adRefresh;
+        private readonly Button _previous, _next, _travel, _adRefresh, _bottomCloseBtn, _claspCloseBtn;
         private readonly TMP_Text _travelLabel;
         private readonly Func<float> _clock;
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
+        private bool _isPortraitLayout;
         private MysteryMerchantShopView _view;
         // 待确认的报价(第一次点击时拍下的)与那一次点击的时刻;default = 没有待确认的。
         private MysteryMerchantQuote _armedQuote;
@@ -143,6 +145,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("MysteryMerchantFrame", _root, FrameWidth, FrameHeight);
+            _frame = frame;
             QdaoMaster1to1.AttachSafeFit(frame, 2228f, 1044f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, FrameWidth, FrameHeight, QdaoWindowShellKind.ShopTreasure, 1044f,
@@ -156,6 +159,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 _frameArt = shell.ShellImage;
                 _titleArt = null;
                 _title = shell.TitleText;
+                _claspCloseBtn = shell.CloseButton;
             }
             else
             {
@@ -196,6 +200,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _travelLabel = _travel.GetComponentInChildren<TMP_Text>(true);
             var close = Button(frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1498, FooterY, 190, 64, Hide);
             close.name = CloseButtonName;
+            _bottomCloseBtn = close;
         }
 
         /// <summary>换一份视图;只在窗口可见时重画,隐藏时只记下,下次 <see cref="Show"/> 再画。</summary>
@@ -401,8 +406,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 Clear(_list);
                 if (count == 0)
                 {
-                    float emptyY = (ListHeight - 80) / 2 + (crossMap ? 72 : 0);
-                    var empty = Text(_list, DescribeEmpty(_view), 0, emptyY, ListWidth, 80, 36, Muted,
+                    float lw = _isPortraitLayout ? 880f : ListWidth;
+                    float lh = _isPortraitLayout ? 1040f : ListHeight;
+                    float emptyY = (lh - 80) / 2 + (crossMap ? 72 : 0);
+                    var empty = Text(_list, DescribeEmpty(_view), 0, emptyY, lw, 80, 34, Muted,
                         alignment: TextAlignmentOptions.Center);
                     empty.name = EmptyLabelName;
                 }
@@ -426,7 +433,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     && adRoot != null
                     && adRoot.CanShowSlot(MmorpgClient.Game.RewardedAd.RewardedAdModel.SlotIdMerchantPersonalRefresh, out _);
                 _adRefresh.gameObject.SetActive(showAdRefresh);
-                if (_headline != null)
+                if (_headline != null && !_isPortraitLayout)
                     _headline.rectTransform.sizeDelta = new Vector2(showAdRefresh ? 690f : 1060f, 58f);
             }
             string status = DescribeStatus(_view, out bool isError);
@@ -477,31 +484,111 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void BuildCard(global::MysteryMerchantGoodsInfo goods, int slot)
         {
-            float x = slot % Columns * (CardWidth + CardGap);
-            float y = slot / Columns * (CardHeight + CardGap);
-            var card = QdaoUguiFactory.CreateRect(CardPrefix + goods.GoodsId, _list, x, y, CardWidth, CardHeight);
-            Art(card, "paper_tile", 0, 0, CardWidth, CardHeight);
+            int cols = _isPortraitLayout ? 2 : Columns;
+            float cW = _isPortraitLayout ? 428f : CardWidth;
+            float cH = _isPortraitLayout ? 330f : CardHeight;
+            float gapX = _isPortraitLayout ? 24f : CardGap;
+            float gapY = _isPortraitLayout ? 20f : CardGap;
+            float x = (slot % cols) * (cW + gapX);
+            float y = (slot / cols) * (cH + gapY);
+            var card = QdaoUguiFactory.CreateRect(CardPrefix + goods.GoodsId, _list, x, y, cW, cH);
+            Art(card, "paper_tile", 0, 0, cW, cH);
 
-            ItemIcon(card, goods.IconKey, 22, 22, 112);
-            Text(card, MysteryMerchantModels.GoodsName(goods), 150, 18, 250, 46, 32);
-            var discount = Text(card, MysteryMerchantModels.DiscountLabel(goods.DiscountPercent), 396, 14, 104, 54, 38,
+            float iconSize = _isPortraitLayout ? 96f : 112f;
+            float textX = _isPortraitLayout ? 128f : 150f;
+            ItemIcon(card, goods.IconKey, 18, 22, iconSize);
+            var nameLbl = Text(card, MysteryMerchantModels.GoodsName(goods), textX, 16, cW - textX - 108f, 44, _isPortraitLayout ? 28f : 32f);
+            nameLbl.enableAutoSizing = true;
+            nameLbl.fontSizeMin = 18f;
+            nameLbl.fontSizeMax = _isPortraitLayout ? 28f : 32f;
+            var discount = Text(card, MysteryMerchantModels.DiscountLabel(goods.DiscountPercent), cW - 114f, 12, 98, 52, _isPortraitLayout ? 32f : 38f,
                 DiscountInk, alignment: TextAlignmentOptions.MidlineRight);
             discount.name = "Discount";
-            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1051) + goods.ItemCount, 150, 66, 340, 34, 24, Muted);
+            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1051) + goods.ItemCount, textX, 66, cW - textX - 18f, 34, 23, Muted);
             string currency = MysteryMerchantModels.CurrencyName(goods.CurrencyType);
-            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1052) + MysteryMerchantModels.FormatAmount(goods.OriginalPrice), 150, 102, 340, 34, 24, Muted);
-            var price = Text(card, MysteryMerchantModels.FormatAmount(goods.Price) + " " + currency, 150, 138, 350, 50, 36, Gold);
+            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1052) + MysteryMerchantModels.FormatAmount(goods.OriginalPrice), textX, 102, cW - textX - 18f, 34, 23, Muted);
+            var price = Text(card, MysteryMerchantModels.FormatAmount(goods.Price) + " " + currency, textX, 140, cW - textX - 18f, 48, _isPortraitLayout ? 30f : 36f, Gold);
             price.name = "Price";
-            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1053) + goods.BoughtCount + "/" + goods.LimitCount, 24, 216, 250, 50, 26,
+            float footY = cH - 80f;
+            Text(card, UiText.Get(UiTextIds.UI_GAMEPLAY_1053) + goods.BoughtCount + "/" + goods.LimitCount, 20, footY + 6f, cW - 236f, 50, 24,
                 MysteryMerchantModels.Remaining(goods) == 0 ? Muted : Ink).name = "Limit";
 
             var block = BlockOf(goods);
             bool buying = _view.BuyingGoodsId == goods.GoodsId;
             bool armed = ArmedGoodsId == goods.GoodsId;
             uint goodsId = goods.GoodsId;
-            var buy = Button(card, BuyButtonText(block, buying, armed), 290, 210, 208, 62, () => ClickBuy(goodsId),
-                primary: armed, enabled: CanBuy(goods), fontSize: 28);
+            var buy = Button(card, BuyButtonText(block, buying, armed), cW - 214f, footY, 196, 62, () => ClickBuy(goodsId),
+                primary: armed, enabled: CanBuy(goods), fontSize: 26);
             buy.name = BuyButtonPrefix + goods.GoodsId;
+        }
+
+        public void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_frame == null) return;
+            bool wasPortrait = _isPortraitLayout;
+            _isPortraitLayout = snapshot.IsPortrait;
+            var fit = _frame.GetComponent<QdaoMaster1to1Fit>();
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                fit?.Configure(2228f, 1044f);
+                if (wasPortrait)
+                {
+                    _listKey = null;
+                    if (IsVisible) Render();
+                }
+                return;
+            }
+
+            const float fw = 1000f;
+            const float fh = 1480f;
+            _portraitSnapshot.PlaceCentered(_frame, fw, fh);
+            fit?.Configure(fw, fh);
+
+            if (_frameArt != null)
+            {
+                var shellRt = _frameArt.rectTransform;
+                _portraitSnapshot.PlaceTopLeft(shellRt, 0f, 0f, fw, fh);
+                var grain = shellRt.Find("PaperGrainOverlay") as RectTransform;
+                if (grain != null) _portraitSnapshot.PlaceTopLeft(grain, 18f, 18f, fw - 36f, fh - 36f);
+                var well = shellRt.Find("InnerChamberWell") as RectTransform;
+                if (well != null) _portraitSnapshot.PlaceTopLeft(well, 22f, 34f, fw - 44f, fh - 58f);
+                var mtn = shellRt.Find("BottomMountain") as RectTransform;
+                if (mtn != null) _portraitSnapshot.PlaceTopLeft(mtn, 24f, fh - 72f, fw - 48f, 62f);
+                var br = shellRt.Find("BlossomBR") as RectTransform;
+                if (br != null) _portraitSnapshot.PlaceTopLeft(br, fw - 151f, fh - 165f, 172f, 170f);
+                var bl = shellRt.Find("BlossomBL") as RectTransform;
+                if (bl != null) _portraitSnapshot.PlaceTopLeft(bl, -20f, fh - 187f, 157f, 192f);
+                var plaque = shellRt.Find("TitlePlaque") as RectTransform;
+                if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 540f) * 0.5f, -58f, 540f, 100f);
+                var trTassel = shellRt.Find("CloseTassel") as RectTransform;
+                if (trTassel != null) _portraitSnapshot.PlaceTopLeft(trTassel, fw - 20f, 35f, 62f, 142f);
+            }
+            if (_title != null)
+                _portraitSnapshot.PlaceTopLeft(_title.rectTransform, (fw - 380f) * 0.5f, -24f, 380f, 48f);
+            if (_claspCloseBtn != null)
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_claspCloseBtn.transform, fw - 84f, -48f, 104f, 108f);
+
+            if (_headline != null) _portraitSnapshot.PlaceTopLeft(_headline.rectTransform, 52f, 70f, fw - 104f, 42f);
+            if (_adRefresh != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_adRefresh.transform, 52f, 118f, fw - 104f, 50f);
+            if (_shelfArt != null) _portraitSnapshot.PlaceTopLeft(_shelfArt.rectTransform, 44f, 176f, fw - 88f, 1072f);
+            if (_crossMapSeal != null) _portraitSnapshot.PlaceTopLeft(_crossMapSeal.rectTransform, (fw - 116f) * 0.5f, 560f, 116f, 116f);
+            if (_list != null) _portraitSnapshot.PlaceTopLeft(_list, 60f, 194f, 880f, 1040f);
+
+            if (_status != null) _portraitSnapshot.PlaceTopLeft(_status.rectTransform, 56f, 1264f, 536f, 52f);
+            if (_balance != null) _portraitSnapshot.PlaceTopLeft(_balance.rectTransform, 600f, 1264f, 344f, 52f);
+            if (_previous != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_previous.transform, 56f, 1334f, 168f, 70f);
+            if (_pageLabel != null) _portraitSnapshot.PlaceTopLeft(_pageLabel.rectTransform, 232f, 1334f, 148f, 70f);
+            if (_next != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_next.transform, 388f, 1334f, 168f, 70f);
+            if (_travel != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_travel.transform, 56f, 1332f, 616f, 74f);
+            if (_bottomCloseBtn != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_bottomCloseBtn.transform, fw - 284f, 1332f, 228f, 74f);
+
+            if (!wasPortrait)
+            {
+                _listKey = null;
+                if (IsVisible) Render();
+            }
         }
 
         private void ClickBuy(uint goodsId)

@@ -87,6 +87,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 teamImg.type = teamSprite.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
                 teamImg.preserveAspect = false;
                 teamImg.pixelsPerUnitMultiplier = TeamPpuMultiplier;
+                QdaoTeamWindowShell.AttachContactShadow(teamImg, main ? -12f : -5.5f, main ? 0.24f : 0.14f, jadeShadow: main);
                 if (main && w >= 1600f && h >= 900f)
                     CharacterAttributeVisuals.DecorateTeamWindow(teamImg.rectTransform, scale: 2.25f);
                 return teamImg;
@@ -127,6 +128,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     tImg.type = Image.Type.Simple;
                     tImg.preserveAspect = true;
                 }
+                bool jadeShadow = key == "title-plaque" || key == "close-button" || key == "selected-frame" || key == "primary-button";
+                QdaoTeamWindowShell.AttachContactShadow(tImg, -5.5f, jadeShadow ? 0.22f : 0.14f, jadeShadow);
                 return tImg;
             }
 
@@ -152,6 +155,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 image.type = Image.Type.Sliced;
                 image.preserveAspect = false;
                 image.pixelsPerUnitMultiplier = TeamPpuMultiplier;
+                QdaoTeamWindowShell.AttachContactShadow(image, -5.5f, primary ? 0.22f : 0.14f, jadeShadow: primary);
             }
             else if (sprite != null)
             {

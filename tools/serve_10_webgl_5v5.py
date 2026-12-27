@@ -8,6 +8,7 @@ MMORPG 10 开 5v5 WebGL 本地托管服务与总控台：
 仅使用 Python 标准库与仓库相对路径。
 """
 import argparse
+import datetime
 import functools
 import http.server
 import json
@@ -23,6 +24,43 @@ from pathlib import Path
 
 CLIENT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BUILD_DIR = CLIENT_ROOT / "Builds" / "WebGL"
+CONSOLE_LOG_PATH = CLIENT_ROOT / "Logs" / "webgl-browser-console.log"
+_CONSOLE_LOG_LOCK = threading.Lock()
+
+# 本地开发诊断：把浏览器 console / 未捕获异常回传到本地 /__dev_log，便于直接定位 WebGL 运行期报错。
+DEV_CONSOLE_HOOK_SCRIPT = b"""<script>
+(function () {
+  var send = function (level, args) {
+    try {
+      var parts = [];
+      for (var i = 0; i < args.length; i++) {
+        var a = args[i];
+        if (a instanceof Error) parts.push(a.stack || a.message || String(a));
+        else if (typeof a === "object" && a !== null) { try { parts.push(JSON.stringify(a)); } catch (e) { parts.push(String(a)); } }
+        else parts.push(String(a));
+      }
+      var msg = parts.join(" ").slice(0, 2000);
+      fetch("/__dev_log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ level: level, msg: msg, url: location.href }), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  };
+  ["log", "warn", "error"].forEach(function (lv) {
+    var orig = console[lv];
+    console[lv] = function () { send(lv, arguments); return orig.apply(console, arguments); };
+  });
+  window.addEventListener("error", function (ev) { send("onerror", [ev.message, ev.filename + ":" + ev.lineno, ev.error]); });
+  window.addEventListener("unhandledrejection", function (ev) { send("rejection", [ev.reason]); });
+})();
+</script>
+"""
+
+
+def append_dev_log(port: int, level: str, msg: str):
+    ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
+    line = f"[{ts}] [:{port}] [{level}] {msg}\n"
+    with _CONSOLE_LOG_LOCK:
+        CONSOLE_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with CONSOLE_LOG_PATH.open("a", encoding="utf-8") as fh:
+            fh.write(line)
 
 
 def build_legal_html(title: str, body_html: str) -> bytes:
@@ -182,6 +220,23 @@ class WebGLProxyHandler(http.server.SimpleHTTPRequestHandler):
         if self._is_api_path():
             self._proxy_request("GET")
             return
+        if path in ("/", "/index.html"):
+            index_file = Path(self.directory) / "index.html"
+            if index_file.is_file():
+                raw = index_file.read_bytes()
+                marker = b"<head>"
+                idx = raw.lower().find(marker)
+                if idx >= 0:
+                    pos = idx + len(marker)
+                    body = raw[:pos] + b"\n" + DEV_CONSOLE_HOOK_SCRIPT + raw[pos:]
+                else:
+                    body = DEV_CONSOLE_HOOK_SCRIPT + raw
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
         super().do_GET()
 
     def do_HEAD(self):
@@ -191,6 +246,21 @@ class WebGLProxyHandler(http.server.SimpleHTTPRequestHandler):
         super().do_HEAD()
 
     def do_POST(self):
+        path = self.path.split("?", 1)[0]
+        if path == "/__dev_log":
+            length = min(int(self.headers.get("Content-Length", "0") or "0"), 16384)
+            raw = self.rfile.read(length) if length > 0 else b""
+            try:
+                data = json.loads(raw.decode("utf-8", errors="replace")) if raw else {}
+                level = str(data.get("level", "log"))[:16]
+                msg = str(data.get("msg", ""))[:2000]
+            except Exception:
+                level, msg = "raw", raw.decode("utf-8", errors="replace")[:2000]
+            append_dev_log(self.server.server_port, level, msg)
+            self.send_response(204)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if self._is_api_path():
             self._proxy_request("POST")
             return

@@ -88,8 +88,10 @@ namespace MmorpgClient.UI.Ugui.Team
             _entry.name = "TeamEntry";
             _entryLabel = _entry.GetComponentInChildren<TMP_Text>();
             WorldHudNavigation.Register(WorldHudEntry.Team, (RectTransform)_entry.transform, _entry, _entryLabel);
-            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "TeamWindowCanvas", 186);
-            _window = new TeamWindow(windowCanvas.transform);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "TeamWindowCanvas", 186, out var teamWindowDesign,
+                snapshot => _window?.ApplyViewportLayout(snapshot));
+            _window = new TeamWindow(teamWindowDesign);
+            _window.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _window.FreshViewAvailable = () => _client?.HasFreshView == true;
             _window.GetNearbyPlayers = () =>
             {
@@ -97,7 +99,10 @@ namespace MmorpgClient.UI.Ugui.Team
                 _directory.Refresh(TeamInvitationSource.Nearby);
                 return new List<TeamRole>(_directory.Candidates);
             };
-            _invitations = new TeamInvitationWindow(design);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "TeamInvitationCanvas", 187, out var invitationDesign,
+                snapshot => _invitations?.ApplyViewportLayout(snapshot));
+            _invitations = new TeamInvitationWindow(invitationDesign);
+            _invitations.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _invitations.FreshViewAvailable = () => _client?.HasFreshView == true;
             _window.RefreshRequested += () => { if (_available) _client?.Refresh(); };
             _window.DecisionRequested += (id, ok) => { if (_available) _client?.HandleApplication(id, ok); };

@@ -20,6 +20,8 @@ param(
     [switch]$CloseEditor,
     [switch]$NoSlimResources,
     [switch]$KeepWebGLTarget,
+    [ValidateSet('Auto', 'Landscape', 'Portrait')]
+    [string]$Orientation = 'Auto',
     [string]$GatewayUrl,
     [string]$PassportOrigin,
     [string]$TermsUrl,
@@ -125,6 +127,13 @@ function Restore-StagedResources {
             $parent = Split-Path $e.original -Parent
             if (-not (Test-Path -LiteralPath $parent)) { $null = New-Item -ItemType Directory -Path $parent -Force }
             Move-Item -LiteralPath $e.staged -Destination $e.original
+        } elseif ((Test-Path -LiteralPath $e.staged -PathType Container) -and (Test-Path -LiteralPath $e.original -PathType Container)) {
+            Get-ChildItem -LiteralPath $e.staged -Force | ForEach-Object {
+                $targetChild = Join-Path $e.original $_.Name
+                if (-not (Test-Path -LiteralPath $targetChild)) {
+                    Move-Item -LiteralPath $_.FullName -Destination $targetChild
+                }
+            }
         }
         if ($e.stagedMeta -and (Test-Path -LiteralPath $e.stagedMeta) -and -not (Test-Path -LiteralPath $e.originalMeta)) {
             Move-Item -LiteralPath $e.stagedMeta -Destination $e.originalMeta
@@ -255,6 +264,15 @@ try {
     }
 
     Write-Host "[build-webgl] Build succeeded! Output artifacts:"
+    if ($Orientation -ne 'Auto') {
+        $deviceOrientation = if ($Orientation -eq 'Portrait') { 'portrait' } else { 'landscape' }
+        $miniGameConfigPath = Join-Path $OutDir 'minigame-orientation.json'
+        (@{
+            deviceOrientation = $deviceOrientation
+            orientationMode   = $Orientation
+        } | ConvertTo-Json) | Set-Content -LiteralPath $miniGameConfigPath -Encoding UTF8
+        Write-Host "[build-webgl] Wrote mini-game orientation manifest: $miniGameConfigPath ($deviceOrientation)"
+    }
     Get-ChildItem -LiteralPath $buildSubDir -File | ForEach-Object {
         Write-Host ("  Build/{0,-42} {1,8:F2} MB" -f $_.Name, ($_.Length / 1MB))
     }
@@ -267,14 +285,21 @@ finally {
             # 先在轻量资源状态下切回 win64，再 O(1) 还原暂移目录，既避免 8 分钟全量重扫又保证编辑器打开仍在 win64。
             Write-Host "[build-webgl] Restoring active build target to win64 for fast Editor reopen ..."
             $restoreLog = Join-Path $logDir "restore-win64-$buildId.log"
-            $rp = Start-Process -FilePath $UnityExe -ArgumentList @(
-                '-batchmode', '-nographics', '-quit',
-                '-projectPath', $projectPath,
-                '-buildTarget', 'win64',
-                '-logFile', $restoreLog
-            ) -Wait -PassThru
-            if ($rp.ExitCode -ne 0) {
-                Write-Warning "[build-webgl] Restore win64 target exited with $($rp.ExitCode); log: $restoreLog"
+            # 用 Process.WaitForExit 替代 Start-Process -Wait，避免 Unity 退出后残留 MSBuild /nodeReuse 子进程卡死脚本。
+            $restoreStartInfo = [Diagnostics.ProcessStartInfo]::new($UnityExe)
+            $restoreStartInfo.UseShellExecute = $false
+            $restoreStartInfo.CreateNoWindow = $true
+            foreach ($arg in @('-batchmode', '-nographics', '-quit', '-projectPath', $projectPath, '-buildTarget', 'win64', '-logFile', $restoreLog)) {
+                $restoreStartInfo.ArgumentList.Add($arg)
+            }
+            $rp = [Diagnostics.Process]::Start($restoreStartInfo)
+            try {
+                $rp.WaitForExit()
+                if ($rp.ExitCode -ne 0) {
+                    Write-Warning "[build-webgl] Restore win64 target exited with $($rp.ExitCode); log: $restoreLog"
+                }
+            } finally {
+                $rp.Dispose()
             }
         }
     }

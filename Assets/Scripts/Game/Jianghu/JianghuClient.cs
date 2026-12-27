@@ -53,7 +53,9 @@ namespace MmorpgClient.Game.Jianghu
         private bool _profileQueued;
         private bool _grudgesQueued;
         private bool _guildWallLoadedOnce;
-        private ulong _dismissedPopupInviteId;
+        // 点过「稍后」的战书。同一个人可能同时有几张等着答复（自己是一张的受邀队长、又是另一张的队员），
+        // 只记最后一张会让另一张重新弹出来，两张来回弹到过期。
+        private readonly HashSet<ulong> _dismissedPopupInviteIds = new();
 
         public event Action Changed;
         public event Action<global::BagInfo> BagReceived;
@@ -103,7 +105,7 @@ namespace MmorpgClient.Game.Jianghu
                 {
                     var inv = _activeInvites[i];
                     if (inv == null) continue;
-                    if (inv.DuelInviteId == _dismissedPopupInviteId) continue;
+                    if (_dismissedPopupInviteIds.Contains(inv.DuelInviteId)) continue;
                     if (JianghuModels.InviteNeedsMyAction(inv, self) == JianghuInviteActionKind.None) continue;
                     ulong deadline = JianghuModels.InviteDeadlineMs(inv);
                     if (nowMs > 0 && deadline > 0 && nowMs >= deadline) continue;
@@ -158,7 +160,7 @@ namespace MmorpgClient.Game.Jianghu
 
         public void SuppressPopupFor(ulong duelInviteId)
         {
-            _dismissedPopupInviteId = duelInviteId;
+            _dismissedPopupInviteIds.Add(duelInviteId);
             Changed?.Invoke();
         }
 
@@ -672,8 +674,7 @@ namespace MmorpgClient.Game.Jianghu
             catch (InvalidProtocolBufferException) { return; }
             if (push?.Invite == null || push.Invite.DuelInviteId == 0) return;
 
-            if (_dismissedPopupInviteId == push.Invite.DuelInviteId)
-                _dismissedPopupInviteId = 0;
+            _dismissedPopupInviteIds.Remove(push.Invite.DuelInviteId); // 服务端又找上门，说明有新进展，该再提醒一次
 
             UpsertInvite(push.Invite);
             if (JianghuModels.InviteNeedsMyAction(push.Invite, _net.PlayerId) != JianghuInviteActionKind.None)
@@ -826,8 +827,7 @@ namespace MmorpgClient.Game.Jianghu
                 if (_activeInvites[i].DuelInviteId == duelInviteId)
                     _activeInvites.RemoveAt(i);
             }
-            if (_dismissedPopupInviteId == duelInviteId)
-                _dismissedPopupInviteId = 0;
+            _dismissedPopupInviteIds.Remove(duelInviteId);
         }
 
         private void UpdateServerClock(ulong serverTimeMs)
@@ -929,7 +929,7 @@ namespace MmorpgClient.Game.Jianghu
             GuildWall = null;
             GuildWallHint = string.Empty;
             _guildWallLoadedOnce = false;
-            _dismissedPopupInviteId = 0;
+            _dismissedPopupInviteIds.Clear();
             _anchorServerMs = 0;
             _anchorClockSec = 0f;
             ProfilePending = GrudgesPending = GuildWallPending = WritePending = false;

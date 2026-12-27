@@ -32,6 +32,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private uint _loadoutLinkedAttrDraft;
         private ulong _loadoutLinkedPetDraft;
         private uint _loadoutLinkedFormationDraft;
+        private uint _loadoutLinkedWuxingElemDraft;
+        private uint _loadoutLinkedWuxingStanceDraft;
         private bool _loadoutApplyLinked = true;
         private bool _loadoutDraftSynced;
         private TMP_InputField _loadoutNameInput;
@@ -149,6 +151,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _loadoutLinkedAttrDraft = scheme.LinkedAttributeSchemeId;
             _loadoutLinkedPetDraft = scheme.LinkedPetId;
             _loadoutLinkedFormationDraft = scheme.LinkedFormationId;
+            _loadoutLinkedWuxingElemDraft = scheme.LinkedWuxingElement;
+            _loadoutLinkedWuxingStanceDraft = scheme.LinkedYinyangStance;
             _loadoutDraftSynced = true;
         }
 
@@ -485,11 +489,29 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     Render();
                 }, editable, TextAlignmentOptions.MidlineLeft, 16f * s);
 
-            // 切装同步联动开关放在「副套强化继承」左侧留白区 (998, 559, 252, 62)
+            // 联动本命五行阴阳 + 切装同步联动开关放在「副套强化继承」左侧留白区 (998, 538..620, 260)
+            string linkedWuxingLabel = UiText.Format(
+                UiTextIds.GAME_WUXING_LOADOUT_LINK_FMT,
+                EquipLoadoutModel.FormatLinkedWuxingLabel(_loadoutLinkedWuxingElemDraft, _loadoutLinkedWuxingStanceDraft));
+            CreatePaintedHotspot(_modalLayer, "LinkWuxingCycle",
+                x0 + 998f * s, y0 + 538f * s, 260f * s, 40f * s,
+                linkedWuxingLabel, 23f, Ink, () =>
+                {
+                    if (!editable) return;
+                    var season = Game.Season.SeasonClient.Instance;
+                    uint mask = season?.UnlockedWuxingMask ?? 0u;
+                    uint lv = _attributes?.Panel?.Level ?? 0u;
+                    bool newbieFree = lv > 0u && lv < (season?.WuxingFreeBelowLevel ?? Game.CoreLoop.WuxingExpansionModels.UnlockFreeBelowLevel);
+                    var next = EquipLoadoutModel.CycleLinkedWuxing(mask, newbieFree, _loadoutLinkedWuxingElemDraft, _loadoutLinkedWuxingStanceDraft);
+                    _loadoutLinkedWuxingElemDraft = next.element;
+                    _loadoutLinkedWuxingStanceDraft = next.stance;
+                    Render();
+                }, editable, TextAlignmentOptions.MidlineLeft, 6f);
+
             CreatePaintedHotspot(_modalLayer, "ApplyLinkedToggle",
-                x0 + 998f * s, y0 + 559f * s, 258f * s, 62f * s,
+                x0 + 998f * s, y0 + 580f * s, 260f * s, 40f * s,
                 _loadoutApplyLinked ? UiText.Get(UiTextIds.UI_GAMEPLAY_0634) : UiText.Get(UiTextIds.UI_GAMEPLAY_0635),
-                24f, _loadoutApplyLinked ? Jade : Muted,
+                23f, _loadoutApplyLinked ? Jade : Muted,
                 () => { _loadoutApplyLinked = !_loadoutApplyLinked; Render(); }, true, TextAlignmentOptions.MidlineLeft, 6f);
 
             var targetForInherit = FindItem(_selectedItem) ?? _client?.Equipment?.Items.FirstOrDefault(x => x.EquipProfile > 0);
@@ -536,7 +558,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _client.SaveEquipLoadout(currentScheme.SchemeId, rawName, _loadoutRoleTagDraft,
                         captureCurrentEquipped: true, explicitSlots: null,
                         _loadoutLinkedSkillDraft, _loadoutLinkedAttrDraft,
-                        _loadoutLinkedPetDraft, _loadoutLinkedFormationDraft);
+                        _loadoutLinkedPetDraft, _loadoutLinkedFormationDraft,
+                        _loadoutLinkedWuxingElemDraft, _loadoutLinkedWuxingStanceDraft);
                 }, editable && !busy);
 
             if (!editable)
@@ -644,6 +667,20 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 rightX, leftY + 504f, rightW, 84f, () => { if (!editable) return; _loadoutLinkedPetDraft = EquipLoadoutModel.CycleLinkedPet(snap.Pets, _loadoutLinkedPetDraft); Render(); }, enabled: editable);
             ChoiceRow(_modalLayer, "FallbackLinkFormation", UiText.Get(UiTextIds.UI_GAMEPLAY_0651) + EquipLoadoutModel.FormatLinkedFormationLabel(snap.Formations, _loadoutLinkedFormationDraft),
                 rightX, leftY + 608f, rightW, 84f, () => { if (!editable) return; _loadoutLinkedFormationDraft = EquipLoadoutModel.CycleLinkedFormation(snap.Formations, _loadoutLinkedFormationDraft); Render(); }, enabled: editable);
+            ChoiceRow(_modalLayer, "FallbackLinkWuxing",
+                UiText.Format(UiTextIds.GAME_WUXING_LOADOUT_LINK_FMT, EquipLoadoutModel.FormatLinkedWuxingLabel(_loadoutLinkedWuxingElemDraft, _loadoutLinkedWuxingStanceDraft)),
+                rightX, leftY + 712f, rightW, 84f, () =>
+                {
+                    if (!editable) return;
+                    var season = Game.Season.SeasonClient.Instance;
+                    uint mask = season?.UnlockedWuxingMask ?? 0u;
+                    uint lv = _attributes?.Panel?.Level ?? 0u;
+                    bool newbieFree = lv > 0u && lv < (season?.WuxingFreeBelowLevel ?? Game.CoreLoop.WuxingExpansionModels.UnlockFreeBelowLevel);
+                    var next = EquipLoadoutModel.CycleLinkedWuxing(mask, newbieFree, _loadoutLinkedWuxingElemDraft, _loadoutLinkedWuxingStanceDraft);
+                    _loadoutLinkedWuxingElemDraft = next.element;
+                    _loadoutLinkedWuxingStanceDraft = next.stance;
+                    Render();
+                }, enabled: editable);
 
             bool busy = _client.BusyEquipLoadout || _client.BusyEquipLoadoutUnlock || _client.BusyEquip || WriteBlocked;
             Button(_modalLayer, "LoadoutSaveBtn", !editable ? UiText.Get(UiTextIds.UI_GAMEPLAY_0652) : (_client.BusyEquipLoadout ? UiText.Get(UiTextIds.UI_GAMEPLAY_0640) : UiText.Get(UiTextIds.UI_GAMEPLAY_0641)),
@@ -655,7 +692,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _client.SaveEquipLoadout(currentScheme.SchemeId, rawName, _loadoutRoleTagDraft,
                         captureCurrentEquipped: true, explicitSlots: null,
                         _loadoutLinkedSkillDraft, _loadoutLinkedAttrDraft,
-                        _loadoutLinkedPetDraft, _loadoutLinkedFormationDraft);
+                        _loadoutLinkedPetDraft, _loadoutLinkedFormationDraft,
+                        _loadoutLinkedWuxingElemDraft, _loadoutLinkedWuxingStanceDraft);
                 }, false, editable && !busy);
             if (!editable)
             {
@@ -712,7 +750,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             bool permanentMode = view.IsPermanentBuyoutMode;
             Label(_modalLayer, "EquipRentStep1",
-                UiText.Format(UiTextIds.UI_GAMEPLAY_0658,view.RentUnitPriceDiamond,view.RentPeriodDays),
+                view.RentUnitPriceDiamond == 0UL ? UiText.Get(UiTextIds.UI_GAMEPLAY_0298) // 当前不卖，不能报成 0 灵石
+                    : UiText.Format(UiTextIds.UI_GAMEPLAY_0658,view.RentUnitPriceDiamond,view.RentPeriodDays),
                 mx + 108f, my + 286f, 2784f, 48f, 34f, false, Jade);
 
             for (uint t = 1u; t <= SkillLoadoutRentPlanner.MaxRentedExtraSlots; ++t)
@@ -890,6 +929,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 if (_disposed) return;
                 _loadoutRentBusy = false;
+                // 被拒也重拉：多半是报价或席位数变了，不重拉的话再点还是旧价。
+                _client?.RequestEquipLoadouts();
                 if (ok)
                 {
                     _notice = string.IsNullOrWhiteSpace(message)
@@ -898,7 +939,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     _loadoutRentError = string.Empty;
                     _loadoutDraftSynced = false;
                     _modal = Modal.EquipLoadout;
-                    _client?.RequestEquipLoadouts();
                 }
                 else
                 {

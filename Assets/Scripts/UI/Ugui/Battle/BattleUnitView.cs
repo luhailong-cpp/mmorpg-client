@@ -1327,18 +1327,34 @@ namespace MmorpgClient.UI.Ugui.Battle
 
             float k = kind == NumberKind.Crit ? 0.95f : 0.72f; // 48×64 格 → 屏幕字高约 46 / 35
             float cellW = font.CellWidth * k, cellH = font.CellHeight * k;
+            int glyphs = 0;
+            foreach (char c in text) if (font.Lookup(c) != null) glyphs++;
+            float total = Mathf.Max(cellW, glyphs * cellW * 0.86f);
+            float boxW = total + 16f;
+            float boxH = cellH + 10f;
             var head = HeadPosition;
-            var container = QdaoUguiFactory.CreateRect("Number", _parent, head.x - 200f + xOffset, head.y - 70f - cellH, 400f, cellH + 10f);
+            var center = new Vector2(head.x + xOffset, head.y - 70f - cellH * 0.5f);
+            if (_parent is RectTransform layerRect)
+            {
+                float layerW = layerRect.sizeDelta.x > 100f ? layerRect.sizeDelta.x : layerRect.rect.width;
+                float layerH = layerRect.sizeDelta.y > 100f ? layerRect.sizeDelta.y : layerRect.rect.height;
+                if (layerW > 100f && layerH > 100f)
+                {
+                    center = MmorpgClient.UI.Viewport.ScreenBoundsClamper.ClampCenterTopDown(
+                        center,
+                        new Vector2(boxW * 1.5f, boxH * 1.5f),
+                        Rect.MinMaxRect(0f, 90f, layerW, layerH),
+                        paddingPx: 12f);
+                }
+            }
+            var container = QdaoUguiFactory.CreateRect("Number", _parent, center.x - boxW * 0.5f, center.y - boxH * 0.5f, boxW, boxH);
             container.pivot = new Vector2(0.5f, 0.5f);
-            container.anchoredPosition += new Vector2(200f, -(cellH + 10f) * 0.5f);
+            container.anchoredPosition = new Vector2(center.x, -center.y);
             var group = container.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
             group.alpha = delay > 0f ? 0f : 1f;
 
-            int glyphs = 0;
-            foreach (char c in text) if (font.Lookup(c) != null) glyphs++;
-            float total = glyphs * cellW * 0.86f;
-            float x = 200f - total * 0.5f;
+            float x = (boxW - total) * 0.5f;
             foreach (char c in text)
             {
                 var sprite = font.Lookup(c);

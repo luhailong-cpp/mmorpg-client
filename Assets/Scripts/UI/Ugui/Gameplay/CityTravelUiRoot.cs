@@ -102,7 +102,6 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             scaler.referenceResolution = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", canvasObject.transform, 2560, 1080);
-            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             _entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_GAMEPLAY_1106), BattleUiStyle.HudEntryX, BattleUiStyle.HudEntryY(7),
@@ -119,13 +118,35 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _tideHudBadge = tideBadge.gameObject;
             _tideHudBadge.SetActive(false);
             BuildWildHabitatBar();
-            _window = new CityTravelWindow(design);
+            Viewport.UiViewportHost.Attach(canvasObject, design, Viewport.UiViewportLayoutKind.NativeDual, ApplyHudViewportLayout);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "CityTravelWindowCanvas", 185, out var windowDesign,
+                snapshot => _window?.ApplyViewportLayout(snapshot));
+            _window = new CityTravelWindow(windowDesign);
             _window.SetDestinations(CreateDestinations());
+            _window.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _window.AppearanceTravelRequested += RequestTravel;
             _window.AppearanceZoneTravelRequested += RequestZoneTravel;
             _window.TideQuickTravelRequested += HandleTideQuickTravelRequested;
             _window.CrossMapAutoNavigateRequested += HandleCrossMapAutoNavigateRequested;
+            ApplyHudViewportLayout(Viewport.ViewportProfileService.Current);
             _hud.gameObject.SetActive(false);
+        }
+
+        private void ApplyHudViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_wildHabitatBar == null) return;
+            var rt = (RectTransform)_wildHabitatBar.transform;
+            if (snapshot.IsPortrait)
+            {
+                float w = Mathf.Min(960f, snapshot.DesignWidthPx - 48f);
+                float x = (snapshot.DesignWidthPx - w) * 0.5f;
+                float y = snapshot.DesignHeightPx - snapshot.LogicalSafeBottomInsetPx - 284f;
+                rt.anchoredPosition = new Vector2(x, -y);
+            }
+            else
+            {
+                rt.anchoredPosition = new Vector2(800f, -984f);
+            }
         }
 
         private void Update()

@@ -1,4 +1,5 @@
 using MmorpgClient.Game.Battle;
+using MmorpgClient.Game.Ranked;
 using MmorpgClient.Localization;
 using MmorpgClient.UI.Ugui.TeamStyle;
 using TMPro;
@@ -224,10 +225,10 @@ namespace MmorpgClient.UI.Ugui.Battle
             uint waited = _serverStatusAt >= 0f
                 ? _serverQueuedSeconds + (uint)Mathf.Max(0f, Time.realtimeSinceStartup - _serverStatusAt)
                 : (uint)Mathf.Max(0f, Time.realtimeSinceStartup - _queueStartRealtime);
-            uint promptSec = _serverWaitPromptSeconds > 0u ? _serverWaitPromptSeconds : Ranked.RankedFormatting.DefaultWaitPromptSeconds;
+            uint promptSec = _serverWaitPromptSeconds > 0u ? _serverWaitPromptSeconds : RankedFormatting.DefaultWaitPromptSeconds;
             if (waited >= promptSec)
             {
-                _queueText.text = UiText.Format(UiTextIds.UI_RANKED_0226, Ranked.RankedFormatting.FormatElapsedClock(waited));
+                _queueText.text = UiText.Format(UiTextIds.UI_RANKED_0226, RankedFormatting.FormatElapsedClock(waited));
                 return;
             }
             string estimate = (_serverStatusAt >= 0f && _serverEstimateSeconds > 0)

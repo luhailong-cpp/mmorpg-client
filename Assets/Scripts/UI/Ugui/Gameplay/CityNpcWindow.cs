@@ -177,6 +177,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             // 底栏：归元城 8 位原创 NPC 快速切换横条（8 × 188 + 7 × 8 = 1560）
             _rosterBar = QdaoUguiFactory.CreateRect("NpcRosterBar", _fittedRoot, 0, 834, 1560, 60);
             BuildRosterButtons();
+            _closeButton?.transform.SetAsLastSibling();
 
             // 二级弹层 1：480×680 灵潮五行签牌（严格等比不拉伸）
             _fortuneModal = BuildModalLayer("FortuneSlipModal", out _fortuneCardBody, 520f, 770f);
@@ -218,6 +219,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (_compactCloseOnLeft == compactOnLeft || _closeButton == null) return;
             _compactCloseOnLeft = compactOnLeft;
+            // TeamStyleCommon 右上圆扣与流苏固定配对在 1560×900 居中框角，不拆离至左上遮挡立绘龛。
+            if (_closeButton.name == "NpcCloseBtn") return;
             var rect = (RectTransform)_closeButton.transform;
             rect.anchoredPosition = compactOnLeft ? new Vector2(40f, -42f) : new Vector2(1408f, -42f);
         }

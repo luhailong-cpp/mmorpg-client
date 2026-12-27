@@ -207,6 +207,30 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
+        public void DescribeTravelTip_EveryRefusalPushedAfterAcceptanceHasText()
+        {
+            // EnterScene 受理之后补推的失败码由 IsSwitchFailureTip 认定。认得出来就必须说得出原因，
+            // 否则踩门切图被拒时飘出来的是裸编号。
+            uint[] codes =
+            {
+                (uint)common_error.KServiceUnavailable,
+                (uint)scene_error.KEnterSceneSceneFull,
+                (uint)scene_error.KSceneChannelUnavailable,
+                (uint)scene_error.KSceneChannelSwitchCooldown,
+                (uint)scene_error.KEnterSceneFailed,
+                (uint)scene_error.KEnterSceneChangingScene,
+                (uint)scene_error.KEnterSceneServerBusy,
+            };
+            foreach (uint code in codes)
+            {
+                Assert.That(SceneChannelClient.IsSwitchFailureTip(code), Is.True, $"code={code}");
+                string text = GameClient.DescribeTravelTip(code);
+                Assert.That(text, Is.Not.Null.And.Not.Empty, $"code={code}");
+                Assert.That(text, Does.Not.Contain("tip="), $"code={code}");
+            }
+        }
+
+        [Test]
         public void ClassifyPipelineWait_SuccessTakesPrecedence()
         {
             // 即使拒绝、断线、到期同时成立，成功也优先：进场通知与失败提示同帧时以进场为准。

@@ -74,6 +74,39 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(_net.CallsOf(MessageIds.GetPetList).Count, Is.EqualTo(2));
         }
 
+        [Test]
+        public void SquadSlotPriceChangedReloadsTheListForTheNewPrice()
+        {
+            _client.UnlockSquadPresetSlot(2, 70);
+            var call = _net.CallsOf(MessageIds.UnlockPetSquadPresetSlot).Single();
+            Assert.That(((UnlockPetSquadPresetSlotRequest)call.Request).ExpectedPriceDiamond, Is.EqualTo(70));
+            call.Respond(new UnlockPetSquadPresetSlotResponse { ErrorMessage = new TipInfoMessage { Id = (uint)pet_error.KPetSquadPriceChanged } });
+            Assert.That(_client.Busy, Is.False);
+            Assert.That(_net.CallsOf(MessageIds.GetPetList).Count, Is.EqualTo(1), "不重拉的话,再点还是旧价,只会一直被拒");
+        }
+
+        [Test]
+        public void SquadPresetIsSavedInOrderAndABadSlotNeverReachesTheServer()
+        {
+            string error = null;
+            _client.OnError += message => error = message;
+            _client.SaveSquadPreset(0, 0, new[] { PetA });
+            _client.SaveSquadPreset(6, 0, new[] { PetA });
+            Assert.That(_net.Calls, Is.Empty);
+            Assert.That(error, Is.Not.Empty);
+
+            _client.SaveSquadPreset(2, 3, new[] { PetA + 1, PetA }, summonFirst: true);
+            var call = _net.CallsOf(MessageIds.SavePetSquadPreset).Single();
+            var request = (SavePetSquadPresetRequest)call.Request;
+            Assert.That(request.SlotId, Is.EqualTo(2u));
+            Assert.That(request.Tag, Is.EqualTo(3u));
+            Assert.That(request.SummonFirst, Is.True);
+            Assert.That(request.PetIds, Is.EqualTo(new[] { PetA + 1, PetA }), "第一只就是首发,顺序不能变");
+            call.Respond(new SavePetSquadPresetResponse { Pets = MakeList(activePetId: PetA) });
+            Assert.That(_client.Busy, Is.False);
+            Assert.That(_client.Pets.ActivePetId, Is.EqualTo(PetA));
+        }
+
         private void OpenShop(ulong sequence = 7, ulong price = 500, ulong gold = 1000)
         {
             _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = MakeList() });

@@ -188,6 +188,48 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void DetailAskedBeforeTheLaunchDoesNotDropTheLaunchInFlight()
+        {
+            LoadDetail(MakeOpenDetail(canStart: true));
+            _client.RefreshDetail(force: true);
+            var details = _net.CallsOf(SceneActivityClientPlayerRpc.GetFestivalBeastDetailMessageId);
+            Assert.That(_client.StartChallenge(), Is.True);
+            string uuid = _client.PendingLaunchRequestId;
+
+            // 这份详情是开局之前问的，里面还没有这次开局。
+            details[details.Count - 1].Respond(MakeOpenDetail(canStart: true));
+            Assert.That(_client.PendingLaunchRequestId, Is.EqualTo(uuid));
+            Assert.That(_launchStore.Load(PlayerId), Is.Not.Empty);
+
+            // 开局结果不明：仍用原 UUID 自动重发。
+            _net.CallsOf(SceneActivityClientPlayerRpc.StartFestivalBeastChallengeMessageId)[0].FailWith("timeout");
+            _nowMs += 3000L;
+            _client.Tick();
+            var launches = _net.CallsOf(SceneActivityClientPlayerRpc.StartFestivalBeastChallengeMessageId);
+            Assert.That(launches.Count, Is.EqualTo(2));
+            Assert.That(((StartFestivalBeastChallengeRequest)launches[1].Request).ClientRequestId, Is.EqualTo(uuid));
+        }
+
+        [Test]
+        public void DamagedLocalRecordsStopBlockingOnceTheServerDetailArrives()
+        {
+            _launchStore.Save(PlayerId, "not-a-record");
+            _claimStore.Save(PlayerId, "not-a-record");
+            CreateClient();
+            _client.Tick();
+            Assert.That(_client.HasPendingLaunch, Is.True);
+            Assert.That(_client.HasPendingClaim, Is.True);
+            Assert.That(_client.StartChallenge(), Is.False);
+
+            LoadDetail(MakeOpenDetail(canStart: true));
+            Assert.That(_client.HasPendingLaunch, Is.False);
+            Assert.That(_client.HasPendingClaim, Is.False);
+            Assert.That(_launchStore.Load(PlayerId), Is.Empty);
+            Assert.That(_claimStore.Load(PlayerId), Is.Empty);
+            Assert.That(_client.StartChallenge(), Is.True);
+        }
+
+        [Test]
         public void ClaimRewardWaitsForDurableTrueAndReusesOriginalUuidAcrossRetries()
         {
             LoadDetail(MakeOpenDetail(canStart: false, canClaim: true));

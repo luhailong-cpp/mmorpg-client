@@ -79,9 +79,9 @@ namespace MmorpgClient.Game.RewardedAd
         public bool HasAdUnitId { get; }
         public bool InBattle { get; }
         public bool Busy { get; }
-        public uint DailyLimit { get; }
-        public uint ClaimedToday { get; }
-        public uint RemainingToday => DailyLimit > ClaimedToday ? DailyLimit - ClaimedToday : 0u;
+        public uint WeeklyLimit { get; }
+        public uint ClaimedThisWeek { get; }
+        public uint RemainingThisWeek => WeeklyLimit > ClaimedThisWeek ? WeeklyLimit - ClaimedThisWeek : 0u;
         public ulong CooldownRemainingSec { get; }
         public bool InCooldown => CooldownRemainingSec > 0;
         public uint CurrencyType { get; }
@@ -95,7 +95,7 @@ namespace MmorpgClient.Game.RewardedAd
         /// 仅在服务端总开关开启、当前宿主支持且广告素材已加载就绪、配置了广告位 ID、本周期尚有余量且非战斗态时展示入口。
         /// </summary>
         public bool ShouldShowEntry =>
-            ServerEnabled && BridgeSupported && BridgeReady && HasAdUnitId && RemainingToday > 0 && !InBattle;
+            ServerEnabled && BridgeSupported && BridgeReady && HasAdUnitId && RemainingThisWeek > 0 && !InBattle;
 
         public bool CanClickWatch => ShouldShowEntry && !InCooldown && !Busy;
 
@@ -107,8 +107,8 @@ namespace MmorpgClient.Game.RewardedAd
             bool hasAdUnitId,
             bool inBattle,
             bool busy,
-            uint dailyLimit,
-            uint claimedToday,
+            uint weeklyLimit,
+            uint claimedThisWeek,
             ulong cooldownRemainingSec,
             uint currencyType,
             ulong rewardAmount,
@@ -123,8 +123,8 @@ namespace MmorpgClient.Game.RewardedAd
             HasAdUnitId = hasAdUnitId;
             InBattle = inBattle;
             Busy = busy;
-            DailyLimit = dailyLimit;
-            ClaimedToday = claimedToday;
+            WeeklyLimit = weeklyLimit;
+            ClaimedThisWeek = claimedThisWeek;
             CooldownRemainingSec = cooldownRemainingSec;
             CurrencyType = currencyType;
             RewardAmount = rewardAmount;
@@ -175,21 +175,21 @@ namespace MmorpgClient.Game.RewardedAd
             _ => EntryButtonText,
         };
 
-        public static string BuildDialogBody(ulong rewardAmount, uint currencyType, uint remainingToday, uint dailyLimit)
+        public static string BuildDialogBody(ulong rewardAmount, uint currencyType, uint remainingThisWeek, uint weeklyLimit)
         {
             string reward = CurrencyLabels.Format(rewardAmount, currencyType);
-            return UiText.Format(UiTextIds.GAME_REWARDEDAD_0013,reward,remainingToday.ToString(CultureInfo.InvariantCulture),dailyLimit.ToString(CultureInfo.InvariantCulture));
+            return UiText.Format(UiTextIds.GAME_REWARDEDAD_0013,reward,remainingThisWeek.ToString(CultureInfo.InvariantCulture),weeklyLimit.ToString(CultureInfo.InvariantCulture));
         }
 
-        public static string BuildDialogBodyForKind(uint rewardKind, ulong rewardAmount, uint currencyType, uint remainingToday, uint dailyLimit)
+        public static string BuildDialogBodyForKind(uint rewardKind, ulong rewardAmount, uint currencyType, uint remainingThisWeek, uint weeklyLimit)
         {
-            string quota = UiText.Format(UiTextIds.GAME_REWARDEDAD_0014,remainingToday.ToString(CultureInfo.InvariantCulture),dailyLimit.ToString(CultureInfo.InvariantCulture));
+            string quota = UiText.Format(UiTextIds.GAME_REWARDEDAD_0014,remainingThisWeek.ToString(CultureInfo.InvariantCulture),weeklyLimit.ToString(CultureInfo.InvariantCulture));
             return rewardKind switch
             {
                 RewardKindTowerBoonReroll => UiText.Format(UiTextIds.GAME_REWARDEDAD_0015,quota),
                 RewardKindWardrobe1hTrial => UiText.Format(UiTextIds.GAME_REWARDEDAD_0016,quota),
                 RewardKindMerchantPersonalRefresh => UiText.Format(UiTextIds.GAME_REWARDEDAD_0017,quota),
-                _ => BuildDialogBody(rewardAmount, currencyType, remainingToday, dailyLimit),
+                _ => BuildDialogBody(rewardAmount, currencyType, remainingThisWeek, weeklyLimit),
             };
         }
 
@@ -233,8 +233,8 @@ namespace MmorpgClient.Game.RewardedAd
                     hasAdUnitId: !string.IsNullOrWhiteSpace(adUnitId),
                     inBattle: inBattle,
                     busy: busy,
-                    dailyLimit: 0,
-                    claimedToday: 0,
+                    weeklyLimit: 0,
+                    claimedThisWeek: 0,
                     cooldownRemainingSec: 0,
                     currencyType: CurrencyLabels.BindGold,
                     rewardAmount: 0,
@@ -256,8 +256,8 @@ namespace MmorpgClient.Game.RewardedAd
                 hasAdUnitId: !string.IsNullOrWhiteSpace(adUnitId),
                 inBattle: inBattle,
                 busy: busy,
-                dailyLimit: slot.DailyLimit,
-                claimedToday: slot.ClaimedToday,
+                weeklyLimit: slot.WeeklyLimit,
+                claimedThisWeek: slot.ClaimedThisWeek,
                 cooldownRemainingSec: cooldownRemSec,
                 currencyType: slot.CurrencyType,
                 rewardAmount: slot.RewardAmount,

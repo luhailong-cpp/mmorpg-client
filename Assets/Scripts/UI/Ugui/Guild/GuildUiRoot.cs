@@ -76,6 +76,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             scaler.referenceResolution = new Vector2(2560, 1080);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var design = QdaoUguiFactory.CreateCenteredRect("DesignRoot", go.transform, 2560, 1080);
+            Viewport.UiViewportHost.Attach(go, design, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             _hud = QdaoUguiFactory.CreateStretch("HudRoot", design, Vector4.zero);
             QdaoUguiFactory.ConfigureHudCanvas(_hud);
             var entry = GameplayUiArt.Button(_hud, UiText.Get(UiTextIds.UI_GUILD_0001), EntryX, EntryY,
@@ -131,7 +132,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             // 同道历练(B6b):选人框发出邀请(建房),邀请框 / 卡片按钮应答(同意、婉拒、发起人取消)。
             _window.TrialRequested += (id, members) => { if (_available) _client?.StartTrial(id, members); };
             _window.TrialInviteResponded += (lobby, accept) => { if (_available) _client?.RespondTrialInvite(lobby, accept); };
-            _warWindow = new GuildWarWindow(design);
+            _warWindow = new GuildWarWindow(windowCanvasGo.transform);
             _window.GuildWarRequested += () => OpenGuildWar();
             _warWindow.BackToGuildRequested += () => { if (_available) { _window.Show(); RefreshOrQueue(); } };
             _warWindow.OpenGuildShopRequested += () => { if (_available) { _window.Show(GuildPage.Shop); RefreshOrQueue(); } };

@@ -143,7 +143,7 @@ namespace MmorpgClient.Game.Skills
                 RentedExtraSlots = proto.RentedExtraSlots,
                 RentExpiresAtSec = proto.RentExpiresAtSec,
                 ServerNowSec = proto.ServerNowSec,
-                RentUnitPriceDiamond = proto.RentUnitPriceDiamond > 0 ? proto.RentUnitPriceDiamond : Ui.SkillLoadoutRentPlanner.RentUnitPriceDiamond,
+                RentUnitPriceDiamond = proto.RentUnitPriceDiamond,
                 RentPeriodDays = proto.RentPeriodDays,
                 RentMaxRemainingDays = proto.RentMaxRemainingDays,
                 DiamondBalance = proto.DiamondBalance,
@@ -164,6 +164,8 @@ namespace MmorpgClient.Game.Skills
                     RoleTag = scheme.RoleTag,
                     AttributeRemaining = scheme.AttributeRemaining,
                     AttributeTotalPoints = scheme.AttributeTotalPoints,
+                    WuxingElement = scheme.WuxingElement,
+                    YinyangStance = scheme.YinyangStance,
                 };
                 item.PassiveSkillIds.AddRange(scheme.PassiveSkillIds);
                 item.PursuitSkillIds.AddRange(scheme.PursuitSkillIds);

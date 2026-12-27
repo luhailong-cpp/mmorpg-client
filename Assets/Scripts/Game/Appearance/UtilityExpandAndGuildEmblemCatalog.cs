@@ -15,25 +15,23 @@ namespace MmorpgClient.Game.Appearance
         {
             public readonly uint EmblemId;
             public readonly string Name;
-            public readonly ulong PriceDiamond;
             public readonly string ResourcePath;
 
-            public GuildEmblemEntry(uint emblemId, string name, ulong priceDiamond, string resourcePath)
+            public GuildEmblemEntry(uint emblemId, string name, string resourcePath)
             {
                 EmblemId = emblemId;
                 Name = name;
-                PriceDiamond = priceDiamond;
                 ResourcePath = resourcePath;
             }
         }
 
         private static readonly UiLocalizationCache<GuildEmblemEntry[]> __GuildEmblemsLocCache = new UiLocalizationCache<GuildEmblemEntry[]>(() => new GuildEmblemEntry[] {
-            new GuildEmblemEntry(1u, UiText.Get(UiTextIds.GAME_APPEARANCE_0169), 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_01"),
-            new GuildEmblemEntry(2u, UiText.Get(UiTextIds.GAME_APPEARANCE_0170), 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_02"),
-            new GuildEmblemEntry(3u, UiText.Get(UiTextIds.GAME_APPEARANCE_0171), 180ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_03"),
-            new GuildEmblemEntry(4u, UiText.Get(UiTextIds.GAME_APPEARANCE_0172), 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_04"),
-            new GuildEmblemEntry(5u, UiText.Get(UiTextIds.GAME_APPEARANCE_0173), 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_05"),
-            new GuildEmblemEntry(6u, UiText.Get(UiTextIds.GAME_APPEARANCE_0174), 300ul, "UI/Ugui/GuildEmblemsV1/guild_emblem_06"),
+            new GuildEmblemEntry(1u, UiText.Get(UiTextIds.GAME_APPEARANCE_0169), "UI/Ugui/GuildEmblemsV1/guild_emblem_01"),
+            new GuildEmblemEntry(2u, UiText.Get(UiTextIds.GAME_APPEARANCE_0170), "UI/Ugui/GuildEmblemsV1/guild_emblem_02"),
+            new GuildEmblemEntry(3u, UiText.Get(UiTextIds.GAME_APPEARANCE_0171), "UI/Ugui/GuildEmblemsV1/guild_emblem_03"),
+            new GuildEmblemEntry(4u, UiText.Get(UiTextIds.GAME_APPEARANCE_0172), "UI/Ugui/GuildEmblemsV1/guild_emblem_04"),
+            new GuildEmblemEntry(5u, UiText.Get(UiTextIds.GAME_APPEARANCE_0173), "UI/Ugui/GuildEmblemsV1/guild_emblem_05"),
+            new GuildEmblemEntry(6u, UiText.Get(UiTextIds.GAME_APPEARANCE_0174), "UI/Ugui/GuildEmblemsV1/guild_emblem_06"),
         });
         public static GuildEmblemEntry[] GuildEmblems => __GuildEmblemsLocCache.Value;
 

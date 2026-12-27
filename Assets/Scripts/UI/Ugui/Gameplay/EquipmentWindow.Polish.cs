@@ -350,7 +350,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                         3248, 472, 236, 56, freeBadge, Color.white);
                     var freeLbl = Label(_body, "PolishFreeProxyBadgeText",
                         UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 3272, 472, 188, 56, 28, false, SeasonEconomyUiArt.GoldText);
-                    freeLbl.fontStyle = TMPro.FontStyles.Bold;
+                    QdaoUguiTheme.ApplyEmphasisTypography(freeLbl, true);
                     freeLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
             }

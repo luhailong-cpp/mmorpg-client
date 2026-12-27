@@ -94,7 +94,9 @@ namespace MmorpgClient.Game.WorldTravel
             {
                 // RPC 层失败(发不出 / 15s 超时 / 信封错误 / 断线)。"rpc timeout" 时服务端其实可能已经受理,
                 // 这里仍然收口:迟到的 msg 124 不依赖在途标志,照样会把人搬过去,不会卡死。
-                string text = UiText.Format(UiTextIds.GAME_WORLDTRAVEL_0033,callErr);
+                // 信封带码就按码说明;没有码的结果不明,口径同 1003:只说繁忙、稍后再试。技术细节只进日志,不给玩家看。
+                if (!RpcStatus.TryParseLegacyServerTip(callErr, out uint tip)) tip = (uint)common_error.KServiceUnavailable;
+                string text = GameClient.DescribeTravelTip(tip);
                 _game.EndZoneTravel(text);
                 _game.ReportFlowFailure(onError, text, $"zone travel request failed: {callErr}");
                 yield break;

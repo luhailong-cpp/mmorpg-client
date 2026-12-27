@@ -29,7 +29,7 @@ namespace MmorpgClient.UI.Ugui.Social
         public FriendWindow FriendWindow{get;private set;}
         public event Action Opened;
         private TMP_Text _entryText;
-        private GameClient _game;private ulong _player;private object _connection;private RectTransform _hud;private bool _available;private int _shownRequests;
+        private GameClient _game;private ulong _player;private object _connection;private RectTransform _hud;private RectTransform _friendWindowDesign;private bool _available;private int _shownRequests;
         private bool HasView => State != null && Window?.Root != null && FriendWindow?.Root != null && _hud != null;
         // 落地恢复的好友申请接线(LandingSyncBindings.BindFriendRequests):随 Friends 一起建、在它销毁之前解除;
         // Toggle / HidePanel / OnDisable / 会话复位都不碰它(FriendClient.Reset 不清钩子)。
@@ -50,6 +50,8 @@ namespace MmorpgClient.UI.Ugui.Social
             Window=new SocialWindow(windowCanvas.transform,State);Window.RefreshRequested+=channel=>{if(_available)Client?.Refresh(channel);};Window.SendRequested+=(channel,text)=>{if(_available)Client?.Send(channel,text);};Window.ReportRequested+=(channel,msg,reason,detail)=>{if(_available&&msg!=null)Client?.Report(channel,msg.Sender,msg.TimeMs,reason,detail);};_hud.gameObject.SetActive(false);
             Window.TeamInviteRequested += id => { if (_available) Team.TeamUiRoot.Instance?.OpenInviteForPlayer(id); };
             Window.FriendsRequested += OpenFriends;
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "FriendWindowCanvas", 191, out _friendWindowDesign,
+                snapshot => FriendWindow?.ApplyViewportLayout(snapshot));
             BuildFriendWindow();
         }
         /// <summary>好友窗的标题和固定按钮只在构造时取文案，换语种时整个重建。</summary>
@@ -57,7 +59,9 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             FriendWindow?.Dispose();
             if(FriendWindow?.Root!=null){if(Application.isPlaying)Destroy(FriendWindow.Root.gameObject);else DestroyImmediate(FriendWindow.Root.gameObject);}
-            FriendWindow=new FriendWindow(Window.Root.parent);FriendWindow.Bind(Friends);
+            FriendWindow=new FriendWindow(_friendWindowDesign != null ? _friendWindowDesign : Window.Root.parent);
+            FriendWindow.Bind(Friends);
+            FriendWindow.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
         }
         private void Update()
         {

@@ -47,13 +47,24 @@ namespace MmorpgClient.Game.Season
         public global::WuxingTowerStateSnapshot TowerSnapshot { get; private set; }
         public bool TowerStatePending { get; private set; }
         public uint EquippedFormationId => Snapshot?.EquippedFormationId ?? 0u;
+        public uint WuxingElement => Snapshot?.WuxingElement ?? 0u;
+        public uint YinYangStance => Snapshot != null && Snapshot.YinyangStance != 0u ? Snapshot.YinyangStance : CoreLoop.WuxingExpansionModels.StanceYang;
+        public uint UnlockedWuxingMask => Snapshot?.UnlockedWuxingMask ?? 0u;
+        public bool IsNewbieWuxingFree => Snapshot != null && Snapshot.WuxingUnlockCostGold == 0ul && Snapshot.WuxingFreeBelowLevel > 0u;
+        public ulong WuxingUnlockCostGold => Snapshot != null
+            ? (Snapshot.WuxingFreeBelowLevel > 0u ? Snapshot.WuxingUnlockCostGold : (Snapshot.WuxingUnlockCostGold > 0ul ? Snapshot.WuxingUnlockCostGold : CoreLoop.WuxingExpansionModels.UnlockCostGold))
+            : CoreLoop.WuxingExpansionModels.UnlockCostGold;
+        public uint WuxingFreeBelowLevel => Snapshot != null && Snapshot.WuxingFreeBelowLevel > 0u ? Snapshot.WuxingFreeBelowLevel : CoreLoop.WuxingExpansionModels.UnlockFreeBelowLevel;
+        public ulong GoldWithBindBalance => Snapshot?.GoldWithBindBalance ?? 0ul;
+        public bool IsWuxingElementUnlocked(uint element) =>
+            IsNewbieWuxingFree || CoreLoop.WuxingExpansionModels.IsElementUnlocked(UnlockedWuxingMask, element);
         public System.Collections.Generic.IReadOnlyList<global::SavedBattleBuildBookmarkView> SavedBuilds =>
             Snapshot != null
                 ? (System.Collections.Generic.IReadOnlyList<global::SavedBattleBuildBookmarkView>)Snapshot.SavedBuilds
                 : System.Array.Empty<global::SavedBattleBuildBookmarkView>();
         public uint SavedBuildCapacity => Snapshot != null && Snapshot.SavedBuildCapacity > 0u ? Snapshot.SavedBuildCapacity : 12u;
         public uint MaxSavedBuildCapacity => Snapshot != null && Snapshot.MaxSavedBuildCapacity > 0u ? Snapshot.MaxSavedBuildCapacity : 48u;
-        public ulong NextSavedBuildExpandPriceDiamond => Snapshot?.NextSavedBuildExpandPriceDiamond ?? 60ul;
+        public ulong NextSavedBuildExpandPriceDiamond => Snapshot?.NextSavedBuildExpandPriceDiamond ?? 0ul;
         public bool StatePending { get; private set; }
         public bool ActionPending { get; private set; }
         public bool RequiresReconnect { get; private set; }
@@ -316,6 +327,63 @@ namespace MmorpgClient.Game.Season
                     if (!IsCurrent(generation)) return;
                     ActionPending = false;
                     SetStatus(StateUnavailableMessage, true);
+                    Changed?.Invoke();
+                });
+            return true;
+        }
+
+        /// <summary>战外切换本命五行或拨动阴阳攻守拨片（&lt;30 级全免；&gt;=30 级参悟新五行一次性 2000 银两，已参悟五行与阴阳拨片 0 银两秒切）。</summary>
+        public bool ConfigureWuxingAffinity(uint wuxingElement, uint yinyangStance)
+        {
+            if (_disposed) return false;
+            ObserveConnection();
+            if (_messageIds.ConfigureWuxingAffinity == 0u) return RejectLocally(UnsupportedMessage);
+            if (!Ready) return RejectLocally(NotConnectedMessage);
+            if (ActionPending) return false;
+            if (wuxingElement == 0u && yinyangStance == 0u)
+                return RejectLocally(SeasonModels.DescribeTip((uint)common_error.KInvalidParameter));
+            if (wuxingElement != 0u && !CoreLoop.WuxingExpansionModels.IsValidElement(wuxingElement))
+                return RejectLocally(SeasonModels.DescribeTip((uint)common_error.KInvalidParameter));
+            if (yinyangStance != 0u && !CoreLoop.WuxingExpansionModels.IsValidStance(yinyangStance))
+                return RejectLocally(SeasonModels.DescribeTip((uint)common_error.KInvalidParameter));
+            float now = _clock();
+            if (now < _nextActionAt) return RejectLocally(TooFastMessage);
+
+            _nextActionAt = now + MinActionIntervalSeconds;
+            ActionPending = true;
+            int generation = _generation;
+            SetStatus(UiText.Get(UiTextIds.GAME_SEASON_0009), false);
+            Changed?.Invoke();
+
+            var req = new global::ConfigureWuxingAffinityRequest
+            {
+                WuxingElement = wuxingElement,
+                YinyangStance = yinyangStance,
+            };
+            _net.Call(_messageIds.ConfigureWuxingAffinity, req, global::ConfigureWuxingAffinityResponse.Parser,
+                response =>
+                {
+                    if (!IsCurrent(generation)) return;
+                    ActionPending = false;
+                    if (response.State != null) ApplySnapshot(response.State);
+                    uint tipId = response.ErrorMessage?.Id ?? 0u;
+                    if (tipId != 0u) { HandleWriteTip("ConfigureWuxingAffinity", tipId); return; }
+                    uint effElem = response.WuxingElement != 0u ? response.WuxingElement : WuxingElement;
+                    uint effStance = response.YinyangStance != 0u ? response.YinyangStance : YinYangStance;
+                    string stanceTitle = CoreLoop.WuxingExpansionModels.StanceFullName(effElem, effStance);
+                    string done = response.GoldSpent > 0ul
+                        ? UiText.Format(UiTextIds.GAME_WUXING_TOAST_UNLOCKED_FMT, stanceTitle, response.GoldSpent)
+                        : UiText.Format(UiTextIds.GAME_WUXING_TOAST_SWITCHED_FMT, stanceTitle);
+                    SetStatus(done, false);
+                    Notice?.Invoke(done);
+                    Changed?.Invoke();
+                },
+                error =>
+                {
+                    if (!IsCurrent(generation)) return;
+                    ActionPending = false;
+                    uint tipId = RpcStatus.TryParseLegacyServerTip(error, out uint parsed) ? parsed : 0u;
+                    SetStatus(tipId != 0u ? SeasonModels.DescribeTip(tipId) : StateUnavailableMessage, true);
                     Changed?.Invoke();
                 });
             return true;
@@ -742,7 +810,8 @@ namespace MmorpgClient.Game.Season
                 || tipId == (uint)season_error.KSeasonCatchupPriceChanged
                 || tipId == (uint)season_error.KSeasonSealAlreadyMax
                 || tipId == (uint)season_error.KSeasonHonorAlreadyUnlocked
-                || tipId == (uint)season_error.KSeasonHonorTargetInvalid)
+                || tipId == (uint)season_error.KSeasonHonorTargetInvalid
+                || tipId == (uint)season_error.KSeasonBuildBookmarkPriceChanged)
             {
                 RequestState(force: true);
             }
@@ -777,8 +846,8 @@ namespace MmorpgClient.Game.Season
             Snapshot = incoming.Clone();
         }
 
-        /// <summary>扩容战报与配装收藏夹容量（12 -> 24 -> 36 -> 48，每次 +12 条、60 真实灵石）。</summary>
-        public bool ExpandSavedBuildSlots(uint expectedCapacity, ulong expectedPriceDiamond = 60ul)
+        /// <summary>扩容战报与配装收藏夹容量（12 -> 24 -> 36 -> 48，每次 +12 条）。报价取 <see cref="NextSavedBuildExpandPriceDiamond"/>，原样回传。</summary>
+        public bool ExpandSavedBuildSlots(uint expectedCapacity, ulong expectedPriceDiamond)
         {
             if (_disposed) return false;
             ObserveConnection();

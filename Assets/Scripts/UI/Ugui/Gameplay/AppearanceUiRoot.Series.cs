@@ -103,7 +103,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 36f, 0f, 172f, 44f, UiText.Get(UiTextIds.UI_GAMEPLAY_0195), 20f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
             _seriesSummaryLabel.richText = false;
             _seriesSummaryLabel.textWrappingMode = TextWrappingModes.NoWrap;
-            _seriesSummaryLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_seriesSummaryLabel, true);
             _seriesSummaryLabel.enableAutoSizing = true;
             _seriesSummaryLabel.fontSizeMin = 15f;
             _seriesSummaryLabel.fontSizeMax = 20f;
@@ -136,7 +136,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _seriesSealFallbackLabel = QdaoUguiFactory.CreateText("SeriesSealFallbackLabel", sealBox,
                 4f, 4f, 60f, 60f, UiText.Get(UiTextIds.UI_GAMEPLAY_0196), 28f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
             _seriesSealFallbackLabel.richText = false;
-            _seriesSealFallbackLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_seriesSealFallbackLabel, true);
             _seriesSealIcon = QdaoUguiFactory.CreateImage("SeriesSealIcon", sealBox, 0f, 0f, 68f, 68f, null);
             _seriesSealIcon.preserveAspect = true;
             _seriesSealIcon.enabled = false;
@@ -145,7 +145,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 102f, 14f, 250f, 30f, "", 20f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             _seriesBannerTitle.richText = false;
             _seriesBannerTitle.textWrappingMode = TextWrappingModes.NoWrap;
-            _seriesBannerTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_seriesBannerTitle, true);
             _seriesBannerTitle.enableAutoSizing = true;
             _seriesBannerTitle.fontSizeMin = 15f;
             _seriesBannerTitle.fontSizeMax = 20f;
@@ -225,7 +225,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _seriesEpilogueSealFallbackLabel.rectTransform.offsetMin = Vector2.zero;
             _seriesEpilogueSealFallbackLabel.rectTransform.offsetMax = Vector2.zero;
             _seriesEpilogueSealFallbackLabel.richText = false;
-            _seriesEpilogueSealFallbackLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_seriesEpilogueSealFallbackLabel, true);
             var epilogueIconRect = QdaoUguiFactory.CreateStretch("SeriesEpilogueSealIcon", sealHolder, Vector4.zero);
             _seriesEpilogueSealIcon = epilogueIconRect.gameObject.AddComponent<Image>();
             _seriesEpilogueSealIcon.preserveAspect = true;
@@ -235,7 +235,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 240f, 100f, 880f, 48f, "", 38f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
             _seriesEpilogueTitleText.richText = false;
             _seriesEpilogueTitleText.textWrappingMode = TextWrappingModes.NoWrap;
-            _seriesEpilogueTitleText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_seriesEpilogueTitleText, true);
             _seriesEpilogueTitleText.enableAutoSizing = true;
             _seriesEpilogueTitleText.fontSizeMin = 24f;
             _seriesEpilogueTitleText.fontSizeMax = 38f;
@@ -497,7 +497,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                             : confirming ? UiText.Format(UiTextIds.UI_GAMEPLAY_0205,series.BundleDiscountDiamond)
                             : AppearanceSeriesModels.FormatSeriesBundleLabel(series);
                         _seriesBundleBtnLabel.color = AppearanceUiArt.WarmCream;
-                        _seriesBundleBtnLabel.fontStyle = FontStyles.Bold;
+                        QdaoUguiTheme.ApplyEmphasisTypography(_seriesBundleBtnLabel, true);
                     }
                     var bImg = _seriesBundleBtn.GetComponent<Image>();
                     var tagSprite = AppearanceUiArt.LoadSprite("UI/Ugui/AfkPassV2/badge_series_bundle_tag")
@@ -526,7 +526,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 ? UiText.Format(UiTextIds.UI_GAMEPLAY_0207,epilogue.EpilogueTitle)
                 : UiText.Format(UiTextIds.UI_GAMEPLAY_0208,titleHint);
             _seriesEpilogueBtnLabel.color = epilogueUnlocked ? AppearanceUiArt.WarmCream : AppearanceUiArt.MutedInk;
-            _seriesEpilogueBtnLabel.fontStyle = epilogueUnlocked ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(_seriesEpilogueBtnLabel, epilogueUnlocked);
         }
 
         private void RenderSeriesEpilogueOverlay(PlayerAppearanceInfo info)

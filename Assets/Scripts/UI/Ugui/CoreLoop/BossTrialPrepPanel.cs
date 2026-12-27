@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MmorpgClient.Game;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.CoreLoop;
+using MmorpgClient.Game.Onboarding;
 using MmorpgClient.Game.Team;
 using MmorpgClient.UI.Ugui.Gameplay;
 using MmorpgClient.UI.Ugui.Team;
@@ -48,6 +49,38 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             Refresh();
         }
         public void Hide() => gameObject.SetActive(false);
+
+        public void FocusNormalBossKind(uint bossTrialKind)
+        {
+            var cards = _core?.BuildBossTrialsV2();
+            int targetIndex = 0;
+            if (cards != null)
+            {
+                for (int i = 0; i < cards.Count; i++)
+                {
+                    var card = cards[i];
+                    if (card != null && !card.IsHardOnly && card.BossTrialKind == bossTrialKind)
+                    {
+                        targetIndex = i;
+                        break;
+                    }
+                }
+            }
+            _selectedIndex = targetIndex;
+            _selectedHard = false;
+            if (IsVisible) Refresh();
+        }
+
+        private bool IsStarterFirstTrialRecommended(BossTrialCardView selectedCard)
+        {
+            if (selectedCard == null || selectedCard.IsHardOnly || _selectedHard || selectedCard.BossTrialKind != 1u)
+                return false;
+            var features = _game?.Features;
+            if (features?.Equipment == null || StarterOnboardingModels.HasWornFormalEquipment(features.Equipment))
+                return false;
+            var reward = features.EquipmentMaterialReward;
+            return reward == null || (!reward.WeeklyPhaseActive && reward.LifetimeEarned == 0u);
+        }
 
         private void Update()
         {
@@ -229,6 +262,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 : !teamReady ? UiText.Get(UiTextIds.UI_CORELOOP_0048)
                 : hasTeam ? UiText.Format(UiTextIds.UI_CORELOOP_0051,partySize,team.Snapshot.Capacity,(team.IsLeader ? UiText.Get(UiTextIds.UI_CORELOOP_0049) : UiText.Get(UiTextIds.UI_CORELOOP_0050)))
                 : UiText.Get(UiTextIds.UI_CORELOOP_0052);
+            if (teamReady && difficultyUnlocked && IsStarterFirstTrialRecommended(selectedCard))
+                teamHint = UiText.Get(UiTextIds.GAME_ONBOARD_PREP_RECOMMEND_TAG) + " · " + teamHint;
             var tradableIcon = QdaoUguiFactory.CreateImage("RewardTradableBadge", transform, 366, 844, 40, 40,
                 SeasonEconomyUiArt.LoadIcon("badge_tradable_tag"), false);
             tradableIcon.preserveAspect = true;
@@ -512,6 +547,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 : !teamReady ? UiText.Get(UiTextIds.UI_CORELOOP_0048)
                 : hasTeam ? UiText.Format(UiTextIds.UI_CORELOOP_0051, partySize, team.Snapshot.Capacity, (team.IsLeader ? UiText.Get(UiTextIds.UI_CORELOOP_0049) : UiText.Get(UiTextIds.UI_CORELOOP_0050)))
                 : UiText.Get(UiTextIds.UI_CORELOOP_0052);
+            if (teamReady && difficultyUnlocked && IsStarterFirstTrialRecommended(selectedCard))
+                teamHint = UiText.Get(UiTextIds.GAME_ONBOARD_PREP_RECOMMEND_TAG) + " · " + teamHint;
 
             var partyTxt = QdaoTeamWindowShell.CreateInkText(content, "PartyStatus",
                 1016f, 648f, 442f, 28f, teamHint, 15f,

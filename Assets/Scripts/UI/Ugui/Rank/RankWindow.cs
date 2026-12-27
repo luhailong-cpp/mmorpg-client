@@ -46,10 +46,14 @@ namespace MmorpgClient.UI.Ugui.Rank
         public RectTransform Root => _root;
         public bool IsVisible => _root != null && _root.gameObject.activeSelf;
 
-        private readonly RectTransform _root, _list;
-        private readonly TMP_Text _status, _pageLabel, _selfRank, _selfName, _selfRating, _heading;
-        private readonly Button _previous, _next, _refresh, _around;
+        private readonly RectTransform _root, _frame, _list;
+        private readonly Image _shellImg, _listBg, _selfBg;
+        private readonly TMP_Text _status, _pageLabel, _selfRank, _selfName, _selfRating, _heading, _subtitle;
+        private readonly TMP_Text _colRankHead, _colNameHead, _colRatingHead;
+        private readonly Button _previous, _next, _refresh, _around, _closeBtn;
         private readonly Button[] _boardTabs = new Button[BoardTabs.Count];
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
+        private bool _isPortraitLayout;
         private RankClient _client;
 
         public RankWindow(UnityEngine.Transform parent)
@@ -61,6 +65,7 @@ namespace MmorpgClient.UI.Ugui.Rank
             shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("RankFrame", _root, 1640, 924);
+            _frame = frame;
             QdaoMaster1to1.AttachSafeFit(frame, 1913f, 1020f);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
                 frame, 1640f, 924f, QdaoWindowShellKind.ArenaScroll, 1020f,
@@ -71,15 +76,18 @@ namespace MmorpgClient.UI.Ugui.Rank
                 titleFontMax: 42f, titleFontMin: 24f);
             if (shell.Mounted)
             {
+                _shellImg = shell.ShellImage;
                 _heading = shell.TitleText;
+                _closeBtn = shell.CloseButton;
             }
             else
             {
-                Art(frame, "main_frame", 0, 0, 1640, 924);
+                _shellImg = Art(frame, "main_frame", 0, 0, 1640, 924);
                 Art(frame, "title_plate", 62, -21, 480, 114);
                 _heading = Text(frame, UiText.Get(UiTextIds.UI_RANK_0003), 100, -7, 400, 84, 49, Cream, alignment: TextAlignmentOptions.Center);
                 var close = Button(frame, "", 1516, 28, 76, 76, Hide, key: "close");
                 close.name = "CloseRank";
+                _closeBtn = close;
             }
             for (int i = 0; i < BoardTabs.Count; i++)
             {
@@ -90,15 +98,15 @@ namespace MmorpgClient.UI.Ugui.Rank
                 _boardTabs[i] = tab;
             }
             // 页签与副标题统一排入居中翠玉匾下方宣纸顶栏，零重叠
-            Text(frame, UiText.Get(UiTextIds.UI_RANK_0004), 640, 82, 920, 44, 24, Muted, alignment: TextAlignmentOptions.MidlineRight);
+            _subtitle = Text(frame, UiText.Get(UiTextIds.UI_RANK_0004), 640, 82, 920, 44, 24, Muted, alignment: TextAlignmentOptions.MidlineRight);
 
-            QdaoWindowShellV3.CreatePaperCard(frame, "RankListBg", 56f, 140f, 1528f, 560f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
-            Text(frame, UiText.Get(UiTextIds.UI_RANK_0005), 96, 156, 140, 46, 27, Gold);
-            Text(frame, UiText.Get(UiTextIds.UI_RANK_0006), 260, 156, 560, 46, 27, Gold);
-            Text(frame, UiText.Get(UiTextIds.UI_RANK_0007), 1120, 156, 340, 46, 27, Gold);
+            _listBg = QdaoWindowShellV3.CreatePaperCard(frame, "RankListBg", 56f, 140f, 1528f, 560f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _colRankHead = Text(frame, UiText.Get(UiTextIds.UI_RANK_0005), 96, 156, 140, 46, 27, Gold);
+            _colNameHead = Text(frame, UiText.Get(UiTextIds.UI_RANK_0006), 260, 156, 560, 46, 27, Gold);
+            _colRatingHead = Text(frame, UiText.Get(UiTextIds.UI_RANK_0007), 1120, 156, 340, 46, 27, Gold);
             _list = QdaoUguiFactory.CreateRect("RankRows", frame, 76, 210, 1488, 470);
 
-            QdaoWindowShellV3.CreatePaperCard(frame, "RankSelfBg", 56f, 716f, 1528f, 96f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
+            _selfBg = QdaoWindowShellV3.CreatePaperCard(frame, "RankSelfBg", 56f, 716f, 1528f, 96f, new Color(0.96f, 0.93f, 0.85f, 0.94f));
             _selfRank = Text(frame, "", 96, 736, 160, 56, 30, Gold);
             _selfName = Text(frame, "", 260, 736, 560, 56, 30);
             _selfRating = Text(frame, "", 1120, 736, 340, 56, 30, Muted);
@@ -136,18 +144,25 @@ namespace MmorpgClient.UI.Ugui.Rank
             ulong rankLimit = _client?.RankLimit ?? 0;
             if (entries != null)
             {
+                float rowW = _isPortraitLayout ? 860f : 1488f;
+                float rowH = _isPortraitLayout ? 104f : 84f;
+                float rowPitch = _isPortraitLayout ? 118f : 94f;
+                float nameW = _isPortraitLayout ? 410f : 560f;
+                float ratingX = _isPortraitLayout ? 592f : 1044f;
+                float ratingW = _isPortraitLayout ? 248f : 340f;
+                float textYOffset = _isPortraitLayout ? 24f : 14f;
                 for (int i = 0; i < entries.Count && i < RowCount; i++)
                 {
                     var entry = entries[i];
-                    float y = i * 94;
+                    float y = i * rowPitch;
                     bool mine = entry.EntityId == me && me != 0;
-                    var row = Art(_list, mine ? "tab_selected" : "tab_normal", 0, y, 1488, 84);
+                    var row = Art(_list, mine ? "tab_selected" : "tab_normal", 0, y, rowW, rowH);
                     // 上限之后的条目名次都是 0,按编号起名,不撞名。
                     row.name = entry.BeyondRankLimit ? "RankRow_Beyond_" + entry.EntityId : "RankRow_" + entry.Rank;
                     var ink = mine ? Cream : Ink;
-                    Text(_list, RankClient.FormatRowRank(entry, rankLimit), 20, y + 14, 160, 56, 31, mine ? Cream : Gold);
-                    Text(_list, DisplayName(entry), 184, y + 14, 560, 56, 31, ink);
-                    Text(_list, RankClient.FormatRating(entry.Score), 1044, y + 14, 340, 56, 30, ink);
+                    Text(_list, RankClient.FormatRowRank(entry, rankLimit), 20, y + textYOffset, 150, 56, 30, mine ? Cream : Gold);
+                    Text(_list, DisplayName(entry), 176, y + textYOffset, nameW, 56, 30, ink);
+                    Text(_list, RankClient.FormatRating(entry.Score), ratingX, y + textYOffset, ratingW, 56, 29, ink);
                 }
             }
             RenderSelf(around?.Self ?? page?.Self, rankLimit);
@@ -205,6 +220,83 @@ namespace MmorpgClient.UI.Ugui.Rank
             long target = (long)_client.CurrentPage + delta;
             if (target < 1 || (ulong)target > _client.PageCount || target > uint.MaxValue) return;
             PageRequested?.Invoke((uint)target);
+        }
+
+        public void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_frame == null) return;
+            bool wasPortrait = _isPortraitLayout;
+            _isPortraitLayout = snapshot.IsPortrait;
+            var fit = _frame.GetComponent<QdaoMaster1to1Fit>();
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                fit?.Configure(1913f, 1020f);
+                if (wasPortrait && IsVisible) Render();
+                return;
+            }
+
+            const float fw = 988f;
+            const float fh = 1320f;
+            _portraitSnapshot.PlaceCentered(_frame, fw, fh);
+            fit?.Configure(fw, fh);
+
+            if (_shellImg != null)
+            {
+                var shellRt = _shellImg.rectTransform;
+                _portraitSnapshot.PlaceTopLeft(shellRt, 0f, 0f, fw, fh);
+                var grain = shellRt.Find("PaperGrainOverlay") as RectTransform;
+                if (grain != null) _portraitSnapshot.PlaceTopLeft(grain, 18f, 18f, fw - 36f, fh - 36f);
+                var well = shellRt.Find("InnerChamberWell") as RectTransform;
+                if (well != null) _portraitSnapshot.PlaceTopLeft(well, 22f, 34f, fw - 44f, fh - 58f);
+                var mtn = shellRt.Find("BottomMountain") as RectTransform;
+                if (mtn != null) _portraitSnapshot.PlaceTopLeft(mtn, 24f, fh - 72f, fw - 48f, 62f);
+                var br = shellRt.Find("BlossomBR") as RectTransform;
+                if (br != null) _portraitSnapshot.PlaceTopLeft(br, fw - 151f, fh - 165f, 172f, 170f);
+                var bl = shellRt.Find("BlossomBL") as RectTransform;
+                if (bl != null) _portraitSnapshot.PlaceTopLeft(bl, -20f, fh - 187f, 157f, 192f);
+                var plaque = shellRt.Find("TitlePlaque") as RectTransform;
+                if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 540f) * 0.5f, -58f, 540f, 100f);
+                var trTassel = shellRt.Find("CloseTassel") as RectTransform;
+                if (trTassel != null) _portraitSnapshot.PlaceTopLeft(trTassel, fw - 20f, 35f, 62f, 142f);
+            }
+            if (_heading != null)
+                _portraitSnapshot.PlaceTopLeft(_heading.rectTransform, (fw - 380f) * 0.5f, -24f, 380f, 48f);
+            if (_closeBtn != null)
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_closeBtn.transform, fw - 84f, -48f, 104f, 108f);
+
+            float tabGap = 14f;
+            float tabW = Mathf.Floor((fw - 96f - tabGap * (_boardTabs.Length - 1)) / _boardTabs.Length);
+            for (int i = 0; i < _boardTabs.Length; i++)
+            {
+                if (_boardTabs[i] != null)
+                    _portraitSnapshot.PlaceTopLeft((RectTransform)_boardTabs[i].transform, 48f + i * (tabW + tabGap), 66f, tabW, 60f);
+            }
+            if (_subtitle != null)
+                _portraitSnapshot.PlaceTopLeft(_subtitle.rectTransform, 48f, 134f, fw - 96f, 36f);
+
+            if (_listBg != null)
+                _portraitSnapshot.PlaceTopLeft(_listBg.rectTransform, 48f, 178f, fw - 96f, 700f);
+            if (_colRankHead != null) _portraitSnapshot.PlaceTopLeft(_colRankHead.rectTransform, 84f, 194f, 130f, 44f);
+            if (_colNameHead != null) _portraitSnapshot.PlaceTopLeft(_colNameHead.rectTransform, 240f, 194f, 380f, 44f);
+            if (_colRatingHead != null) _portraitSnapshot.PlaceTopLeft(_colRatingHead.rectTransform, 656f, 194f, 240f, 44f);
+            if (_list != null) _portraitSnapshot.PlaceTopLeft(_list, 64f, 248f, fw - 128f, 610f);
+
+            if (_selfBg != null)
+                _portraitSnapshot.PlaceTopLeft(_selfBg.rectTransform, 48f, 896f, fw - 96f, 100f);
+            if (_selfRank != null) _portraitSnapshot.PlaceTopLeft(_selfRank.rectTransform, 84f, 918f, 140f, 56f);
+            if (_selfName != null) _portraitSnapshot.PlaceTopLeft(_selfName.rectTransform, 240f, 918f, 390f, 56f);
+            if (_selfRating != null) _portraitSnapshot.PlaceTopLeft(_selfRating.rectTransform, 656f, 918f, 240f, 56f);
+
+            if (_status != null) _portraitSnapshot.PlaceTopLeft(_status.rectTransform, 56f, 1012f, fw - 112f, 44f);
+            if (_refresh != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_refresh.transform, 56f, 1068f, 424f, 70f);
+            if (_around != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_around.transform, 508f, 1068f, 424f, 70f);
+            if (_previous != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_previous.transform, 56f, 1152f, 260f, 72f);
+            if (_pageLabel != null) _portraitSnapshot.PlaceTopLeft(_pageLabel.rectTransform, 328f, 1152f, 332f, 72f);
+            if (_next != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_next.transform, 672f, 1152f, 260f, 72f);
+
+            if (IsVisible) Render();
         }
     }
 }

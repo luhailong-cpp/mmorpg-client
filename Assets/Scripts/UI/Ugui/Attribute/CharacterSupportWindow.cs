@@ -259,7 +259,9 @@ namespace MmorpgClient.UI.Ugui.Attribute
             float expFillW = expSnap == null ? 0f : 460f * Mathf.Clamp01((float)expSnap.ProgressRatio);
             _overviewExpFill.rectTransform.sizeDelta = new Vector2(expFillW, 8f);
             _overviewExpFill.enabled = expFillW > 0f;
-            var portrait = string.IsNullOrEmpty(_appearance) ? null : MmorpgClient.World.QdaoCharacterCatalog.LoadPortrait(_appearance);
+            var portrait = string.IsNullOrEmpty(_appearance)
+                ? null
+                : (MmorpgClient.World.QdaoCharacterCatalog.LoadIcon(_appearance) ?? MmorpgClient.World.QdaoCharacterCatalog.LoadPortrait(_appearance));
             _overviewPortrait.sprite = _detailPortrait.sprite = portrait;
             _overviewPortrait.enabled = _detailPortrait.enabled = portrait != null;
             Sprite frameSprite = (!string.IsNullOrWhiteSpace(_equippedFrameKey)

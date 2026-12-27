@@ -105,6 +105,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             if (_portraitMode)
             {
                 _frame = QdaoUguiFactory.CreateCenteredRect("SpiritShopFrame", _root, PortraitFrameWidth, PortraitFrameHeight);
+                QdaoMaster1to1.AttachSafeFit(_frame, PortraitFrameWidth, PortraitFrameHeight);
                 var pShell = QdaoWindowShellV3.MountCenteredOnFrame(
                     _frame, PortraitFrameWidth, PortraitFrameHeight, QdaoWindowShellKind.PortraitShopTreasure, PortraitFrameHeight,
                     UiText.Get(UiTextIds.UI_SPIRITSHOP_0001), Hide,
@@ -137,7 +138,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
 
                 _diamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0002), ix, iy, iw * 0.56f, 38f, 25f, Ink);
                 _diamondText.name = "SpiritShopDiamondBalance";
-                _diamondText.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(_diamondText, true);
                 _diamondText.enableAutoSizing = true;
                 _diamondText.fontSizeMin = 18f;
                 _diamondText.fontSizeMax = 25f;
@@ -212,6 +213,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 modalDimP.raycastTarget = true;
 
                 var modalFrameP = QdaoUguiFactory.CreateCenteredRect("SpiritShopConfirmFrame", _confirmOverlay, 880f, 970f);
+                QdaoMaster1to1.AttachSafeFit(modalFrameP, 880f, 970f);
                 var confirmShellP = QdaoWindowShellV3.MountCenteredOnFrame(
                     modalFrameP, 880f, 970f, QdaoWindowShellKind.PortraitDialogCompact, 970f,
                     UiText.Get(UiTextIds.UI_GAMEPLAY_1035), CloseConfirmModal,
@@ -287,7 +289,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                     hasDedicatedTitlePlate ? 38f : 46f,
                     hasDedicatedTitlePlate ? Ink : Cream,
                     alignment: TextAlignmentOptions.Center);
-                title.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(title, true);
                 title.raycastTarget = false;
                 var fallbackClose = Button(_frame, UiText.Get(UiTextIds.COMMON_CLOSE), 1708f, 30f, 110f, 68f, Hide, fontSize: 26f);
                 fallbackClose.name = CloseButtonName;
@@ -296,7 +298,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             // 双余额独立展示：严禁把绑定灵石混算成可购买额度（V-4）；统一排在居中翠玉匾下方宣纸顶栏，零重叠
             _diamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0002), 56f, 94f, 268f, 42f, 26f, Ink);
             _diamondText.name = "SpiritShopDiamondBalance";
-            _diamondText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_diamondText, true);
             _diamondText.raycastTarget = false;
 
             _bindDiamondText = Text(_frame, UiText.Get(UiTextIds.UI_SPIRITSHOP_0003), 332f, 98f, 650f, 34f, 20f, Muted);
@@ -696,7 +698,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             card.raycastTarget = false;
 
             var nameTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0012), 24f, 14f, w - 340f, 40f, 28f, Ink);
-            nameTxt.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(nameTxt, true);
             nameTxt.raycastTarget = false;
 
             var descTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0013),
@@ -722,7 +724,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             float textX = bannerBg != null ? w * 0.14f : 24f;
             float textW = bannerBg != null ? w * 0.45f : w - 340f;
             var nameTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0015), textX, 34f, textW, 40f, 27f, Ink);
-            nameTxt.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(nameTxt, true);
             nameTxt.raycastTarget = false;
 
             var descTxt = Text(card.transform, UiText.Get(UiTextIds.UI_SPIRITSHOP_0016),
@@ -777,7 +779,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                     pDisplayName += $"  [{pDiscountTag}]";
 
                 var pTitle = Text(card.transform, pDisplayName, pTextX, 10f, pTextW, 34f, 23f, featured ? GoldAccent : Ink);
-                pTitle.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(pTitle, true);
                 pTitle.enableAutoSizing = true;
                 pTitle.fontSizeMin = 17f;
                 pTitle.fontSizeMax = 23f;
@@ -823,7 +825,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 float priceW = Mathf.Max(140f, w - buyW - priceX - 24f);
                 var priceLblP = Text(card.transform, pPriceStr, priceX, actionRowY + 12f, priceW, 40f, 22f, GoldAccent,
                     alignment: TextAlignmentOptions.MidlineLeft);
-                priceLblP.fontStyle = FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(priceLblP, true);
                 priceLblP.raycastTarget = false;
 
                 var pBlock = SpiritShopModels.EvaluateBuy(goods, group, Math.Max(1u, pQty), _client?.Ready ?? false, pInBattle,
@@ -862,7 +864,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 displayName += $"  [{discountTag}]";
 
             var title = Text(card.transform, displayName, textX, 12f, textW, 38f, 28f, featured ? GoldAccent : Ink);
-            title.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(title, true);
             title.raycastTarget = false;
 
             uint qty = GetSelectedCount(goods, group);
@@ -917,7 +919,8 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 : $"{totalCost.ToString(CultureInfo.InvariantCulture)} {SpiritShopModels.CurrencyName(goods.CurrencyType)}";
             var priceLbl = Text(card.transform, priceStr, w - 274f, 18f, 260f, 34f, 24f, GoldAccent,
                 alignment: TextAlignmentOptions.Center);
-            priceLbl.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(priceLbl, true);
+            priceLbl.richText = true; // 原价划线靠标签；文字只有数字和币种名
             priceLbl.raycastTarget = false;
 
             var block = SpiritShopModels.EvaluateBuy(goods, group, Math.Max(1u, qty), _client?.Ready ?? false, inBattle,
@@ -1027,6 +1030,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                 : UiText.Format(UiTextIds.UI_SPIRITSHOP_0025,totalCost.ToString(CultureInfo.InvariantCulture),currencyName,balance.ToString(CultureInfo.InvariantCulture));
 
             _confirmTitle.text = chooseOne ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0026,goods.Name) : UiText.Format(UiTextIds.UI_SPIRITSHOP_0027,goods.Name);
+            _confirmBody.richText = true; // 原价划线靠标签；文字只来自本地表和数字
             _confirmBody.text =
                 UiText.Format(UiTextIds.UI_SPIRITSHOP_0028,_confirmCount) +
                 (chooseOne ? UiText.Format(UiTextIds.UI_SPIRITSHOP_0029,itemsSummary) : UiText.Format(UiTextIds.UI_SPIRITSHOP_0030,itemsSummary)) +
@@ -1035,10 +1039,16 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             if (_confirmChoiceHost != null)
             {
                 Clear(_confirmChoiceHost);
-                _confirmChoiceHost.gameObject.SetActive(chooseOne);
+                // 商品卡只放得下一行说明，竖屏卡不放说明，所以付款前在这里给全文；四选一的位置留给选项
+                bool showDescription = !chooseOne && !string.IsNullOrWhiteSpace(goods.Description);
+                _confirmChoiceHost.gameObject.SetActive(chooseOne || showDescription);
+                Vector2 area = _confirmChoiceHost.sizeDelta;
+                if (showDescription)
+                    Text(_confirmChoiceHost, goods.Description, 0f, 0f, area.x, area.y, 22f, Muted, wrap: true);
                 if (chooseOne)
                 {
-                    var hint = Text(_confirmChoiceHost, UiText.Get(UiTextIds.UI_SPIRITSHOP_0032), 0f, 0f, 832f, 26f, 21f, Muted);
+                    float choiceWidth = (area.x - 16f) * 0.5f;
+                    var hint = Text(_confirmChoiceHost, UiText.Get(UiTextIds.UI_SPIRITSHOP_0032), 0f, 0f, area.x, 26f, 21f, Muted);
                     hint.raycastTarget = false;
                     Sprite activeSprite = LoadOptionalSkin("ui/tab_active") ?? Load("tab_selected");
                     Sprite normalSprite = LoadOptionalSkin("ui/tab_inactive") ?? Load("tab_normal");
@@ -1053,9 +1063,9 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
                             _confirmChoiceHost,
                             "SpiritShopChoice_" + capturedIdx.ToString(CultureInfo.InvariantCulture),
                             label,
-                            col * 424f,
+                            col * (choiceWidth + 16f),
                             30f + row * 68f,
-                            408f,
+                            choiceWidth,
                             58f,
                             selected ? activeSprite : normalSprite,
                             () => SelectConfirmChoice(goods, capturedIdx),
@@ -1189,10 +1199,7 @@ namespace MmorpgClient.UI.Ugui.SpiritShop
             if (_frame == null || Screen.width <= 0 || Screen.height <= 0) return;
             if (_portraitMode)
             {
-                var snap = Viewport.ViewportProfileService.Current;
-                float topPad = Mathf.Max(snap.LogicalSafeTopInsetPx, snap.LogicalCapsuleBottomFromTopPx);
-                float botPad = snap.LogicalSafeBottomInsetPx;
-                _frame.anchoredPosition = new Vector2(0f, (botPad - topPad) * 0.35f);
+                _frame.GetComponent<QdaoMaster1to1Fit>()?.Fit(force: true);
                 return;
             }
             var safe = Screen.safeArea;

@@ -1212,8 +1212,6 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.That(MessageIds.UnlockGuildEmblem, Is.GreaterThan(0u));
             Assert.That(MessageIds.EquipGuildEmblem, Is.GreaterThan(0u));
             Assert.That(UtilityExpandAndGuildEmblemCatalog.GuildEmblems.Length, Is.EqualTo(6));
-            Assert.That(UtilityExpandAndGuildEmblemCatalog.GuildEmblems[0].PriceDiamond, Is.EqualTo(180ul));
-            Assert.That(UtilityExpandAndGuildEmblemCatalog.GuildEmblems[5].PriceDiamond, Is.EqualTo(300ul));
             Assert.That(UtilityExpandAndGuildEmblemCatalog.IsEmblemUnlocked(0ul, 0u), Is.True);
             Assert.That(UtilityExpandAndGuildEmblemCatalog.IsEmblemUnlocked(0ul, 1u), Is.False);
             Assert.That(UtilityExpandAndGuildEmblemCatalog.IsEmblemUnlocked(1ul << 2, 3u), Is.True);

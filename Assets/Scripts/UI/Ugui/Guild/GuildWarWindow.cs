@@ -70,8 +70,7 @@ namespace MmorpgClient.UI.Ugui.Guild
             _root.gameObject.AddComponent<GameplayInputBlocker>();
 
             _frame = QdaoUguiFactory.CreateCenteredRect("GuildWarFrame", _root, PanelWidth, PanelHeight);
-            float scale = Mathf.Min(2520f / PanelWidth, 1040f / PanelHeight);
-            _frame.localScale = new UnityEngine.Vector3(scale, scale, 1f);
+            QdaoMaster1to1.AttachSafeFit(_frame, PanelWidth, PanelHeight);
 
             _panelBg = Art(_frame, "GuildWarPanelBg", "panel_02_guild_war_main", 0f, 0f, PanelWidth, PanelHeight);
             _panelBg.raycastTarget = false;
@@ -862,6 +861,8 @@ namespace MmorpgClient.UI.Ugui.Guild
             Label(_body, "SettlementLeyLine", leyLine, 180f, 294f, 1276f, 44f, 23f, TitleJade);
             if (!string.IsNullOrEmpty(diminishLine))
                 Label(_body, "SettlementDiminishLine", diminishLine, 180f, 352f, 1276f, 44f, 21f, CrimsonText);
+            if (s.SilverOverWeeklyCap > 0)
+                Label(_body, "SettlementSilverCapLine", UiText.Format(UiTextIds.UI_GUILD_0427, s.SilverOverWeeklyCap), 180f, 410f, 1276f, 44f, 21f, CrimsonText);
 
             ActionButton(_body, "SettlementContinueWar", UiText.Get(UiTextIds.UI_GUILD_0168), 180f, 466f, 340f, 64f,
                 () => _client.StartQuickBattle(s.LeylineId), danger: true, enabled: !_client.ActionInFlight, fontSize: 25f);
@@ -941,7 +942,7 @@ namespace MmorpgClient.UI.Ugui.Guild
         {
             CloseModal();
             var frame = OpenModal(UiText.Get(UiTextIds.UI_GUILD_0180) + targetName,
-                UiText.Get(UiTextIds.UI_GUILD_0181));
+                GuildWarText.BountyRulesText());
 
             GuildWarBountyTier[] tiers =
             {

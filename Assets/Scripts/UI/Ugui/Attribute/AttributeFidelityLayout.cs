@@ -88,11 +88,9 @@ namespace MmorpgClient.UI.Ugui.Attribute
             if(badge==null)
             {
                 badge=QdaoUguiFactory.CreateRect("ExactPendingBadge",root,x+width-144,y+13.6f,144,41.6f);
-                var border=QdaoUguiTheme.Html("#C3B490");
-                QdaoUguiFactory.CreateImage("Top",badge,0,0,144,1.6f,null).color=border;
-                QdaoUguiFactory.CreateImage("Bottom",badge,0,40,144,1.6f,null).color=border;
-                QdaoUguiFactory.CreateImage("Left",badge,0,0,1.6f,41.6f,null).color=border;
-                QdaoUguiFactory.CreateImage("Right",badge,142.4f,0,1.6f,41.6f,null).color=border;
+                var badgePlate=badge.gameObject.AddComponent<Image>();
+                CharacterAttributeVisuals.Skin(badgePlate,"card");
+                badgePlate.raycastTarget=false;
                 Text(badge,"Label",8,0,128,41.6f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0001),19.2f,Muted,true).alignment=TextAlignmentOptions.Center;
             }
             var view=root.GetComponent<AttributeFidelitySummary>();

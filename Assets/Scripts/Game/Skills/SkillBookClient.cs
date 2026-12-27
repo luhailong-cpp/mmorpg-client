@@ -294,6 +294,8 @@ namespace MmorpgClient.Game.Skills
                     RequestId = Guid.NewGuid().ToString("N"),
                     UpdateAttributeAllocation = args.UpdateAttributeAllocation,
                     ResetAttributeIfNeeded = args.ResetAttributeIfNeeded,
+                    WuxingElement = args.WuxingElement,
+                    YinyangStance = args.WuxingElement != 0u ? args.YinyangStance : 0u,
                 };
                 req.PassiveSkillIds.AddRange(passive);
                 req.PursuitSkillIds.AddRange(pursuit);
@@ -306,7 +308,8 @@ namespace MmorpgClient.Game.Skills
                 _pendingSaveLoadout = req;
             }
             else if (!MatchesPendingSave(_pendingSaveLoadout, args.SchemeId, name, args.RoleTag,
-                passive, pursuit, opening, args.UpdateAttributeAllocation, args.AttributeAllocated, args.ResetAttributeIfNeeded))
+                passive, pursuit, opening, args.UpdateAttributeAllocation, args.AttributeAllocated, args.ResetAttributeIfNeeded,
+                args.WuxingElement, args.WuxingElement != 0u ? args.YinyangStance : 0u))
             {
                 completed?.Invoke(false, UiText.Get(UiTextIds.GAME_SKILLS_0018));
                 return;
@@ -336,6 +339,7 @@ namespace MmorpgClient.Game.Skills
                 bool rejected = HasTip(response.ErrorMessage);
                 bool exact = !rejected && response.RequestId == sent.RequestId;
                 if (rejected || exact) _pendingSaveLoadout = null;
+                if (exact && sent.WuxingElement != 0u) Season.SeasonClient.Instance?.RequestState(force: true);
                 string syncNotice = UiText.ResolveServerText(response.AttributeSyncNotice);
                 string message = rejected
                     ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0022), response.ErrorMessage)
@@ -427,6 +431,7 @@ namespace MmorpgClient.Game.Skills
                 bool rejected = HasTip(response.ErrorMessage);
                 bool exact = !rejected && response.RequestId == sent.RequestId;
                 if (rejected || exact) _pendingSwitchLoadout = null;
+                if (exact) Season.SeasonClient.Instance?.RequestState(force: true);
                 string syncNotice = UiText.ResolveServerText(response.AttributeSyncNotice);
                 string message = rejected
                     ? SkillBookMapper.DescribeTip(UiText.Get(UiTextIds.GAME_SKILLS_0030), response.ErrorMessage)
@@ -540,10 +545,12 @@ namespace MmorpgClient.Game.Skills
 
         private static bool MatchesPendingSave(SaveSkillLoadoutRequest pending, uint schemeId, string name, uint roleTag,
             IReadOnlyList<uint> passive, IReadOnlyList<uint> pursuit, IReadOnlyList<uint> opening,
-            bool updateAttr, IReadOnlyDictionary<uint, uint> attr, bool resetAttr)
+            bool updateAttr, IReadOnlyDictionary<uint, uint> attr, bool resetAttr,
+            uint wuxingElement, uint yinyangStance)
         {
             if (pending.SchemeId != schemeId || pending.Name != name || pending.RoleTag != roleTag
                 || pending.UpdateAttributeAllocation != updateAttr || pending.ResetAttributeIfNeeded != resetAttr
+                || pending.WuxingElement != wuxingElement || pending.YinyangStance != yinyangStance
                 || !pending.PassiveSkillIds.SequenceEqual(passive)
                 || !pending.PursuitSkillIds.SequenceEqual(pursuit)
                 || !pending.OpeningSkillIds.SequenceEqual(opening))

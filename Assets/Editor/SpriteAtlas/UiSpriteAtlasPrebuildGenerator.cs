@@ -22,6 +22,7 @@ namespace MmorpgClient.UI.EditorTools
         public const string HudTeamStyleAtlasPath = "Assets/Resources/UI/Atlases/UI_Hud_TeamStyle.spriteatlasv2";
         public const string SkillIconsAtlasPath = "Assets/Resources/UI/Atlases/UI_Icons_Skills.spriteatlasv2";
         public const string ItemIconsAtlasPath = "Assets/Resources/UI/Atlases/UI_Icons_Items.spriteatlasv2";
+        public const string CharacterIconsAtlasPath = "Assets/Resources/UI/Atlases/UI_Icons_Characters.spriteatlasv2";
 
         public void OnPreprocessBuild(BuildReport report)
         {
@@ -31,9 +32,11 @@ namespace MmorpgClient.UI.EditorTools
         [MenuItem("MMORPG/UI/Generate Core TeamStyle SpriteAtlases")]
         public static void GenerateCoreUiAtlases()
         {
-            // Enforce SpriteAtlas V2 packing mode so generated atlases actually pack on build.
+            // Enforce SpriteAtlas V2 packing mode so generated atlases actually pack on build, then verify read-back.
             if (EditorSettings.spritePackerMode != SpritePackerMode.SpriteAtlasV2)
                 EditorSettings.spritePackerMode = SpritePackerMode.SpriteAtlasV2;
+            if (EditorSettings.spritePackerMode == SpritePackerMode.Disabled)
+                Debug.LogError("[SpriteAtlas] EditorSettings.spritePackerMode remained Disabled after assignment.");
 
             GenerateAtlasFromFolders(
                 new[]
@@ -79,6 +82,16 @@ namespace MmorpgClient.UI.EditorTools
                 ItemIconsAtlasPath,
                 includeInBuild: true);
 
+            // Pack all 128x128 character head-and-shoulders icons into one dedicated ASTC/DXT5 SpriteAtlas V2.
+            GenerateAtlasFromFolders(
+                new[]
+                {
+                    "Assets/Resources/UI/CharacterIcons"
+                },
+                CharacterIconsAtlasPath,
+                includeInBuild: true,
+                maxTextureSize: 4096);
+
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
         }
@@ -94,7 +107,8 @@ namespace MmorpgClient.UI.EditorTools
             string[] folders,
             string atlasPath,
             bool includeInBuild,
-            HashSet<string> excludeFileNames = null)
+            HashSet<string> excludeFileNames = null,
+            int maxTextureSize = 2048)
         {
             var existingFolders = folders.Where(AssetDatabase.IsValidFolder).ToArray();
             if (existingFolders.Length == 0)
@@ -130,11 +144,11 @@ namespace MmorpgClient.UI.EditorTools
             SpriteAtlasAsset.Save(atlasAsset, atlasPath);
             AssetDatabase.ImportAsset(atlasPath);
 
-            ConfigureUiAtlasImporter(atlasPath, includeInBuild);
-            Debug.Log($"[SpriteAtlas] Generated {atlasPath} with {sprites.Count} sprites (mode={EditorSettings.spritePackerMode}, includeInBuild={includeInBuild})");
+            ConfigureUiAtlasImporter(atlasPath, includeInBuild, maxTextureSize);
+            Debug.Log($"[SpriteAtlas] Generated {atlasPath} with {sprites.Count} sprites (mode={EditorSettings.spritePackerMode}, includeInBuild={includeInBuild}, maxSize={maxTextureSize})");
         }
 
-        private static void ConfigureUiAtlasImporter(string atlasPath, bool includeInBuild)
+        private static void ConfigureUiAtlasImporter(string atlasPath, bool includeInBuild, int maxTextureSize = 2048)
         {
             var importer = AssetImporter.GetAtPath(atlasPath) as SpriteAtlasImporter;
             if (importer == null) return;
@@ -153,10 +167,10 @@ namespace MmorpgClient.UI.EditorTools
             packingSettings.enableAlphaDilation = true;
             importer.packingSettings = packingSettings;
 
-            SetPlatformSettings(importer, "WebGL", TextureImporterFormat.ASTC_6x6, 2048);
-            SetPlatformSettings(importer, "Android", TextureImporterFormat.ASTC_6x6, 2048);
-            SetPlatformSettings(importer, "iPhone", TextureImporterFormat.ASTC_4x4, 2048);
-            SetPlatformSettings(importer, "Standalone", TextureImporterFormat.DXT5, 2048);
+            SetPlatformSettings(importer, "WebGL", TextureImporterFormat.ASTC_6x6, maxTextureSize);
+            SetPlatformSettings(importer, "Android", TextureImporterFormat.ASTC_6x6, maxTextureSize);
+            SetPlatformSettings(importer, "iPhone", TextureImporterFormat.ASTC_4x4, maxTextureSize);
+            SetPlatformSettings(importer, "Standalone", TextureImporterFormat.DXT5, maxTextureSize);
 
             importer.includeInBuild = includeInBuild;
             importer.SaveAndReimport();

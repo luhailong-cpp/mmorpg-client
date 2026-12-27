@@ -1,0 +1,545 @@
+{
+  "schema": "qdao-ui-1to1-layout-v1",
+  "masterWidth": 1680,
+  "masterHeight": 944,
+  "scaleRatio": 1.0,
+  "masterApprovedFiles": [
+    "designs/wuxing-affinity-yinyang-v1/master_approved.png",
+    "designs/wuxing-affinity-yinyang-v1/previews/01-option-a-architectural.png"
+  ],
+  "masterSha256": "4b1bae307655de5e25b2922b825b6121013cda5e5dfa7966af3ee25df2f58a2c",
+  "shellSha256": "3fd78bfea854442ce467abbb8b5dd5661181afc44d321c83766df2741e5a5b26",
+  "derivationMethod": "lossless_programmatic_connected_component_inpaint_plus_static_pixel_lock",
+  "staticLockDiffMax": {
+    "outerFrameLanternAndRabbitIngot": 0,
+    "topTaijiPlaqueRimAndCloseButton": 0,
+    "baguaCompassAndMistyMountains": 0,
+    "bottomMountainBannerFrame": 0
+  },
+  "rects": {
+    "titleLabel": [
+      562,
+      54,
+      556,
+      56
+    ],
+    "closeHit": [
+      1544,
+      48,
+      92,
+      92
+    ],
+    "resSilverText": [
+      236,
+      134,
+      304,
+      44
+    ],
+    "resUnlockedText": [
+      628,
+      134,
+      206,
+      44
+    ],
+    "resFreeSwitchText": [
+      932,
+      134,
+      290,
+      44
+    ],
+    "resLoadoutPillText": [
+      1274,
+      134,
+      258,
+      44
+    ],
+    "tab0": [
+      238,
+      198,
+      288,
+      62
+    ],
+    "tab1": [
+      536,
+      198,
+      299,
+      62
+    ],
+    "tab2": [
+      842,
+      197,
+      312,
+      63
+    ],
+    "tab3": [
+      1162,
+      198,
+      284,
+      62
+    ],
+    "leftSectionTitle": [
+      180,
+      276,
+      430,
+      42
+    ],
+    "leftSectionRule": [
+      612,
+      280,
+      316,
+      36
+    ],
+    "rightSectionTitle": [
+      1004,
+      276,
+      390,
+      42
+    ],
+    "elemActiveBadge0": [
+      173,
+      319,
+      139,
+      41
+    ],
+    "elemPedestal0": [
+      165,
+      352,
+      155,
+      158
+    ],
+    "elemMedal0": [
+      176,
+      354,
+      132,
+      132
+    ],
+    "elemMedal1": [
+      329,
+      354,
+      132,
+      132
+    ],
+    "elemMedal2": [
+      480,
+      354,
+      132,
+      132
+    ],
+    "elemMedal3": [
+      630,
+      354,
+      132,
+      132
+    ],
+    "elemMedal4": [
+      779,
+      354,
+      132,
+      132
+    ],
+    "elemPill0": [
+      174,
+      473,
+      138,
+      38
+    ],
+    "elemPill1": [
+      327,
+      473,
+      138,
+      38
+    ],
+    "elemPill2": [
+      477,
+      473,
+      138,
+      38
+    ],
+    "elemPill3": [
+      627,
+      473,
+      138,
+      38
+    ],
+    "elemPill4": [
+      778,
+      473,
+      138,
+      38
+    ],
+    "elemIngot3": [
+      696,
+      443,
+      60,
+      34
+    ],
+    "elemIngot4": [
+      845,
+      443,
+      60,
+      34
+    ],
+    "dialLeftWing": [
+      158,
+      536,
+      322,
+      120
+    ],
+    "dialRightWing": [
+      608,
+      538,
+      306,
+      118
+    ],
+    "dialCenterDisc": [
+      460,
+      524,
+      168,
+      146
+    ],
+    "dialLeftTitle": [
+      266,
+      556,
+      184,
+      38
+    ],
+    "dialLeftPill": [
+      284,
+      597,
+      138,
+      36
+    ],
+    "dialRightTitle": [
+      712,
+      556,
+      184,
+      38
+    ],
+    "dialRightPill": [
+      722,
+      597,
+      142,
+      36
+    ],
+    "stanceLine1": [
+      174,
+      682,
+      734,
+      34
+    ],
+    "stanceLine2": [
+      174,
+      718,
+      734,
+      32
+    ],
+    "synergyChip0": [
+      164,
+      758,
+      216,
+      42
+    ],
+    "synergyChip1": [
+      386,
+      758,
+      203,
+      42
+    ],
+    "synergyChip2": [
+      596,
+      758,
+      320,
+      42
+    ],
+    "compassHit": [
+      1138,
+      328,
+      246,
+      122
+    ],
+    "formRow0": [
+      962,
+      452,
+      596,
+      72
+    ],
+    "formRow1": [
+      963,
+      526,
+      593,
+      68
+    ],
+    "formRow2": [
+      963,
+      595,
+      593,
+      68
+    ],
+    "formRow3": [
+      963,
+      665,
+      593,
+      68
+    ],
+    "formRow4": [
+      963,
+      735,
+      593,
+      68
+    ],
+    "footerBannerText": [
+      250,
+      842,
+      722,
+      48
+    ],
+    "btnSaveLoadout": [
+      1002,
+      833,
+      240,
+      65
+    ],
+    "btnQuickSwitch": [
+      1247,
+      829,
+      311,
+      69
+    ]
+  },
+  "assets": {
+    "tab_selected": {
+      "file": "tab_selected.png",
+      "width": 312,
+      "height": 63,
+      "sha256": "aa66e38ce626e71cab235db981accb11b495d0d2358a46dedfbc171862930627",
+      "border": [
+        32,
+        16,
+        32,
+        16
+      ]
+    },
+    "tab_normal": {
+      "file": "tab_normal.png",
+      "width": 299,
+      "height": 62,
+      "sha256": "e10dae2ccddbe124430a89f0b4009dc1515417b5117bd73d72572813c1be3d23",
+      "border": [
+        32,
+        16,
+        32,
+        16
+      ]
+    },
+    "badge_elem_active": {
+      "file": "badge_elem_active.png",
+      "width": 139,
+      "height": 41,
+      "sha256": "ca1f3d45e229a37b8cb40e5183108df8a660a5abe5aad99552d816fa0e4cee08"
+    },
+    "elem_pedestal_active": {
+      "file": "elem_pedestal_active.png",
+      "width": 155,
+      "height": 158,
+      "sha256": "3aca6dd7ba1e28da5fd81b5d2b8fa4b4b3883166ad1b9a279e9b94ff59865ff8"
+    },
+    "icon_silver_ingot_lock": {
+      "file": "icon_silver_ingot_lock.png",
+      "width": 60,
+      "height": 34,
+      "sha256": "57affb6c28c816c2a14ce1dc17657226cbe0787c70e3e52ce0594a023d24c7ff"
+    },
+    "elem_medal_1": {
+      "file": "elem_medal_1.png",
+      "width": 132,
+      "height": 132,
+      "sha256": "52a37ac50aa50b4c74c5deb7aec7693b5e71b5e8af096f96c5f13530e137adff"
+    },
+    "elem_medal_2": {
+      "file": "elem_medal_2.png",
+      "width": 132,
+      "height": 132,
+      "sha256": "d83b016d58c378d60e49bc4bae70f89c8b74b98a66fd521c4beb4b963d6132ab"
+    },
+    "elem_medal_3": {
+      "file": "elem_medal_3.png",
+      "width": 132,
+      "height": 132,
+      "sha256": "fd9a888edb72d285e6846e33506bc42caac9767e64f4b84dcd39ca43e0b4e043"
+    },
+    "elem_medal_4": {
+      "file": "elem_medal_4.png",
+      "width": 132,
+      "height": 132,
+      "sha256": "ab11f63f8c592e911ad414a8d12bfd4ac7a731e8473dbe8e83ef0f81ab7e0fe7"
+    },
+    "elem_medal_5": {
+      "file": "elem_medal_5.png",
+      "width": 132,
+      "height": 132,
+      "sha256": "61c667bc97d2b4e441250fc190a90d016f2cec7d575fefcd41c816207706cc57"
+    },
+    "pill_elem_status": {
+      "file": "pill_elem_status.png",
+      "width": 138,
+      "height": 38,
+      "sha256": "9b8db49d97cc60c2656903c6b30460f3d3b39ab1c92532ddfae0d3e118a1b00c",
+      "border": [
+        18,
+        10,
+        18,
+        10
+      ]
+    },
+    "dial_taiji_center": {
+      "file": "dial_taiji_center.png",
+      "width": 168,
+      "height": 146,
+      "sha256": "c52a1b9beccff3490afa64077563d729212ba47e102e3f7294cc66c03e49ef68"
+    },
+    "dial_wing_left_active": {
+      "file": "dial_wing_left_active.png",
+      "width": 322,
+      "height": 120,
+      "sha256": "ebcdc42483255c6010ac8b03b1f81c318b1b952659c808fa8ce878484a5eea30"
+    },
+    "dial_wing_right_normal": {
+      "file": "dial_wing_right_normal.png",
+      "width": 306,
+      "height": 118,
+      "sha256": "5d064a1e2dcbc5df377557be2fd0d7f0236541d898cf690a2db276ac6123608f"
+    },
+    "dial_wing_left_normal": {
+      "file": "dial_wing_left_normal.png",
+      "width": 322,
+      "height": 120,
+      "sha256": "eb294a30cb73c34aab2b19db735934eb8022f891eafac941b2f77baa53e54fc6"
+    },
+    "dial_wing_right_active": {
+      "file": "dial_wing_right_active.png",
+      "width": 306,
+      "height": 118,
+      "sha256": "8ceabd6b06bd4591b9426190ddf49004a615497989ca6609ce3eca0b7ded5b76"
+    },
+    "pill_synergy_chip": {
+      "file": "pill_synergy_chip.png",
+      "width": 216,
+      "height": 42,
+      "sha256": "1de32728d9b707e73a1a7114f93a983d510d701cb74b43789a2b4c12684f727e",
+      "border": [
+        20,
+        10,
+        20,
+        10
+      ]
+    },
+    "formation_icon_1": {
+      "file": "formation_icon_1.png",
+      "width": 62,
+      "height": 62,
+      "sha256": "1309738ecda7e2bbdc33481e07e2bc37d2cd264dbf3723432a84b3279b2c6a3a"
+    },
+    "formation_icon_2": {
+      "file": "formation_icon_2.png",
+      "width": 62,
+      "height": 62,
+      "sha256": "788753397573c3661f4c4f0d84edd6290c7774774ce17be4960000106026809b"
+    },
+    "formation_icon_3": {
+      "file": "formation_icon_3.png",
+      "width": 62,
+      "height": 62,
+      "sha256": "d0e4540cc2261d62a36b9a7189d18b50fcec554a7f923bdb0b2b5cceefc2c92f"
+    },
+    "formation_icon_4": {
+      "file": "formation_icon_4.png",
+      "width": 62,
+      "height": 62,
+      "sha256": "3d6ca3564416cc3aceec7499671d32919e3fb416597cb00b20b6c622f4f0f876"
+    },
+    "formation_icon_5": {
+      "file": "formation_icon_5.png",
+      "width": 62,
+      "height": 62,
+      "sha256": "91a05094c4fd378ba376b5a6c149981f5f217f2446e8c52868b9dc42f98a263a"
+    },
+    "badge_form_equipped": {
+      "file": "badge_form_equipped.png",
+      "width": 93,
+      "height": 43,
+      "sha256": "0900cb25b07c7baaadb58c12cdd3b6a93f0f1600cb109887fe820fd6c4b01ce4",
+      "border": [
+        16,
+        10,
+        16,
+        10
+      ]
+    },
+    "btn_form_switch": {
+      "file": "btn_form_switch.png",
+      "width": 91,
+      "height": 42,
+      "sha256": "ec5e22649b35841ec2270abd040716321edf8887cc3894959c0e3c27937e5d7e",
+      "border": [
+        16,
+        10,
+        16,
+        10
+      ]
+    },
+    "formation_row_selected": {
+      "file": "formation_row_selected.png",
+      "width": 596,
+      "height": 72,
+      "sha256": "c0e108bbe1a3328650a2a1aebc568e76bd217e5f7d5df063516b6476865cfb43",
+      "border": [
+        24,
+        16,
+        24,
+        16
+      ]
+    },
+    "formation_row_normal": {
+      "file": "formation_row_normal.png",
+      "width": 593,
+      "height": 68,
+      "sha256": "0886a5bc5c87332cbefd2645d10f4fd84d420d5d9e8b74ed45189ef088ab5149",
+      "border": [
+        24,
+        16,
+        24,
+        16
+      ]
+    },
+    "btn_bottom_secondary": {
+      "file": "btn_bottom_secondary.png",
+      "width": 240,
+      "height": 65,
+      "sha256": "f0a644dccec93f8588eae73133aa416fdab3bb7c22e056db885f0eaca4b0f354",
+      "border": [
+        28,
+        16,
+        28,
+        16
+      ]
+    },
+    "btn_bottom_primary": {
+      "file": "btn_bottom_primary.png",
+      "width": 311,
+      "height": 69,
+      "sha256": "a4da2bf23d3ad4c188ded765efb6aba67603799e5f8f880dbdf29e670031682b",
+      "border": [
+        34,
+        16,
+        34,
+        16
+      ]
+    },
+    "wuxing_affinity_shell_empty": {
+      "file": "wuxing_affinity_shell_empty.png",
+      "width": 1680,
+      "height": 944,
+      "sha256": "3fd78bfea854442ce467abbb8b5dd5661181afc44d321c83766df2741e5a5b26"
+    }
+  }
+}

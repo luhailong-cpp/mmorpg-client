@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using MmorpgClient.Game.PlayerFeatures;
+using MmorpgClient.Net;
 using MmorpgClient.Net.Generated;
 using NUnit.Framework;
 
@@ -173,6 +174,115 @@ namespace MmorpgClient.Tests.EditMode.Battle
             _net.Calls[2].FailWith("请求超时");
             Assert.That(_client.BusySort, Is.False);
             Assert.That(_client.BagError, Is.EqualTo("请求超时"));
+        }
+
+        // ── 仓库扩容 ────────────────────────────────────────
+
+        private const ulong ExpandPrice = 70; // 服务端报多少就回传多少
+        private List<FakeBattleTransport.RecordedCall> Expansions => _net.CallsOf(MessageIds.ExpandBagCapacity);
+        private int BagReads => _net.CallsOf(SceneBagClientPlayerRpc.GetBagMessageId).Count;
+
+        [Test]
+        public void ExpandWarehouseSendsOncePerTapAndShowsOnlyTheServerCapacity()
+        {
+            LoadBag(1);
+            Assert.That(_client.ExpandWarehouseCapacity(40, ExpandPrice), Is.True);
+            Assert.That(_client.ExpandWarehouseCapacity(40, ExpandPrice), Is.False, "上一次没回包之前的连点不再发包");
+            Assert.That(Expansions.Count, Is.EqualTo(1));
+            var request = (ExpandBagCapacityRequest)Expansions[0].Request;
+            Assert.That(request.ClientRequestId, Is.Not.Zero);
+            Assert.That(request.BagType, Is.EqualTo(PlayerFeaturesClient.WarehouseBagType));
+            Assert.That(request.ExpectedCapacity, Is.EqualTo(40));
+            Assert.That(request.ExpectedPriceDiamond, Is.EqualTo(ExpandPrice));
+            Assert.That(_client.Bag.Layout.Capacity, Is.EqualTo(40), "回包之前不预先改格数");
+
+            var expanded = Bag(1);
+            expanded.Layout.Capacity = 60;
+            Expansions[0].Respond(new ExpandBagCapacityResponse { NewCapacity = 60, MaxCapacity = 300, Bag = expanded });
+            Assert.That(_client.Bag.Layout.Capacity, Is.EqualTo(60));
+            Assert.That(_errors, Is.Empty);
+
+            Assert.That(_client.ExpandWarehouseCapacity(60, ExpandPrice), Is.True);
+            Assert.That(((ExpandBagCapacityRequest)Expansions[1].Request).ClientRequestId, Is.Not.EqualTo(request.ClientRequestId),
+                "下一次扩容是新的一次操作,不能沿用旧键");
+        }
+
+        [TestCase(OutstandingCalls.TimeoutDetail)]
+        [TestCase("server tip=1003")]
+        public void ExpandWarehouseResendsTheSameRequestOnceWhenTheOutcomeIsUnknown(string unknown)
+        {
+            LoadBag(1);
+            _client.ExpandWarehouseCapacity(40, ExpandPrice);
+            Expansions[0].FailWith(unknown);
+            Assert.That(Expansions.Count, Is.EqualTo(2));
+            Assert.That(Expansions[1].Request, Is.EqualTo(Expansions[0].Request), "键与参数都不变,服务端才认得出是同一次");
+            Assert.That(_errors, Is.Empty);
+
+            var expanded = Bag(1);
+            expanded.Layout.Capacity = 60;
+            Expansions[1].Respond(new ExpandBagCapacityResponse { Replayed = true, NewCapacity = 60, Bag = expanded });
+            Assert.That(_client.Bag.Layout.Capacity, Is.EqualTo(60));
+            Assert.That(_errors, Is.Empty);
+        }
+
+        [TestCase(OutstandingCalls.TimeoutDetail)]
+        [TestCase("server tip=1008")]
+        public void ExpandWarehouseStillUnknownAfterResendRereadsTheWarehouseAndKeepsTheReason(string second)
+        {
+            LoadBag(1);
+            _client.ExpandWarehouseCapacity(40, ExpandPrice);
+            Expansions[0].FailWith(OutstandingCalls.TimeoutDetail);
+            Expansions[1].FailWith(second);
+            Assert.That(Expansions.Count, Is.EqualTo(2), "只重发一次");
+            Assert.That(_errors.Count, Is.EqualTo(1));
+            Assert.That(_errors[0], Does.Not.Contain(OutstandingCalls.TimeoutDetail), "传输层的内部英文串不上屏");
+            Assert.That(BagReads, Is.EqualTo(2), "首发可能已经扩过:重拉仓库");
+
+            var expanded = Bag(1);
+            expanded.Layout.Capacity = 60;
+            _net.Calls[_net.Calls.Count - 1].Respond(new GetBagResponse { Bag = expanded });
+            Assert.That(_client.Bag.Layout.Capacity, Is.EqualTo(60));
+            Assert.That(_client.EquipmentError, Is.EqualTo(_errors[0]), "重拉成功不能把失败原因冲掉");
+            Assert.That(_client.ExpandWarehouseCapacity(60, ExpandPrice), Is.True, "收尾后可以再点");
+            Assert.That(_client.EquipmentError, Is.Empty);
+        }
+
+        [TestCase((uint)bag_error.KBagExpandPriceChanged, true)]
+        [TestCase((uint)bag_error.KBagExpandMaxReached, true)]
+        [TestCase((uint)bag_error.KBagTemporaryRetrieveBusy, false)]
+        [TestCase((uint)asset_error.KAssetCurrencyInsufficient, false)]
+        public void ExpandWarehouseRejectionShowsTheReasonAndRereadsOnlyWhenTheCapacityIsStale(uint tipId, bool rereads)
+        {
+            LoadBag(1);
+            var before = _client.Bag;
+            _client.ExpandWarehouseCapacity(40, ExpandPrice);
+            Expansions[0].Respond(new ExpandBagCapacityResponse { ErrorMessage = new TipInfoMessage { Id = tipId }, MaxCapacity = 300 });
+            Assert.That(_client.Bag, Is.SameAs(before));
+            Assert.That(_client.EquipmentError, Does.Contain(tipId.ToString()));
+            Assert.That(BagReads, Is.EqualTo(rereads ? 2 : 1));
+            Assert.That(_client.ExpandWarehouseCapacity(40, ExpandPrice), Is.True);
+        }
+
+        [Test]
+        public void ExpandWarehouseSuccessWithoutSnapshotRereadsInsteadOfKeepingTheOldCapacity()
+        {
+            LoadBag(1);
+            _client.ExpandWarehouseCapacity(40, ExpandPrice);
+            Expansions[0].Respond(new ExpandBagCapacityResponse { NewCapacity = 60 });
+            Assert.That(_errors.Count, Is.EqualTo(1));
+            Assert.That(BagReads, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void ExpandWarehouseIsReleasedByDisconnectAndIgnoresTheLateReply()
+        {
+            LoadBag(1);
+            _client.ExpandWarehouseCapacity(40, ExpandPrice);
+            _net.RaiseDisconnected();
+            Expansions[0].FailWith(OutstandingCalls.TimeoutDetail);
+            Assert.That(Expansions.Count, Is.EqualTo(1), "换了连接就不再重发");
+            Assert.That(_errors, Is.Empty);
+            Assert.That(_client.ExpandWarehouseCapacity(40, ExpandPrice), Is.True);
         }
 
         [Test]

@@ -174,6 +174,8 @@ namespace MmorpgClient.UI.Ugui.Social
                     () => Show(selected), primary: active, enabled: true, size: 24f);
                 _fidelityTabs[page] = tabBtn;
             }
+            _friendsLabel = FPillButton(_fidelityContent, "SocialFriends", FriendsLabel, 1590, 94, 172, 44,
+                () => FriendsRequested?.Invoke(), primary: false, enabled: !State.IsPreview, size: 22f).GetComponentInChildren<TMP_Text>();
             var closeSp = QdaoUguiTheme.LoadSprite("UI/Ugui/TeamStyleCommon/win_close_btn");
             if (closeSp != null)
             {
@@ -186,8 +188,6 @@ namespace MmorpgClient.UI.Ugui.Social
             {
                 FHit(_fidelityContent, "SocialClose", "", 1753, 51, 75, 73, Hide);
             }
-            _friendsLabel = FPillButton(_fidelityContent, "SocialFriends", FriendsLabel, 1590, 94, 172, 44,
-                () => FriendsRequested?.Invoke(), primary: false, enabled: !State.IsPreview, size: 22f).GetComponentInChildren<TMP_Text>();
             FHairline(_fidelityContent, "SocialTopHeaderRule", 154f, 145f, 1622f);
             if(State.Page==SocialPage.World)RenderFidelityWorld();
             else if(State.Page==SocialPage.Groups)RenderFidelityGroups();

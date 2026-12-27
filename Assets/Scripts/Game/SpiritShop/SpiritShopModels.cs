@@ -478,7 +478,8 @@ namespace MmorpgClient.Game.SpiritShop
         public static string LimitLabel(global::SpiritShopGoodsView goods, global::SpiritShopLimitGroupView group)
         {
             if (goods == null) return string.Empty;
-            if (goods.LimitGroupId > 0 && group != null)
+            // 两种限购都有的商品（401 新春礼盒）：份数先买完时显示份数限购，不然玩家看到共享限额还有余量却买不了。
+            if (goods.LimitGroupId > 0 && group != null && RemainingGoodsQuota(goods) > 0)
             {
                 string cycle = group.ResetKind == 1 ? UiText.Get(UiTextIds.GAME_SPIRITSHOP_0051) : UiText.Get(UiTextIds.GAME_SPIRITSHOP_0052);
                 return UiText.Format(UiTextIds.GAME_SPIRITSHOP_0053,cycle,group.UsedWeight,group.MaxWeight,goods.LimitGroupWeight);

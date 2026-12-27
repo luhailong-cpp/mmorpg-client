@@ -61,9 +61,12 @@ namespace MmorpgClient.UI.Ugui
                 view.name = "QdaoServerSelectUgui";
 
                 var contentRoot = instance.transform.Find("ContentRoot") as RectTransform;
-                Viewport.UiViewportHost.Attach(root, contentRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
-
                 view.Initialize(app);
+                Viewport.UiViewportHost.Attach(
+                    root,
+                    contentRoot,
+                    Viewport.UiViewportLayoutKind.NativeDual,
+                    snapshot => { if (view != null) view.ApplyViewportLayout(snapshot); });
                 Debug.Log("[AppBootstrap] uGUI server-select vertical slice active");
                 return new QdaoUguiRuntime(root, view);
             }

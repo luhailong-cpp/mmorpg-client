@@ -306,8 +306,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
             }
             CloseRegionPanel();
-            _travelPanel.gameObject.SetActive(false);
+            _travelPanel.gameObject.SetActive(_isPortraitLayout);
             _root.gameObject.SetActive(true);
+            if (_isPortraitLayout) ReflowDestinationButtonsForOrientation();
         }
 
         public void Hide()

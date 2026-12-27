@@ -33,7 +33,7 @@ namespace MmorpgClient.UI.Ugui.Battle
     ///     BattleClient(唯一事实源),不在本类另存一份连接状态。
     /// 对 BattleUiRoot 的公开接口与旧版保持一致。
     /// </summary>
-    public sealed class BattleScreen
+    public sealed partial class BattleScreen
     {
         private enum PendingKind { None, Attack, Skill, Item, Capture, RecallPet }
 
@@ -374,6 +374,59 @@ namespace MmorpgClient.UI.Ugui.Battle
         internal BattleStateS2C CurrentState => _state;
         /// <summary>演出层(BattleUiRoot 结算/测试可用)。</summary>
         public BattlePresenter Presenter => _presenter;
+
+        /// <summary>单向导出新手弱引导只读回合上下文快照（零可变引用泄漏，观战/回放/战前变阵自动关闭）。</summary>
+        public bool TryBuildOnboardingBattleContext(out MmorpgClient.Game.Onboarding.StarterBattleContext context)
+        {
+            bool inPrep = _prepState != null && _prepState.Active;
+            if (!IsOpen || IsReadOnly || inPrep || _state == null || _phase == BattlePhase.None || _phase == BattlePhase.Ended)
+            {
+                context = default;
+                return false;
+            }
+
+            bool waitingAction = _phase == BattlePhase.WaitingAction && !_playing && IsChannelReady() && !IsPreviousRoundOnShow();
+            var acting = FindMyActor();
+            bool isAuto = _owner?.Client != null ? _owner.Client.IsMyActorAuto : (acting?.IsAuto == true);
+            bool subPanelBlocking =
+                (_skillPanel != null && _skillPanel.gameObject.activeSelf) ||
+                (_skillDetailCard != null && _skillDetailCard.IsVisible) ||
+                (_itemBagPanel != null && _itemBagPanel.IsVisible) ||
+                (_summonDrawer != null && _summonDrawer.gameObject.activeSelf) ||
+                (_statusPopup != null && _statusPopup.gameObject.activeSelf) ||
+                (_prepBanPanel != null && _prepBanPanel.gameObject.activeSelf) ||
+                _pending != PendingKind.None;
+
+            bool hasControlledPet = false;
+            bool allPetsSubmitted = true;
+            for (int i = 0; i < _state.Actors.Count; i++)
+            {
+                var actor = _state.Actors[i];
+                if (actor == null || actor.ActorType != eBattleActorType.BattleActorTypePet) continue;
+                if (!IsCommanded(actor) || actor.IsDead || actor.Fled) continue;
+                hasControlledPet = true;
+                if (!IsSubmitted(actor.ActorId))
+                    allPetsSubmitted = false;
+            }
+
+            bool actingIsPet = acting != null && acting.ActorType == eBattleActorType.BattleActorTypePet;
+            bool characterSubmitted = _myId != 0ul && IsSubmitted(_myId);
+            bool quickParryVisible = _quickParryButton?.Rect != null && _quickParryButton.Rect.gameObject.activeSelf;
+
+            context = new MmorpgClient.Game.Onboarding.StarterBattleContext(
+                inPlayableBattle: true,
+                battleId: _state.BattleId,
+                roundIndex: _state.RoundIndex,
+                waitingAction: waitingAction,
+                isAuto: isAuto,
+                subPanelBlocking: subPanelBlocking,
+                hasControlledPet: hasControlledPet,
+                actingIsPet: actingIsPet,
+                characterSubmitted: characterSubmitted,
+                petSubmitted: hasControlledPet && allPetsSubmitted,
+                quickParryVisible: quickParryVisible);
+            return true;
+        }
 
         // Read the existing rendered objects; acceptance must never manufacture a second view.
         internal bool TryGetAppearanceView(ulong actorId, out BattleUnitView view, out Image portrait)
@@ -1452,7 +1505,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             _notReadySince = -1f;   // 宽限期从本局第一次观察到未就绪起算
             ApplyChannelBanner(BattleChannelBanner.Hidden);
             _root.gameObject.SetActive(true);
-            ApplyTopSafety();
+            RefreshViewportLayout(force: true);
             _logPanel.Clear();
             _logPanel.SetVisible(false);
             _orderBar.Clear();
@@ -1820,7 +1873,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
             float pulseAlpha = 0.85f + 0.15f * Mathf.Sin(Time.unscaledTime * 5f);
             foreach (var view in _views) view.UpdateChargeBadge(pulseAlpha);
-            ApplyTopSafety();
+            RefreshViewportLayout(force: false);
             // 直连状态没有「掉线恢复中」事件(IBattleChannel 只报就绪 / 终结),每帧轮询才能及时置灰;
             // 放在播放分支之前:回合播放中直连断开 / 恢复,横幅照样更新
             RefreshChannelState();
@@ -1944,47 +1997,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
         }
 
-        /// <summary>只移动战斗顶部控件，避让设备安全区与小游戏右上胶囊；舞台和底部指令不位移。</summary>
-        private void ApplyTopSafety()
-        {
-            var canvas = _hudRoot.GetComponentInParent<Canvas>();
-            if (canvas == null) return;
-            canvas = canvas.rootCanvas;
-            var pixels = canvas.pixelRect;
-            if (pixels.width <= 0f || pixels.height <= 0f) return;
-            float insetPixels = 0f;
-            if (canvas.targetDisplay == 0 && Screen.safeArea.width > 0f && Screen.safeArea.height > 0f)
-                insetPixels = Mathf.Max(0f, pixels.yMax - Mathf.Min(pixels.yMax, Screen.safeArea.yMax));
-#if UNITY_WEBGL && !UNITY_EDITOR
-            // 微信/抖音胶囊不一定计入 Screen.safeArea；保守预留宿主原生按钮上带。
-            insetPixels = Mathf.Max(insetPixels, 76f);
-#endif
-            float scale = Mathf.Max(0.001f, canvas.scaleFactor);
-            float offset = insetPixels / scale;
-            if (Mathf.Abs(offset - _safeTopOffsetDesign) < 0.5f) return;
-            _safeTopOffsetDesign = offset;
-            _roundCounter.Root.anchoredPosition = new Vector2(RoundCounterX, -(RoundCounterY + offset));
-            _logPanel.ButtonRoot.anchoredPosition = new Vector2(LogButtonRect.x, -(LogButtonRect.y + offset));
-            _orderBar.Root.anchoredPosition = new Vector2(0f, -(BattleActionOrderBar.Top + offset));
-            _timerRoot.anchoredPosition = new Vector2(TimerRect.x, -(TimerRect.y + offset));
-            _phaseText.rectTransform.anchoredPosition = new Vector2(40f, -(98f + offset));
-            if (_spectatorPrepBanner != null)
-                _spectatorPrepBanner.anchoredPosition = new Vector2(920f, -(122f + offset));
-            if (_banStripRoot != null)
-                _banStripRoot.anchoredPosition = new Vector2((QdaoUguiTheme.DesignWidth - 560f) * 0.5f, -(118f + offset));
-            if (_banStripDetailRoot != null)
-                _banStripDetailRoot.anchoredPosition = new Vector2((QdaoUguiTheme.DesignWidth - 680f) * 0.5f, -(178f + offset));
-            if (_winStreakBanner != null)
-                _winStreakBanner.anchoredPosition = new Vector2(548f, -(24f + offset));
-            _pendingText.rectTransform.anchoredPosition = new Vector2(PendingTextRect.x,
-                -(PendingTextRect.y + offset));
-            float partyOffset = offset;
-#if UNITY_WEBGL && !UNITY_EDITOR
-            // 角色卡占右上角整列；其首卡须落在宿主胶囊下方。
-            partyOffset = Mathf.Max(partyOffset, 155f);
-#endif
-            _partyCards.SetTopOffset(partyOffset);
-        }
+        /// <summary>顶栏安全区与胶囊偏移已统一收敛至 BattleScreen.OrientationLayout.cs 的双方向策略。</summary>
+        private void ApplyTopSafety() => RefreshViewportLayout(force: false);
 
         /// <summary>上一回合的战斗和回合结束还没放完,还没轮到收集指令。第一回合之前没有战斗。</summary>
         private bool IsPreviousRoundOnShow()
@@ -2972,10 +2986,15 @@ namespace MmorpgClient.UI.Ugui.Battle
             var me = FindMyActor();
             bool isPet = me?.ActorType == eBattleActorType.BattleActorTypePet;
             _petSkillLimitText.gameObject.SetActive(isPet);
+            float panelW = _skillPanel != null && _skillPanel.sizeDelta.x > 100f ? _skillPanel.sizeDelta.x : 900f;
+            float panelH = _skillPanel != null && _skillPanel.sizeDelta.y > 100f ? _skillPanel.sizeDelta.y : 400f;
+            float innerW = Mathf.Max(320f, panelW - 48f);
+            float listBottom = Mathf.Max(160f, panelH - 24f);
+            float colPitch = _isPortraitLayout ? Mathf.Floor((innerW - 270f) * 0.5f) : 284f;
             float viewportTop = isPet ? SkillPanelTitleBottom + 34f : 76f;
-            float viewportHeight = SkillPanelListBottom - viewportTop;
+            float viewportHeight = listBottom - viewportTop;
             _skillViewport.anchoredPosition = new Vector2(24f, -viewportTop);
-            _skillViewport.sizeDelta = new Vector2(852f, viewportHeight);
+            _skillViewport.sizeDelta = new Vector2(innerW, viewportHeight);
             _skillEmptyText.rectTransform.anchoredPosition = new Vector2(24f, -viewportTop);
 
             // 列表、分组与能否施放都来自战斗快照(skill_table_ids / runtime_skills / skill_block_reasons),这里只补显示元数据
@@ -2991,7 +3010,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     if (column > 0) { y += SkillPanelRowPitch; column = 0; }
                     group = entry.Group;
                     var header = QdaoUguiFactory.CreateText($"SkillGroup_{(int)entry.Group}", _skillContent,
-                        4f, y, 844f, 32f, BattleSkillPanelLogic.GroupTitle(entry.Group), 22f, QdaoUguiTheme.StatusCream);
+                        4f, y, innerW - 8f, 32f, BattleSkillPanelLogic.GroupTitle(entry.Group), 22f, QdaoUguiTheme.StatusCream);
                     header.fontStyle = FontStyles.Bold;
                     header.raycastTarget = false;
                     _skillPanelRows.Add(header.gameObject);
@@ -3003,11 +3022,11 @@ namespace MmorpgClient.UI.Ugui.Battle
                     y += SkillPanelRowPitch;
                     continue;
                 }
-                CreateSkillButton(me, entry, column * 284f, y, lastUsedSkillId);
+                CreateSkillButton(me, entry, column * colPitch, y, lastUsedSkillId);
                 if (++column == 3) { column = 0; y += SkillPanelRowPitch; }
             }
             if (column > 0) y += SkillPanelRowPitch;
-            _skillContent.sizeDelta = new Vector2(852f, Mathf.Max(viewportHeight, y));
+            _skillContent.sizeDelta = new Vector2(innerW, Mathf.Max(viewportHeight, y));
             _skillScroll.verticalNormalizedPosition = 1f;
             _skillEmptyText.gameObject.SetActive(entries.Count == 0);
         }
@@ -3828,7 +3847,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             var normalCardSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_candidate_normal");
             var selectedCardSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_candidate_selected");
             var bucket = grouped[_prepBanTabIndex];
-            const int cols = 18;
+            int cols = _isPortraitLayout ? 9 : 18;
+            float contentW = _isPortraitLayout ? 968f : 1912f;
+            float minContentH = _isPortraitLayout ? 386f : 300f;
             const float cardSize = 92f;
             const float pitch = 104f;
             Color normalInk = QdaoUguiTheme.Html("#172D20");
@@ -3902,7 +3923,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
 
             int totalRows = (bucket.Count + cols - 1) / cols;
-            _prepBanContent.sizeDelta = new Vector2(1912f, Mathf.Max(300f, totalRows * pitch + 16f));
+            _prepBanContent.sizeDelta = new Vector2(contentW, Mathf.Max(minContentH, totalRows * pitch + 16f));
         }
 
         private void RefreshPrepSkillCloneUi()
@@ -4008,7 +4029,9 @@ namespace MmorpgClient.UI.Ugui.Battle
             var normalCardSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_candidate_normal");
             var selectedCardSprite = SeasonEconomyUiArt.LoadBattlePrepSkillBanSlice("prep_ban_candidate_selected");
             var bucket = grouped[_prepBanTabIndex];
-            const int cols = 18;
+            int cols = _isPortraitLayout ? 9 : 18;
+            float contentW = _isPortraitLayout ? 968f : 1912f;
+            float minContentH = _isPortraitLayout ? 386f : 300f;
             const float cardSize = 92f;
             const float pitch = 104f;
             Color normalInk = QdaoUguiTheme.Html("#172D20");
@@ -4059,7 +4082,7 @@ namespace MmorpgClient.UI.Ugui.Battle
             }
 
             int totalRows = (bucket.Count + cols - 1) / cols;
-            _prepBanContent.sizeDelta = new Vector2(1912f, Mathf.Max(300f, totalRows * pitch + 16f));
+            _prepBanContent.sizeDelta = new Vector2(contentW, Mathf.Max(minContentH, totalRows * pitch + 16f));
         }
 
         private void OnPrepCloneCandidateClicked(uint skillId)
@@ -5019,6 +5042,12 @@ namespace MmorpgClient.UI.Ugui.Battle
             _replayJumpButton?.SetVisible(visible);
             _replayStatsButton?.SetVisible(visible);
             _replayOverlay?.SetVisible(visible);
+            if (_isPortraitLayout && _stopWatchButton?.Rect != null)
+            {
+                PlaceRect(_stopWatchButton.Rect, OffsetY(
+                    visible ? BattlePortraitProfile.ReplayControlRect(8) : BattlePortraitProfile.StopWatchRect,
+                    -_lastAppliedBottomInsetPx));
+            }
         }
 
         private void OnReplayJumpClicked()
@@ -5188,43 +5217,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         public void ApplyOrientationLayout(Viewport.ViewportSnapshot snapshot)
         {
             if (_root == null) return;
-            bool portrait = snapshot.IsPortrait;
-            float w = portrait ? BattlePortraitProfile.DesignWidth : QdaoUguiTheme.DesignWidth;
-            float h = portrait ? BattlePortraitProfile.DesignHeight : QdaoUguiTheme.DesignHeight;
-
-            SetLayerSize(_root, w, h);
-            SetLayerSize(_world, w, h);
-            SetLayerSize(_stageRoot, w, h);
-            SetLayerSize(_fxLayer, w, h);
-            SetLayerSize(_plateLayer, w, h);
-            SetLayerSize(_numberLayer, w, h);
-            SetLayerSize(_overlayLayer, w, h);
-            SetLayerSize(_hudRoot, w, h);
-
-            _commandRing?.ApplyOrientationLayout(portrait);
-
-            float topOffset = portrait ? Mathf.Max(0f, snapshot.LogicalSafeTopInsetPx) : 0f;
-            PlaceRect(_timerRoot, OffsetY(portrait ? BattlePortraitProfile.TimerRect : TimerRect, topOffset));
-            PlaceRect(_phaseText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.PhaseRect : new Rect(40f, 98f, 620f, 36f), topOffset));
-            PlaceRect(_pendingText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.PendingRect : PendingTextRect, topOffset));
-            PlaceRect(_spectateText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.SpectateInfoRect : new Rect(40f, 170f, 620f, 40f), topOffset));
-            PlaceRect(_channelBanner?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.ChannelBannerRect : ChannelBannerRect, topOffset));
-            PlaceRect(_reconnectButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.ReconnectRect : ReconnectRect, topOffset));
-
-            float bottomLift = portrait ? Mathf.Max(0f, snapshot.LogicalSafeBottomInsetPx) : 0f;
-            PlaceRect(_targetHintText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.TargetHintRect : TargetHintRect, -bottomLift));
-            PlaceRect(_confirmButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.ConfirmRect : ConfirmRect, -bottomLift));
-            PlaceRect(_cancelButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.CancelRect : CancelRect, -bottomLift));
-            PlaceRect(_hintText?.rectTransform, OffsetY(portrait ? BattlePortraitProfile.HintRect : HintRect, -bottomLift));
-            PlaceRect(_stopWatchButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.StopWatchRect : StopWatchRect, -bottomLift));
-            PlaceRect(_surrenderButton?.Rect, OffsetY(portrait ? BattlePortraitProfile.SurrenderRect : SurrenderButtonRect, -bottomLift));
-            PlaceRect(_skillPanel, portrait ? BattlePortraitProfile.SkillPanelRect : new Rect(830f, 380f, 900f, 400f));
-            _itemBagPanel?.ApplyOrientation();
-            _skillDetailCard?.ApplyOrientation(portrait, topOffset, bottomLift);
-
-            // 战斗已打开且非播片态时，立即按新方向重排全员 10v10 阵位与深度缩放
-            if (_state != null && !IsPresentingTurn)
-                ApplyState(_state);
+            float topInset = ResolveEffectiveLogicalTopInset(snapshot);
+            float bottomInset = snapshot.IsPortrait ? Mathf.Max(0f, snapshot.LogicalSafeBottomInsetPx) : 0f;
+            ApplyOrientationLayoutInternal(snapshot, topInset, bottomInset, rebuildUnitsIfIdle: true);
         }
 
         private static void SetLayerSize(RectTransform rect, float w, float h)

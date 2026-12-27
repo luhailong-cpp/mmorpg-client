@@ -514,38 +514,39 @@ namespace MmorpgClient.UI.Ugui.Ranked
 
             if (entry.FormationId >= 1u && entry.FormationId <= WuxingExpansionModels.MaxFormationId && season != null)
             {
-                if (season.EquipFormation(entry.FormationId))
+                if (season.EquippedFormationId == entry.FormationId || season.EquipFormation(entry.FormationId))
                     applied.Add(WuxingExpansionModels.FormationName(entry.FormationId));
             }
-            if (entry.SeasonSealId != 0u && season != null)
+
+            var synthBuild = new global::Match.RankedFeaturedBuildView
             {
-                if (season.Snapshot == null) season.RequestState();
-                else if (season.Snapshot.UnlockedSealIds != null && season.Snapshot.UnlockedSealIds.Contains(entry.SeasonSealId)
-                    && season.EquipSeal(entry.SeasonSealId))
-                {
-                    string sealName = SeasonSealTableManager.Instance?.FindById(entry.SeasonSealId)?.Name
-                        ?? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0057, entry.SeasonSealId);
-                    applied.Add(sealName);
-                }
+                SeasonSealId = entry.SeasonSealId,
+                StarterPetTableId = entry.StarterPetTableId,
+            };
+            var plan = RankedFormatting.EvaluateFeaturedBuildCopyPlan(
+                synthBuild,
+                season?.Snapshot,
+                pets?.Pets,
+                id => SeasonSealTableManager.Instance?.FindById(id)?.Name,
+                id => PetTableManager.Instance?.FindById(id)?.Name);
+
+            if (plan.MissingSeal && season != null && season.Snapshot == null)
+                season.RequestState();
+            if (plan.MissingPet && pets != null && !pets.HasList)
+                pets.RequestList();
+
+            if ((plan.CanEquipSeal && season != null && season.EquipSeal(plan.TargetSealId)) || plan.AlreadyEquippedSeal)
+            {
+                string sealName = SeasonSealTableManager.Instance?.FindById(entry.SeasonSealId)?.Name
+                    ?? UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0057, entry.SeasonSealId);
+                applied.Add(sealName);
             }
-            if (entry.StarterPetTableId != 0u && pets != null)
+            if (plan.CanSummonPet && pets != null && !pets.Busy)
             {
-                if (!pets.HasList) pets.RequestList();
-                else if (!pets.Busy && pets.Pets?.Pets != null)
-                {
-                    for (int i = 0; i < pets.Pets.Pets.Count; i++)
-                    {
-                        var p = pets.Pets.Pets[i];
-                        if (p != null && p.PetTableId == entry.StarterPetTableId && p.PetId != 0UL)
-                        {
-                            pets.Summon(p.PetId);
-                            string petName = PetTableManager.Instance?.FindById(entry.StarterPetTableId)?.Name
-                                ?? UiText.Format(UiTextIds.GAME_CORELOOP_0389, entry.StarterPetTableId);
-                            applied.Add(petName);
-                            break;
-                        }
-                    }
-                }
+                pets.Summon(plan.TargetPetId);
+                string petName = PetTableManager.Instance?.FindById(entry.StarterPetTableId)?.Name
+                    ?? UiText.Format(UiTextIds.GAME_CORELOOP_0389, entry.StarterPetTableId);
+                applied.Add(petName);
             }
 
             if (applied.Count > 0)

@@ -99,6 +99,23 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(((RenamePetRequest)rename.Request).Name, Is.EqualTo("新绛铃"));
         }
 
+        /// <summary>两版服务端回改名的方式不同：C++ 先回「已受理」和旧列表，名字审过再推新列表；Java 审完才回，直接带新列表。</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void RenameTakesEffectWhetherTheServerAnswersBeforeOrAfterReview(bool acceptedFirst)
+        {
+            var renamed = _list.Clone();
+            renamed.Pets.Single(pet => pet.PetId == PetId).Name = "新绛铃";
+            _client.Rename(PetId, "新绛铃");
+
+            _net.CallsOf(MessageIds.RenamePet).Single()
+                .Respond(new RenamePetResponse { Pets = acceptedFirst ? _list.Clone() : renamed });
+            Assert.That(_client.Busy, Is.False);
+            if (acceptedFirst) _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = renamed });
+
+            Assert.That(_client.Pets.Pets.Single(pet => pet.PetId == PetId).Name, Is.EqualTo("新绛铃"));
+        }
+
         [Test]
         public void ShopRequiresPriceConfirmationAndSelectsPurchasedInstance()
         {
@@ -119,6 +136,25 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(Button("ShopBuy").gameObject.activeInHierarchy, Is.False);
             Click("Summon");
             Assert.That(((SummonPetRequest)_net.CallsOf(MessageIds.SummonPet).Single().Request).PetId, Is.EqualTo(PetId + 1));
+        }
+
+        [Test]
+        public void SquadSlotUnlockShowsTheServerPriceAndHidesWhenNotForSale()
+        {
+            _list.UnlockedSquadPresetSlots = 2;
+            _list.EffectiveSquadPresetSlots = 2;
+            _list.MaxSquadPresetSlots = 5;
+            _list.NextSquadSlotPriceDiamond = 70;
+            _panel.ApplyList(_list);
+            Click("PetSquadPresetsBtn");
+            Assert.That(Text("UnlockSquad_3Text").text, Is.EqualTo("永久解锁 (70灵石)"));
+            Click("UnlockSquad_3");
+            var request = (UnlockPetSquadPresetSlotRequest)_net.CallsOf(MessageIds.UnlockPetSquadPresetSlot).Single().Request;
+            Assert.That(request.ExpectedPriceDiamond, Is.EqualTo(70));
+
+            _list.NextSquadSlotPriceDiamond = 0;
+            _panel.ApplyList(_list);
+            Assert.That(_uiRoot.GetComponentsInChildren<Button>(true).Any(button => button.name == "UnlockSquad_3Plate"), Is.False);
         }
 
         [TestCase(false)]
@@ -251,6 +287,35 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Button("AcquirePet").onClick.Invoke();
             Assert.That(_net.CallsOf(MessageIds.GmGrantPet), Has.Count.EqualTo(1));
             Assert.That(_client.HasList, Is.False);
+        }
+
+        [Test]
+        public void ArchiveAndSquadModalsStayAboveFidelityControlsAndCloseCleanly()
+        {
+            var objectTab = Button("ExactObjectTab_0").transform;
+            var pointsViewport = _uiRoot.GetComponentsInChildren<RectTransform>(true)
+                .Single(r => r.name == "V10PetPointsViewport");
+
+            Click("Tab图鉴");
+            var gallery = _uiRoot.GetComponentInChildren<PetArchivePreview>(true).transform;
+            Assert.That(gallery.gameObject.activeSelf, Is.True);
+            Assert.That(gallery.GetSiblingIndex(), Is.GreaterThan(objectTab.GetSiblingIndex()),
+                "灵宠图鉴须压在顶部人物/灵宠切换签之上，防止右上关闭按钮被人物签拦截");
+            _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = _list });
+            Assert.That(gallery.GetSiblingIndex(), Is.GreaterThan(objectTab.GetSiblingIndex()));
+            Click("CloseGallery");
+            Assert.That(gallery.gameObject.activeSelf, Is.False);
+
+            Click("PetSquadPresetsBtn");
+            var squadModal = _uiRoot.GetComponentsInChildren<RectTransform>(true)
+                .Single(r => r.name == "PetSquadPresetsModal");
+            Assert.That(squadModal.gameObject.activeSelf, Is.True);
+            Assert.That(squadModal.GetSiblingIndex(), Is.GreaterThan(pointsViewport.GetSiblingIndex()),
+                "阵容预设弹窗须压在加点视口与顶栏页签之上");
+            _net.PushNotify(MessageIds.NotifyPetListChanged, new PetListChangedS2C { Pets = _list });
+            Assert.That(squadModal.GetSiblingIndex(), Is.GreaterThan(pointsViewport.GetSiblingIndex()));
+            Click("SquadClose");
+            Assert.That(squadModal.gameObject.activeSelf, Is.False);
         }
 
         private void OpenGallery(string id)

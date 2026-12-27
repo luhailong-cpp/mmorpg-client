@@ -24,46 +24,46 @@ public static partial class PlayerRewardedAdReflection {
         string.Concat(
           "CiRwcm90by9zY2VuZS9wbGF5ZXJfcmV3YXJkZWRfYWQucHJvdG8aG3Byb3Rv",
           "L2RiL3Byb3RvX29wdGlvbi5wcm90bxobcHJvdG8vY29tbW9uL2Jhc2UvdGlw",
-          "LnByb3RvIuoBChJSZXdhcmRlZEFkU2xvdFZpZXcSDwoHc2xvdF9pZBgBIAEo",
-          "DRIPCgdlbmFibGVkGAIgASgIEhEKCW1pbl9sZXZlbBgDIAEoDRITCgtkYWls",
-          "eV9saW1pdBgEIAEoDRIVCg1jbGFpbWVkX3RvZGF5GAUgASgNEhUKDW5leHRf",
-          "cmVzZXRfbXMYBiABKAQSGQoRY29vbGRvd25fdW50aWxfbXMYByABKAQSFQoN",
-          "Y3VycmVuY3lfdHlwZRgIIAEoDRIVCg1yZXdhcmRfYW1vdW50GAkgASgEEhMK",
-          "C3Jld2FyZF9raW5kGAogASgNIjMKGEdldFJld2FyZGVkQWRJbmZvUmVxdWVz",
-          "dBIXCg9jbGllbnRfcGxhdGZvcm0YASABKA0isAEKGUdldFJld2FyZGVkQWRJ",
-          "bmZvUmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9N",
-          "ZXNzYWdlEhYKDnNlcnZlcl90aW1lX21zGAIgASgEEhkKEWJpbmRfZ29sZF9i",
-          "YWxhbmNlGAMgASgEEhQKDGdvbGRfYmFsYW5jZRgEIAEoBBIiCgVzbG90cxgF",
-          "IAMoCzITLlJld2FyZGVkQWRTbG90VmlldyJJCh1CZWdpblJld2FyZGVkQWRT",
-          "ZXNzaW9uUmVxdWVzdBIPCgdzbG90X2lkGAEgASgNEhcKD2NsaWVudF9wbGF0",
-          "Zm9ybRgCIAEoDSJ2Ch5CZWdpblJld2FyZGVkQWRTZXNzaW9uUmVzcG9uc2US",
-          "JgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNzYWdlEhUKDWFk",
-          "X3Nlc3Npb25faWQYAiABKAQSFQoNZXhwaXJlc19hdF9tcxgDIAEoBCKiAQoW",
-          "Q2xhaW1SZXdhcmRlZEFkUmVxdWVzdBIZChFjbGllbnRfcmVxdWVzdF9pZBgB",
-          "IAEoBBIPCgdzbG90X2lkGAIgASgNEhUKDWFkX3Nlc3Npb25faWQYAyABKAQS",
-          "EQoJc3N2X3Byb29mGAQgASgJEhgKEHRhcmdldF9wYXJhbV91MzIYBSABKA0S",
-          "GAoQdGFyZ2V0X3BhcmFtX3N0chgGIAEoCSKFAgoXQ2xhaW1SZXdhcmRlZEFk",
-          "UmVzcG9uc2USJgoNZXJyb3JfbWVzc2FnZRgBIAEoCzIPLlRpcEluZm9NZXNz",
-          "YWdlEhUKDWN1cnJlbmN5X3R5cGUYAiABKA0SFQoNcmV3YXJkX2Ftb3VudBgD",
-          "IAEoBBIYChBjdXJyZW5jeV9iYWxhbmNlGAQgASgEEhQKDGdvbGRfYmFsYW5j",
-          "ZRgFIAEoBBIhCgRzbG90GAYgASgLMhMuUmV3YXJkZWRBZFNsb3RWaWV3EhAK",
-          "CHJlcGxheWVkGAcgASgIEhMKC3Jld2FyZF9raW5kGAggASgNEhoKEnJlcm9s",
-          "bGVkX3NpZ2lsX2lkcxgJIAMoDSrKAQoQQWRDbGllbnRQbGF0Zm9ybRIiCh5B",
-          "RF9DTElFTlRfUExBVEZPUk1fVU5TUEVDSUZJRUQQABImCiJBRF9DTElFTlRf",
-          "UExBVEZPUk1fV0VDSEFUX01JTklHQU1FEAESJgoiQURfQ0xJRU5UX1BMQVRG",
-          "T1JNX0RPVVlJTl9NSU5JR0FNRRACEh4KGkFEX0NMSUVOVF9QTEFURk9STV9J",
-          "T1NfQVBQEAMSIgoeQURfQ0xJRU5UX1BMQVRGT1JNX0FORFJPSURfQVBQEAQy",
-          "lgIKG1NjZW5lUmV3YXJkZWRBZENsaWVudFBsYXllchJKChFHZXRSZXdhcmRl",
-          "ZEFkSW5mbxIZLkdldFJld2FyZGVkQWRJbmZvUmVxdWVzdBoaLkdldFJld2Fy",
-          "ZGVkQWRJbmZvUmVzcG9uc2USWQoWQmVnaW5SZXdhcmRlZEFkU2Vzc2lvbhIe",
-          "LkJlZ2luUmV3YXJkZWRBZFNlc3Npb25SZXF1ZXN0Gh8uQmVnaW5SZXdhcmRl",
-          "ZEFkU2Vzc2lvblJlc3BvbnNlEkQKD0NsYWltUmV3YXJkZWRBZBIXLkNsYWlt",
-          "UmV3YXJkZWRBZFJlcXVlc3QaGC5DbGFpbVJld2FyZGVkQWRSZXNwb25zZRoK",
-          "gKjDAQGIqMMBAUIOWgVzY2VuZYABAZjUYQNiBnByb3RvMw=="));
+          "LnByb3RvIu8BChJSZXdhcmRlZEFkU2xvdFZpZXcSDwoHc2xvdF9pZBgBIAEo",
+          "DRIPCgdlbmFibGVkGAIgASgIEhEKCW1pbl9sZXZlbBgDIAEoDRIUCgx3ZWVr",
+          "bHlfbGltaXQYBCABKA0SGQoRY2xhaW1lZF90aGlzX3dlZWsYBSABKA0SFQoN",
+          "bmV4dF9yZXNldF9tcxgGIAEoBBIZChFjb29sZG93bl91bnRpbF9tcxgHIAEo",
+          "BBIVCg1jdXJyZW5jeV90eXBlGAggASgNEhUKDXJld2FyZF9hbW91bnQYCSAB",
+          "KAQSEwoLcmV3YXJkX2tpbmQYCiABKA0iMwoYR2V0UmV3YXJkZWRBZEluZm9S",
+          "ZXF1ZXN0EhcKD2NsaWVudF9wbGF0Zm9ybRgBIAEoDSKwAQoZR2V0UmV3YXJk",
+          "ZWRBZEluZm9SZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlw",
+          "SW5mb01lc3NhZ2USFgoOc2VydmVyX3RpbWVfbXMYAiABKAQSGQoRYmluZF9n",
+          "b2xkX2JhbGFuY2UYAyABKAQSFAoMZ29sZF9iYWxhbmNlGAQgASgEEiIKBXNs",
+          "b3RzGAUgAygLMhMuUmV3YXJkZWRBZFNsb3RWaWV3IkkKHUJlZ2luUmV3YXJk",
+          "ZWRBZFNlc3Npb25SZXF1ZXN0Eg8KB3Nsb3RfaWQYASABKA0SFwoPY2xpZW50",
+          "X3BsYXRmb3JtGAIgASgNInYKHkJlZ2luUmV3YXJkZWRBZFNlc3Npb25SZXNw",
+          "b25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5mb01lc3NhZ2US",
+          "FQoNYWRfc2Vzc2lvbl9pZBgCIAEoBBIVCg1leHBpcmVzX2F0X21zGAMgASgE",
+          "IqIBChZDbGFpbVJld2FyZGVkQWRSZXF1ZXN0EhkKEWNsaWVudF9yZXF1ZXN0",
+          "X2lkGAEgASgEEg8KB3Nsb3RfaWQYAiABKA0SFQoNYWRfc2Vzc2lvbl9pZBgD",
+          "IAEoBBIRCglzc3ZfcHJvb2YYBCABKAkSGAoQdGFyZ2V0X3BhcmFtX3UzMhgF",
+          "IAEoDRIYChB0YXJnZXRfcGFyYW1fc3RyGAYgASgJIoUCChdDbGFpbVJld2Fy",
+          "ZGVkQWRSZXNwb25zZRImCg1lcnJvcl9tZXNzYWdlGAEgASgLMg8uVGlwSW5m",
+          "b01lc3NhZ2USFQoNY3VycmVuY3lfdHlwZRgCIAEoDRIVCg1yZXdhcmRfYW1v",
+          "dW50GAMgASgEEhgKEGN1cnJlbmN5X2JhbGFuY2UYBCABKAQSFAoMZ29sZF9i",
+          "YWxhbmNlGAUgASgEEiEKBHNsb3QYBiABKAsyEy5SZXdhcmRlZEFkU2xvdFZp",
+          "ZXcSEAoIcmVwbGF5ZWQYByABKAgSEwoLcmV3YXJkX2tpbmQYCCABKA0SGgoS",
+          "cmVyb2xsZWRfc2lnaWxfaWRzGAkgAygNKsoBChBBZENsaWVudFBsYXRmb3Jt",
+          "EiIKHkFEX0NMSUVOVF9QTEFURk9STV9VTlNQRUNJRklFRBAAEiYKIkFEX0NM",
+          "SUVOVF9QTEFURk9STV9XRUNIQVRfTUlOSUdBTUUQARImCiJBRF9DTElFTlRf",
+          "UExBVEZPUk1fRE9VWUlOX01JTklHQU1FEAISHgoaQURfQ0xJRU5UX1BMQVRG",
+          "T1JNX0lPU19BUFAQAxIiCh5BRF9DTElFTlRfUExBVEZPUk1fQU5EUk9JRF9B",
+          "UFAQBDKWAgobU2NlbmVSZXdhcmRlZEFkQ2xpZW50UGxheWVyEkoKEUdldFJl",
+          "d2FyZGVkQWRJbmZvEhkuR2V0UmV3YXJkZWRBZEluZm9SZXF1ZXN0GhouR2V0",
+          "UmV3YXJkZWRBZEluZm9SZXNwb25zZRJZChZCZWdpblJld2FyZGVkQWRTZXNz",
+          "aW9uEh4uQmVnaW5SZXdhcmRlZEFkU2Vzc2lvblJlcXVlc3QaHy5CZWdpblJl",
+          "d2FyZGVkQWRTZXNzaW9uUmVzcG9uc2USRAoPQ2xhaW1SZXdhcmRlZEFkEhcu",
+          "Q2xhaW1SZXdhcmRlZEFkUmVxdWVzdBoYLkNsYWltUmV3YXJkZWRBZFJlc3Bv",
+          "bnNlGgqAqMMBAYiowwEBQg5aBXNjZW5lgAEBmNRhA2IGcHJvdG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { global::ProtoOptionReflection.Descriptor, global::TipReflection.Descriptor, },
         new pbr::GeneratedClrTypeInfo(new[] {typeof(global::AdClientPlatform), }, null, new pbr::GeneratedClrTypeInfo[] {
-          new pbr::GeneratedClrTypeInfo(typeof(global::RewardedAdSlotView), global::RewardedAdSlotView.Parser, new[]{ "SlotId", "Enabled", "MinLevel", "DailyLimit", "ClaimedToday", "NextResetMs", "CooldownUntilMs", "CurrencyType", "RewardAmount", "RewardKind" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::RewardedAdSlotView), global::RewardedAdSlotView.Parser, new[]{ "SlotId", "Enabled", "MinLevel", "WeeklyLimit", "ClaimedThisWeek", "NextResetMs", "CooldownUntilMs", "CurrencyType", "RewardAmount", "RewardKind" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetRewardedAdInfoRequest), global::GetRewardedAdInfoRequest.Parser, new[]{ "ClientPlatform" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::GetRewardedAdInfoResponse), global::GetRewardedAdInfoResponse.Parser, new[]{ "ErrorMessage", "ServerTimeMs", "BindGoldBalance", "GoldBalance", "Slots" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::BeginRewardedAdSessionRequest), global::BeginRewardedAdSessionRequest.Parser, new[]{ "SlotId", "ClientPlatform" }, null, null, null, null),
@@ -137,8 +137,8 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
     slotId_ = other.slotId_;
     enabled_ = other.enabled_;
     minLevel_ = other.minLevel_;
-    dailyLimit_ = other.dailyLimit_;
-    claimedToday_ = other.claimedToday_;
+    weeklyLimit_ = other.weeklyLimit_;
+    claimedThisWeek_ = other.claimedThisWeek_;
     nextResetMs_ = other.nextResetMs_;
     cooldownUntilMs_ = other.cooldownUntilMs_;
     currencyType_ = other.currencyType_;
@@ -192,27 +192,27 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
     }
   }
 
-  /// <summary>Field number for the "daily_limit" field.</summary>
-  public const int DailyLimitFieldNumber = 4;
-  private uint dailyLimit_;
+  /// <summary>Field number for the "weekly_limit" field.</summary>
+  public const int WeeklyLimitFieldNumber = 4;
+  private uint weeklyLimit_;
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public uint DailyLimit {
-    get { return dailyLimit_; }
+  public uint WeeklyLimit {
+    get { return weeklyLimit_; }
     set {
-      dailyLimit_ = value;
+      weeklyLimit_ = value;
     }
   }
 
-  /// <summary>Field number for the "claimed_today" field.</summary>
-  public const int ClaimedTodayFieldNumber = 5;
-  private uint claimedToday_;
+  /// <summary>Field number for the "claimed_this_week" field.</summary>
+  public const int ClaimedThisWeekFieldNumber = 5;
+  private uint claimedThisWeek_;
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-  public uint ClaimedToday {
-    get { return claimedToday_; }
+  public uint ClaimedThisWeek {
+    get { return claimedThisWeek_; }
     set {
-      claimedToday_ = value;
+      claimedThisWeek_ = value;
     }
   }
 
@@ -220,7 +220,7 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
   public const int NextResetMsFieldNumber = 6;
   private ulong nextResetMs_;
   /// <summary>
-  /// 下次切日时间戳(UTC+8 05:00,毫秒)
+  /// 下次切周时间戳(UTC+8 周一 05:00,毫秒)
   /// </summary>
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -306,8 +306,8 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
     if (SlotId != other.SlotId) return false;
     if (Enabled != other.Enabled) return false;
     if (MinLevel != other.MinLevel) return false;
-    if (DailyLimit != other.DailyLimit) return false;
-    if (ClaimedToday != other.ClaimedToday) return false;
+    if (WeeklyLimit != other.WeeklyLimit) return false;
+    if (ClaimedThisWeek != other.ClaimedThisWeek) return false;
     if (NextResetMs != other.NextResetMs) return false;
     if (CooldownUntilMs != other.CooldownUntilMs) return false;
     if (CurrencyType != other.CurrencyType) return false;
@@ -323,8 +323,8 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
     if (SlotId != 0) hash ^= SlotId.GetHashCode();
     if (Enabled != false) hash ^= Enabled.GetHashCode();
     if (MinLevel != 0) hash ^= MinLevel.GetHashCode();
-    if (DailyLimit != 0) hash ^= DailyLimit.GetHashCode();
-    if (ClaimedToday != 0) hash ^= ClaimedToday.GetHashCode();
+    if (WeeklyLimit != 0) hash ^= WeeklyLimit.GetHashCode();
+    if (ClaimedThisWeek != 0) hash ^= ClaimedThisWeek.GetHashCode();
     if (NextResetMs != 0UL) hash ^= NextResetMs.GetHashCode();
     if (CooldownUntilMs != 0UL) hash ^= CooldownUntilMs.GetHashCode();
     if (CurrencyType != 0) hash ^= CurrencyType.GetHashCode();
@@ -360,13 +360,13 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
       output.WriteRawTag(24);
       output.WriteUInt32(MinLevel);
     }
-    if (DailyLimit != 0) {
+    if (WeeklyLimit != 0) {
       output.WriteRawTag(32);
-      output.WriteUInt32(DailyLimit);
+      output.WriteUInt32(WeeklyLimit);
     }
-    if (ClaimedToday != 0) {
+    if (ClaimedThisWeek != 0) {
       output.WriteRawTag(40);
-      output.WriteUInt32(ClaimedToday);
+      output.WriteUInt32(ClaimedThisWeek);
     }
     if (NextResetMs != 0UL) {
       output.WriteRawTag(48);
@@ -410,13 +410,13 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
       output.WriteRawTag(24);
       output.WriteUInt32(MinLevel);
     }
-    if (DailyLimit != 0) {
+    if (WeeklyLimit != 0) {
       output.WriteRawTag(32);
-      output.WriteUInt32(DailyLimit);
+      output.WriteUInt32(WeeklyLimit);
     }
-    if (ClaimedToday != 0) {
+    if (ClaimedThisWeek != 0) {
       output.WriteRawTag(40);
-      output.WriteUInt32(ClaimedToday);
+      output.WriteUInt32(ClaimedThisWeek);
     }
     if (NextResetMs != 0UL) {
       output.WriteRawTag(48);
@@ -457,11 +457,11 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
     if (MinLevel != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(MinLevel);
     }
-    if (DailyLimit != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(DailyLimit);
+    if (WeeklyLimit != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WeeklyLimit);
     }
-    if (ClaimedToday != 0) {
-      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ClaimedToday);
+    if (ClaimedThisWeek != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ClaimedThisWeek);
     }
     if (NextResetMs != 0UL) {
       size += 1 + pb::CodedOutputStream.ComputeUInt64Size(NextResetMs);
@@ -499,11 +499,11 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
     if (other.MinLevel != 0) {
       MinLevel = other.MinLevel;
     }
-    if (other.DailyLimit != 0) {
-      DailyLimit = other.DailyLimit;
+    if (other.WeeklyLimit != 0) {
+      WeeklyLimit = other.WeeklyLimit;
     }
-    if (other.ClaimedToday != 0) {
-      ClaimedToday = other.ClaimedToday;
+    if (other.ClaimedThisWeek != 0) {
+      ClaimedThisWeek = other.ClaimedThisWeek;
     }
     if (other.NextResetMs != 0UL) {
       NextResetMs = other.NextResetMs;
@@ -552,11 +552,11 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
           break;
         }
         case 32: {
-          DailyLimit = input.ReadUInt32();
+          WeeklyLimit = input.ReadUInt32();
           break;
         }
         case 40: {
-          ClaimedToday = input.ReadUInt32();
+          ClaimedThisWeek = input.ReadUInt32();
           break;
         }
         case 48: {
@@ -611,11 +611,11 @@ public sealed partial class RewardedAdSlotView : pb::IMessage<RewardedAdSlotView
           break;
         }
         case 32: {
-          DailyLimit = input.ReadUInt32();
+          WeeklyLimit = input.ReadUInt32();
           break;
         }
         case 40: {
-          ClaimedToday = input.ReadUInt32();
+          ClaimedThisWeek = input.ReadUInt32();
           break;
         }
         case 48: {

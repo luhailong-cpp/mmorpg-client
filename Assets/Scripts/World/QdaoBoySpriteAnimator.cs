@@ -190,8 +190,8 @@ namespace MmorpgClient.World
         {
             if (actor == null) return false;
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId) ?? QdaoCharacterCatalog.DefaultId;
-            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(characterId))
-                return TryAttachSkeletalRig(actor, characterId);
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(characterId) && TryAttachSkeletalRig(actor, characterId))
+                return true;
             var frames = LoadFrames(characterId);
             if (frames == null) return false;
             var animator = actor.GetComponent<QdaoBoySpriteAnimator>();
@@ -287,8 +287,8 @@ namespace MmorpgClient.World
         public bool SetAppearance(string characterId)
         {
             characterId = QdaoCharacterCatalog.ResolveVisualId(characterId) ?? QdaoCharacterCatalog.DefaultId;
-            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(characterId))
-                return ApplySkeletalRig(characterId);
+            if (Qdao2DSkeletalRigCatalog.IsPureSkeletalCharacter(characterId) && ApplySkeletalRig(characterId))
+                return true;
             _explicitOriginalRequest = QdaoCharacterCatalog.Find(characterId)?.IsOriginalRoster == true;
             var frames = LoadFrames(characterId);
             if (frames == null) return false;

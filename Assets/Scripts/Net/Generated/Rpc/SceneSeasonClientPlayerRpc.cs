@@ -87,5 +87,10 @@ namespace MmorpgClient.Net.Generated
         public static void ExpandSavedBuildSlots(IRpcChannel channel, global::ExpandSavedBuildSlotsRequest request,
             RpcDone<global::ExpandSavedBuildSlotsResponse> done)
             => channel.CallMethod(ExpandSavedBuildSlotsMessageId, request, global::ExpandSavedBuildSlotsResponse.Parser, done);
+
+        public const uint ConfigureWuxingAffinityMessageId = 616;
+        public static void ConfigureWuxingAffinity(IRpcChannel channel, global::ConfigureWuxingAffinityRequest request,
+            RpcDone<global::ConfigureWuxingAffinityResponse> done)
+            => channel.CallMethod(ConfigureWuxingAffinityMessageId, request, global::ConfigureWuxingAffinityResponse.Parser, done);
     }
 }

@@ -2,6 +2,8 @@ using System.Linq;
 using System.Reflection;
 using Loginpb;
 using MmorpgClient.Game;
+using MmorpgClient.Game.Attribute;
+using MmorpgClient.Net;
 using MmorpgClient.Table;
 using MmorpgClient.UI;
 using MmorpgClient.UI.Ugui.Attribute;
@@ -322,7 +324,68 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 .GetComponent<MmorpgClient.World.Tianyong.GameplayInputBlocker>().isActiveAndEnabled, Is.False);
         }
 
+        // ── 方案改名 ────────────────────────────────────────
+
+        [Test]
+        public void RenamingTheActiveSchemeRejectsABlankNameLocallyAndSendsTheTrimmedOne()
+        {
+            var net = BindClient();
+            _panel.ApplyPanel(MakePanel());
+            Find<Button>("RenameSchemePlate").onClick.Invoke();
+            var popup = Find<RectTransform>("SchemeRenamePopup").gameObject;
+            var input = Find<TMP_InputField>("SchemeRenameInput");
+            Assert.That(popup.activeSelf, Is.True);
+            Assert.That(input.text, Is.EqualTo("方案一"), "带出现在的名字,改几个字不用整段重打");
+
+            input.text = "   ";
+            Find<Button>("ConfirmSchemeRenamePlate").onClick.Invoke();
+            Assert.That(net.Calls, Is.Empty);
+            Assert.That(popup.activeSelf, Is.True, "名字不对就留在原地改");
+            Assert.That(Find<TMP_Text>("SchemeRenameStatus").text, Is.Not.Empty);
+
+            // 输入途中服务端推来新面板、当前方案换成了 2:改的仍是打开输入框时的那一个。
+            var switched = MakePanel();
+            switched.Schemes.Add(new AttributeSchemeInfo { SchemeId = 2, Name = "方案二" });
+            switched.ActiveSchemeId = 2;
+            _panel.ApplyPanel(switched);
+            input.text = " 攻击流 ";
+            Find<Button>("ConfirmSchemeRenamePlate").onClick.Invoke();
+
+            var sent = (RenameAttributeSchemeRequest)net.CallsOf(MessageIds.RenameAttributeScheme).Single().Request;
+            Assert.That(sent.SchemeId, Is.EqualTo(1u));
+            Assert.That(sent.Name, Is.EqualTo("攻击流"));
+            Assert.That(popup.activeSelf, Is.False);
+        }
+
+        [Test]
+        public void SchemeRenameWaitsForUnconfirmedPointsAndBackClosesOnlyThePopup()
+        {
+            var net = BindClient();
+            _panel.ApplyPanel(MakePanel());
+            var popup = Find<RectTransform>("SchemeRenamePopup").gameObject;
+
+            Find<Button>("Row0PlusPlate").onClick.Invoke();
+            Find<Button>("RenameSchemePlate").onClick.Invoke();
+            Assert.That(popup.activeSelf, Is.False, "改名回包是整张面板,会冲掉没确认的加点");
+
+            _panel.ApplyPanel(MakePanel());
+            Find<Button>("RenameSchemePlate").onClick.Invoke();
+            Assert.That(popup.activeSelf, Is.True);
+            _panel.Back();
+            Assert.That(popup.activeSelf, Is.False);
+            Assert.That(_panel.IsVisible, Is.True);
+            Assert.That(net.Calls, Is.Empty);
+        }
+
         // ── 夹具与查询 ──────────────────────────────────────
+
+        /// <summary>给宿主接上走假网络的客户端;宿主未激活,不会自己去绑定或发请求。</summary>
+        private FakeBattleTransport BindClient()
+        {
+            var net = new FakeBattleTransport();
+            typeof(AttributeUiRoot).GetField("_client", Private).SetValue(_owner, new AttributeClient(net, () => net));
+            return net;
+        }
 
         /// <summary>体质 170(加点 60,其中 15 点来自装备)、灵力 135(无外部加成);属性点池还剩 10 点。</summary>
         private static AttributePanelInfo MakePanel()

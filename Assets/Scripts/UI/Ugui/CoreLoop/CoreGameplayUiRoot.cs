@@ -139,6 +139,32 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
         {
             UiText.LanguageChanged += HandleLanguageChanged;
             ApplySafeArea();
+            HandleBattleOverlayViewportApplied(Viewport.ViewportProfileService.Current);
+        }
+
+        private void HandleBattleOverlayViewportApplied(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_battleDesign == null) return;
+            var fit = _battleDesign.GetComponent<EquipmentUiFit>();
+            if (snapshot.IsPortrait)
+            {
+                if (fit != null) fit.enabled = false;
+                _battleDesign.sizeDelta = new Vector2(Viewport.UiViewportConstants.PortraitDesignWidthPx, Viewport.UiViewportConstants.PortraitDesignHeightPx);
+                _battleDesign.localScale = UnityEngine.Vector3.one;
+                _battleDesign.anchoredPosition = Vector2.zero;
+            }
+            else
+            {
+                _battleDesign.sizeDelta = new Vector2(2560f, 1080f);
+                if (fit != null)
+                {
+                    fit.enabled = true;
+                    fit.Fit();
+                }
+            }
+            var overlay = _battleDesign.GetComponent<BattleCoreHudOverlay>();
+            if (overlay != null && overlay.IsVisible)
+                overlay.Refresh();
         }
 
         private void HandleLanguageChanged(string _) => RefreshAll();
@@ -188,7 +214,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             HandleEscapeKey();
         }
 
-        private Canvas CreateLayerCanvas(string name, int sortingOrder, bool interactive, out RectTransform safeRoot)
+        private Canvas CreateLayerCanvas(string name, int sortingOrder, bool interactive, out RectTransform safeRoot,
+            System.Action<Viewport.ViewportSnapshot> onViewportApplied = null)
         {
             var canvasObject = interactive
                 ? new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))
@@ -201,7 +228,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(2560f, 1080f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            Viewport.UiViewportHost.Attach(canvasObject, null, Viewport.UiViewportLayoutKind.NativeDual);
+            Viewport.UiViewportHost.Attach(canvasObject, null, Viewport.UiViewportLayoutKind.NativeDual, onViewportApplied);
             safeRoot = QdaoUguiFactory.CreateStretch(name + "SafeArea", canvasObject.transform, Vector4.zero);
             return canvas;
         }
@@ -232,7 +259,8 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             _masterWindowDesign = QdaoUguiFactory.CreateStretch("CoreMasterWindowDesign", _masterWindowLayer, Vector4.zero);
             _masterWindowLayer.gameObject.SetActive(false);
 
-            _battleCanvas = CreateLayerCanvas("CoreBattleOverlayCanvas", BattleOverlayCanvasSortingOrder, interactive: false, out _battleSafeRoot);
+            _battleCanvas = CreateLayerCanvas("CoreBattleOverlayCanvas", BattleOverlayCanvasSortingOrder, interactive: false, out _battleSafeRoot,
+                HandleBattleOverlayViewportApplied);
             _battleDesign = QdaoUguiFactory.CreateCenteredRect("CoreBattleHudDesign", _battleSafeRoot, 2560f, 1080f);
             AddFit(_battleDesign);
             _battleDesign.gameObject.SetActive(false);
@@ -262,6 +290,7 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                 25f, CoreLoopUiArt.DeepJade, true, false, TextAlignmentOptions.Center);
             _marketPreviewBanner.gameObject.SetActive(false);
             ApplySafeArea();
+            HandleBattleOverlayViewportApplied(Viewport.ViewportProfileService.Current);
         }
 
         private void BuildPersistentHudWidgets()
@@ -811,7 +840,9 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
                     if (!string.Equals(_expLoadedCharacterId, charId, StringComparison.Ordinal))
                     {
                         _expLoadedCharacterId = charId;
-                        var portrait = !string.IsNullOrEmpty(charId) ? MmorpgClient.World.QdaoCharacterCatalog.LoadPortrait(charId) : null;
+                        var portrait = !string.IsNullOrEmpty(charId)
+                            ? (MmorpgClient.World.QdaoCharacterCatalog.LoadIcon(charId) ?? MmorpgClient.World.QdaoCharacterCatalog.LoadPortrait(charId))
+                            : null;
                         if (_expAvatarImage != null)
                         {
                             _expAvatarImage.sprite = portrait;
@@ -905,6 +936,18 @@ namespace MmorpgClient.UI.Ugui.CoreLoop
             CityPanelRegistry.HideOthers(this);
             HideWindows();
             _masterWindowLayer.gameObject.SetActive(true);
+            _bossTrials.Show();
+            _game.TrialJournal?.RequestSnapshot();
+            _bossTrials.Refresh();
+        }
+
+        public void OpenBossTrials(uint preferredNormalBossKind)
+        {
+            if (!CanOpenWorldPanel || _bossTrials == null) return;
+            CityPanelRegistry.HideOthers(this);
+            HideWindows();
+            _masterWindowLayer.gameObject.SetActive(true);
+            _bossTrials.FocusNormalBossKind(preferredNormalBossKind);
             _bossTrials.Show();
             _game.TrialJournal?.RequestSnapshot();
             _bossTrials.Refresh();

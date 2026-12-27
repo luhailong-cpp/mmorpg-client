@@ -45,6 +45,23 @@ namespace MmorpgClient.Game.CoreLoop
         }
     }
 
+    /// <summary>本命五行 × 阴阳攻守拨片（5 行 × 2 态 = 10 态）静态说明（与服务端 wuxing_expansion_rules.h 逐项一致）。</summary>
+    public readonly struct WuxingAffinityStanceDef
+    {
+        public uint Element { get; }
+        public uint Stance { get; }
+        public string Name { get; }
+        public string Description { get; }
+
+        public WuxingAffinityStanceDef(uint element, uint stance, string name, string description)
+        {
+            Element = element;
+            Stance = stance;
+            Name = name;
+            Description = description;
+        }
+    }
+
     /// <summary>
     /// 五行阵法 × 人宠五行相生 × 五行幻境 10 层爬塔 × 道友切磋坊 × 战报配装摘要的纯 C# 规则视图（零 UnityEngine 依赖）。
     /// </summary>
@@ -56,6 +73,15 @@ namespace MmorpgClient.Game.CoreLoop
         public const uint ElementWater = 3u;
         public const uint ElementFire = 4u;
         public const uint ElementEarth = 5u;
+
+        public const uint StanceNone = 0u;
+        public const uint StanceYang = 1u;
+        public const uint StanceYin = 2u;
+        public const uint AllElementsMask = 0x1Fu;
+        public const uint UnlockFreeBelowLevel = 30u;
+        public const ulong UnlockCostGold = 2000ul;
+        public const uint CounterBonusPct = 5u;
+        public const uint DrainReducePct = 3u;
 
         public const uint MaxFormationId = 5u;
         public const uint TowerMaxFloors = 10u;
@@ -137,6 +163,20 @@ namespace MmorpgClient.Game.CoreLoop
         });
         public static WuxingTowerSigilDef[] TowerSigils => __TowerSigilsLocCache.Value;
 
+        private static readonly UiLocalizationCache<WuxingAffinityStanceDef[]> __AffinityStancesLocCache = new UiLocalizationCache<WuxingAffinityStanceDef[]>(() => new WuxingAffinityStanceDef[] {
+            new WuxingAffinityStanceDef(ElementMetal, StanceYang, UiText.Get(UiTextIds.GAME_WUXING_STANCE_METAL_YANG_NAME), UiText.Get(UiTextIds.GAME_WUXING_STANCE_METAL_YANG_DESC)),
+            new WuxingAffinityStanceDef(ElementMetal, StanceYin,  UiText.Get(UiTextIds.GAME_WUXING_STANCE_METAL_YIN_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_METAL_YIN_DESC)),
+            new WuxingAffinityStanceDef(ElementWood,  StanceYang, UiText.Get(UiTextIds.GAME_WUXING_STANCE_WOOD_YANG_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_WOOD_YANG_DESC)),
+            new WuxingAffinityStanceDef(ElementWood,  StanceYin,  UiText.Get(UiTextIds.GAME_WUXING_STANCE_WOOD_YIN_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_WOOD_YIN_DESC)),
+            new WuxingAffinityStanceDef(ElementWater, StanceYang, UiText.Get(UiTextIds.GAME_WUXING_STANCE_WATER_YANG_NAME), UiText.Get(UiTextIds.GAME_WUXING_STANCE_WATER_YANG_DESC)),
+            new WuxingAffinityStanceDef(ElementWater, StanceYin,  UiText.Get(UiTextIds.GAME_WUXING_STANCE_WATER_YIN_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_WATER_YIN_DESC)),
+            new WuxingAffinityStanceDef(ElementFire,  StanceYang, UiText.Get(UiTextIds.GAME_WUXING_STANCE_FIRE_YANG_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_FIRE_YANG_DESC)),
+            new WuxingAffinityStanceDef(ElementFire,  StanceYin,  UiText.Get(UiTextIds.GAME_WUXING_STANCE_FIRE_YIN_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_FIRE_YIN_DESC)),
+            new WuxingAffinityStanceDef(ElementEarth, StanceYang, UiText.Get(UiTextIds.GAME_WUXING_STANCE_EARTH_YANG_NAME), UiText.Get(UiTextIds.GAME_WUXING_STANCE_EARTH_YANG_DESC)),
+            new WuxingAffinityStanceDef(ElementEarth, StanceYin,  UiText.Get(UiTextIds.GAME_WUXING_STANCE_EARTH_YIN_NAME),  UiText.Get(UiTextIds.GAME_WUXING_STANCE_EARTH_YIN_DESC)),
+        });
+        public static WuxingAffinityStanceDef[] AffinityStances => __AffinityStancesLocCache.Value;
+
         public static string ElementName(uint element) => element switch
         {
             ElementMetal => UiText.Get(UiTextIds.GAME_CORELOOP_0011),
@@ -167,7 +207,113 @@ namespace MmorpgClient.Game.CoreLoop
 
         public static uint ElementOfClass(uint classId) => classId == 0u ? ElementNone : ((classId - 1u) % 5u) + 1u;
 
+        /// <summary>创角门派自然本命五行：1 破军 → 5 土，2 玄霄 → 1 金，3 丹心 → 2 木，4 逐风 → 4 火。</summary>
+        public static uint DefaultElementOfClass(uint classId) => classId switch
+        {
+            1u => ElementEarth,
+            2u => ElementMetal,
+            3u => ElementWood,
+            4u => ElementFire,
+            _ => ElementOfClass(classId),
+        };
+
+        public static bool IsValidElement(uint element) => element >= ElementMetal && element <= ElementEarth;
+
+        public static bool IsValidStance(uint stance) => stance == StanceYang || stance == StanceYin;
+
+        public static uint NormalizeStance(uint stance) => stance == StanceYin ? StanceYin : StanceYang;
+
+        public static uint ElementBit(uint element) => IsValidElement(element) ? (1u << (int)(element - 1u)) : 0u;
+
+        public static bool IsElementUnlocked(uint unlockedMask, uint element) =>
+            IsValidElement(element) && (unlockedMask & ElementBit(element)) != 0u;
+
         public static uint ElementOfPet(uint petTableId) => petTableId == 0u ? ElementNone : ((petTableId - 1u) % 5u) + 1u;
+
+        /// <summary>外圈 · 五行相克（直伤 +5%）：金克木 → 木克土 → 土克水 → 水克火 → 火克金。</summary>
+        public static bool ElementCounters(uint attacker, uint defender) =>
+            (attacker == ElementMetal && defender == ElementWood)
+            || (attacker == ElementWood && defender == ElementEarth)
+            || (attacker == ElementEarth && defender == ElementWater)
+            || (attacker == ElementWater && defender == ElementFire)
+            || (attacker == ElementFire && defender == ElementMetal);
+
+        /// <summary>内圈 · 相生泄劲（受直伤 -3%）：守方五行由攻方五行所生（如火打土，火生土泄火劲）。</summary>
+        public static bool ElementDrainsAttacker(uint attacker, uint defender) =>
+            ElementGenerates(attacker, defender);
+
+        public static uint CounterTargetOf(uint element) => element switch
+        {
+            ElementMetal => ElementWood,
+            ElementWood => ElementEarth,
+            ElementEarth => ElementWater,
+            ElementWater => ElementFire,
+            ElementFire => ElementMetal,
+            _ => ElementNone,
+        };
+
+        public static uint GeneratedTargetOf(uint element) => element switch
+        {
+            ElementMetal => ElementWater,
+            ElementWater => ElementWood,
+            ElementWood => ElementFire,
+            ElementFire => ElementEarth,
+            ElementEarth => ElementMetal,
+            _ => ElementNone,
+        };
+
+        public static uint DrainedAttackerOf(uint element) => element switch
+        {
+            ElementMetal => ElementEarth,
+            ElementWood => ElementWater,
+            ElementWater => ElementMetal,
+            ElementFire => ElementWood,
+            ElementEarth => ElementFire,
+            _ => ElementNone,
+        };
+
+        public static bool TryFindAffinityStance(uint element, uint stance, out WuxingAffinityStanceDef def)
+        {
+            if (IsValidElement(element))
+            {
+                uint norm = NormalizeStance(stance);
+                int index = (int)((element - 1u) * 2u + (norm - 1u));
+                var all = AffinityStances;
+                if (index >= 0 && index < all.Length)
+                {
+                    def = all[index];
+                    return true;
+                }
+            }
+            def = default;
+            return false;
+        }
+
+        public static string StanceShortLabel(uint stance) =>
+            stance == StanceYin ? UiText.Get(UiTextIds.GAME_WUXING_STANCE_YIN_SHORT) : UiText.Get(UiTextIds.GAME_WUXING_STANCE_YANG_SHORT);
+
+        public static string StanceDialLabel(uint stance) =>
+            stance == StanceYin ? UiText.Get(UiTextIds.GAME_WUXING_STANCE_YIN_LABEL) : UiText.Get(UiTextIds.GAME_WUXING_STANCE_YANG_LABEL);
+
+        public static string StanceFullName(uint element, uint stance) =>
+            TryFindAffinityStance(element, stance, out var def) ? def.Name : ElementName(element);
+
+        public static string StanceDescription(uint element, uint stance) =>
+            TryFindAffinityStance(element, stance, out var def) ? def.Description : string.Empty;
+
+        public static string FormatDualCycleSummary(uint element)
+        {
+            if (!IsValidElement(element)) return string.Empty;
+            uint countered = CounterTargetOf(element);
+            uint drained = DrainedAttackerOf(element);
+            uint generated = GeneratedTargetOf(element);
+            return UiText.Format(
+                UiTextIds.GAME_WUXING_CYCLE_SUMMARY_FMT,
+                ElementName(countered),
+                ElementName(drained),
+                ElementName(drained),
+                ElementName(generated));
+        }
 
         public static bool ElementGenerates(uint producer, uint receiver) =>
             (producer == ElementMetal && receiver == ElementWater)
@@ -179,17 +325,22 @@ namespace MmorpgClient.Game.CoreLoop
         public static bool AreElementsMutuallyGenerating(uint first, uint second) =>
             ElementGenerates(first, second) || ElementGenerates(second, first);
 
-        public static string DescribeSynergy(uint classId, uint petTableId)
+        public static string DescribeSynergyForElement(uint ownerElem, uint petTableId)
         {
-            uint ownerElem = ElementOfClass(classId);
             uint petElem = ElementOfPet(petTableId);
             if (ownerElem == ElementNone || petElem == ElementNone)
                 return UiText.Get(UiTextIds.GAME_CORELOOP_0353);
             if (ElementGenerates(ownerElem, petElem))
-                return UiText.Format(UiTextIds.GAME_CORELOOP_0354,ElementName(ownerElem),ElementName(petElem));
+                return UiText.Format(UiTextIds.GAME_CORELOOP_0354, ElementName(ownerElem), ElementName(petElem));
             if (ElementGenerates(petElem, ownerElem))
-                return UiText.Format(UiTextIds.GAME_CORELOOP_0354,ElementName(petElem),ElementName(ownerElem));
-            return UiText.Format(UiTextIds.GAME_CORELOOP_0355,ElementName(ownerElem),ElementName(petElem));
+                return UiText.Format(UiTextIds.GAME_CORELOOP_0354, ElementName(petElem), ElementName(ownerElem));
+            return UiText.Format(UiTextIds.GAME_CORELOOP_0355, ElementName(ownerElem), ElementName(petElem));
+        }
+
+        public static string DescribeSynergy(uint classId, uint petTableId, uint activeWuxingElement = 0u)
+        {
+            uint ownerElem = IsValidElement(activeWuxingElement) ? activeWuxingElement : DefaultElementOfClass(classId);
+            return DescribeSynergyForElement(ownerElem, petTableId);
         }
 
         public static bool TryFindFormation(uint formationId, out WuxingFormationDef def)
@@ -400,7 +551,10 @@ namespace MmorpgClient.Game.CoreLoop
             if (build == null) return string.Empty;
             var sb = new StringBuilder();
             string name = string.IsNullOrWhiteSpace(build.Name) ? UiText.Format(UiTextIds.COMMON_PLAYER_FALLBACK_FMT,build.PlayerId) : build.Name;
-            sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0387,ElementName(build.WuxingElement),FormationName(build.FormationId)));
+            string elemLabel = IsValidElement(build.WuxingElement) && build.YinyangStance != 0u
+                ? StanceFullName(build.WuxingElement, build.YinyangStance)
+                : ElementName(build.WuxingElement);
+            sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0387,elemLabel,FormationName(build.FormationId)));
             if (build.SeasonSealId > 0u) sb.Append(UiText.Format(UiTextIds.GAME_CORELOOP_0388,build.SeasonSealId));
             if (build.ActivePetTableId > 0u)
             {

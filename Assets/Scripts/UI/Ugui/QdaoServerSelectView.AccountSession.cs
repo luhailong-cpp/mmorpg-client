@@ -111,8 +111,7 @@ namespace MmorpgClient.UI.Ugui
 
             var title = Label("AccountHistoryTitle", _accountHistoryPanel,
                 30f, 24f, 500f, 48f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWACCOUNTSESSION_0003), 30f, true, TextAlignmentOptions.Center);
-            title.fontStyle = FontStyles.Bold;
-            title.fontWeight = FontWeight.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(title, true);
             title.raycastTarget = false;
 
             _historySelectButtons = new Button[AccountHistoryStore.MaxEntries];

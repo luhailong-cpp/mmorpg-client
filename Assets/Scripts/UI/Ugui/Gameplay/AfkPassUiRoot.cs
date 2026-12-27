@@ -51,7 +51,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private BattleScriptClient _boundBattleScripts;
         private RectTransform _hud;
         private RectTransform _window;
+        private RectTransform _windowFrame;
         private RectTransform _recapWindow;
+        private RectTransform _recapFrame;
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
         private Button _entry, _buy, _plan1Button, _plan2Button, _autoReturnButton, _battleScriptButton, _recapConfirmButton;
         private TMP_Text _state, _price, _balance, _benefits, _status, _buyLabel, _plan1Label, _plan2Label, _autoReturnLabel, _battleScriptSummary;
         private Image _planTokenIcon, _planFramePreview;
@@ -103,10 +106,11 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _entry.name = EntryName;
             WorldHudNavigation.Register(WorldHudEntry.AfkPass, (RectTransform)_entry.transform, _entry,
                 _entry.GetComponentInChildren<TMP_Text>(true));
-            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "AfkPassWindowCanvas", CanvasSortingOrder);
-            var windowRoot = (RectTransform)windowCanvas.transform;
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "AfkPassWindowCanvas", CanvasSortingOrder,
+                out var windowRoot, ApplyWindowViewportLayout);
             BuildWindow(windowRoot);
             BuildRecapWindow(windowRoot);
+            ApplyWindowViewportLayout(Viewport.ViewportProfileService.Current);
             _hud.gameObject.SetActive(false);
         }
 
@@ -118,6 +122,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _window.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("AfkPassFrame", _window, FrameWidth, FrameHeight);
+            _windowFrame = frame;
             QdaoMaster1to1.AttachSafeFit(frame, FrameWidth, FrameHeight);
             var mainArt = GameplayUiArt.Art(frame, "main_frame", 0, 0, FrameWidth, FrameHeight);
             Attribute.CharacterAttributeVisuals.DecorateTeamWindow(mainArt.rectTransform, FrameWidth, FrameHeight);
@@ -222,6 +227,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             shade.raycastTarget = true;
             _recapWindow.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("HostedRecapFrame", _recapWindow, RecapWidth, RecapHeight);
+            _recapFrame = frame;
             QdaoMaster1to1.AttachSafeFit(frame, RecapWidth, RecapHeight);
             bool hasCustomRecapBg = GameplayUiArt.TryLoadAfkTeamArt("hosted_recap_bg") != null;
             var recapBgImg = GameplayUiArt.Art(frame, "main_frame", 0, 0, RecapWidth, RecapHeight);
@@ -279,6 +285,77 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 textW = 648f;
             }
             return GameplayUiArt.Text(frame, "", textX, y, textW, 52, 28, color);
+        }
+
+        private void ApplyWindowViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_windowFrame == null) return;
+            var mainFit = _windowFrame.GetComponent<QdaoMaster1to1Fit>();
+            var recapFit = _recapFrame != null ? _recapFrame.GetComponent<QdaoMaster1to1Fit>() : null;
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                mainFit?.Configure(FrameWidth, FrameHeight);
+                recapFit?.Configure(RecapWidth, RecapHeight);
+                return;
+            }
+
+            // 竖屏 1080×1920 下以 988×960 原生 1.0x 清晰纵向卡片排布，告别原 1920 画布 0.56x 缩微模糊
+            const float fw = 988f;
+            const float fh = 960f;
+            _portraitSnapshot.PlaceCentered(_windowFrame, fw, fh);
+            mainFit?.Configure(fw, fh);
+
+            var mainArt = _windowFrame.Find("main_frame") as RectTransform;
+            if (mainArt != null) _portraitSnapshot.PlaceTopLeft(mainArt, 0f, 0f, fw, fh);
+            var plaque = _windowFrame.Find("TeamTitlePlaque") as RectTransform;
+            if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 560f) * 0.5f, -52f, 560f, 104f);
+            var topClose = _windowFrame.Find("AfkPassTopClose") as RectTransform;
+            if (topClose != null) _portraitSnapshot.PlaceTopLeft(topClose, fw - 84f, -48f, 104f, 108f);
+            var closeTassel = _windowFrame.Find("AfkPassCloseTassel") as RectTransform;
+            if (closeTassel != null) _portraitSnapshot.PlaceTopLeft(closeTassel, fw - 22f, 32f, 62f, 142f);
+
+            const float padX = 64f;
+            const float innerW = fw - padX * 2f; // 860f
+            var infoCard = _windowFrame.Find("AfkPassInfoCard") as RectTransform;
+            if (infoCard != null) _portraitSnapshot.PlaceTopLeft(infoCard, padX, 96f, innerW, 300f);
+            if (_state != null) _portraitSnapshot.PlaceTopLeft(_state.rectTransform, padX + 24f, 110f, innerW - 48f, 50f);
+            if (_price != null) _portraitSnapshot.PlaceTopLeft(_price.rectTransform, padX + 24f, 166f, innerW - 48f, 42f);
+            if (_balance != null) _portraitSnapshot.PlaceTopLeft(_balance.rectTransform, padX + 24f, 212f, innerW - 48f, 42f);
+            if (_benefits != null) _portraitSnapshot.PlaceTopLeft(_benefits.rectTransform, padX + 24f, 260f, innerW - 48f, 124f);
+
+            if (_autoReturnButton != null)
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_autoReturnButton.transform, padX, 416f, 520f, 70f);
+            if (_battleScriptButton != null)
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_battleScriptButton.transform, padX + 536f, 416f, innerW - 536f, 70f);
+
+            var scriptBar = _windowFrame.Find("AfkPassScriptBar") as RectTransform;
+            if (scriptBar != null) _portraitSnapshot.PlaceTopLeft(scriptBar, padX, 502f, innerW, 56f);
+            if (_battleScriptSummary != null)
+                _portraitSnapshot.PlaceTopLeft(_battleScriptSummary.rectTransform, padX + 20f, 506f, innerW - 40f, 48f);
+
+            if (_status != null)
+                _portraitSnapshot.PlaceTopLeft(_status.rectTransform, padX, 572f, innerW, 48f);
+
+            if (_planTokenIcon != null)
+                _portraitSnapshot.PlaceTopLeft(_planTokenIcon.rectTransform, padX, 636f, 52f, 52f);
+            if (_plan1Button != null)
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_plan1Button.transform, padX + 64f, 632f, 356f, 60f);
+            if (_plan2Button != null)
+                _portraitSnapshot.PlaceTopLeft((RectTransform)_plan2Button.transform, padX + 432f, 632f, 360f, 60f);
+            if (_planFramePreview != null)
+                _portraitSnapshot.PlaceTopLeft(_planFramePreview.rectTransform, padX + innerW - 56f, 634f, 56f, 56f);
+
+            var closeBtn = _windowFrame.Find(CloseButtonName) as RectTransform;
+            if (closeBtn != null) _portraitSnapshot.PlaceTopLeft(closeBtn, padX, 816f, 280f, 84f);
+            if (_buy != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_buy.transform, padX + 304f, 816f, innerW - 304f, 84f);
+
+            if (_recapFrame != null)
+            {
+                _portraitSnapshot.PlaceCentered(_recapFrame, RecapWidth, RecapHeight);
+                recapFit?.Configure(RecapWidth, RecapHeight);
+            }
         }
 
         private void Update()

@@ -209,9 +209,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     () => onOpenUpgradeTier(item.ItemId), primary: true, enabled: !blocked);
             }
             EquipmentUiArt.Label(parent, "EnhancementSelectedLevel", view.EnhanceLevelText, 60, 748, 940, 60, 44);
-            string isolationRule = item.Bound
-                ? UiText.Get(UiTextIds.UI_GAMEPLAY_0422)
-                : UiText.Get(UiTextIds.UI_GAMEPLAY_0423);
+            bool canUnseal = EquipmentScreenModel.CanUnseal(item);
+            string isolationRule = UiText.Get(!item.Bound ? UiTextIds.UI_GAMEPLAY_0423
+                : canUnseal ? UiTextIds.UI_GAMEPLAY_0422 : UiTextIds.UI_GAMEPLAY_1260);
             EquipmentUiArt.Label(parent, "EnhancementTradeIsolationRule", isolationRule,
                 60, 808, 940, 46, 26, true, item.Bound ? SeasonEconomyUiArt.SoftWarnText : EquipmentUiArt.Jade);
 
@@ -219,14 +219,14 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 src.ItemId != item.ItemId && src.EquipKind == item.EquipKind &&
                 src.EquipProfile == item.EquipProfile && src.EquipLevel == item.EquipLevel &&
                 src.EnhanceLevel > item.EnhanceLevel);
-            if (item.Bound && onOpenUnseal != null)
+            if (canUnseal && onOpenUnseal != null)
             {
                 EquipmentUiArt.Button(parent, "EnhancementUnsealBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0424), 60, 862, 445,
                     () => onOpenUnseal(item.ItemId), primary: false, enabled: !blocked);
             }
             if (hasHigherSource && onOpenInherit != null)
             {
-                EquipmentUiArt.Button(parent, "EnhancementInheritBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0425), item.Bound ? 535 : 60, 862, 465,
+                EquipmentUiArt.Button(parent, "EnhancementInheritBtn", UiText.Get(UiTextIds.UI_GAMEPLAY_0425), canUnseal ? 535 : 60, 862, 465,
                     () => onOpenInherit(item.ItemId), primary: false, enabled: !blocked);
             }
         }

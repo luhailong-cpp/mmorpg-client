@@ -13853,7 +13853,7 @@ public sealed partial class SavePetSquadPresetResponse : pb::IMessage<SavePetSqu
 }
 
 /// <summary>
-/// 永久解锁下一套灵宠编队快捷预设槽位（3..5 套，每套 60 真实灵石，零战力纯切换便利）。
+/// 永久解锁下一套灵宠编队快捷预设槽位（3..5 套，零战力纯切换便利）。真实灵石价见 PetListInfo.next_squad_slot_price_diamond。
 /// </summary>
 [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
 public sealed partial class UnlockPetSquadPresetSlotRequest : pb::IMessage<UnlockPetSquadPresetSlotRequest>

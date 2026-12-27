@@ -405,7 +405,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 label, fontSize, primary ? WarmCream : JadeInk, TextAlignmentOptions.Center);
             StretchButtonLabel(text.rectTransform, 16f);
             text.richText = false;
-            text.fontStyle = primary ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(text, primary);
             text.enableAutoSizing = true;
             text.fontSizeMin = Mathf.Max(16f, fontSize - 8f);
             text.fontSizeMax = fontSize;
@@ -425,7 +425,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 label, fontSize, DeepJade, TextAlignmentOptions.Center);
             StretchButtonLabel(text.rectTransform, 14f);
             text.richText = false;
-            text.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(text, true);
             text.enableAutoSizing = true;
             text.fontSizeMin = 16f;
             text.fontSizeMax = fontSize;
@@ -517,7 +517,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             if (sprite != null && !selected && completed)
                 bg.color = QdaoUguiTheme.Html("#E3F3E4");
             label.color = selected ? WarmCream : (completed ? DeepJade : JadeInk);
-            label.fontStyle = (selected || completed) ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyTypography(label, ((selected || completed)) ? QdaoUiTypographyRole.Heading : QdaoUiTypographyRole.Body);
         }
 
         public static void ApplySeriesBadge(Image bg, TMP_Text label, string badgeName, bool completed, float targetHeight)
@@ -529,7 +529,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             string display = string.IsNullOrWhiteSpace(badgeName) ? UiText.Get(UiTextIds.UI_GAMEPLAY_0047) : badgeName;
             label.text = display;
             label.color = completed ? WarmCream : MutedInk;
-            label.fontStyle = completed ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(label, completed);
         }
 
         public static Image SeriesCard(UnityEngine.Transform parent, string name, string spriteKey,

@@ -24,23 +24,25 @@ public static partial class PlayerSkillCompReflection {
         string.Concat(
           "Ci5wcm90by9jb21tb24vY29tcG9uZW50L3BsYXllcl9za2lsbF9jb21wLnBy",
           "b3RvIkMKD1BsYXllclNraWxsQ29tcBIKCgJpZBgBIAEoBBIWCg5za2lsbF90",
-          "YWJsZV9pZBgCIAEoDRIMCgRyYW5rGAMgASgNIpgBChJTa2lsbExvYWRvdXRT",
+          "YWJsZV9pZBgCIAEoDRIMCgRyYW5rGAMgASgNIsgBChJTa2lsbExvYWRvdXRT",
           "Y2hlbWUSEQoJc2NoZW1lX2lkGAEgASgNEhAKCHJvbGVfdGFnGAIgASgNEhkK",
           "EXBhc3NpdmVfc2tpbGxfaWRzGAMgAygNEhkKEXB1cnN1aXRfc2tpbGxfaWRz",
           "GAQgAygNEhkKEW9wZW5pbmdfc2tpbGxfaWRzGAUgAygNEgwKBG5hbWUYBiAB",
-          "KAkixwIKE1BsYXllclNraWxsTGlzdENvbXASJAoKc2tpbGxfbGlzdBgBIAMo",
-          "CzIQLlBsYXllclNraWxsQ29tcBIgChhhY3RpdmVfbG9hZG91dF9zY2hlbWVf",
-          "aWQYAiABKA0SLAoPbG9hZG91dF9zY2hlbWVzGAMgAygLMhMuU2tpbGxMb2Fk",
-          "b3V0U2NoZW1lEh0KFWxvYWRvdXRfc3RhdGVfdmVyc2lvbhgEIAEoBBIfChds",
-          "b2Fkb3V0X2xhc3RfcmVxdWVzdF9pZBgFIAEoCRIhChlsb2Fkb3V0X2xhc3Rf",
-          "YmFzZV92ZXJzaW9uGAYgASgEEh4KFmxvYWRvdXRfbGFzdF9zY2hlbWVfaWQY",
-          "ByABKA0SGgoScmVudGVkX2V4dHJhX3Nsb3RzGAggASgNEhsKE3JlbnRfZXhw",
-          "aXJlc19hdF9zZWMYCSABKARCEloQY29tbW9uL2NvbXBvbmVudGIGcHJvdG8z"));
+          "KAkSFgoOd3V4aW5nX2VsZW1lbnQYByABKA0SFgoOeWlueWFuZ19zdGFuY2UY",
+          "CCABKA0ixwIKE1BsYXllclNraWxsTGlzdENvbXASJAoKc2tpbGxfbGlzdBgB",
+          "IAMoCzIQLlBsYXllclNraWxsQ29tcBIgChhhY3RpdmVfbG9hZG91dF9zY2hl",
+          "bWVfaWQYAiABKA0SLAoPbG9hZG91dF9zY2hlbWVzGAMgAygLMhMuU2tpbGxM",
+          "b2Fkb3V0U2NoZW1lEh0KFWxvYWRvdXRfc3RhdGVfdmVyc2lvbhgEIAEoBBIf",
+          "Chdsb2Fkb3V0X2xhc3RfcmVxdWVzdF9pZBgFIAEoCRIhChlsb2Fkb3V0X2xh",
+          "c3RfYmFzZV92ZXJzaW9uGAYgASgEEh4KFmxvYWRvdXRfbGFzdF9zY2hlbWVf",
+          "aWQYByABKA0SGgoScmVudGVkX2V4dHJhX3Nsb3RzGAggASgNEhsKE3JlbnRf",
+          "ZXhwaXJlc19hdF9zZWMYCSABKARCEloQY29tbW9uL2NvbXBvbmVudGIGcHJv",
+          "dG8z"));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerSkillComp), global::PlayerSkillComp.Parser, new[]{ "Id", "SkillTableId", "Rank" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::SkillLoadoutScheme), global::SkillLoadoutScheme.Parser, new[]{ "SchemeId", "RoleTag", "PassiveSkillIds", "PursuitSkillIds", "OpeningSkillIds", "Name" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::SkillLoadoutScheme), global::SkillLoadoutScheme.Parser, new[]{ "SchemeId", "RoleTag", "PassiveSkillIds", "PursuitSkillIds", "OpeningSkillIds", "Name", "WuxingElement", "YinyangStance" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerSkillListComp), global::PlayerSkillListComp.Parser, new[]{ "SkillList", "ActiveLoadoutSchemeId", "LoadoutSchemes", "LoadoutStateVersion", "LoadoutLastRequestId", "LoadoutLastBaseVersion", "LoadoutLastSchemeId", "RentedExtraSlots", "RentExpiresAtSec" }, null, null, null, null)
         }));
   }
@@ -371,6 +373,8 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
     pursuitSkillIds_ = other.pursuitSkillIds_.Clone();
     openingSkillIds_ = other.openingSkillIds_.Clone();
     name_ = other.name_;
+    wuxingElement_ = other.wuxingElement_;
+    yinyangStance_ = other.yinyangStance_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -467,6 +471,36 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
     }
   }
 
+  /// <summary>Field number for the "wuxing_element" field.</summary>
+  public const int WuxingElementFieldNumber = 7;
+  private uint wuxingElement_;
+  /// <summary>
+  /// 0 = 不联动；1..5 = 联动已参悟本命五行（战外 0 银两秒切）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint WuxingElement {
+    get { return wuxingElement_; }
+    set {
+      wuxingElement_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "yinyang_stance" field.</summary>
+  public const int YinyangStanceFieldNumber = 8;
+  private uint yinyangStance_;
+  /// <summary>
+  /// 0 = 不联动；1..2 = 联动阴阳攻守拨片
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint YinyangStance {
+    get { return yinyangStance_; }
+    set {
+      yinyangStance_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -488,6 +522,8 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
     if(!pursuitSkillIds_.Equals(other.pursuitSkillIds_)) return false;
     if(!openingSkillIds_.Equals(other.openingSkillIds_)) return false;
     if (Name != other.Name) return false;
+    if (WuxingElement != other.WuxingElement) return false;
+    if (YinyangStance != other.YinyangStance) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -501,6 +537,8 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
     hash ^= pursuitSkillIds_.GetHashCode();
     hash ^= openingSkillIds_.GetHashCode();
     if (Name.Length != 0) hash ^= Name.GetHashCode();
+    if (WuxingElement != 0) hash ^= WuxingElement.GetHashCode();
+    if (YinyangStance != 0) hash ^= YinyangStance.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -534,6 +572,14 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
       output.WriteRawTag(50);
       output.WriteString(Name);
     }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(64);
+      output.WriteUInt32(YinyangStance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -559,6 +605,14 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
       output.WriteRawTag(50);
       output.WriteString(Name);
     }
+    if (WuxingElement != 0) {
+      output.WriteRawTag(56);
+      output.WriteUInt32(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      output.WriteRawTag(64);
+      output.WriteUInt32(YinyangStance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -580,6 +634,12 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
     size += openingSkillIds_.CalculateSize(_repeated_openingSkillIds_codec);
     if (Name.Length != 0) {
       size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
+    }
+    if (WuxingElement != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WuxingElement);
+    }
+    if (YinyangStance != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(YinyangStance);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -604,6 +664,12 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
     openingSkillIds_.Add(other.openingSkillIds_);
     if (other.Name.Length != 0) {
       Name = other.Name;
+    }
+    if (other.WuxingElement != 0) {
+      WuxingElement = other.WuxingElement;
+    }
+    if (other.YinyangStance != 0) {
+      YinyangStance = other.YinyangStance;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -651,6 +717,14 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
           Name = input.ReadString();
           break;
         }
+        case 56: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 64: {
+          YinyangStance = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -695,6 +769,14 @@ public sealed partial class SkillLoadoutScheme : pb::IMessage<SkillLoadoutScheme
         }
         case 50: {
           Name = input.ReadString();
+          break;
+        }
+        case 56: {
+          WuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 64: {
+          YinyangStance = input.ReadUInt32();
           break;
         }
       }

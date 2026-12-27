@@ -127,6 +127,7 @@ namespace MmorpgClient.Game.Pet
                 (uint)pet_error.KPetTierLevelNotEnough => UiText.Get(UiTextIds.GAME_PET_0020),
                 (uint)pet_error.KPetTierMaterialNotEnough => UiText.Get(UiTextIds.GAME_PET_0021),
                 (uint)pet_error.KPetEntryPresetInvalid => UiText.Get(UiTextIds.GAME_PET_0022),
+                (uint)pet_error.KPetSquadPriceChanged => UiText.GetTip(tip.Id),
                 _ => Attribute.AttributeClient.DescribeAssetTip(tip.Id) ?? $"tip={tip.Id}",
             };
             return $"{what}:{text}";
@@ -447,8 +448,8 @@ namespace MmorpgClient.Game.Pet
                 });
         }
 
-        /// <summary>永久解锁下一套灵宠编队快捷预设槽位（3..5 套，每套 60 真实灵石）。</summary>
-        public void UnlockSquadPresetSlot(uint expectedUnlockedSlots, ulong expectedPriceDiamond = 60ul)
+        /// <summary>永久解锁下一套灵宠编队快捷预设槽位（3..5 套）。报价取列表的 NextSquadSlotPriceDiamond，原样回传。</summary>
+        public void UnlockSquadPresetSlot(uint expectedUnlockedSlots, ulong expectedPriceDiamond)
         {
             if (!ClientRequestKeys.TryCreate(out ulong requestKey))
             {
@@ -468,6 +469,8 @@ namespace MmorpgClient.Game.Pet
                 {
                     if (_disposed || session != _sessionVersion) return;
                     CompleteWrite(UiText.Get(UiTextIds.GAME_PET_0046), response.ErrorMessage, response.Pets);
+                    // 手上的报价过期了:重拉列表拿新价,不然再点还是旧价。
+                    if (response.ErrorMessage?.Id == (uint)pet_error.KPetSquadPriceChanged) RequestList();
                 },
                 err =>
                 {

@@ -94,7 +94,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 RentedExtraSlots = activeRented,
                 RentExpiresAtSec = rentExpiresAtSec,
                 ServerNowSec = serverNowSec,
-                RentUnitPriceDiamond = SkillLoadoutRentPlanner.RentUnitPriceDiamond,
+                RentUnitPriceDiamond = 60UL,
                 RentPeriodDays = SkillLoadoutRentPlanner.RentPeriodDays,
                 RentMaxRemainingDays = SkillLoadoutRentPlanner.RentMaxRemainingDays,
             };
@@ -391,6 +391,9 @@ namespace MmorpgClient.Tests.EditMode.Battle
             Assert.That(lockHint, Does.Contain("60 真实灵石"));
             Assert.That(lockHint, Does.Contain("永久买断"));
             Assert.That(lockHint, Does.Contain("三合一共享"));
+            var notForSale = snap.Clone();
+            notForSale.RentUnitPriceDiamond = 0UL;
+            Assert.That(EquipLoadoutModel.FormatLockedPreBattleHint(6u, notForSale), Is.EqualTo("方案六·锁"), "当前不卖时不能报成 0 灵石");
             int sigQueued = EquipLoadoutModel.ComputePreBattleBarSignature(queued);
             int sigQueuedAgain = EquipLoadoutModel.ComputePreBattleBarSignature(
                 EquipLoadoutModel.BuildPreBattleBarState(

@@ -12,9 +12,41 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     {
         private bool _craftOwnedMode;
         private ulong _affixProxyMasterId;
+        private bool _starterWeaponAutoSelectPending;
+        private uint _starterPreferredWeaponConfigId;
+
+        public void OpenStarterWeaponCraft(uint preferredRecipeConfigId = 0u)
+        {
+            _craftOwnedMode = false;
+            _recipeKind = MmorpgClient.Game.Onboarding.StarterOnboardingModels.WeaponEquipKind;
+            _recipeConfig = 0u;
+            _starterWeaponAutoSelectPending = true;
+            _starterPreferredWeaponConfigId = preferredRecipeConfigId;
+            Show(EquipmentPage.Craft);
+            TryAutoSelectStarterWeaponRecipe();
+        }
+
+        private void TryAutoSelectStarterWeaponRecipe()
+        {
+            if (!_starterWeaponAutoSelectPending || _page != EquipmentPage.Craft || _craftOwnedMode)
+                return;
+            if (_craft.Busy || _craft.Pending || _craft.Rules == null)
+                return;
+            uint targetId = _starterPreferredWeaponConfigId != 0u
+                ? _starterPreferredWeaponConfigId
+                : MmorpgClient.Game.Onboarding.StarterOnboardingModels.ResolveStarterWeaponRecipe(_craft.Rules, out _);
+            if (targetId == 0u)
+                return;
+            _starterWeaponAutoSelectPending = false;
+            _starterPreferredWeaponConfigId = 0u;
+            _recipeKind = MmorpgClient.Game.Onboarding.StarterOnboardingModels.WeaponEquipKind;
+            _recipeConfig = targetId;
+            _craft.SelectRecipe(targetId);
+        }
 
         private void RenderCraft()
         {
+            TryAutoSelectStarterWeaponRecipe();
             var rules = _craft.Rules;
             Panel(_body, "CraftCategoryPaper", 130, 310, 630, 1030);
             Label(_body, "CraftCategoryTitle", UiText.Get(UiTextIds.UI_GAMEPLAY_0546), 240, 375, 420, 80, 52, color: Jade);

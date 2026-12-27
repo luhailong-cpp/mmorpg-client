@@ -113,8 +113,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _entry.gameObject.SetActive(false);
             WorldHudNavigation.Register(WorldHudEntry.MysteryMerchant,
                 (RectTransform)_entry.transform, _entry, _entryLabel);
-            var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "MysteryMerchantWindowCanvas", CanvasSortingOrder);
-            _window = new MysteryMerchantWindow(windowCanvas.transform);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "MysteryMerchantWindowCanvas", CanvasSortingOrder,
+                out var windowDesign, snapshot => _window?.ApplyViewportLayout(snapshot));
+            _window = new MysteryMerchantWindow(windowDesign);
+            _window.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _window.BuyRequested += quote => { if (_available) _client?.Buy(quote, 1); };
             _window.TravelRequested += TravelToMerchant;
             _window.AdRefreshRequested += HandleAdRefreshRequested;

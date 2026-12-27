@@ -398,6 +398,25 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void GemChoicesForTradableEquipmentLeaveOutBoundGems()
+        {
+            var boundPile = Stack(6001, 2101, 3, 1, "攻击宝石·一级");
+            boundPile.Bound = true;
+            var onlyBound = Stack(6002, 2102, 1, 1, "攻击宝石·二级");
+            onlyBound.Bound = true;
+            var bag = Bag(100, boundPile, onlyBound, Stack(6003, 2101, 2, 1, "攻击宝石·一级"));
+            var socket = Socket(0, "攻击孔", 1);
+
+            var forTradable = EquipBagModel.GemChoices(socket, bag, tradableOnly: true);
+            Assert.That(forTradable.Select(choice => choice.ConfigId), Is.EqualTo(new uint[] { 2101 }), "只剩绑定的那种不列");
+            Assert.That(forTradable[0].Count, Is.EqualTo(2ul), "数量只算可交易的那几颗");
+            Assert.That(forTradable[0].Item.ItemId, Is.EqualTo(6003ul));
+
+            var forBound = EquipBagModel.GemChoices(socket, bag);
+            Assert.That(forBound.Select(choice => choice.Count), Is.EqualTo(new ulong[] { 5, 1 }), "绑定装备两种都能镶");
+        }
+
+        [Test]
         public void GemChoicesIgnoreOccupancyAndTolerateMissingInput()
         {
             var bag = Bag(100, Stack(6003, 2101, 2, 1));

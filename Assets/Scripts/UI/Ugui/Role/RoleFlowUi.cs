@@ -18,7 +18,7 @@ namespace MmorpgClient.UI.Ugui.Role
     /// The PlayerChooser coroutine remains the only hand-off to EnterGame;
     /// choosing a card previews the real account role before the enter action.
     /// </summary>
-    public sealed class RoleFlowUi : MonoBehaviour
+    public sealed partial class RoleFlowUi : MonoBehaviour
     {
         public static RoleFlowUi Instance { get; private set; }
 
@@ -417,6 +417,7 @@ namespace MmorpgClient.UI.Ugui.Role
                 _selectedPlayerId = 0;
                 RefreshPreview(_pickedClassId, _pickedGender, 0);
             }
+            if (_isPortraitLayout) ReflowRoleCardsForOrientation();
         }
 
         private void PreviewPlayer(int index)
@@ -665,7 +666,6 @@ namespace MmorpgClient.UI.Ugui.Role
 
             BattleUiWidgets.CreateStretchPanel("InputBlocker", _canvasGo.transform, QdaoUguiTheme.Letterbox);
             _designRoot = QdaoUguiFactory.CreateCenteredRect("RoleDesignRoot", _canvasGo.transform, 2560,1080);
-            Viewport.UiViewportHost.Attach(_canvasGo, _designRoot, Viewport.UiViewportLayoutKind.PortraitFitWrapper);
             var bgSp = Resources.Load<Sprite>(QdaoRefreshArt.Root + "sanctuary_background") ?? RoleFidelityArt.Load("role_shell");
             QdaoUguiFactory.CreateImage("RoleOriginalShell",_designRoot,0,0,2560,1080,bgSp);
             var leftScroll = RoleFidelityArt.Panel("RoleLeftTeamShell", _designRoot, 118f, 128f, 644f, 932f, "main_frame");
@@ -686,6 +686,7 @@ namespace MmorpgClient.UI.Ugui.Role
             BuildSelectRoot();
             BuildExactSelectionDetails();
             BuildCreateRoot();
+            Viewport.UiViewportHost.Attach(_canvasGo, _designRoot, Viewport.UiViewportLayoutKind.NativeDual, ApplyViewportLayout);
             _canvasGo.SetActive(false);
         }
 
@@ -785,6 +786,7 @@ namespace MmorpgClient.UI.Ugui.Role
             PlaceDetail("Level",454,_selectRoot,38);PlaceDetail("Zone",568,_designRoot,38);
             PlaceDetail("Gender",666,_selectExtraDetails,24);PlaceDetail("Identity",707,_selectExtraDetails,24);
             PlaceDetail("Direction",748,_selectExtraDetails,24);PlaceDetail("RoleName",789,_selectExtraDetails,24);
+            ApplyPortraitDetailsIfNeeded();
         }
         private void ApplyCreationDetails()
         {
@@ -792,6 +794,7 @@ namespace MmorpgClient.UI.Ugui.Role
             PlaceDetail("Level",454,_selectRoot,38,false);
             PlaceDetail("Gender",430,_designRoot,30);PlaceDetail("Zone",502,_designRoot,30);
             PlaceDetail("Identity",574,_designRoot,30);PlaceDetail("Direction",646,_designRoot,30);
+            ApplyPortraitDetailsIfNeeded();
         }
 
         private void BuildCreateRoot()

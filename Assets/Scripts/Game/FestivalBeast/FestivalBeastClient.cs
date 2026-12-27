@@ -470,6 +470,10 @@ namespace MmorpgClient.Game.FestivalBeast
             var snapshot = new FestivalBeastDetailSnapshot(resp, _nowMs());
             Detail = snapshot;
 
+            // 未决的开局与领奖详情里都有，损坏的本机记录用不上了：删掉它，不再拦住玩家。删不掉就下次刷新再试。
+            if (_launchRecoveryBlocked) _launchRecoveryBlocked = !TryDiscard(LaunchRecoveryStore, playerId);
+            if (_claimRecoveryBlocked) _claimRecoveryBlocked = !TryDiscard(ClaimRecoveryStore, playerId);
+
             // 新设备无本地 UUID 恢复与陈旧本地槽位自愈：以服务端权威详情为准。
             if (snapshot.PendingLaunch != null && snapshot.PendingLaunch.HasInFlight
                 && !string.IsNullOrEmpty(snapshot.PendingLaunch.ClientRequestId)
@@ -485,9 +489,10 @@ namespace MmorpgClient.Game.FestivalBeast
                     };
                 }
             }
-            else if (_pendingLaunchRequest != null)
+            else if (_pendingLaunchRequest != null && !_launchInFlight)
             {
                 // 服务端确认已无未决开局（或已进入正式战局）时，清理本机残留开局槽位。
+                // 开局请求还在途时不清：这份详情可能是开局之前问的，结局以开局回包为准。
                 if (snapshot.PendingLaunch == null
                     || snapshot.PendingLaunch.LaunchState == global::FestivalBeastLaunchState.FestivalBeastLaunchAdmitted
                     || snapshot.PendingLaunch.LaunchState == global::FestivalBeastLaunchState.FestivalBeastLaunchRejected)
@@ -683,6 +688,12 @@ namespace MmorpgClient.Game.FestivalBeast
                     _claimRecoveryBlocked = true;
                 }
             }
+        }
+
+        private static bool TryDiscard(DurableRequestFileStore store, ulong playerId)
+        {
+            try { store.Clear(playerId); return true; }
+            catch (Exception) { return false; }
         }
 
         private void ClearPendingLaunch(ulong playerId)

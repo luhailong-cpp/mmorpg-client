@@ -1429,7 +1429,9 @@ namespace MmorpgClient.UI.Ugui.Guild
             for (uint id = 1u; id <= 6u; id++)
             {
                 uint capturedId = id;
-                ulong price = id <= 3u ? 180ul : 300ul;
+                // 价格随帮会快照下发；没给或 0 = 当前不卖，只能佩戴已解锁的。
+                ulong price = id <= (uint)info.EmblemPriceDiamond.Count ? info.EmblemPriceDiamond[(int)(id - 1u)] : 0ul;
+                bool canBuy = allowIap && price != 0ul;
                 bool unlocked = (bits & (1ul << (int)(id - 1u))) != 0ul;
                 bool equipped = info.EmblemSkinId == id;
                 float col = (id - 1u) % 3u;
@@ -1441,8 +1443,8 @@ namespace MmorpgClient.UI.Ugui.Guild
                 icon.preserveAspect = true;
                 icon.raycastTarget = false;
                 string btnText = equipped ? UiText.Get(UiTextIds.UI_GUILD_0408) : unlocked ? UiText.Get(UiTextIds.UI_GUILD_0409) : UiText.Format(UiTextIds.UI_GUILD_0410,price);
-                bool canClick = !equipped && (unlocked || allowIap);
-                if (unlocked || allowIap)
+                bool canClick = !equipped && (unlocked || canBuy);
+                if (unlocked || canBuy)
                 {
                     NamedButton(frame, $"GuildEmblemAction_{id}", btnText, cx + 96f, cy + 16f, 206f, 56f,
                         () =>

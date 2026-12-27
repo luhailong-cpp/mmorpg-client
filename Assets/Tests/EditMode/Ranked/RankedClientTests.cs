@@ -71,6 +71,24 @@ namespace MmorpgClient.Tests.EditMode.Ranked
         [TearDown]
         public void TearDown() => _client.Dispose();
 
+        /// <summary>守心（103）、护主（203）只在每侧 3 人及以上的对局摆出来，打怪（0）不限。读随包的真实表，取值与 Go、C++ 两端的用例相同。</summary>
+        [Test]
+        public void SupportPresets_AreOfferedOnlyFromThreePerSide()
+        {
+            RankedPresetTableManager.Instance.Load(System.IO.Path.Combine(
+                UnityEngine.Application.streamingAssetsPath, ClientTableBootstrap.StreamingTablesFolder), useBinary: true);
+            foreach (uint presetId in new[] { 103u, 203u })
+            {
+                foreach (uint perSide in new[] { 1u, 2u })
+                    Assert.That(RankedFormatting.IsPresetOfferedForPvpTeamSize(presetId, perSide), Is.False, $"{presetId} in {perSide}V{perSide}");
+                foreach (uint perSide in new[] { 0u, 3u, 5u })
+                    Assert.That(RankedFormatting.IsPresetOfferedForPvpTeamSize(presetId, perSide), Is.True, $"{presetId} in {perSide}V{perSide}");
+            }
+            foreach (uint presetId in new[] { 101u, 102u, 201u, 202u })
+                Assert.That(RankedFormatting.IsPresetOfferedForPvpTeamSize(presetId, 1u), Is.True, $"{presetId} in 1V1");
+            Assert.That(RankedFormatting.IsPresetOfferedForPvpTeamSize(999u, 1u), Is.True, "unknown presets are left to the server");
+        }
+
         [Test]
         public void RequestProfile_And_SavePreset_And_UpdateCosmetic_OnlyCommitAfterServerConfirm()
         {
@@ -434,6 +452,10 @@ namespace MmorpgClient.Tests.EditMode.Ranked
                 RevengeTarget = true,
             }), Is.EqualTo("宿敌 · 玄烈 1胜2负(可雪耻)"));
             Assert.That(RankedFormatting.RevengeStampText(true, "玄烈", 2u, 2u), Is.EqualTo("雪耻复仇 · 胜玄烈 (2胜2负)"));
+            // 对手注销以后服务端把名字清成空串:照样显示战绩,不留半句话
+            Assert.That(RankedFormatting.PrepRivalryTagText(new RankedRivalryEncounter { OpponentId = 2002UL, Wins = 1u, Losses = 2u }),
+                Is.EqualTo("宿敌 · 老对手 1胜2负"));
+            Assert.That(RankedFormatting.RevengeStampText(true, string.Empty, 2u, 2u), Is.EqualTo("雪耻复仇"));
             Assert.That(RankedFormatting.FormatWinRatePercent(3u, 4u), Is.EqualTo("75%"));
 
             // 2. Profile 透传 FeaturedBuilds 与 TopRivals

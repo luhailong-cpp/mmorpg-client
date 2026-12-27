@@ -74,7 +74,10 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             WorldHudNavigation.Register(WorldHudEntry.Trade, (RectTransform)entry.transform, entry, entry.GetComponentInChildren<TMP_Text>());
             var windowCanvas = QdaoMaster1to1.CreateWindowCanvas(transform, "JubaozhaiWindowCanvas", 188);
             _window = new JubaozhaiWindow(windowCanvas.transform);
-            _commerceWindow = new CommerceWindow(design, () => _game);
+            QdaoMaster1to1.CreateDualWindowCanvas(transform, "CommerceWindowCanvas", 189, out var commerceDesign,
+                snapshot => _commerceWindow?.ApplyViewportLayout(snapshot));
+            _commerceWindow = new CommerceWindow(commerceDesign, () => _game);
+            _commerceWindow.ApplyViewportLayout(Viewport.ViewportProfileService.Current);
             _window.CommerceRequested += ShowCommerce;
             _hud.gameObject.SetActive(false);
         }
@@ -144,6 +147,8 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
             if (_window.IsVisible) { HidePanel(); return; }
             if (!_available) return;
             CityPanelRegistry.HideOthers(this);
+            // 万象阁首页按元标价;没有版号的发行包不出现它,直接进只收银两的交易中心。
+            if (!MmorpgClient.Game.RewardedAd.ClientDistributionPolicy.Current.IapEnabled) { _commerceWindow.Show(); return; }
             _window.Show();
             _client?.Open();
         }
@@ -186,7 +191,7 @@ namespace MmorpgClient.UI.Ugui.Jubaozhai
         public void RequestOfficialSkusRefresh()
         {
             if (!_available || _commerce == null || _commerce.Busy || _commerce.RequiresReconnect) return;
-            _commerce.ListSkus(0ul);
+            _commerce.ListSkus();
         }
         /// <summary>
         /// 每次进游戏、重连查一次自己的店铺信用:服务端借这次查询登记来源网络与设备,常用的攒够了,在家换新设备才不会被当成异地换机

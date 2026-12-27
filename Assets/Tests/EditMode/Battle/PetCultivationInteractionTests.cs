@@ -183,6 +183,38 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void CloseButtonRemainsResponsiveWhileRequestsAreInFlight()
+        {
+            _client.RequestList();
+            Assert.That(_client.Busy, Is.True);
+            Click("CultivationClose");
+            Assert.That(_panel.IsVisible, Is.False, "无未保存草稿时，在途同步请求不得锁死右上关闭按钮");
+            _net.CallsOf(MessageIds.GetPetList).Single().Respond(new GetPetListResponse { Pets = _list });
+            _net.Calls.Clear();
+
+            _panel.Show(PetCultivationPage.Skills);
+            _net.CallsOf(MessageIds.GetPetList).Single().Respond(new GetPetListResponse { Pets = _list });
+            _net.Calls.Clear();
+            PublishSkills(900001, 3);
+            Click("PetSkillFilter2");
+            Click("PetSkillUpgrade");
+            Assert.That(_skills.State.IsBusy, Is.True);
+            Click("CultivationClose");
+            Assert.That(_panel.IsVisible, Is.False, "技能升级请求在途时无加点草稿亦可直接关闭窗口");
+
+            _panel.Show(PetCultivationPage.FourStats);
+            _net.CallsOf(MessageIds.GetPetList).Single().Respond(new GetPetListResponse { Pets = _list });
+            _net.Calls.Clear();
+            Click("Row1Plus");
+            _client.RequestList();
+            Assert.That(_client.Busy, Is.True);
+            Click("CultivationClose");
+            Click("DiscardAndLeave");
+            Assert.That(_panel.IsVisible, Is.False, "有草稿且请求在途时仍可放弃草稿并关闭窗口");
+            Assert.That(_panel.HasDraft, Is.False);
+        }
+
+        [Test]
         public void BattleLocksBothVisibleControlsAndQueuedClicksWithoutDiscardingDraft()
         {
             Click("Tab加点"); Click("Row1Plus"); _inBattle = true; _panel.Tick();

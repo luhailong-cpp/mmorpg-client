@@ -341,8 +341,9 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         /// 这个孔能嵌哪些宝石:人物背包里的宝石物品(gem_type != 0)中,类型被这个孔接纳的(孔的 gem_type 为 0 = 任意,
         /// 否则要相等),按 config 汇总数量,config 升序。
         /// 只管类型合不合,不看孔是否已被占用 —— 占着的孔要先取下,由调用方按 <see cref="EquipGemSocketView.Occupied"/> 判。
+        /// tradableOnly:要镶的装备可交易,绑定宝石不列 —— 服务器不让它镶上可交易装备,只剩绑定的时候回「背包里没有这颗宝石」。
         /// </summary>
-        public static List<EquipGemChoice> GemChoices(EquipGemSocketInfo socket, BagInfo characterBag)
+        public static List<EquipGemChoice> GemChoices(EquipGemSocketInfo socket, BagInfo characterBag, bool tradableOnly = false)
         {
             var result = new List<EquipGemChoice>();
             if (socket == null || characterBag == null) return result;
@@ -353,6 +354,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             {
                 if (item.GemType == 0 || item.ConfigId == 0 || item.Count == 0) continue;
                 if (socket.GemType != 0 && socket.GemType != item.GemType) continue;
+                if (tradableOnly && item.Bound) continue;
                 counts[item.ConfigId] = counts.TryGetValue(item.ConfigId, out ulong count) ? count + item.Count : item.Count;
                 if (!samples.ContainsKey(item.ConfigId)) samples[item.ConfigId] = item;
             }

@@ -293,7 +293,11 @@ namespace MmorpgClient.UI.Ugui
                     capsule = viewportSnapshot.MinigameCapsulePx;
             }
 
-            bool portraitMode = viewportSnapshot.IsPortrait || pixels.height > pixels.width;
+            // 真屏 Overlay 严格服从 ViewportProfileService 单一方向事实源，杜绝主城与战斗屏横竖状态劈叉；
+            // 仅离屏 WorldSpace/Camera 测试画布允许按画布宽高比兜底。
+            bool portraitMode = _canvas.renderMode == RenderMode.ScreenSpaceOverlay
+                ? viewportSnapshot.IsPortrait
+                : (viewportSnapshot.IsPortrait || pixels.height > pixels.width);
             bool sideCollapsed = WorldSideHudRoot.Instance != null && WorldSideHudRoot.Instance.IsCollapsed;
             float expH = Mathf.Clamp(expPreferredHeight > 0f ? expPreferredHeight : LeftExpHeight, LeftExpHeight, 124f);
             float progH = Mathf.Clamp(progressPreferredHeight > 0f ? progressPreferredHeight : LeftProgressHeight, LeftProgressHeight, 112f);

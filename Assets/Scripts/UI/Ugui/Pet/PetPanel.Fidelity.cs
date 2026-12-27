@@ -18,7 +18,11 @@ namespace MmorpgClient.UI.Ugui.Pet
         {
             AttributeFidelityLayout.Header(_root,UiText.Get(UiTextIds.UI_PET_0114));
             AttributeFidelityLayout.ObjectTabs(_root,true);
-            AttributeFidelityLayout.Text(_root,"ExactRosterHeading",81.6f,134.4f,250,67.2f,UiText.Get(UiTextIds.UI_PET_0051),36.8f,AttributeFidelityLayout.Ink).fontStyle=FontStyles.Bold;
+            EnsurePetSectionCard("ExactPetRosterCard",64f,124f,434f,706f);
+            EnsurePetSectionCard("ExactPetCenterCard",510f,124f,530f,706f);
+            EnsurePetSectionCard("ExactPetRightCard",1092f,124f,1122f,706f);
+            var rosterHeading=AttributeFidelityLayout.Text(_root,"ExactRosterHeading",81.6f,134.4f,250,67.2f,UiText.Get(UiTextIds.UI_PET_0051),36.8f,AttributeFidelityLayout.Ink);
+            QdaoUguiTheme.ApplyEmphasisTypography(rosterHeading, true);
             AttributeFidelityLayout.Place(_carryText.rectTransform,320,134.4f,161.6f,67.2f);AttributeFidelityLayout.Font(_carryText,19.2f,AttributeFidelityLayout.Muted,true);
             _carryText.alignment=TextAlignmentOptions.MidlineRight;
             _carryText.text=_list==null?UiText.Get(UiTextIds.UI_PET_0237):UiText.Format(UiTextIds.UI_PET_0238,_list.Pets.Count,_list.MaxPets);
@@ -45,7 +49,8 @@ namespace MmorpgClient.UI.Ugui.Pet
                 AttributeFidelityLayout.Font(AttributeFidelityLayout.Find(_root,$"Stat{i}Label")?.GetComponent<TMP_Text>(),28.8f,AttributeFidelityLayout.Muted);
             }
             var selectedPet=FindPet(_selectedPetId);
-            AttributeFidelityLayout.Text(_root,"ExactPetOverview",524.8f,134.4f,300,43.2f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0054),33.6f,AttributeFidelityLayout.Ink).fontStyle=FontStyles.Bold;
+            var petOverview=AttributeFidelityLayout.Text(_root,"ExactPetOverview",524.8f,134.4f,300,43.2f,UiText.Get(UiTextIds.UI_ATTRIBUTE_0054),33.6f,AttributeFidelityLayout.Ink);
+            QdaoUguiTheme.ApplyEmphasisTypography(petOverview, true);
             var overviewLevel=AttributeFidelityLayout.Text(_root,"ExactPetOverviewLevel",825,134.4f,197.4f,43.2f,selectedPet==null?UiText.Get(UiTextIds.UI_ATTRIBUTE_0052):UiText.Format(UiTextIds.UI_ATTRIBUTE_0051,selectedPet.Level),20.8f,AttributeFidelityLayout.Muted,true);overviewLevel.alignment=TextAlignmentOptions.MidlineRight;
             var portraitRect=AttributeFidelityLayout.Find(_root,"V10SelectedPetPortrait");
             if(portraitRect==null)portraitRect=QdaoUguiFactory.CreateImage("V10SelectedPetPortrait",_root,524.8f,204,113.6f,113.6f,null).rectTransform;
@@ -100,6 +105,33 @@ namespace MmorpgClient.UI.Ugui.Pet
             AttributeFidelityLayout.MenuAction(_root,menu,"CultivationHelp",6);
             AttributeFidelityLayout.MenuAction(_root,menu,"Resistance",7);
             AttributeFidelityLayout.Footer(_root,UiText.Get(UiTextIds.UI_PET_0245),()=>SetStatus(UiText.Get(UiTextIds.UI_PET_0246)));
+            if(_detailsRoot!=null&&_detailsRoot.gameObject.activeSelf)_detailsRoot.SetAsLastSibling();
+            if(_squadPresetsRoot!=null&&_squadPresetsRoot.gameObject.activeSelf)_squadPresetsRoot.SetAsLastSibling();
+            if(_archivePreview!=null&&_archivePreview.gameObject.activeSelf)_archivePreview.transform.SetAsLastSibling();
+            _shop?.BringToFrontIfVisible();
+            ApplyPortraitLayoutIfNeeded();
+        }
+
+        private void EnsurePetSectionCard(string name,float x,float y,float w,float h)
+        {
+            var rect=AttributeFidelityLayout.Find(_root,name);
+            Image img;
+            if(rect==null)
+            {
+                img=QdaoUguiFactory.CreateImage(name,_root,x,y,w,h,null,raycastTarget:false);
+                rect=img.rectTransform;
+            }
+            else
+            {
+                img=rect.GetComponent<Image>()??rect.gameObject.AddComponent<Image>();
+                AttributeFidelityLayout.Place(rect,x,y,w,h);
+            }
+            CharacterAttributeVisuals.Skin(img,"card");
+            img.raycastTarget=false;
+            rect.gameObject.SetActive(true);
+            var mtn=_root.Find("TeamBottomMountain");
+            int targetIdx=mtn!=null?mtn.GetSiblingIndex()+1:0;
+            if(rect.GetSiblingIndex()>targetIdx)rect.SetSiblingIndex(targetIdx);
         }
     }
 }

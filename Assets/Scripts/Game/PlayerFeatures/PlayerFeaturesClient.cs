@@ -54,6 +54,7 @@ namespace MmorpgClient.Game.PlayerFeatures
 
         /// <summary>bag_type 取值,见服务端 proto/scene/player_bag.proto 的 BagLayoutInfo.bag_type。</summary>
         public const uint CharacterBagType = 0;
+        public const uint WarehouseBagType = 1;
         public const uint EquipmentBagType = 2;
         /// <summary>
         /// 银两 / 绑定银两在 BagInfo.Currency.Values 里的下标;镜像服务端
@@ -94,6 +95,7 @@ namespace MmorpgClient.Game.PlayerFeatures
         // 装备类操作在途期间被挡下的刷新(人物背包 / 装备栏),操作收口后补发。
         private bool _bagReadDeferred;
         private bool _equipmentReadDeferred;
+        private bool _expandingWarehouse;
         // 装备栏读取失败与穿脱失败分开存:穿脱失败后可能自动重拉两份快照,重拉成功不能把失败原因冲掉。
         private string _equipmentReadError = string.Empty;
         private string _equipActionError = string.Empty;
@@ -979,49 +981,67 @@ namespace MmorpgClient.Game.PlayerFeatures
             OnError?.Invoke(ActivitiesError);
         }
 
-        /// <summary>仓库容量真实灵石扩容（仅 bag_type=1 仓库，每次 +20 格，上限 300 格，60 真实灵石/次）。</summary>
-        public bool ExpandWarehouseCapacity(uint expectedCapacity, ulong expectedPriceDiamond = 60ul,
-            Action<ExpandBagCapacityResponse> onResult = null)
+        /// <summary>
+        /// 仓库扩容(仅仓库)。报价取仓库快照的 NextExpandPriceDiamond,原样回传。上一次没回包之前的连点不发包也不报错。
+        /// 带幂等键:超时或 1003 时原样重发一次,服务端按 (玩家, 键) 去重,不会扣两次。
+        /// 失败原因与装备类操作共用背包页的状态行(<see cref="EquipmentError"/>);本地格数可能已经过期时再重拉一次仓库。
+        /// </summary>
+        public bool ExpandWarehouseCapacity(uint expectedCapacity, ulong expectedPriceDiamond)
         {
-            if (_disposed || !_net.IsReady)
-            {
-                OnError?.Invoke(UiText.Get(UiTextIds.GAME_ATTRIBUTE_0038));
-                return false;
-            }
+            if (!PrepareRequest(out var playerId) || _expandingWarehouse) return false;
             if (!ClientRequestKeys.TryCreate(out ulong requestKey))
             {
-                OnError?.Invoke(ClientRequestKeys.UnavailableText);
+                FailEquipAction(ClientRequestKeys.UnavailableText);
                 return false;
             }
-            var req = new ExpandBagCapacityRequest
+            var request = new ExpandBagCapacityRequest
             {
                 ClientRequestId = requestKey,
-                BagType = 1u,
+                BagType = WarehouseBagType,
                 ExpectedCapacity = expectedCapacity,
                 ExpectedPriceDiamond = expectedPriceDiamond,
             };
             int epoch = _epoch;
-            _net.Call(MessageIds.ExpandBagCapacity, req, ExpandBagCapacityResponse.Parser,
+            bool resent = false;
+            _expandingWarehouse = true;
+            _equipActionError = string.Empty;
+            OnChanged?.Invoke();
+            if (!IsCurrent(epoch, playerId)) return false;
+
+            void Reject(string message, bool capacityMayHaveChanged)
+            {
+                _expandingWarehouse = false;
+                FailEquipAction(message);
+                if (capacityMayHaveChanged && RequestedBagType == WarehouseBagType && IsCurrent(epoch, playerId))
+                    RequestBag(WarehouseBagType);
+            }
+            void RejectTip(uint tipId)
+            {
+                if (tipId == (uint)common_error.KInvalidParameter) ClientRequestKeys.ReportKeyReused("ExpandBagCapacity");
+                Reject(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0134), new TipInfoMessage { Id = tipId }),
+                    tipId == (uint)bag_error.KBagExpandPriceChanged || tipId == (uint)bag_error.KBagExpandMaxReached
+                    || tipId == (uint)common_error.KServiceUnavailable);
+            }
+            void Send() => _net.Call(MessageIds.ExpandBagCapacity, request, ExpandBagCapacityResponse.Parser,
                 response =>
                 {
-                    if (_disposed || epoch != _epoch) return;
-                    if (response.ErrorMessage == null || response.ErrorMessage.Id == 0u)
-                    {
-                        if (response.Bag != null && _bags.Length > 1)
-                            _bags[1] = response.Bag;
-                        OnChanged?.Invoke();
-                    }
-                    else
-                    {
-                        OnError?.Invoke(DescribeTip(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0134), response.ErrorMessage));
-                    }
-                    onResult?.Invoke(response);
+                    if (!IsCurrent(epoch, playerId)) return;
+                    if (HasTip(response.ErrorMessage)) { RejectTip(response.ErrorMessage.Id); return; }
+                    // 没有 tip 却缺快照:扩容已经生效,只是没带回来。
+                    if (!ValidBag(response.Bag, WarehouseBagType)) { Reject(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0062), true); return; }
+                    _expandingWarehouse = false;
+                    _bags[WarehouseBagType] = response.Bag;
+                    OnChanged?.Invoke();
                 },
-                err =>
+                error =>
                 {
-                    if (_disposed || epoch != _epoch) return;
-                    OnError?.Invoke(string.IsNullOrWhiteSpace(err) ? UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0135) : err);
+                    if (!IsCurrent(epoch, playerId)) return;
+                    if (!resent && ClientRequestKeys.ShouldResendOnce(error)) { resent = true; Send(); return; }
+                    // 重发过说明首发结果不明:重发被限流之类确定拒绝,也不能当成这次没扩过。
+                    if (!resent && TryParseEnvelopeTip(error, out uint tipId)) RejectTip(tipId);
+                    else Reject(UiText.Get(UiTextIds.GAME_PLAYERFEATURES_0135), true);
                 });
+            Send();
             return true;
         }
 
@@ -1045,7 +1065,7 @@ namespace MmorpgClient.Game.PlayerFeatures
             MissionTracking.Clear();
             Activities = null;
             BagLoading = EquipmentLoading = MissionsLoading = ActivitiesLoading = false;
-            BusySort = BusyEquip = BusyMissionAction = false;
+            BusySort = BusyEquip = BusyMissionAction = _expandingWarehouse = false;
             _bagReadDeferred = _equipmentReadDeferred = false;
             BagError = _equipmentReadError = _equipActionError = MissionsError = ActivitiesError = string.Empty;
             LastEnhanceOutcome = null;

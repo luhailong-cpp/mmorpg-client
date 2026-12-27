@@ -24,7 +24,9 @@ namespace MmorpgClient.World.Tianyong
     /// 4. 承载 <see cref="CrossMapAutoNavigator"/> 跨图自动寻路（BFS/Dijkstra），中途手动操作、进战、
     ///    组队跟随或断线立即干净停止；
     /// 5. 联网时只认服务端的结论：切图没成就停在原图、飘字说明原因（<see cref="OnPortalTravelFailed"/>），
-    ///    本地直接换图只给离线预览用。
+    ///    本地直接换图只给离线预览用；
+    /// 6. 联网到站分两拍：NotifyEnterScene 先换好地图（<see cref="OnMapReady"/>），自身角色随后才到、控制器那时才绑上
+    ///    （<see cref="OnLocalControllerReady"/>）。武装出口与跨图寻路续跑都要看真实站位，一律等到控制器在手才做。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ScenePortalRuntimePresenter : MonoBehaviour
@@ -69,6 +71,8 @@ namespace MmorpgClient.World.Tianyong
         private ulong _boundPlayerId;
         private bool _transitionInFlight;
         private double _transitionInFlightUntilSeconds;
+        private bool _arrivalAwaitsController;
+        private uint? _arrivedPairPortalId;
         private Vector3? _lastNavigatorDestination;
         private Vector3 _lastSampledFeet;
         private double _lastSampledTimeSeconds;
@@ -118,6 +122,7 @@ namespace MmorpgClient.World.Tianyong
             _pendingLanding = null;
             _activeMapDefinition = null;
             _transitionInFlight = false;
+            _arrivalAwaitsController = false;
             _lastNavigatorDestination = null;
             _hasSampledFeet = false;
             _triggerModel.Reset();
@@ -145,7 +150,10 @@ namespace MmorpgClient.World.Tianyong
             _overlay.BeginAlgorithmicTransition(worldCamera, "North", DouyinTransitionStyle.RadialZoomThrough);
         }
 
-        /// <summary>在 <see cref="TianyongMapRuntime"/> 完成新地图安装与控制器绑定后调用。</summary>
+        /// <summary>
+        /// 在 <see cref="TianyongMapRuntime"/> 装好新地图后调用。<paramref name="controller"/> 为 null 表示自身角色还没到
+        /// （联网换图的常态），与站位有关的收尾留给 <see cref="OnLocalControllerReady"/>。
+        /// </summary>
         public void OnMapReady(uint sceneConfigId, CurrentMapDefinition definition, TianyongPlayerController controller, ulong playerId)
         {
             _boundPlayerId = playerId;
@@ -157,9 +165,8 @@ namespace MmorpgClient.World.Tianyong
             _runtime?.CameraRig?.ClearEdgeCrossingPan();
 
             double now = Time.realtimeSinceStartupAsDouble;
-            uint? arrivedPairPortalId = null;
+            _arrivedPairPortalId = null;
             string arrivalBannerSubtitle = null;
-            Vector3 landedFeet = controller != null ? controller.FeetPosition : (definition?.Spawn ?? Vector3.zero);
             var graph = WorldPortalCatalog.Graph;
             var outgoing = graph != null ? graph.GetOutgoingPortals(sceneConfigId) : Array.Empty<WorldPortalEdge>();
 
@@ -173,7 +180,7 @@ namespace MmorpgClient.World.Tianyong
             {
                 var ctx = _pendingLanding;
                 _pendingLanding = null;
-                arrivedPairPortalId = ctx.PairPortalId;
+                _arrivedPairPortalId = ctx.PairPortalId;
                 arrivalBannerSubtitle = UiText.Format(UiTextIds.WORLD_TIANYONG_0040, ctx.TargetDisplayName);
                 var entryDir = ctx.EntryStepDirection;
 
@@ -208,12 +215,11 @@ namespace MmorpgClient.World.Tianyong
                     {
                         controller.WarpTo(desiredLanding);
                         controller.ReportPositionToServer();
-                        landedFeet = desiredLanding;
 
                         // 沿行进方向自然续步走进新地图（并顺势走出返程门滞回圈），像在同一个场景中直接跨过路口
                         if (!_navigator.IsActive && entryDir.sqrMagnitude > 0.01f)
                         {
-                            var continueTarget = landedFeet + entryDir.normalized * 5.2f;
+                            var continueTarget = desiredLanding + entryDir.normalized * 5.2f;
                             if (controller.ActiveNavigation.IsWalkable(continueTarget))
                                 controller.SetDestination(continueTarget);
                             else if (controller.ActiveNavigation.IsWalkable(ctx.LandingFeet))
@@ -239,22 +245,12 @@ namespace MmorpgClient.World.Tianyong
                     _edgeStitch?.ClearAll();
                 }
             }
-            else if (_pendingLanding != null && now > _pendingLanding.ExpiresAtSeconds)
+            else if (_pendingLanding != null && (controller == null || now > _pendingLanding.ExpiresAtSeconds))
             {
+                // 服务端把人送进了别的图（或原图重进）：这次过门已经了结，留着会让之后直达那张图时误当成跨过了边沿。
+                // 控制器还在手上的是原图自己刷新景色，不算。
                 _pendingLanding = null;
             }
-
-            _hasSampledFeet = true;
-            _lastSampledFeet = landedFeet;
-            _lastSampledTimeSeconds = now;
-
-            _triggerModel.OnSceneEntered(
-                sceneConfigId,
-                landedFeet.x,
-                landedFeet.z,
-                now,
-                outgoing,
-                arrivedPairPortalId);
 
             RebuildPortalVisuals(outgoing);
 
@@ -264,17 +260,44 @@ namespace MmorpgClient.World.Tianyong
                 arrivalBannerSubtitle = WorldPortalCatalog.ResolveRegionName(region) + " · " + WorldPortalCatalog.ResolveRegionSubtitle(region);
             _overlay?.CompleteAlgorithmicTransition(friendlyName, arrivalBannerSubtitle);
 
-            if (_navigator.IsActive)
+            _arrivalAwaitsController = controller == null;
+            if (_arrivalAwaitsController)
             {
-                _navigator.OnSceneEntered(
-                    _boundPlayerId,
-                    _sessionGeneration,
-                    sceneConfigId,
-                    landedFeet.x,
-                    landedFeet.z);
+                // 上一张图的出口不能留到人到位之后再判。
+                _triggerModel.Reset();
+                _hasSampledFeet = false;
             }
+            else SettleArrival(controller);
         }
 
+        /// <summary>
+        /// 自身角色的控制器绑好后调用，补做 <see cref="OnMapReady"/> 时还做不了的收尾。每次到站只做一次：
+        /// 同一张图里角色重建不算到站，不能白白吃掉跨图寻路的重规划次数。
+        /// </summary>
+        public void OnLocalControllerReady(TianyongPlayerController controller)
+        {
+            if (_arrivalAwaitsController && controller != null) SettleArrival(controller);
+        }
+
+        /// <summary>按玩家在新图里的真实站位武装出口（人就站在圈里时先不触发），并让进行中的跨图寻路接着走下一段。</summary>
+        private void SettleArrival(TianyongPlayerController controller)
+        {
+            _arrivalAwaitsController = false;
+            var feet = controller.FeetPosition;
+            _hasSampledFeet = true;
+            _lastSampledFeet = feet;
+            _lastSampledTimeSeconds = Time.realtimeSinceStartupAsDouble;
+            _triggerModel.OnSceneEntered(
+                _activeSceneId,
+                feet.x,
+                feet.z,
+                _lastSampledTimeSeconds,
+                WorldPortalCatalog.Graph.GetOutgoingPortals(_activeSceneId),
+                _arrivedPairPortalId);
+            _navigator.OnSceneEntered(_boundPlayerId, _sessionGeneration, _activeSceneId, feet.x, feet.z);
+        }
+
+        /// <summary>地图卸下后没有出口可踩、没有路可走：在途切图与跨图寻路一并收掉，不让提示条挂在空场景上。</summary>
         public void OnMapUnloaded()
         {
             _edgeStitch?.ClearAll();
@@ -282,6 +305,10 @@ namespace MmorpgClient.World.Tianyong
             _activeMapDefinition = null;
             ClearPortalVisuals();
             _activeSceneId = 0u;
+            _arrivalAwaitsController = false;
+            _transitionInFlight = false;
+            _pendingLanding = null;
+            _navigator.Cancel(CrossMapNavEndReason.TransitionFailed);
         }
 
         /// <summary>启动从当前地图到任意目标小地图的无缝跨图自动寻路（Dijkstra 最短总耗时）。</summary>
@@ -391,8 +418,7 @@ namespace MmorpgClient.World.Tianyong
                     return;
                 }
                 // 玩家手动点击其他位置或按方向键打断自动寻路
-                if (_navigator.State == CrossMapNavState.WalkingToPortal ||
-                    _navigator.State == CrossMapNavState.WalkingToFinalTarget)
+                if (IsNavigatorWalking)
                 {
                     if (HasManualDirectionInput() || DidPlayerOverrideDestination(controller))
                     {
@@ -437,6 +463,12 @@ namespace MmorpgClient.World.Tianyong
             if (_navigator.IsActive)
             {
                 _navigator.Tick(_boundPlayerId, _sessionGeneration, _activeSceneId, feet.x, feet.z);
+                // 还没走到，路却没了（反复受阻、服务端连续纠偏、沉默状态都会清掉路径）：如实结束，不让提示条一直挂着。
+                if (IsNavigatorWalking && !controller.PathDestination.HasValue)
+                {
+                    _navigator.Cancel(CrossMapNavEndReason.Unreachable);
+                    UiDomainEvents.PublishToast(UiText.Get(UiTextIds.WORLD_TIANYONG_0045), isError: true);
+                }
                 return;
             }
 
@@ -672,6 +704,10 @@ namespace MmorpgClient.World.Tianyong
             if (!edge.Enabled) return false;
             return CurrentMapCatalog.FindForOnline(edge.ToSceneId) != null;
         }
+
+        private bool IsNavigatorWalking =>
+            _navigator.State == CrossMapNavState.WalkingToPortal ||
+            _navigator.State == CrossMapNavState.WalkingToFinalTarget;
 
         private bool DidPlayerOverrideDestination(TianyongPlayerController controller)
         {

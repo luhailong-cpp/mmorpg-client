@@ -675,7 +675,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                         1820, 2, 220, 48, freeProxyBadge, Color.white);
                     var freeLbl = Label(rowRoot, "MasterFreeBadgeText_" + stall.MasterPlayerId,
                         UiText.Get(UiTextIds.UI_GAMEPLAY_0765), 1844, 2, 172, 48, 28, false, SeasonEconomyUiArt.GoldText);
-                    freeLbl.fontStyle = TMPro.FontStyles.Bold;
+                    QdaoUguiTheme.ApplyEmphasisTypography(freeLbl, true);
                     freeLbl.alignment = TMPro.TextAlignmentOptions.Center;
                 }
                 ulong masterId = stall.MasterPlayerId;
@@ -728,7 +728,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 bannerBg, Jade);
             var stripTitle = Label(_body, "HotMastersStripTitle", UiText.Get(UiTextIds.UI_SKILLS_0201),
                 1090, 716, 1786, 78, 36, false, bannerBg != null ? Jade : Cream);
-            stripTitle.fontStyle = TMPro.FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(stripTitle, true);
             stripTitle.alignment = TMPro.TextAlignmentOptions.Center;
 
             // 3 张 card_hot_master（520x136，九宫格 [36,28,36,28]）横向并排铺满 190..3770。
@@ -764,7 +764,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 string rankPrefix = !string.IsNullOrEmpty(rankTag) ? $"{rankTag} · " : string.Empty;
                 var nameLbl = Label(_body, "HotMasterName_" + stall.HotRank, $"{rankPrefix}{masterName}",
                     cx + 174f, cardY + 28f, 640f, 52f, 36, false, Jade);
-                nameLbl.fontStyle = TMPro.FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(nameLbl, true);
 
                 ulong masterId = stall.MasterPlayerId;
                 bool canForge = stall.ForgeMasteryTier >= SkillCraftModels.MasterTier && stall.ProxyForgeFeeGold > 0;
@@ -829,12 +829,12 @@ namespace MmorpgClient.UI.Ugui.Skills
                 var iconImg = QdaoUguiFactory.CreateImage("ProxyDigestIcon", _modalLayer, 1652, 322, 112, 112, scrollIcon, false);
                 iconImg.preserveAspect = true;
                 var titleLbl = Label(_modalLayer, "ProxyDigestTitle", UiText.Get(UiTextIds.UI_SKILLS_0208), 1778, 330, 540, 96, 48, false, headerTitleColor);
-                titleLbl.fontStyle = TMPro.FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(titleLbl, true);
             }
             else
             {
                 var titleLbl = Label(_modalLayer, "ProxyDigestTitle", UiText.Get(UiTextIds.UI_SKILLS_0208), 1483, 330, 1000, 96, 48, false, headerTitleColor);
-                titleLbl.fontStyle = TMPro.FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(titleLbl, true);
                 titleLbl.alignment = TMPro.TextAlignmentOptions.Center;
             }
 
@@ -890,7 +890,7 @@ namespace MmorpgClient.UI.Ugui.Skills
                 var unlockedLbl = Label(_modalLayer, "ProxyDigestUnlockedBanner",
                     UiText.Format(UiTextIds.UI_SKILLS_0218,string.Join(UiText.Get(UiTextIds.COMMON_LIST_SEPARATOR), unlockedTitles)),
                     textX, 872, textW, 112, 38, false, Jade);
-                unlockedLbl.fontStyle = TMPro.FontStyles.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(unlockedLbl, true);
                 unlockedLbl.alignment = titleBadge != null ? TMPro.TextAlignmentOptions.MidlineLeft : TMPro.TextAlignmentOptions.Center;
             }
             else
@@ -901,21 +901,20 @@ namespace MmorpgClient.UI.Ugui.Skills
                 hintLbl.alignment = TMPro.TextAlignmentOptions.Center;
             }
 
-            bool busy = _client == null || _client.IsBusy;
             Button(_modalLayer, "ProxyDigestAckBtn", UiText.Get(UiTextIds.UI_SKILLS_0220), 1233, 1054, 640, () =>
             {
                 _modal = CraftModal.None;
-                _client?.AckProxyDigest();
+                if (_client != null && _client.IsConnected && !_client.IsBusy) _client.AckProxyDigest();
                 Render();
-            }, false, !busy);
+            }, false, true);
             Button(_modalLayer, "ProxyDigestAckMailBtn", UiText.Get(UiTextIds.UI_SKILLS_0221), 1973, 1054, 760, () =>
             {
                 _modal = CraftModal.None;
-                _client?.AckProxyDigest();
+                if (_client != null && _client.IsConnected && !_client.IsBusy) _client.AckProxyDigest();
                 Hide();
                 if (RequestOpenMail != null) RequestOpenMail.Invoke();
                 else MmorpgClient.UI.Ugui.Mail.MailUiRoot.Instance?.Toggle();
-            }, true, !busy);
+            }, true, true);
         }
 
         private void DrawDigestMetricColumn(string prefix, float x, string heading, string value, string footnote)
@@ -923,7 +922,7 @@ namespace MmorpgClient.UI.Ugui.Skills
             var headLbl = Label(_modalLayer, prefix + "_Head", heading, x + 12f, 520f, 405f, 48f, 32, false, Ink);
             headLbl.alignment = TMPro.TextAlignmentOptions.Center;
             var valLbl = Label(_modalLayer, prefix + "_Val", value, x + 12f, 582f, 405f, 84f, 56, false, Jade);
-            valLbl.fontStyle = TMPro.FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(valLbl, true);
             valLbl.alignment = TMPro.TextAlignmentOptions.Center;
             if (!string.IsNullOrEmpty(footnote))
             {

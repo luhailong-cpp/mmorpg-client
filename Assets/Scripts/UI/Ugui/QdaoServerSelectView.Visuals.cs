@@ -81,7 +81,7 @@ namespace MmorpgClient.UI.Ugui
             _landingServerText.rectTransform.anchoredPosition = new Vector2(74f,0);
             _landingServerText.rectTransform.sizeDelta = new Vector2(300,100);
             _landingServerText.alignment=TextAlignmentOptions.MidlineLeft;_landingServerText.fontSize=46;
-            _landingServerText.fontStyle=FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_landingServerText, true);
             _landingServerDot=QdaoUguiFactory.CreateImage("CurrentServerDot",_landingServers.transform,364,40,20,20,_statusDotSprite);
             _landingAvailability=Label("CurrentServerAvailability",_landingServers.transform,400,0,150,100,"",41);
             var choose=QdaoCoreFidelityArt.Panel("ChooseServerAction",_landingServers.transform,573,13,211,74,"login_choose");
@@ -325,8 +325,11 @@ namespace MmorpgClient.UI.Ugui
             _serverBadges[slot].enabled = true;
             _serverBadges[slot].color = Color.white;
             _serverBadges[slot].preserveAspect = true;
-            _serverBadges[slot].rectTransform.anchoredPosition = new Vector2(543f, -13f);
-            _serverBadges[slot].rectTransform.sizeDelta = new Vector2(94,85);
+            if (!_isPortraitLayout)
+            {
+                _serverBadges[slot].rectTransform.anchoredPosition = new Vector2(543f, -13f);
+                _serverBadges[slot].rectTransform.sizeDelta = new Vector2(94,85);
+            }
         }
 
         // ServerPage-only upgrade also works for an already-baked production prefab.
@@ -380,7 +383,10 @@ namespace MmorpgClient.UI.Ugui
             if (_backButton != null)
             {
                 QdaoCoreFidelityArt.Skin(_backButton.GetComponent<Image>(), "exact_server_back");
-                var rect = (RectTransform)_backButton.transform; rect.anchoredPosition = new Vector2(1623, -897); rect.sizeDelta = new Vector2(205, 76);
+                if (!_isPortraitLayout)
+                {
+                    var rect = (RectTransform)_backButton.transform; rect.anchoredPosition = new Vector2(1623, -897); rect.sizeDelta = new Vector2(205, 76);
+                }
                 foreach (var label in _backButton.GetComponentsInChildren<TMP_Text>(true))
                 {
                     label.gameObject.SetActive(true);
@@ -390,7 +396,10 @@ namespace MmorpgClient.UI.Ugui
             if (_enterButton != null)
             {
                 QdaoCoreFidelityArt.Skin(_enterButton.GetComponent<Image>(), _busy ? "server_enter" : "exact_server_enter");
-                var rect = (RectTransform)_enterButton.transform; rect.anchoredPosition = new Vector2(1851, -895); rect.sizeDelta = new Vector2(320, 79);
+                if (!_isPortraitLayout)
+                {
+                    var rect = (RectTransform)_enterButton.transform; rect.anchoredPosition = new Vector2(1851, -895); rect.sizeDelta = new Vector2(320, 79);
+                }
                 _enterText.gameObject.SetActive(true);
                 _enterText.color = QdaoCoreFidelityArt.Ivory;
             }
@@ -409,10 +418,7 @@ namespace MmorpgClient.UI.Ugui
 
         public void ShowLanding(bool show)
         {
-            if (_screenArtImage != null)
-                _screenArtImage.sprite = show
-                    ? QdaoCoreFidelityArt.Load("login_shell")
-                    : (Resources.Load<Sprite>(QdaoRefreshArt.Root + "sanctuary_background") ?? QdaoCoreFidelityArt.Load("server_shell"));
+            UpdateScreenArtworkForMode(show);
             if (_landingRoot != null) _landingRoot.gameObject.SetActive(show);
             if (_serverRoot != null) _serverRoot.gameObject.SetActive(!show);
         }

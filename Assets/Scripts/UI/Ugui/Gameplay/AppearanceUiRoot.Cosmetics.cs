@@ -183,7 +183,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 lbl.rectTransform.offsetMax = new Vector2(-8f, 0f);
                 lbl.richText = false;
                 lbl.textWrappingMode = TextWrappingModes.NoWrap;
-                lbl.fontStyle = i == 0 ? FontStyles.Bold : FontStyles.Normal;
+                QdaoUguiTheme.ApplyEmphasisTypography(lbl, i == 0);
                 _categoryTabButtons[i] = btn;
                 _categoryTabImages[i] = img;
                 _categoryTabLabels[i] = lbl;
@@ -209,7 +209,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticSectionTitle = QdaoUguiFactory.CreateText("Title", _cosmeticSectionHeader.transform,
                 40f, 0f, 400f, 64f, UiText.Get(UiTextIds.UI_GAMEPLAY_0073), 26f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             _cosmeticSectionTitle.richText = false;
-            _cosmeticSectionTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_cosmeticSectionTitle, true);
 
             _cosmeticListViewport = QdaoUguiFactory.CreateRect("CosmeticListViewport", _cosmeticsRoot, 104f, 224f, 510f, 610f);
             var hit = _cosmeticListViewport.gameObject.AddComponent<Image>();
@@ -263,7 +263,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticPreviewBadge = QdaoUguiFactory.CreateText("CosmeticPreviewBadge", _cosmeticPreviewClip,
                 24f, 14f, 240f, 36f, "", 20f, AppearanceUiArt.CrimsonInk, TextAlignmentOptions.MidlineLeft);
             _cosmeticPreviewBadge.richText = false;
-            _cosmeticPreviewBadge.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_cosmeticPreviewBadge, true);
             _cosmeticPreviewBadge.gameObject.SetActive(false);
 
             _cosmeticPreviewMissing = QdaoUguiFactory.CreateText("CosmeticPreviewMissing", _cosmeticPreviewClip,
@@ -279,7 +279,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cosmeticDetailTitle = QdaoUguiFactory.CreateText("DetailTitle", _cosmeticDetailPanel,
                 0f, 12f, 720f, 62f, "", 46f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             _cosmeticDetailTitle.richText = false;
-            _cosmeticDetailTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_cosmeticDetailTitle, true);
             _cosmeticDetailTitle.enableAutoSizing = true;
             _cosmeticDetailTitle.fontSizeMin = 26f;
             _cosmeticDetailTitle.fontSizeMax = 46f;
@@ -369,7 +369,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 label, fontSize, primary ? AppearanceUiArt.WarmCream : AppearanceUiArt.JadeInk,
                 TextAlignmentOptions.Center);
             txt.richText = false;
-            txt.fontStyle = primary ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(txt, primary);
             txt.enableAutoSizing = true;
             txt.fontSizeMin = Mathf.Max(15f, fontSize - 8f);
             txt.fontSizeMax = fontSize;
@@ -408,7 +408,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 if (_categoryTabLabels[i] != null)
                 {
                     _categoryTabLabels[i].color = active ? AppearanceUiArt.WarmCream : AppearanceUiArt.JadeInk;
-                    _categoryTabLabels[i].fontStyle = active ? FontStyles.Bold : FontStyles.Normal;
+                    QdaoUguiTheme.ApplyEmphasisTypography(_categoryTabLabels[i], active);
                 }
             }
 
@@ -823,7 +823,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                     : (selected ? QdaoUguiTheme.Html("#D4E8CF") : AppearanceUiArt.ParchmentCard);
             }
             view.NameText.text = item.Name;
-            view.NameText.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
+            QdaoUguiTheme.ApplyEmphasisTypography(view.NameText, selected);
             view.StateText.text = item.StateLabel;
             view.StateText.color = item.State == WardrobeCosmeticRowState.Equipped
                 ? AppearanceUiArt.TrialGreen

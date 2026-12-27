@@ -392,12 +392,11 @@ namespace MmorpgClient.Game.Jubaozhai
     }
 
     /// <summary>
-    /// 银两集市近 7 日真实成交 p50 与官方指定买家分层公示规则纯数据模型。
+    /// 银两集市近 7 日真实成交 p50 参考价的纯数据模型。
     /// </summary>
     public sealed class MarketP50DisplayModel
     {
         public const uint MinValidSamples = 10u;
-        public const ulong QuickNoticeMaxFen = 5000UL;
 
         public bool HideReferenceCurve { get; }
         public string Headline { get; }
@@ -439,13 +438,6 @@ namespace MmorpgClient.Game.Jubaozhai
                 UiText.Format(UiTextIds.GAME_JUBAOZHAI_0061,windowDays,EconomyFormat.FormatCurrency(p50.MedianUnitPrice, p50.CurrencyType)),
                 UiText.Format(UiTextIds.GAME_JUBAOZHAI_0062,EconomyFormat.FormatInteger(p50.SampleCount)),
                 UiText.Get(UiTextIds.GAME_JUBAOZHAI_0063));
-        }
-
-        public static string DescribeNoticeTier(bool isUniqueValuable, ulong rmbPriceFen = 0UL)
-        {
-            if (!isUniqueValuable && rmbPriceFen <= QuickNoticeMaxFen)
-                return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0064);
-            return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0065);
         }
     }
 
@@ -511,7 +503,7 @@ namespace MmorpgClient.Game.Jubaozhai
     }
 
     /// <summary>
-    /// 官方 7:3 小额直售商城分栏与合规规则模型（iOS IAP 隔离，商城陈列页严禁微信/支付宝/扫码外链图标）。
+    /// 官方 95:5 小额直售商城分栏与合规规则模型（iOS IAP 隔离，商城陈列页严禁微信/支付宝/扫码外链图标）。
     /// </summary>
     public static class OfficialShopCatalogModel
     {
@@ -522,6 +514,18 @@ namespace MmorpgClient.Game.Jubaozhai
             UiText.Get(UiTextIds.GAME_JUBAOZHAI_0069),
         });
         public static string[] TabTitles => __TabTitlesLocCache.Value;
+        public const int RowsPerPage = 6;
+
+        /// <summary>这一栏要列的商品；本栏一件都没有时列全部（showingAll 为 true，标题会说明）。</summary>
+        public static List<OfficialSkuView> SkusInTab(IReadOnlyList<OfficialSkuView> skus, int tab, out bool showingAll)
+        {
+            var result = new List<OfficialSkuView>();
+            for (int i = 0; skus != null && i < skus.Count; i++)
+                if ((int)ClassifySku(skus[i]) == tab) result.Add(skus[i]);
+            showingAll = result.Count == 0 && skus != null && skus.Count > 0;
+            if (showingAll) result.AddRange(skus);
+            return result;
+        }
 
         /// <summary>按商品实际发放的东西归栏。新物品上架时没列在这里就归匠心配套。</summary>
         public static OfficialShopTab ClassifySku(OfficialSkuView sku) => sku.GrantItemConfigId switch
@@ -561,151 +565,13 @@ namespace MmorpgClient.Game.Jubaozhai
         }
     }
 
-    public enum RmbConsignmentSubTab
-    {
-        All = 0,
-        PublicNotice = 1,
-        DesignatedOnly = 2,
-        Publish = 3,
-        Income = 4,
-    }
-
-    public readonly struct RmbIncomeSummary
-    {
-        public readonly ulong WithdrawableFen;
-        public readonly ulong ReservedFen;
-        public readonly ulong DisputeFrozenFen;
-        public readonly string FirstDisputeCaseId;
-
-        public RmbIncomeSummary(ulong withdrawableFen, ulong reservedFen, ulong disputeFrozenFen, string firstDisputeCaseId)
-        {
-            WithdrawableFen = withdrawableFen;
-            ReservedFen = reservedFen;
-            DisputeFrozenFen = disputeFrozenFen;
-            FirstDisputeCaseId = firstDisputeCaseId ?? string.Empty;
-        }
-    }
-
-    /// <summary>珍宝阁(RMB)寄售筛选与卖家收益汇总纯 C# 推导模型（与 EconomyTradeV2 预览 01/02 对齐，零 Unity 依赖）。</summary>
-    public static class RmbConsignmentViewModel
-    {
-        private static readonly UiLocalizationCache<string[]> __SubTabTitlesLocCache = new UiLocalizationCache<string[]>(() => new string[] {
-            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0082),
-            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0083),
-            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0084),
-            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0085),
-            UiText.Get(UiTextIds.GAME_JUBAOZHAI_0086),
-        });
-        public static string[] SubTabTitles => __SubTabTitlesLocCache.Value;
-
-        public static bool IsUniqueValuable(RmbConsignmentView item)
-        {
-            if (item == null) return false;
-            return string.Equals(item.AssetKind, "CHARACTER", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(item.AssetKind, "PET", StringComparison.OrdinalIgnoreCase)
-                || item.PriceFen > MarketP50DisplayModel.QuickNoticeMaxFen;
-        }
-
-        public static bool IsInNoticePhase(RmbConsignmentView item)
-        {
-            if (item == null) return false;
-            string phase = item.Phase ?? string.Empty;
-            string state = item.State ?? string.Empty;
-            return phase.IndexOf("NOTICE", StringComparison.OrdinalIgnoreCase) >= 0
-                || state.IndexOf("NOTICE", StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-
-        public static List<RmbConsignmentView> FilterListings(IReadOnlyList<RmbConsignmentView> source, RmbConsignmentSubTab tab)
-        {
-            var result = new List<RmbConsignmentView>();
-            if (source == null) return result;
-            for (int i = 0; i < source.Count; i++)
-            {
-                var item = source[i];
-                if (item == null) continue;
-                if (tab == RmbConsignmentSubTab.PublicNotice && !IsInNoticePhase(item)) continue;
-                if (tab == RmbConsignmentSubTab.DesignatedOnly && !item.DesignatedOnly) continue;
-                result.Add(item);
-            }
-            return result;
-        }
-
-        public static RmbIncomeSummary SummarizeIncomes(IReadOnlyList<RmbSellerIncome> incomes)
-        {
-            ulong withdrawable = 0UL;
-            ulong reserved = 0UL;
-            ulong frozen = 0UL;
-            string firstCase = string.Empty;
-            if (incomes != null)
-            {
-                for (int i = 0; i < incomes.Count; i++)
-                {
-                    var inc = incomes[i];
-                    if (inc == null) continue;
-                    reserved += inc.ReservedFen;
-                    frozen += inc.DisputeFrozenFen;
-                    if (inc.DisputeFrozenFen > 0UL && string.IsNullOrEmpty(firstCase))
-                        firstCase = inc.DisputeCaseId ?? string.Empty;
-                    ulong unavailable = inc.PaidFen + inc.ReservedFen + inc.DisputeFrozenFen;
-                    if (inc.NetFen > unavailable) withdrawable += inc.NetFen - unavailable;
-                }
-            }
-            return new RmbIncomeSummary(withdrawable, reserved, frozen, firstCase);
-        }
-
-        public static string FormatIncomeRowStatus(RmbSellerIncome inc)
-        {
-            if (inc == null) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0087);
-            if (inc.DisputeFrozenFen > 0UL) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0088);
-            if (inc.ReservedFen > 0UL) return UiText.Get(UiTextIds.GAME_JUBAOZHAI_0089);
-            ulong unavailable = inc.PaidFen + inc.ReservedFen + inc.DisputeFrozenFen;
-            return inc.NetFen > unavailable ? UiText.Get(UiTextIds.GAME_JUBAOZHAI_0090) : UiText.Get(UiTextIds.GAME_JUBAOZHAI_0091);
-        }
-    }
-
     /// <summary>
-    /// 交易界面上服务端状态码到本地化文案 ID 的对应（码表见 docs/design/jubaozhai-rmb-consignment-plan.md §3.13）。
-    /// 这些 state / phase 都是机器码，界面只显示查表后的文案；不认识的码一律显示「处理中」，不把原码露给玩家。
+    /// 交易界面上服务端状态码到本地化文案 ID 的对应（就是服务端 go/trade/internal/commerce 的合同阶段名）。
+    /// 这些 state 都是机器码，界面只显示查表后的文案；不认识的码一律显示「处理中」，不把原码露给玩家。
     /// </summary>
     public static class TradeStatusText
     {
         public const uint UnknownTextId = UiTextIds.GAME_JUBAOZHAI_0239;
-
-        // 人民币寄售。商城视图：state 为 LISTED / LOCKED / SOLD / RETURNING / RETURNED / MANUAL / FORFEITED，
-        // LISTED 时 phase 为 PUBLIC_NOTICE / ON_SALE / ENDED，其余 phase = state。
-        // trade 本地视图（商城还没有这条寄售时）：state 为 ESCROWING / CANCEL_PENDING / RETURNED / SOLD / MANUAL，phase 是合同阶段；
-        // 撤单受理回包两个字段都是 CANCEL_PENDING。
-        private static readonly Dictionary<string, uint> RmbConsignmentTextIds = new Dictionary<string, uint>(StringComparer.Ordinal)
-        {
-            ["PUBLIC_NOTICE"] = UiTextIds.GAME_JUBAOZHAI_0225,
-            ["ON_SALE"] = UiTextIds.GAME_JUBAOZHAI_0226,
-            ["ENDED"] = UiTextIds.GAME_JUBAOZHAI_0227,
-            ["LOCKED"] = UiTextIds.GAME_JUBAOZHAI_0228,
-            ["SOLD"] = UiTextIds.GAME_JUBAOZHAI_0229,
-            ["RETURNING"] = UiTextIds.GAME_JUBAOZHAI_0230,
-            ["RETURNED"] = UiTextIds.GAME_JUBAOZHAI_0231,
-            ["MANUAL"] = UiTextIds.GAME_JUBAOZHAI_0232,
-            ["FORFEITED"] = UiTextIds.GAME_JUBAOZHAI_0233,
-            ["CANCEL_PENDING"] = UiTextIds.GAME_JUBAOZHAI_0234,
-            ["rmb_escrow"] = UiTextIds.GAME_JUBAOZHAI_0243,
-            ["rmb_freezing"] = UiTextIds.GAME_JUBAOZHAI_0243,
-            ["rmb_ready"] = UiTextIds.GAME_JUBAOZHAI_0235,
-            ["rmb_registering"] = UiTextIds.GAME_JUBAOZHAI_0235,
-            ["rmb_listed"] = UiTextIds.GAME_JUBAOZHAI_0236,
-            ["rmb_delivery"] = UiTextIds.GAME_JUBAOZHAI_0237,
-            ["rmb_delivered"] = UiTextIds.GAME_JUBAOZHAI_0229,
-            ["rmb_refund"] = UiTextIds.GAME_JUBAOZHAI_0238,
-            ["rmb_return"] = UiTextIds.GAME_JUBAOZHAI_0230,
-            ["rmb_returned"] = UiTextIds.GAME_JUBAOZHAI_0231,
-            ["manual"] = UiTextIds.GAME_JUBAOZHAI_0232,
-        };
-
-        private static readonly Dictionary<string, uint> RmbWithdrawalTextIds = new Dictionary<string, uint>(StringComparer.Ordinal)
-        {
-            ["REQUESTED"] = UiTextIds.GAME_JUBAOZHAI_0240,
-            ["PAID"] = UiTextIds.GAME_JUBAOZHAI_0241,
-            ["FAILED"] = UiTextIds.GAME_JUBAOZHAI_0242,
-        };
 
         // 材料市场挂单（合同 kind 4 母单）与竞拍拍品（kind 5）的 state 就是合同阶段名；done 的结局见 ContractTextId。
         private static readonly Dictionary<string, uint> ContractStageTextIds = new Dictionary<string, uint>(StringComparer.Ordinal)
@@ -720,19 +586,6 @@ namespace MmorpgClient.Game.Jubaozhai
             ["manual"] = UiTextIds.GAME_JUBAOZHAI_0232,
         };
 
-        /// <summary>
-        /// LISTED（商城）与 ESCROWING（trade 本地视图）只说明还在流程里，由 phase 细分；其余 state 本身就是结论，优先于 phase：
-        /// 撤单受理后合同阶段可能还停在 rmb_registering 等旧阶段，这时应显示「撤回中」。
-        /// </summary>
-        public static uint RmbConsignmentTextId(RmbConsignmentView item)
-        {
-            if (item == null) return UnknownTextId;
-            string code = item.State == "LISTED" || item.State == "ESCROWING" ? item.Phase : item.State;
-            return Lookup(RmbConsignmentTextIds, code);
-        }
-
-        public static uint RmbWithdrawalTextId(string state) => Lookup(RmbWithdrawalTextIds, state);
-
         /// <summary>竞拍拍品：done 时售出显示「已售出」，没卖出或整单退回显示「已退回」。</summary>
         public static uint AuctionLotTextId(AuctionLotView lot)
             => lot == null ? UnknownTextId : ContractTextId(lot.State, lot.OrderState, UiTextIds.GAME_JUBAOZHAI_0229);
@@ -742,7 +595,7 @@ namespace MmorpgClient.Game.Jubaozhai
             => order == null ? UnknownTextId : ContractTextId(order.State, order.OrderState, UiTextIds.GAME_JUBAOZHAI_0248);
 
         // done 既可能成交也可能退回，由合同订单状态区分，不看最高出价人（人工作废拍卖后出价人还在，拍品却已退回）。
-        // 没带 order_state 时（Java 版补上之前）显示中性的「已结束」。
+        // 没带 order_state 时显示中性的「已结束」。
         private static uint ContractTextId(string stage, CommerceOrderState orderState, uint settledTextId)
         {
             if (stage == "done" && orderState == CommerceOrderState.Settled) return settledTextId;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MmorpgClient.Game.Onboarding;
 using MmorpgClient.Game.PlayerFeatures;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
     public sealed class QuestHudContent : IDisposable
     {
         public event Action<uint, uint> DetailsRequested;
+        public event Action<MissionNavigationTarget> NavigateRequested;
         public event Action ListRequested;
         public event Action RefreshRequested;
         public RectTransform Root { get; }
@@ -135,7 +137,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             category.name = "QuestCategory";
             var title = Label(card, MissionName(mission), 86, 5, 310, 29, 23);
             title.name = "QuestTitle";
-            title.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(title, true);
             title.textWrappingMode = TextWrappingModes.Normal;
             float titleHeight = Math.Max(29, title.GetPreferredValues(title.text, 310, float.PositiveInfinity).y + 2);
             title.rectTransform.sizeDelta = new Vector2(310, titleHeight);
@@ -167,6 +169,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Control(card, "QuestDetails_" + key, MissionStatus(mission.Status), 146, next, 116, 32,
                 () => DetailsRequested?.Invoke(mission.Scope, mission.MissionId), 18);
             float height = next + 36;
+            if (StarterOnboardingModels.TryResolveMissionNavigation(mission, out var navTarget))
+            {
+                var capturedTarget = navTarget;
+                string navLabel = navTarget.Kind == MissionNavigationKind.OpenMissionClaim
+                    ? UiText.Get(UiTextIds.GAME_ONBOARD_BTN_CLAIM_MISSION)
+                    : UiText.Get(UiTextIds.GAME_ONBOARD_BTN_ROADSIGN_GO);
+                Control(card, "QuestNavigate_" + key, navLabel, 12, height, 384, 32,
+                    () => NavigateRequested?.Invoke(capturedTarget), 18);
+                height += 36;
+            }
             card.sizeDelta = new Vector2(408, height); panel.rectTransform.sizeDelta = new Vector2(408, height);
             return height;
         }

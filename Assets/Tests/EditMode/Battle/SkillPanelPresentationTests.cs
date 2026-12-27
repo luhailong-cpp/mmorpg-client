@@ -75,6 +75,20 @@ namespace MmorpgClient.Tests.EditMode.Battle
         }
 
         [Test]
+        public void CloseButtonStaysAboveReadOnlySkillTabInSiblingOrder()
+        {
+            _source.State.Context = SkillBookContext.Pet(77, "灵宠");
+            Apply();
+            var closeTransform = Button("ClosePlate").transform;
+            var skillTabTransform = Button("SkillTabPlate").transform;
+            Assert.That(closeTransform.parent, Is.SameAs(skillTabTransform.parent));
+            Assert.That(closeTransform.GetSiblingIndex(), Is.GreaterThan(skillTabTransform.GetSiblingIndex()),
+                "技能窗口右上关闭圆扣须排在只读技能页签之后，避免左下角热区被禁用页签拦截");
+            Click("ClosePlate");
+            Assert.That(_panel.IsVisible, Is.False);
+        }
+
+        [Test]
         public void RefreshUsesTheCurrentlyDisplayedPetContext()
         {
             _source.State.Context = SkillBookContext.Pet(77, "灵宠");
@@ -306,6 +320,7 @@ namespace MmorpgClient.Tests.EditMode.Battle
                     RentedExtraSlots = 0,
                     ServerNowSec = 100000UL,
                     DiamondBalance = 120UL,
+                    RentUnitPriceDiamond = 60UL,
                     AttributeResetCostGold = 5000UL,
                 };
                 var s1 = new SkillLoadoutSchemeView { SchemeId = 1, Name = "首发", RoleTag = 1, AttributeTotalPoints = 50, AttributeRemaining = 0 };
@@ -343,15 +358,14 @@ namespace MmorpgClient.Tests.EditMode.Battle
                 Assert.That(loadoutSource.LastSaveArgs.AttributeAllocated[SkillBuildTemplates.DimStr], Is.EqualTo(40u));
                 Assert.That(loadoutSource.LastSaveArgs.AttributeAllocated[SkillBuildTemplates.DimCon], Is.EqualTo(10u));
 
-                // 打开租用弹窗选择 +2 套、+30 天（60 灵钻）并确认提交
+                // 打开弹窗选择 +2 套永久买断（2 × 60 灵石）并确认提交
                 canvas.GetComponentsInChildren<Button>(true).Single(b => b.name == "LoadoutRentBtnPlate").onClick.Invoke();
                 canvas.GetComponentsInChildren<Button>(true).Single(b => b.name == "LoadoutRentTarget2Plate").onClick.Invoke();
-                canvas.GetComponentsInChildren<Button>(true).Single(b => b.name == "LoadoutRentPeriod1Plate").onClick.Invoke();
                 canvas.GetComponentsInChildren<Button>(true).Single(b => b.name == "LoadoutRentConfirmBtnPlate").onClick.Invoke();
                 Assert.That(loadoutSource.RentCalls, Is.EqualTo(1));
                 Assert.That(loadoutSource.LastRentTargetSlots, Is.EqualTo(2u));
-                Assert.That(loadoutSource.LastRentAddPeriods, Is.EqualTo(1u));
-                Assert.That(loadoutSource.LastRentExpectedCost, Is.EqualTo(60UL));
+                Assert.That(loadoutSource.LastRentAddPeriods, Is.Zero);
+                Assert.That(loadoutSource.LastRentExpectedCost, Is.EqualTo(120UL));
             }
             finally
             {

@@ -16,11 +16,37 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         private RectTransform _rect;
         private bool _fitting;
         private bool _reportedInvalidReference;
+        private bool _subscribed;
 #if UNITY_EDITOR
         private bool _pendingValidateFit;
 #endif
 
-        private void OnEnable() => Fit();
+        private void OnEnable()
+        {
+            if (!_subscribed)
+            {
+                Viewport.ViewportProfileService.OnViewportChanged += HandleViewportChanged;
+                _subscribed = true;
+            }
+            Fit();
+        }
+        private void OnDisable()
+        {
+            if (_subscribed)
+            {
+                Viewport.ViewportProfileService.OnViewportChanged -= HandleViewportChanged;
+                _subscribed = false;
+            }
+        }
+        private void OnDestroy()
+        {
+            if (_subscribed)
+            {
+                Viewport.ViewportProfileService.OnViewportChanged -= HandleViewportChanged;
+                _subscribed = false;
+            }
+        }
+        private void HandleViewportChanged(Viewport.ViewportSnapshot _) => Fit();
         private void OnValidate()
         {
 #if UNITY_EDITOR
@@ -94,9 +120,33 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var pixels = canvas.pixelRect;
             if (pixels.width <= 0 || pixels.height <= 0) return available;
             // 离屏 RenderTexture 和非主显示器不使用主屏的刘海区域。
-            if (canvas.targetDisplay == 0 && (camera == null || camera.targetTexture == null) &&
-                Screen.safeArea.width > 0 && Screen.safeArea.height > 0)
-                pixels = Intersect(pixels, Screen.safeArea);
+            if (canvas.targetDisplay == 0 && (camera == null || camera.targetTexture == null))
+            {
+                if (Screen.safeArea.width > 0 && Screen.safeArea.height > 0)
+                    pixels = Intersect(pixels, Screen.safeArea);
+
+                var snap = Viewport.ViewportProfileService.Current;
+                if (snap.ScreenWidthPx > 0 && snap.ScreenHeightPx > 0)
+                {
+                    float sx = pixels.width / snap.ScreenWidthPx;
+                    float sy = pixels.height / snap.ScreenHeightPx;
+                    if (snap.SafeAreaPx.width > 0f && snap.SafeAreaPx.height > 0f)
+                    {
+                        var mappedSafe = new Rect(
+                            pixels.xMin + snap.SafeAreaPx.xMin * sx,
+                            pixels.yMin + snap.SafeAreaPx.yMin * sy,
+                            snap.SafeAreaPx.width * sx,
+                            snap.SafeAreaPx.height * sy);
+                        pixels = Intersect(pixels, mappedSafe);
+                    }
+                    if (snap.HasMinigameCapsule)
+                    {
+                        float capsuleAllowedTop = pixels.yMin + Mathf.Max(0f, (snap.MinigameCapsulePx.yMin - 12f) * sy);
+                        if (capsuleAllowedTop < pixels.yMax)
+                            pixels.yMax = Mathf.Max(pixels.yMin, capsuleAllowedTop);
+                    }
+                }
+            }
             if (pixels.width <= 0 || pixels.height <= 0) return new Rect();
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, pixels.min, camera, out var min) ||
                 !RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, pixels.max, camera, out var max))

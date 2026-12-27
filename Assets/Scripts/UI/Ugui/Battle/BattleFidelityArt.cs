@@ -246,7 +246,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 var plate = EnsureOrnament(root, "FidelityTitlePlate", plateSp, (w - plaqueW) * 0.5f, -plaqueH * 0.56f, plaqueW, plaqueH, true);
                 if (plate != null) plate.transform.SetAsLastSibling();
 
-                var title = root.Find("Title")?.GetComponent<TMP_Text>();
+                var title = (root.Find("Title") ?? root.Find("SkillTitle"))?.GetComponent<TMP_Text>();
                 if (title != null)
                 {
                     title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0f, 1f);
@@ -264,7 +264,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                     QdaoUguiTheme.ApplyTypography(title, QdaoUiTypographyRole.Title);
                 }
 
-                var closeRect = (root.Find("ClosePlate") ?? root.Find("Close")) as RectTransform;
+                var closeRect = (root.Find("ClosePlate") ?? root.Find("Close") ?? root.Find("SkillClosePlate")) as RectTransform;
                 if (closeRect != null)
                 {
                     closeRect.anchorMin = closeRect.anchorMax = new Vector2(0f, 1f);

@@ -19,11 +19,15 @@ namespace MmorpgClient.UI.Ugui.Battle
         public const float Height = 70f;
 
         private readonly RectTransform _root;
+        private readonly RectTransform _frameRect;
+        private readonly RectTransform _innerRect;
+        private readonly RectTransform _clipRect;
         private readonly TMP_Text _a;
         private readonly TMP_Text _b;
         private readonly bool _usesLightPaperBase;
         private TMP_Text _front;
         private uint _round;
+        private float _height = Height;
 
         public uint Round => _round;
         public RectTransform Root => _root;
@@ -57,6 +61,8 @@ namespace MmorpgClient.UI.Ugui.Battle
             _root = plate.rectTransform;
             var frame = BattleUiWidgets.CreatePanel("Gold", _root, 0f, 0f, Width, Height, new Color(0.93f, 0.76f, 0.32f, 0.9f), false);
             var inner = BattleUiWidgets.CreatePanel("Inner", _root, 3f, 3f, Width - 6f, Height - 6f, BattleUiStyle.PanelBg, false);
+            _frameRect = frame.rectTransform;
+            _innerRect = inner.rectTransform;
             inner.transform.SetAsLastSibling();
             if (_usesLightPaperBase)
             {
@@ -64,6 +70,7 @@ namespace MmorpgClient.UI.Ugui.Battle
                 inner.gameObject.SetActive(false);
             }
             var clip = QdaoUguiFactory.CreateRect("Clip", _root, 0f, 0f, Width, Height);
+            _clipRect = clip;
             clip.gameObject.AddComponent<RectMask2D>();
             Color defaultTextColor = _usesLightPaperBase ? SeasonEconomyUiArt.BattleArenaInk : BattleUiStyle.WarnText;
             _a = QdaoUguiFactory.CreateText("RoundA", clip, 0f, 0f, Width, Height, string.Empty, 30f, defaultTextColor, TextAlignmentOptions.Center);
@@ -77,7 +84,29 @@ namespace MmorpgClient.UI.Ugui.Battle
             _b.fontSizeMin = 20f;
             _b.fontSizeMax = 30f;
             _front = _a;
+            _height = Height;
             frame.transform.SetAsFirstSibling();
+        }
+
+        public void ApplyRect(Rect rect)
+        {
+            if (_root == null) return;
+            RealtimeTween.Kill(_root);
+            _height = Mathf.Max(28f, rect.height);
+            _root.anchoredPosition = new Vector2(rect.x, -rect.y);
+            _root.sizeDelta = new Vector2(rect.width, _height);
+            if (_frameRect != null) _frameRect.sizeDelta = new Vector2(rect.width, _height);
+            if (_innerRect != null) _innerRect.sizeDelta = new Vector2(Mathf.Max(4f, rect.width - 6f), Mathf.Max(4f, _height - 6f));
+            if (_clipRect != null) _clipRect.sizeDelta = new Vector2(rect.width, _height);
+            if (_a != null) _a.rectTransform.sizeDelta = new Vector2(rect.width, _height);
+            if (_b != null) _b.rectTransform.sizeDelta = new Vector2(rect.width, _height);
+            var back = _front == _a ? _b : _a;
+            if (_front != null)
+            {
+                _front.rectTransform.anchoredPosition = Vector2.zero;
+                var fc = _front.color; fc.a = 1f; _front.color = fc;
+            }
+            if (back != null) back.rectTransform.anchoredPosition = new Vector2(0f, -_height);
         }
 
         public void SetRound(uint round, bool animate, string suffix = null, uint roundLimit = 0u)
@@ -107,22 +136,23 @@ namespace MmorpgClient.UI.Ugui.Battle
             RealtimeTween.Kill(_root);
             var outRect = outgoing.rectTransform;
             var inRect = back.rectTransform;
-            inRect.anchoredPosition = new Vector2(0f, -Height);
+            inRect.anchoredPosition = new Vector2(0f, -_height);
             outRect.anchoredPosition = Vector2.zero;
+            float animH = _height;
             RealtimeTween.To(0f, 1f, 0.32f).SetEase(RealtimeEase.CubicOut).SetIgnoreEngineTimeScale(true).SetTarget(_root)
                 .OnUpdate((RealtimeTweenCallback1)(t =>
                 {
                     if (_root == null) return;
                     float k = t.Value.x;
-                    outRect.anchoredPosition = new Vector2(0f, Height * k);
-                    inRect.anchoredPosition = new Vector2(0f, -Height * (1f - k));
+                    outRect.anchoredPosition = new Vector2(0f, animH * k);
+                    inRect.anchoredPosition = new Vector2(0f, -animH * (1f - k));
                     var c = outgoing.color; c.a = 1f - k; outgoing.color = c;
                     var c2 = back.color; c2.a = k; back.color = c2;
                 }))
                 .OnComplete((RealtimeTweenCallback)(() =>
                 {
                     if (_root == null) return;
-                    outRect.anchoredPosition = new Vector2(0f, -Height);
+                    outRect.anchoredPosition = new Vector2(0f, -animH);
                     inRect.anchoredPosition = Vector2.zero;
                 }));
         }
@@ -199,6 +229,20 @@ namespace MmorpgClient.UI.Ugui.Battle
 
         public void SetButtonVisible(bool visible) => _button.SetVisible(visible);
 
+        public void ApplyLayout(Rect buttonRect, Rect panelRect)
+        {
+            if (_button?.Rect != null)
+            {
+                _button.Rect.anchoredPosition = new Vector2(buttonRect.x, -buttonRect.y);
+                _button.Rect.sizeDelta = new Vector2(buttonRect.width, buttonRect.height);
+            }
+            if (_panel != null)
+            {
+                _panel.anchoredPosition = new Vector2(panelRect.x, -panelRect.y);
+                _panel.sizeDelta = new Vector2(panelRect.width, panelRect.height);
+            }
+        }
+
         private void RefreshText()
         {
             if (_text == null) return;
@@ -259,20 +303,50 @@ namespace MmorpgClient.UI.Ugui.Battle
             public ulong ActorId;
             public RectTransform Root;
             public Image Frame;
+            public Image PortraitImage;
+            public TMP_Text NameText;
             public CanvasGroup Group;
         }
 
         private readonly RectTransform _root;
         private readonly List<Tile> _tiles = new List<Tile>();
         private int _current = -1;
+        private bool _portraitMode;
 
         public int Count => _tiles.Count;
         public int CurrentIndex => _current;
         public RectTransform Root => _root;
+        public bool IsPortraitMode => _portraitMode;
 
         public BattleActionOrderBar(UnityEngine.Transform parent)
         {
             _root = QdaoUguiFactory.CreateRect("ActionOrder", parent, 0f, Top, QdaoUguiTheme.DesignWidth, TileHeight + 8f);
+        }
+
+        /// <summary>竖屏 1080 宽度内的紧凑行动预告瓦片矩形（即使 10v10 满 20 单位也严格落在 [28..1052] 内零越界）。</summary>
+        public static Rect PortraitTileRect(int count, int index)
+        {
+            int n = Mathf.Clamp(count, 0, MaxTiles);
+            if (index < 0 || index >= n) return Rect.zero;
+            const float margin = 28f;
+            float usableW = BattlePortraitProfile.DesignWidth - margin * 2f; // 1024
+            float gap = n > 14 ? 3f : 6f;
+            float tileW = Mathf.Clamp(Mathf.Floor((usableW - Mathf.Max(0, n - 1) * gap) / Mathf.Max(1, n)), 42f, 54f);
+            float tileH = tileW + 22f;
+            float totalW = n * tileW + Mathf.Max(0, n - 1) * gap;
+            float startX = (BattlePortraitProfile.DesignWidth - totalW) * 0.5f;
+            return new Rect(startX + index * (tileW + gap), 0f, tileW, tileH);
+        }
+
+        public void ApplyOrientation(bool portrait, float topY)
+        {
+            _portraitMode = portrait;
+            if (_root == null) return;
+            float designW = portrait ? BattlePortraitProfile.DesignWidth : QdaoUguiTheme.DesignWidth;
+            float rootH = portrait ? 80f : (TileHeight + 8f);
+            _root.anchoredPosition = new Vector2(0f, -topY);
+            _root.sizeDelta = new Vector2(designW, rootH);
+            RelayoutExistingTiles();
         }
 
         public void SetOrder(IReadOnlyList<ulong> order, Func<ulong, BattleTileInfo> resolve)
@@ -285,21 +359,52 @@ namespace MmorpgClient.UI.Ugui.Battle
                 ulong id = order[i];
                 var info = resolve != null ? resolve(id) : default;
                 var tile = new Tile { ActorId = id };
-                var rect = TileRect(n, i);
-                tile.Root = QdaoUguiFactory.CreateRect($"Tile_{id}", _root, rect.x, rect.y - Top, rect.width, rect.height);
+                var rect = _portraitMode ? PortraitTileRect(n, i) : TileRect(n, i);
+                float localY = _portraitMode ? rect.y : (rect.y - Top);
+                float boxSize = rect.width;
+                tile.Root = QdaoUguiFactory.CreateRect($"Tile_{id}", _root, rect.x, localY, rect.width, rect.height);
                 tile.Root.pivot = new Vector2(0.5f, 0.5f);
-                tile.Root.anchoredPosition += new Vector2(TileWidth * 0.5f, -TileHeight * 0.5f);
+                tile.Root.anchoredPosition += new Vector2(rect.width * 0.5f, -rect.height * 0.5f);
                 tile.Group = tile.Root.gameObject.AddComponent<CanvasGroup>();
                 tile.Group.blocksRaycasts = false;
                 var frameColor = info.IsSelf ? new Color(0.95f, 0.8f, 0.35f, 0.95f)
                     : info.IsMine ? new Color(0.35f, 0.6f, 0.95f, 0.9f) : new Color(0.9f, 0.4f, 0.32f, 0.9f);
-                tile.Frame = BattleUiWidgets.CreatePanel("Frame", tile.Root, 0f, 0f, TileWidth, TileWidth, frameColor, false);
-                var portrait = QdaoUguiFactory.CreateImage("Portrait", tile.Root, 3f, 3f, TileWidth - 6f, TileWidth - 6f, info.Portrait);
-                if (info.Portrait == null) portrait.color = new Color(0.2f, 0.16f, 0.28f, 1f);
-                var name = QdaoUguiFactory.CreateText("Name", tile.Root, -NameHorizontalPadding, TileWidth + 2f, TileWidth + 2f * NameHorizontalPadding, 20f,
-                    info.Name ?? id.ToString(), 14f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-                name.overflowMode = TextOverflowModes.Ellipsis;
+                tile.Frame = BattleUiWidgets.CreatePanel("Frame", tile.Root, 0f, 0f, boxSize, boxSize, frameColor, false);
+                tile.PortraitImage = QdaoUguiFactory.CreateImage("Portrait", tile.Root, 3f, 3f, boxSize - 6f, boxSize - 6f, info.Portrait);
+                if (info.Portrait == null) tile.PortraitImage.color = new Color(0.2f, 0.16f, 0.28f, 1f);
+                float pad = _portraitMode ? 2f : NameHorizontalPadding;
+                tile.NameText = QdaoUguiFactory.CreateText("Name", tile.Root, -pad, boxSize + 2f, boxSize + 2f * pad, 18f,
+                    info.Name ?? id.ToString(), _portraitMode ? 12f : 14f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+                tile.NameText.overflowMode = TextOverflowModes.Ellipsis;
                 _tiles.Add(tile);
+            }
+        }
+
+        private void RelayoutExistingTiles()
+        {
+            int n = _tiles.Count;
+            if (n == 0) return;
+            for (int i = 0; i < n; i++)
+            {
+                var tile = _tiles[i];
+                if (tile.Root == null) continue;
+                var rect = _portraitMode ? PortraitTileRect(n, i) : TileRect(n, i);
+                float localY = _portraitMode ? rect.y : (rect.y - Top);
+                float boxSize = rect.width;
+                tile.Root.pivot = new Vector2(0f, 1f);
+                tile.Root.anchoredPosition = new Vector2(rect.x, -localY);
+                tile.Root.sizeDelta = new Vector2(rect.width, rect.height);
+                tile.Root.pivot = new Vector2(0.5f, 0.5f);
+                tile.Root.anchoredPosition += new Vector2(rect.width * 0.5f, -rect.height * 0.5f);
+                if (tile.Frame != null) tile.Frame.rectTransform.sizeDelta = new Vector2(boxSize, boxSize);
+                if (tile.PortraitImage != null) tile.PortraitImage.rectTransform.sizeDelta = new Vector2(Mathf.Max(4f, boxSize - 6f), Mathf.Max(4f, boxSize - 6f));
+                if (tile.NameText != null)
+                {
+                    float pad = _portraitMode ? 2f : NameHorizontalPadding;
+                    tile.NameText.fontSize = _portraitMode ? 12f : 14f;
+                    tile.NameText.rectTransform.anchoredPosition = new Vector2(-pad, -(boxSize + 2f));
+                    tile.NameText.rectTransform.sizeDelta = new Vector2(boxSize + 2f * pad, 18f);
+                }
             }
         }
 
@@ -374,21 +479,37 @@ namespace MmorpgClient.UI.Ugui.Battle
             public RectTransform HpFill;
             public RectTransform MpFill;
             public TMP_Text HpText;
+            public ulong CurrentHp;
+            public ulong CurrentMp;
             public ulong MaxHp;
             public ulong MaxMp;
+            public float BarInnerWidth;
         }
 
         private const float BarWidth = 216f;
+        private const float PortraitCardWidth = 198f;
+        private const float PortraitCardHeight = 64f;
+        private const float PortraitCardGap = 10f;
+        private const float PortraitBarWidth = 126f;
 
         private readonly RectTransform _root;
         private readonly List<Card> _cards = new List<Card>();
+        private readonly List<BattleActorState> _lastMembers = new List<BattleActorState>();
+        private Func<ulong, BattleTileInfo> _lastResolver;
+        private bool _portraitMode;
+        private float _portraitTopY = 184f;
 
         public int Count => _cards.Count;
+        public bool IsPortraitMode => _portraitMode;
 
         /// <summary>只移动右上角色卡，给刘海屏与小游戏原生胶囊留空间。</summary>
         public void SetTopOffset(float designPixels)
         {
-            if (_root != null) _root.anchoredPosition = new Vector2(0f, -designPixels);
+            if (_root == null) return;
+            if (_portraitMode)
+                _root.anchoredPosition = Vector2.zero;
+            else
+                _root.anchoredPosition = new Vector2(0f, -designPixels);
         }
 
         public BattlePartyCards(UnityEngine.Transform parent)
@@ -396,37 +517,112 @@ namespace MmorpgClient.UI.Ugui.Battle
             _root = QdaoUguiFactory.CreateRect("PartyCards", parent, 0f, 0f, QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
         }
 
-        /// <summary>第 index 张角色卡的矩形(设计坐标,y 向下)。</summary>
+        /// <summary>第 index 张角色卡的矩形(横屏设计坐标,y 向下)。</summary>
         public static Rect CardRect(int index)
             => new Rect(QdaoUguiTheme.DesignWidth - RightMargin - CardWidth, Top + index * (CardHeight + Gap), CardWidth, CardHeight);
 
+        /// <summary>竖屏紧凑横排小队卡矩形（至多 5 人居中横排在 [25..1055]，零压胶囊、零遮舞台）。</summary>
+        public static Rect PortraitCardRect(int index, int totalCount, float topY)
+        {
+            int n = Mathf.Clamp(totalCount, 1, MaxCards);
+            float totalW = n * PortraitCardWidth + (n - 1) * PortraitCardGap;
+            float startX = (BattlePortraitProfile.DesignWidth - totalW) * 0.5f;
+            return new Rect(startX + index * (PortraitCardWidth + PortraitCardGap), topY, PortraitCardWidth, PortraitCardHeight);
+        }
+
+        public void ApplyOrientation(bool portrait, float topY)
+        {
+            bool modeChanged = _portraitMode != portrait;
+            bool yChanged = Mathf.Abs(_portraitTopY - topY) > 0.5f;
+            _portraitMode = portrait;
+            _portraitTopY = topY;
+            if (_root == null) return;
+            if (portrait)
+            {
+                _root.anchoredPosition = Vector2.zero;
+                _root.sizeDelta = new Vector2(BattlePortraitProfile.DesignWidth, BattlePortraitProfile.DesignHeight);
+            }
+            else
+            {
+                _root.anchoredPosition = new Vector2(0f, -topY);
+                _root.sizeDelta = new Vector2(QdaoUguiTheme.DesignWidth, QdaoUguiTheme.DesignHeight);
+            }
+            if ((modeChanged || (portrait && yChanged)) && _lastMembers.Count > 0)
+            {
+                var snapshot = new List<BattleActorState>(_lastMembers);
+                BuildCards(snapshot, _lastResolver);
+            }
+        }
+
         public void Refresh(IReadOnlyList<BattleActorState> members, Func<ulong, BattleTileInfo> resolve)
         {
+            _lastMembers.Clear();
+            if (members != null)
+            {
+                for (int i = 0; i < members.Count && i < MaxCards; i++)
+                    if (members[i] != null) _lastMembers.Add(members[i]);
+            }
+            _lastResolver = resolve;
+            BuildCards(_lastMembers, resolve);
+        }
+
+        private void BuildCards(IReadOnlyList<BattleActorState> members, Func<ulong, BattleTileInfo> resolve)
+        {
             Clear();
-            if (members == null) return;
-            for (int i = 0; i < members.Count && i < MaxCards; i++)
+            if (members == null || members.Count == 0) return;
+            int total = Mathf.Min(members.Count, MaxCards);
+            for (int i = 0; i < total; i++)
             {
                 var actor = members[i];
                 if (actor == null) continue;
                 var info = resolve != null ? resolve(actor.ActorId) : default;
-                var bg = BattleUiWidgets.CreatePanel($"Card_{actor.ActorId}", _root, CardRect(i).x, CardRect(i).y, CardWidth, CardHeight, BattleUiStyle.PanelBg, false);
+                Rect r = _portraitMode ? PortraitCardRect(i, total, _portraitTopY) : CardRect(i);
+                float barW = _portraitMode ? PortraitBarWidth : BarWidth;
+                var bg = BattleUiWidgets.CreatePanel($"Card_{actor.ActorId}", _root, r.x, r.y, r.width, r.height, BattleUiStyle.PanelBg, false);
                 BattleRoundCounter.ApplyNineSlice(bg, "panel_9slice");
-                var card = new Card { ActorId = actor.ActorId, Root = bg.rectTransform, MaxHp = actor.MaxHealth, MaxMp = actor.MaxMana };
+                var card = new Card
+                {
+                    ActorId = actor.ActorId,
+                    Root = bg.rectTransform,
+                    MaxHp = actor.MaxHealth,
+                    MaxMp = actor.MaxMana,
+                    BarInnerWidth = barW,
+                };
 
                 var frameColor = info.IsSelf ? new Color(0.95f, 0.8f, 0.35f, 0.95f) : new Color(0.35f, 0.6f, 0.95f, 0.9f);
-                BattleUiWidgets.CreatePanel("PortraitFrame", card.Root, 8f, 8f, 76f, 76f, frameColor, false);
-                var portrait = QdaoUguiFactory.CreateImage("Portrait", card.Root, 11f, 11f, 70f, 70f, info.Portrait);
-                if (info.Portrait == null) portrait.color = new Color(0.2f, 0.16f, 0.28f, 1f);
+                if (_portraitMode)
+                {
+                    BattleUiWidgets.CreatePanel("PortraitFrame", card.Root, 6f, 8f, 48f, 48f, frameColor, false);
+                    var portrait = QdaoUguiFactory.CreateImage("Portrait", card.Root, 8f, 10f, 44f, 44f, info.Portrait);
+                    if (info.Portrait == null) portrait.color = new Color(0.2f, 0.16f, 0.28f, 1f);
 
-                QdaoUguiFactory.CreateText("Name", card.Root, 94f, 8f, 150f, 26f, info.Name ?? actor.ActorId.ToString(), 20f,
-                    info.IsSelf ? QdaoUguiTheme.Html("#8FE3FF") : QdaoUguiTheme.Cream);
-                QdaoUguiFactory.CreateText("Level", card.Root, 246f, 8f, 76f, 26f, $"Lv{actor.Level}", 20f, BattleUiStyle.WarnText, TextAlignmentOptions.MidlineRight);
+                    var nameLbl = QdaoUguiFactory.CreateText("Name", card.Root, 58f, 5f, 92f, 22f, info.Name ?? actor.ActorId.ToString(), 15f,
+                        info.IsSelf ? QdaoUguiTheme.Html("#8FE3FF") : QdaoUguiTheme.Cream);
+                    nameLbl.overflowMode = TextOverflowModes.Ellipsis;
+                    QdaoUguiFactory.CreateText("Level", card.Root, 148f, 5f, 44f, 22f, $"Lv{actor.Level}", 14f, BattleUiStyle.WarnText, TextAlignmentOptions.MidlineRight);
 
-                var hpBg = BattleUiWidgets.CreatePanel("HpBg", card.Root, 94f, 42f, BarWidth + 4f, 16f, BattleUiStyle.BarBg, false);
-                card.HpFill = BattleUiWidgets.CreatePanel("HpFill", hpBg.transform, 2f, 2f, BarWidth, 12f, BattleUiStyle.HpFill, false).rectTransform;
-                card.HpText = QdaoUguiFactory.CreateText("HpText", hpBg.transform, 0f, 0f, BarWidth + 4f, 16f, string.Empty, 12f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
-                var mpBg = BattleUiWidgets.CreatePanel("MpBg", card.Root, 94f, 64f, BarWidth + 4f, 12f, BattleUiStyle.BarBg, false);
-                card.MpFill = BattleUiWidgets.CreatePanel("MpFill", mpBg.transform, 2f, 2f, BarWidth, 8f, BattleUiStyle.MpFill, false).rectTransform;
+                    var hpBg = BattleUiWidgets.CreatePanel("HpBg", card.Root, 58f, 30f, barW + 4f, 14f, BattleUiStyle.BarBg, false);
+                    card.HpFill = BattleUiWidgets.CreatePanel("HpFill", hpBg.transform, 2f, 2f, barW, 10f, BattleUiStyle.HpFill, false).rectTransform;
+                    card.HpText = QdaoUguiFactory.CreateText("HpText", hpBg.transform, 0f, 0f, barW + 4f, 14f, string.Empty, 11f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+                    var mpBg = BattleUiWidgets.CreatePanel("MpBg", card.Root, 58f, 47f, barW + 4f, 10f, BattleUiStyle.BarBg, false);
+                    card.MpFill = BattleUiWidgets.CreatePanel("MpFill", mpBg.transform, 2f, 2f, barW, 6f, BattleUiStyle.MpFill, false).rectTransform;
+                }
+                else
+                {
+                    BattleUiWidgets.CreatePanel("PortraitFrame", card.Root, 8f, 8f, 76f, 76f, frameColor, false);
+                    var portrait = QdaoUguiFactory.CreateImage("Portrait", card.Root, 11f, 11f, 70f, 70f, info.Portrait);
+                    if (info.Portrait == null) portrait.color = new Color(0.2f, 0.16f, 0.28f, 1f);
+
+                    QdaoUguiFactory.CreateText("Name", card.Root, 94f, 8f, 150f, 26f, info.Name ?? actor.ActorId.ToString(), 20f,
+                        info.IsSelf ? QdaoUguiTheme.Html("#8FE3FF") : QdaoUguiTheme.Cream);
+                    QdaoUguiFactory.CreateText("Level", card.Root, 246f, 8f, 76f, 26f, $"Lv{actor.Level}", 20f, BattleUiStyle.WarnText, TextAlignmentOptions.MidlineRight);
+
+                    var hpBg = BattleUiWidgets.CreatePanel("HpBg", card.Root, 94f, 42f, barW + 4f, 16f, BattleUiStyle.BarBg, false);
+                    card.HpFill = BattleUiWidgets.CreatePanel("HpFill", hpBg.transform, 2f, 2f, barW, 12f, BattleUiStyle.HpFill, false).rectTransform;
+                    card.HpText = QdaoUguiFactory.CreateText("HpText", hpBg.transform, 0f, 0f, barW + 4f, 16f, string.Empty, 12f, QdaoUguiTheme.Cream, TextAlignmentOptions.Center);
+                    var mpBg = BattleUiWidgets.CreatePanel("MpBg", card.Root, 94f, 64f, barW + 4f, 12f, BattleUiStyle.BarBg, false);
+                    card.MpFill = BattleUiWidgets.CreatePanel("MpFill", mpBg.transform, 2f, 2f, barW, 8f, BattleUiStyle.MpFill, false).rectTransform;
+                }
 
                 _cards.Add(card);
                 SetHealth(actor.ActorId, actor.Attributes?.Health ?? 0);
@@ -437,15 +633,17 @@ namespace MmorpgClient.UI.Ugui.Battle
                     group.alpha = 0.45f;
                 }
             }
-            BattleFidelityArt.ApplyParty(_root);
+            if (!_portraitMode)
+                BattleFidelityArt.ApplyParty(_root);
         }
 
         public void SetHealth(ulong actorId, ulong hp)
         {
             var card = Find(actorId);
             if (card == null) return;
+            card.CurrentHp = hp;
             float ratio = card.MaxHp == 0 ? 0f : Mathf.Clamp01((float)((double)hp / card.MaxHp));
-            SetWidth(card.HpFill, BarWidth * ratio);
+            SetWidth(card.HpFill, card.BarInnerWidth * ratio);
             if (card.HpText != null) card.HpText.text = $"{hp}/{card.MaxHp}";
         }
 
@@ -453,8 +651,9 @@ namespace MmorpgClient.UI.Ugui.Battle
         {
             var card = Find(actorId);
             if (card == null) return;
+            card.CurrentMp = mp;
             float ratio = card.MaxMp == 0 ? 0f : Mathf.Clamp01((float)((double)mp / card.MaxMp));
-            SetWidth(card.MpFill, BarWidth * ratio);
+            SetWidth(card.MpFill, card.BarInnerWidth * ratio);
         }
 
         public void Clear()

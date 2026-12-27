@@ -77,7 +77,7 @@ namespace MmorpgClient.UI.Ugui
                 if (text.name.StartsWith("ServerName_") || text.name.StartsWith("CategoryText_") ||
                     text.name.StartsWith("TopTabText_") || text.name == "ServerTitle" ||
                     text.name.EndsWith("ButtonText") || text.name == "ServerRecommendedText")
-                { text.fontStyle = FontStyles.Bold; text.fontWeight = FontWeight.Bold; }
+                { QdaoUguiTheme.ApplyEmphasisTypography(text, true); }
                 if (text.name.StartsWith("ServerName_") || text.name.StartsWith("ServerStatus_") ||
                     text.name == "SelectedServerText")
                 {
@@ -95,12 +95,12 @@ namespace MmorpgClient.UI.Ugui
             if (text.name == "Title" || text.name == "EnterGameText" ||
                 action == "EnterSanctuary" || action == "ConfirmCreate")
             {
-                text.fontStyle = FontStyles.Bold; text.fontWeight = FontWeight.Bold;
+                QdaoUguiTheme.ApplyEmphasisTypography(text, true);
                 text.color = QdaoUguiTheme.Html("#E5CC80");
                 ApplyGoldOutline(text);
             }
             else if (text.name == "Name" || text.name == "PreviewTitle")
-            { text.fontStyle = FontStyles.Bold; text.fontWeight = FontWeight.Bold; }
+            { QdaoUguiTheme.ApplyEmphasisTypography(text, true); }
         }
         private static void ApplyGoldOutline(TMP_Text text)
         {
@@ -130,7 +130,8 @@ namespace MmorpgClient.UI.Ugui
                 return;
             }
 #endif
-            if (outline != null)
+            // 仅当预设材质与当前字体共用同一张图集纹理时复用，避免换字库后主按钮/顶匾文字渲染空白。
+            if (outline != null && outline.mainTexture == source.mainTexture)
             {
                 text.fontSharedMaterial = outline;
                 return;

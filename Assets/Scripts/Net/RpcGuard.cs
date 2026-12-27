@@ -380,6 +380,13 @@ namespace MmorpgClient.Net
                 case MessageIds.JubaozhaiCancelAuctionLot:
                 case MessageIds.JubaozhaiBrowseCommerceOffers:
                 case MessageIds.JubaozhaiListTradeMarkets:
+                case MessageIds.JubaozhaiGetSellerCredit:
+                case MessageIds.JubaozhaiSubmitSellerReview:
+                case MessageIds.JubaozhaiGetMarketReferencePrice:
+                case MessageIds.JubaozhaiGetPlayerTradeQuota:
+                case ClientPlayerJubaozhaiRpc.CreateWantedSkillBookOrderMessageId:
+                case ClientPlayerJubaozhaiRpc.FulfillWantedSkillBookOrderMessageId:
+                case ClientPlayerJubaozhaiRpc.ListWantedSkillBookOrdersMessageId:
                     return "jubaozhai";
 
                 case MessageIds.GetAttributePanel:
@@ -426,6 +433,11 @@ namespace MmorpgClient.Net
                 case SceneSeasonClientPlayerRpc.AbandonWuxingTowerRunMessageId:
                 case SceneSeasonClientPlayerRpc.SaveBattleBuildBookmarkMessageId:
                 case SceneSeasonClientPlayerRpc.DeleteBattleBuildBookmarkMessageId:
+                case SceneSeasonClientPlayerRpc.SetRetroHonorTargetMessageId:
+                case SceneSeasonClientPlayerRpc.ChooseWuxingRealmBranchMessageId:
+                case SceneSeasonClientPlayerRpc.ResolveWuxingRealmEventMessageId:
+                case SceneSeasonClientPlayerRpc.ExpandSavedBuildSlotsMessageId:
+                case SceneSeasonClientPlayerRpc.ConfigureWuxingAffinityMessageId:
                     return "season";
 
                 case MessageIds.GetSpiritShopInfo:

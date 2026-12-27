@@ -40,8 +40,30 @@ namespace MmorpgClient.UI.Ugui.Battle
                 Destroy(gameObject);
                 return;
             }
-            _self.anchoredPosition = _target.anchoredPosition;
-            _self.localScale = _target.localScale;
+            Vector2 targetPos = _target.anchoredPosition;
+            UnityEngine.Vector3 targetScale = _target.localScale;
+            if (_self.parent is RectTransform layerRect)
+            {
+                float layerW = layerRect.sizeDelta.x > 100f ? layerRect.sizeDelta.x : layerRect.rect.width;
+                float layerH = layerRect.sizeDelta.y > 100f ? layerRect.sizeDelta.y : layerRect.rect.height;
+                if (layerW > 100f && layerH > 100f)
+                {
+                    float scale = Mathf.Max(0.5f, Mathf.Abs(targetScale.x));
+                    // 名牌宽 220px（±110px）+ 右侧徽标余量，钳制在屏幕左右安全内边距内防冲刺/受击震动出屏
+                    float halfPlateW = 112f * scale;
+                    float minX = halfPlateW + 12f;
+                    float maxX = Mathf.Max(minX, layerW - halfPlateW - 12f);
+                    float clampedX = Mathf.Clamp(targetPos.x, minX, maxX);
+
+                    float footY = -targetPos.y;
+                    float minFootY = 186f * scale + 12f;
+                    float maxFootY = Mathf.Max(minFootY, layerH - 42f * scale - 12f);
+                    float clampedFootY = Mathf.Clamp(footY, minFootY, maxFootY);
+                    targetPos = new Vector2(clampedX, -clampedFootY);
+                }
+            }
+            _self.anchoredPosition = targetPos;
+            _self.localScale = targetScale;
             if (_selfGroup != null && _targetGroup != null)
             {
                 _selfGroup.alpha = _targetGroup.alpha;

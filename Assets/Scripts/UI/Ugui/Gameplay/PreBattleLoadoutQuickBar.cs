@@ -57,13 +57,51 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             bool darkBackdrop = false)
         {
             var state = BuildState(features, battlePhase);
-            return Render(
+            var root = Render(
                 parent, name, x, y, width, height, state,
                 onSwitchScheme: schemeId => features?.SwitchEquipLoadout(schemeId, applyLinkedSchemes: true),
                 onLockedClicked: schemeId => onToast?.Invoke(
                     EquipLoadoutModel.FormatLockedPreBattleHint(schemeId, features?.EquipLoadouts)),
                 onRefreshClicked: () => features?.RequestEquipLoadouts(),
                 darkBackdrop: darkBackdrop);
+
+            var season = Game.Season.SeasonClient.Instance;
+            if (root != null
+                && season?.Snapshot != null
+                && Game.CoreLoop.WuxingExpansionModels.IsValidElement(season.WuxingElement)
+                && width >= 760f
+                && height >= 72f)
+            {
+                bool canDial = EquipLoadoutModel.IsPreBattleSwitchAllowed(battlePhase) && !season.ActionPending;
+                uint curElem = season.WuxingElement;
+                uint curStance = season.YinYangStance;
+                string dialText = UiText.Format(
+                    UiTextIds.GAME_WUXING_QUICKBAR_PREFIX_FMT,
+                    Game.CoreLoop.WuxingExpansionModels.StanceFullName(curElem, curStance));
+                float pillW = Mathf.Clamp(width * 0.24f, 180f, 248f);
+                const float pillH = 24f;
+                var sprite = LoadTabSprite(EquipLoadoutModel.TabUnlockedKey);
+                var btn = QdaoUguiFactory.CreateArtButton("PreBattleWuxingDialBtn", root,
+                    width - pillW - 10f, 2f, pillW, pillH, sprite, out var img);
+                ApplyTabVisual(img, sprite, UnlockedFillFallback, enabled: canDial);
+                btn.interactable = canDial;
+                btn.onClick.AddListener(() =>
+                {
+                    if (!canDial) return;
+                    bool newbieFree = season.UnlockedWuxingMask == Game.CoreLoop.WuxingExpansionModels.AllElementsMask;
+                    var next = EquipLoadoutModel.CycleQuickDialAffinity(season.UnlockedWuxingMask, newbieFree, curElem, curStance);
+                    if (season.ConfigureWuxingAffinity(next.element, next.stance))
+                    {
+                        onToast?.Invoke(UiText.Format(
+                            UiTextIds.GAME_WUXING_TOAST_SWITCHED_FMT,
+                            Game.CoreLoop.WuxingExpansionModels.StanceFullName(next.element, next.stance)));
+                    }
+                });
+                var lbl = CreateSafeLabel(btn.transform, "Lbl", 6f, 0f, pillW - 12f, pillH,
+                    dialText, 14f, canDial ? Ink : Muted, TextAlignmentOptions.Center, bold: true);
+                lbl.fontSizeMin = 10.5f;
+            }
+            return root;
         }
 
         /// <summary>纯快照渲染入口（供 TournamentWindow 等严格单向数据流视图调用）。</summary>
@@ -401,7 +439,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             lbl.overflowMode = TextOverflowModes.Ellipsis;
             lbl.enableAutoSizing = true;
             lbl.fontSizeMax = fontSize;
-            if (bold) lbl.fontStyle = FontStyles.Bold;
+            if (bold) QdaoUguiTheme.ApplyEmphasisTypography(lbl, true);
             return lbl;
         }
 

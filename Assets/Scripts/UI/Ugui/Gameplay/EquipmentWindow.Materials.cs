@@ -78,6 +78,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             Render();
         }
 
+        private void FillAllCraftingMaterial()
+        {
+            var snapshot = _client?.EquipmentMaterialReward;
+            if (!MaterialChoiceEditable(snapshot) || !_materialSelectionReady || snapshot.Revision != _materialRevision ||
+                snapshot.BatchUnits != _materialBatch) return;
+            _materialCraft = _materialBatch;
+            _materialStone = 0u;
+            _materialTalisman = 0u;
+            Render();
+        }
+
         private void ClaimMaterials()
         {
             var snapshot = _client?.EquipmentMaterialReward;
@@ -168,11 +179,16 @@ namespace MmorpgClient.UI.Ugui.Gameplay
                 }
             }
             bool showRatioButton = HasRefineTalismanOption(snapshot) && editable && _materialSelectionReady;
+            bool showFillAllCraftButton = !showRatioButton && editable && _materialSelectionReady;
+            bool hasQuickFillButton = showRatioButton || showFillAllCraftButton;
             Label(_modalLayer, "MaterialChoiceAllocated", pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0698) :
                 UiText.Format(UiTextIds.UI_GAMEPLAY_0699, MaterialSelectedTotal, snapshot?.BatchUnits ?? 0),
-                showRatioButton ? 810 : 1210, 1094, showRatioButton ? 1650 : 1700, 76, 48, color: Jade);
+                hasQuickFillButton ? 810 : 1210, 1094, hasQuickFillButton ? 1650 : 1700, 76, 48, color: Jade);
             if (showRatioButton)
                 Button(_modalLayer, "MaterialChoiceRatio119", "1:19", 2520, 1074, 620, FillMaterialRatio1To19, enabled: editable);
+            else if (showFillAllCraftButton)
+                Button(_modalLayer, "MaterialChoiceFillAllCraft", UiText.Get(UiTextIds.GAME_ONBOARD_BTN_FILL_ALL_CRAFT), 2520, 1074, 620,
+                    FillAllCraftingMaterial, primary: _materialCraft < _materialBatch, enabled: editable);
             string reason = pending ? UiText.Get(UiTextIds.UI_GAMEPLAY_0700) :
                 !string.IsNullOrEmpty(_notice) ? _notice :
                 snapshot?.Available == true && !snapshot.CanClaim ? UiText.ResolveServerText(snapshot.UnavailableReason) :

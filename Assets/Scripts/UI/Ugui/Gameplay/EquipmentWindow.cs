@@ -86,6 +86,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _craft.Bind(client); _forge.Bind(client);
             _materialSelectionReady = false;
             _loadoutDraftSynced = false;
+            _starterWeaponAutoSelectPending = false;
+            _starterPreferredWeaponConfigId = 0u;
             if (_client != null)
             {
                 _client.OnChanged += OnClientChanged;
@@ -110,6 +112,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (!IsVisible) return;
             BindSeason(null);
+            _starterWeaponAutoSelectPending = false;
+            _starterPreferredWeaponConfigId = 0u;
             _legacyForge.Close(); _forge.Close(); _craft.ClearSelection();
             _modal = Modal.None; _input.Controls.Clear(); _root.gameObject.SetActive(false);
             EventSystem.current?.SetSelectedGameObject(_returnFocus != null && _returnFocus.activeInHierarchy ? _returnFocus : null);

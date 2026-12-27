@@ -24,23 +24,24 @@ public static partial class PlayerEquipLoadoutCompReflection {
         string.Concat(
           "CjZwcm90by9jb21tb24vY29tcG9uZW50L3BsYXllcl9lcXVpcF9sb2Fkb3V0",
           "X2NvbXAucHJvdG8iOgoXRXF1aXBMb2Fkb3V0U2xvdEJpbmRpbmcSDAoEc2xv",
-          "dBgBIAEoDRIRCglpdGVtX2d1aWQYAiABKAQi6AEKEkVxdWlwTG9hZG91dFNj",
+          "dBgBIAEoDRIRCglpdGVtX2d1aWQYAiABKAQipgIKEkVxdWlwTG9hZG91dFNj",
           "aGVtZRIRCglzY2hlbWVfaWQYASABKA0SDAoEbmFtZRgCIAEoCRIQCghyb2xl",
           "X3RhZxgDIAEoDRInCgVzbG90cxgEIAMoCzIYLkVxdWlwTG9hZG91dFNsb3RC",
           "aW5kaW5nEh4KFmxpbmtlZF9za2lsbF9zY2hlbWVfaWQYBSABKA0SIgoabGlu",
           "a2VkX2F0dHJpYnV0ZV9zY2hlbWVfaWQYBiABKA0SFQoNbGlua2VkX3BldF9p",
-          "ZBgHIAEoBBIbChNsaW5rZWRfZm9ybWF0aW9uX2lkGAggASgNItoBChZQbGF5",
-          "ZXJFcXVpcExvYWRvdXRDb21wEh0KFXVubG9ja2VkX3NjaGVtZV9jb3VudBgB",
-          "IAEoDRIYChBhY3RpdmVfc2NoZW1lX2lkGAIgASgNEiQKB3NjaGVtZXMYAyAD",
-          "KAsyEy5FcXVpcExvYWRvdXRTY2hlbWUSFQoNc3RhdGVfdmVyc2lvbhgEIAEo",
-          "BBIXCg9sYXN0X3JlcXVlc3RfaWQYBSABKAkSGQoRbGFzdF9iYXNlX3ZlcnNp",
-          "b24YBiABKAQSFgoObGFzdF9zY2hlbWVfaWQYByABKA1CEloQY29tbW9uL2Nv",
-          "bXBvbmVudGIGcHJvdG8z"));
+          "ZBgHIAEoBBIbChNsaW5rZWRfZm9ybWF0aW9uX2lkGAggASgNEh0KFWxpbmtl",
+          "ZF93dXhpbmdfZWxlbWVudBgJIAEoDRIdChVsaW5rZWRfeWlueWFuZ19zdGFu",
+          "Y2UYCiABKA0i2gEKFlBsYXllckVxdWlwTG9hZG91dENvbXASHQoVdW5sb2Nr",
+          "ZWRfc2NoZW1lX2NvdW50GAEgASgNEhgKEGFjdGl2ZV9zY2hlbWVfaWQYAiAB",
+          "KA0SJAoHc2NoZW1lcxgDIAMoCzITLkVxdWlwTG9hZG91dFNjaGVtZRIVCg1z",
+          "dGF0ZV92ZXJzaW9uGAQgASgEEhcKD2xhc3RfcmVxdWVzdF9pZBgFIAEoCRIZ",
+          "ChFsYXN0X2Jhc2VfdmVyc2lvbhgGIAEoBBIWCg5sYXN0X3NjaGVtZV9pZBgH",
+          "IAEoDUISWhBjb21tb24vY29tcG9uZW50YgZwcm90bzM="));
     descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
         new pbr::FileDescriptor[] { },
         new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
           new pbr::GeneratedClrTypeInfo(typeof(global::EquipLoadoutSlotBinding), global::EquipLoadoutSlotBinding.Parser, new[]{ "Slot", "ItemGuid" }, null, null, null, null),
-          new pbr::GeneratedClrTypeInfo(typeof(global::EquipLoadoutScheme), global::EquipLoadoutScheme.Parser, new[]{ "SchemeId", "Name", "RoleTag", "Slots", "LinkedSkillSchemeId", "LinkedAttributeSchemeId", "LinkedPetId", "LinkedFormationId" }, null, null, null, null),
+          new pbr::GeneratedClrTypeInfo(typeof(global::EquipLoadoutScheme), global::EquipLoadoutScheme.Parser, new[]{ "SchemeId", "Name", "RoleTag", "Slots", "LinkedSkillSchemeId", "LinkedAttributeSchemeId", "LinkedPetId", "LinkedFormationId", "LinkedWuxingElement", "LinkedYinyangStance" }, null, null, null, null),
           new pbr::GeneratedClrTypeInfo(typeof(global::PlayerEquipLoadoutComp), global::PlayerEquipLoadoutComp.Parser, new[]{ "UnlockedSchemeCount", "ActiveSchemeId", "Schemes", "StateVersion", "LastRequestId", "LastBaseVersion", "LastSchemeId" }, null, null, null, null)
         }));
   }
@@ -338,6 +339,8 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
     linkedAttributeSchemeId_ = other.linkedAttributeSchemeId_;
     linkedPetId_ = other.linkedPetId_;
     linkedFormationId_ = other.linkedFormationId_;
+    linkedWuxingElement_ = other.linkedWuxingElement_;
+    linkedYinyangStance_ = other.linkedYinyangStance_;
     _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
   }
 
@@ -466,6 +469,36 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
     }
   }
 
+  /// <summary>Field number for the "linked_wuxing_element" field.</summary>
+  public const int LinkedWuxingElementFieldNumber = 9;
+  private uint linkedWuxingElement_;
+  /// <summary>
+  /// 0 = 不联动；1..5 = 联动已参悟本命五行（战外 0 银两秒切）
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint LinkedWuxingElement {
+    get { return linkedWuxingElement_; }
+    set {
+      linkedWuxingElement_ = value;
+    }
+  }
+
+  /// <summary>Field number for the "linked_yinyang_stance" field.</summary>
+  public const int LinkedYinyangStanceFieldNumber = 10;
+  private uint linkedYinyangStance_;
+  /// <summary>
+  /// 0 = 不联动；1..2 = 联动阴阳攻守拨片
+  /// </summary>
+  [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+  [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+  public uint LinkedYinyangStance {
+    get { return linkedYinyangStance_; }
+    set {
+      linkedYinyangStance_ = value;
+    }
+  }
+
   [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
   [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
   public override bool Equals(object other) {
@@ -489,6 +522,8 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
     if (LinkedAttributeSchemeId != other.LinkedAttributeSchemeId) return false;
     if (LinkedPetId != other.LinkedPetId) return false;
     if (LinkedFormationId != other.LinkedFormationId) return false;
+    if (LinkedWuxingElement != other.LinkedWuxingElement) return false;
+    if (LinkedYinyangStance != other.LinkedYinyangStance) return false;
     return Equals(_unknownFields, other._unknownFields);
   }
 
@@ -504,6 +539,8 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
     if (LinkedAttributeSchemeId != 0) hash ^= LinkedAttributeSchemeId.GetHashCode();
     if (LinkedPetId != 0UL) hash ^= LinkedPetId.GetHashCode();
     if (LinkedFormationId != 0) hash ^= LinkedFormationId.GetHashCode();
+    if (LinkedWuxingElement != 0) hash ^= LinkedWuxingElement.GetHashCode();
+    if (LinkedYinyangStance != 0) hash ^= LinkedYinyangStance.GetHashCode();
     if (_unknownFields != null) {
       hash ^= _unknownFields.GetHashCode();
     }
@@ -551,6 +588,14 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
       output.WriteRawTag(64);
       output.WriteUInt32(LinkedFormationId);
     }
+    if (LinkedWuxingElement != 0) {
+      output.WriteRawTag(72);
+      output.WriteUInt32(LinkedWuxingElement);
+    }
+    if (LinkedYinyangStance != 0) {
+      output.WriteRawTag(80);
+      output.WriteUInt32(LinkedYinyangStance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(output);
     }
@@ -590,6 +635,14 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
       output.WriteRawTag(64);
       output.WriteUInt32(LinkedFormationId);
     }
+    if (LinkedWuxingElement != 0) {
+      output.WriteRawTag(72);
+      output.WriteUInt32(LinkedWuxingElement);
+    }
+    if (LinkedYinyangStance != 0) {
+      output.WriteRawTag(80);
+      output.WriteUInt32(LinkedYinyangStance);
+    }
     if (_unknownFields != null) {
       _unknownFields.WriteTo(ref output);
     }
@@ -621,6 +674,12 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
     }
     if (LinkedFormationId != 0) {
       size += 1 + pb::CodedOutputStream.ComputeUInt32Size(LinkedFormationId);
+    }
+    if (LinkedWuxingElement != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(LinkedWuxingElement);
+    }
+    if (LinkedYinyangStance != 0) {
+      size += 1 + pb::CodedOutputStream.ComputeUInt32Size(LinkedYinyangStance);
     }
     if (_unknownFields != null) {
       size += _unknownFields.CalculateSize();
@@ -655,6 +714,12 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
     }
     if (other.LinkedFormationId != 0) {
       LinkedFormationId = other.LinkedFormationId;
+    }
+    if (other.LinkedWuxingElement != 0) {
+      LinkedWuxingElement = other.LinkedWuxingElement;
+    }
+    if (other.LinkedYinyangStance != 0) {
+      LinkedYinyangStance = other.LinkedYinyangStance;
     }
     _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
   }
@@ -707,6 +772,14 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
           LinkedFormationId = input.ReadUInt32();
           break;
         }
+        case 72: {
+          LinkedWuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 80: {
+          LinkedYinyangStance = input.ReadUInt32();
+          break;
+        }
       }
     }
   #endif
@@ -756,6 +829,14 @@ public sealed partial class EquipLoadoutScheme : pb::IMessage<EquipLoadoutScheme
         }
         case 64: {
           LinkedFormationId = input.ReadUInt32();
+          break;
+        }
+        case 72: {
+          LinkedWuxingElement = input.ReadUInt32();
+          break;
+        }
+        case 80: {
+          LinkedYinyangStance = input.ReadUInt32();
           break;
         }
       }

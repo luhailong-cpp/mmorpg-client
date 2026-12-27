@@ -39,6 +39,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         public bool UpdateAttributeAllocation;
         public IReadOnlyDictionary<uint, uint> AttributeAllocated;
         public bool ResetAttributeIfNeeded;
+        public uint WuxingElement;
+        public uint YinyangStance;
     }
 
     /// <summary>人物「战法·加点」一体化流派方案（7 套非永久槽位：1 开场 + 3 被动 + 1 追击 + 4 维加点）写接口。</summary>
@@ -65,6 +67,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         public readonly Dictionary<uint, uint> AttributeAllocated = new();
         public uint AttributeRemaining;
         public uint AttributeTotalPoints;
+        public uint WuxingElement;
+        public uint YinyangStance;
 
         public uint GetAllocated(uint dimensionId) =>
             AttributeAllocated.TryGetValue(dimensionId, out uint value) ? value : 0u;
@@ -85,7 +89,7 @@ namespace MmorpgClient.UI.Ugui.Skills
         public uint RentedExtraSlots;
         public ulong RentExpiresAtSec;
         public ulong ServerNowSec;
-        public ulong RentUnitPriceDiamond = 60;
+        public ulong RentUnitPriceDiamond; // 只认服务端下发；0 = 当前不卖
         public uint RentPeriodDays = 0;
         public uint RentMaxRemainingDays = 0;
         public ulong DiamondBalance;
@@ -190,7 +194,6 @@ namespace MmorpgClient.UI.Ugui.Skills
         public const uint LightCardBonusSchemes = 2;
         public const uint MaxRentedExtraSlots = 5;
         public const uint MaxSchemes = 7;
-        public const ulong RentUnitPriceDiamond = 60;
         public const uint RentPeriodDays = 0;
         public const ulong SecondsPerDay = 86400;
         public const ulong RentPeriodSeconds = 0;
@@ -258,7 +261,9 @@ namespace MmorpgClient.UI.Ugui.Skills
                 ? Math.Min(loadout.FreeSchemes, MaxSchemes)
                 : BaseFreeSchemes;
             bool lightCardActive = loadout != null && loadout.LightCardActive;
-            ulong unitPrice = loadout != null && loadout.RentUnitPriceDiamond > 0 ? loadout.RentUnitPriceDiamond : RentUnitPriceDiamond;
+            ulong unitPrice = loadout?.RentUnitPriceDiamond ?? 0UL;
+            if (unitPrice == 0UL)
+                return new RentQuote(false, UiText.Get(UiTextIds.UI_GAMEPLAY_0298), 0, 0, 0, 0, false);
             uint periodDays = loadout != null ? loadout.RentPeriodDays : RentPeriodDays;
             uint maxRentable = MaxRentableExtraSlots(freeSchemes, lightCardActive);
 
@@ -406,6 +411,8 @@ namespace MmorpgClient.UI.Ugui.Skills
         public ulong StateVersion { get; private set; }
         public string Name { get; private set; } = UiText.Get(UiTextIds.UI_ATTRIBUTE_0007);
         public uint RoleTag { get; private set; }
+        public uint WuxingElement { get; private set; }
+        public uint YinyangStance { get; private set; }
         public bool IsDirty { get; private set; }
         public bool AttributesDirty { get; private set; }
         public bool ResetAttributeIfNeeded { get; private set; }
@@ -465,6 +472,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             var scheme = loadout?.FindScheme(schemeId);
             Name = !string.IsNullOrEmpty(scheme?.Name) ? UiText.ResolveServerText(scheme.Name) : SkillLoadoutView.DefaultSchemeName(schemeId);
             RoleTag = scheme?.RoleTag ?? 0;
+            WuxingElement = scheme?.WuxingElement ?? 0u;
+            YinyangStance = scheme?.YinyangStance ?? 0u;
             AttributeTotalPoints = scheme?.AttributeTotalPoints ?? 0u;
             foreach (uint dim in SkillBuildTemplates.AllDimensions)
             {
@@ -490,6 +499,15 @@ namespace MmorpgClient.UI.Ugui.Skills
         {
             if (RoleTag == roleTag) return;
             RoleTag = roleTag;
+            IsDirty = true;
+        }
+
+        public void SetWuxingAffinity(uint element, uint stance)
+        {
+            uint normStance = element == 0u ? 0u : (stance == 2u ? 2u : 1u);
+            if (WuxingElement == element && YinyangStance == normStance) return;
+            WuxingElement = element;
+            YinyangStance = normStance;
             IsDirty = true;
         }
 
@@ -549,6 +567,8 @@ namespace MmorpgClient.UI.Ugui.Skills
             var source = loadout?.FindScheme(sourceSchemeId);
             if (source == null || sourceSchemeId == SchemeId) return false;
             RoleTag = source.RoleTag;
+            WuxingElement = source.WuxingElement;
+            YinyangStance = source.YinyangStance;
             _passive.Clear();
             _passive.AddRange(source.PassiveSkillIds);
             _pursuit.Clear();

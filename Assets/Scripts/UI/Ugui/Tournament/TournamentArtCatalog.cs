@@ -286,7 +286,7 @@ namespace MmorpgClient.UI.Ugui.Tournament
             bool bold = false, bool wrap = false)
         {
             var tmp = QdaoUguiFactory.CreateText(name, parent, x, y, w, h, text ?? string.Empty, fontSize, color, alignment);
-            if (bold) tmp.fontStyle = FontStyles.Bold;
+            if (bold) QdaoUguiTheme.ApplyEmphasisTypography(tmp, true);
             if (wrap)
             {
                 tmp.textWrappingMode = TextWrappingModes.Normal;

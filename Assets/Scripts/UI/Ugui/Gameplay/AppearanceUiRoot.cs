@@ -293,6 +293,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             BuildSeriesUi((RectTransform)_mainPanelGroup.transform, _fittedRoot);
             BuildWardrobeCosmeticsUi((RectTransform)_mainPanelGroup.transform);
             BuildCelebrationAndGiftPanelControls((RectTransform)_mainPanelGroup.transform, _fittedRoot);
+            _mainPanelGroup.transform.Find("AppearanceClose")?.SetAsLastSibling();
             BuildReadingOverlays(_fittedRoot);
 
             _window.gameObject.SetActive(false);
@@ -313,7 +314,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var mainTitle = QdaoUguiFactory.CreateText("TitleMain", titlePlate.transform,
                 68f, 44f, 580f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0081), 42f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             mainTitle.richText = false;
-            mainTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(mainTitle, true);
             _windowMainTitleText = mainTitle;
             var subTitle = QdaoUguiFactory.CreateText("TitleSub", titlePlate.transform,
                 228f, 110f, 260f, 26f, UiText.Get(UiTextIds.UI_GAMEPLAY_0086), 18f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
@@ -341,7 +342,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _listCountLabel = QdaoUguiFactory.CreateText("AppearanceListCount", listHeader.transform,
                 58f, 0f, 224f, 52f, UiText.Get(UiTextIds.UI_GAMEPLAY_0119), 20f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             _listCountLabel.richText = false;
-            _listCountLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_listCountLabel, true);
             _listCountLabel.enableAutoSizing = true;
             _listCountLabel.fontSizeMin = 14f;
             _listCountLabel.fontSizeMax = 20f;
@@ -396,7 +397,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _trialCountdownText = QdaoUguiFactory.CreateText("TrialCountdownLabel", trialBar.transform,
                 112f, 12f, 264f, 52f, "", 20f, AppearanceUiArt.WarmCream, TextAlignmentOptions.MidlineLeft);
             _trialCountdownText.richText = false;
-            _trialCountdownText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_trialCountdownText, true);
             _trialCountdownText.enableAutoSizing = true;
             _trialCountdownText.fontSizeMin = 15f;
             _trialCountdownText.fontSizeMax = 20f;
@@ -409,7 +410,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _previewName = QdaoUguiFactory.CreateText("AppearancePreviewName", mainRoot,
                 1340f, 144f, 444f, 54f, UiText.Get(UiTextIds.UI_GAMEPLAY_0122), 40f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             _previewName.richText = false;
-            _previewName.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_previewName, true);
             _previewName.textWrappingMode = TextWrappingModes.Normal;
             _previewName.enableAutoSizing = true;
             _previewName.fontSizeMin = 22f;
@@ -433,7 +434,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var bioTitle = QdaoUguiFactory.CreateText("BiographyHeading", bioCard.transform,
                 22f, 14f, 140f, 34f, UiText.Get(UiTextIds.UI_GAMEPLAY_0123), 26f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             bioTitle.richText = false;
-            bioTitle.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(bioTitle, true);
 
             _biographyIdentity = QdaoUguiFactory.CreateText("BiographyIdentity", bioCard.transform,
                 164f, 18f, 392f, 28f, "", 21f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
@@ -468,7 +469,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _cardInfoLine1 = QdaoUguiFactory.CreateText("CardOwnedLine", cardSlot.transform,
                 136f, 24f, 386f, 40f, UiText.Get(UiTextIds.UI_GAMEPLAY_0125), 25f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
             _cardInfoLine1.richText = false;
-            _cardInfoLine1.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_cardInfoLine1, true);
 
             _cardInfoLine2 = QdaoUguiFactory.CreateText("CardRuleLine", cardSlot.transform,
                 136f, 68f, 388f, 46f, UiText.Get(UiTextIds.UI_GAMEPLAY_0126), 19f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
@@ -537,7 +538,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var title = QdaoUguiFactory.CreateText("ConfirmTitle", titlePlate.transform,
                 20f, 16f, 380f, 50f, UiText.Get(UiTextIds.UI_GAMEPLAY_0131), 34f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             title.richText = false;
-            title.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(title, true);
             _confirmCloseBtn = AppearanceUiArt.CloseButton(box, "AppearanceConfirmClose", w - 80f, 14f, 64f, HandleDismissOverlay);
 
             // 左右双头像对比
@@ -556,7 +557,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var arrow = QdaoUguiFactory.CreateText("SwitchArrow", box, 420f, 118f, 140f, 68f,
                 "→", 56f, QdaoUguiTheme.Html("#B28436"), TextAlignmentOptions.Center);
             arrow.richText = false;
-            arrow.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(arrow, true);
 
             var newFrame = AppearanceUiArt.BorderedParchmentCard(box, "NewPortraitCard", 642f, 88f, 190f, 190f,
                 AppearanceUiArt.ParchmentInner, AppearanceUiArt.ParchmentBorder);
@@ -600,7 +601,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var title = QdaoUguiFactory.CreateText("NoCardTitle", titlePlate.transform,
                 20f, 16f, 380f, 50f, UiText.Get(UiTextIds.UI_GAMEPLAY_0135), 34f, AppearanceUiArt.WarmCream, TextAlignmentOptions.Center);
             title.richText = false;
-            title.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(title, true);
 
             _noCardCloseBtn = AppearanceUiArt.CloseButton(box, "AppearanceNoCardClose", w - 80f, 14f, 64f, HandleDismissOverlay);
 
@@ -612,7 +613,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var itemName = QdaoUguiFactory.CreateText("NoCardItemName", showcase.transform,
                 208f, 24f, 420f, 44f, UiText.Get(UiTextIds.GAME_SPIRITSHOP_0038), 32f, AppearanceUiArt.DeepJade, TextAlignmentOptions.MidlineLeft);
             itemName.richText = false;
-            itemName.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(itemName, true);
 
             var priceTag = AppearanceUiArt.HorizontalBar(showcase.transform, "NoCardPriceBadge",
                 AppearanceUiArt.LoadAppearance("appearance_badge_trialing"),
@@ -657,7 +658,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             _storyTitleText = QdaoUguiFactory.CreateText("StoryTitle", box,
                 256f, 32f, 848f, 52f, "", 38f, AppearanceUiArt.DeepJade, TextAlignmentOptions.Center);
             _storyTitleText.richText = false;
-            _storyTitleText.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(_storyTitleText, true);
 
             _storyCharacterText = QdaoUguiFactory.CreateText("StoryCharacter", box,
                 256f, 88f, 848f, 34f, "", 23f, AppearanceUiArt.MutedInk, TextAlignmentOptions.Center);
@@ -1449,7 +1450,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var nameLabel = QdaoUguiFactory.CreateText("Name", btn.transform,
                 104f, 14f, 248f, 38f, "", 27f, AppearanceUiArt.JadeInk, TextAlignmentOptions.MidlineLeft);
             nameLabel.richText = false;
-            nameLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(nameLabel, true);
 
             var subLabel = QdaoUguiFactory.CreateText("Sub", btn.transform,
                 104f, 54f, 248f, 28f, "", 19f, AppearanceUiArt.MutedInk, TextAlignmentOptions.MidlineLeft);
@@ -1460,7 +1461,7 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var badgeLabel = QdaoUguiFactory.CreateText("BadgeLabel", badgeBg.transform,
                 10f, 0f, 186f, BadgeHeight, "", 20f, AppearanceUiArt.JadeInk, TextAlignmentOptions.Center);
             badgeLabel.richText = false;
-            badgeLabel.fontStyle = FontStyles.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(badgeLabel, true);
 
             row.Root = btn.gameObject;
             row.Rect = (RectTransform)btn.transform;
@@ -1511,11 +1512,10 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
             if (row.LoadedAvatarId != entry.AppearanceId)
             {
-                var nextLease = AcquirePortraitLease(entry.AppearanceId);
                 row.AvatarLease?.Dispose();
-                row.AvatarLease = nextLease;
+                row.AvatarLease = null;
                 row.LoadedAvatarId = entry.AppearanceId;
-                var sprite = nextLease?.Sprite;
+                var sprite = LoadAppearanceIcon(entry.AppearanceId);
                 row.AvatarImage.sprite = sprite;
                 row.AvatarImage.enabled = sprite != null;
                 row.AvatarMissingText.gameObject.SetActive(sprite == null);
@@ -1553,61 +1553,8 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void HandleAppearanceVisibleRangeChanged(int first, int last)
         {
-            if (_portraitLoaderOverride != null || !IsPanelVisible ||
-                _boundListEntries.Count <= VirtualScrollRange.DefaultDirectThreshold || last < first)
-            {
-                ReleaseNeighborPortraitLeases();
-                return;
-            }
-
-            // 仅对可见窗上下各 2 行异步预取头像纹理并短时保活，滑出窗口立即释放显存。
-            const int prefetchRadius = 2;
-            int minKeep = Mathf.Max(0, first - prefetchRadius);
-            int maxKeep = Mathf.Min(_boundListEntries.Count - 1, last + prefetchRadius);
-            _neighborKeepBuffer.Clear();
-            for (int i = minKeep; i < first; i++)
-                _neighborKeepBuffer.Add(_boundListEntries[i].AppearanceId);
-            for (int i = last + 1; i <= maxKeep; i++)
-                _neighborKeepBuffer.Add(_boundListEntries[i].AppearanceId);
-
-            _neighborEvictBuffer.Clear();
-            foreach (var id in _neighborPortraitLeases.Keys)
-            {
-                if (!_neighborKeepBuffer.Contains(id))
-                    _neighborEvictBuffer.Add(id);
-            }
-            for (int i = 0; i < _neighborEvictBuffer.Count; i++)
-            {
-                string id = _neighborEvictBuffer[i];
-                _neighborPortraitLeases[id]?.Dispose();
-                _neighborPortraitLeases.Remove(id);
-            }
-
-            int gen = _portraitGeneration;
-            for (int i = 0; i < _neighborKeepBuffer.Count; i++)
-            {
-                string rawId = _neighborKeepBuffer[i];
-                if (string.IsNullOrEmpty(rawId) || _neighborPortraitLeases.ContainsKey(rawId) ||
-                    !_neighborPortraitPrefetching.Add(rawId))
-                    continue;
-                string visualId = QdaoCharacterCatalog.ResolveVisualId(rawId);
-                QdaoCharacterCatalog.PrefetchCreationPortraitTexture(visualId, () =>
-                {
-                    _neighborPortraitPrefetching.Remove(rawId);
-                    if (this == null || !IsPanelVisible || gen != _portraitGeneration) return;
-                    if (_listVirtual == null || _boundListEntries.Count <= VirtualScrollRange.DefaultDirectThreshold) return;
-                    int lo = Mathf.Max(0, _listVirtual.FirstVisibleIndex - prefetchRadius);
-                    int hi = Mathf.Min(_boundListEntries.Count - 1, _listVirtual.LastVisibleIndex + prefetchRadius);
-                    bool stillNear = false;
-                    for (int k = lo; k <= hi; k++)
-                    {
-                        if (_boundListEntries[k].AppearanceId == rawId) { stillNear = true; break; }
-                    }
-                    if (!stillNear || _neighborPortraitLeases.ContainsKey(rawId)) return;
-                    var lease = AcquirePortraitLease(rawId);
-                    if (lease != null) _neighborPortraitLeases[rawId] = lease;
-                });
-            }
+            // 列表小头像已改走 UI_Icons_Characters 独立图集，滚动时不再预取 1024×1024 全身立绘贴图。
+            ReleaseNeighborPortraitLeases();
         }
 
         private void ReleaseNeighborPortraitLeases()
@@ -1682,10 +1629,17 @@ namespace MmorpgClient.UI.Ugui.Gameplay
 
         private void ApplyOverlayPortrait(Image image, GameObject missing, string rawAppearanceId)
         {
-            var sprite = LoadExactAppearancePortrait(rawAppearanceId);
+            var sprite = LoadAppearanceIcon(rawAppearanceId);
             image.sprite = sprite;
             image.enabled = sprite != null;
             missing.SetActive(sprite == null);
+        }
+
+        private Sprite LoadAppearanceIcon(string rawAppearanceId)
+        {
+            if (string.IsNullOrEmpty(rawAppearanceId)) return null;
+            if (_portraitLoaderOverride != null) return _portraitLoaderOverride(rawAppearanceId);
+            return QdaoCharacterCatalog.LoadIcon(rawAppearanceId) ?? LoadExactAppearancePortrait(rawAppearanceId);
         }
 
         private QdaoCharacterCatalog.CreationPortraitLease AcquirePortraitLease(string rawAppearanceId)

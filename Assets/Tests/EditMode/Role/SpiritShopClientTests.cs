@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Google.Protobuf;
 using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.SpiritShop;
 using MmorpgClient.Net;
+using MmorpgClient.UI.Ugui.SpiritShop;
 using NUnit.Framework;
 using MmorpgClient.Table;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace MmorpgClient.Tests.EditMode.Role
 {
@@ -295,6 +300,110 @@ namespace MmorpgClient.Tests.EditMode.Role
             Assert.IsFalse(SpiritShopModels.TipMeansStale((uint)spirit_shop_error.KSpiritShopCurrencyNotEnough));
         }
 
+        // 401 礼盒每人限 1 份，又占首套共享限额 120 份：哪一种先用完，按钮就因哪一种变灰，限购文字也要跟着说明是哪一种。
+        [Test]
+        public void GoodsWithBothLimits_LabelNamesTheLimitThatBlocks()
+        {
+            var info = SampleShopInfo(groupUsed: 180);
+            var group = SpiritShopModels.FindLimitGroup(info, SpiritShopModels.StarterLimitGroupId);
+            var giftBox = new global::SpiritShopGoodsView
+            {
+                GoodsId = SpiritShopModels.GoodsSpringBundle401,
+                UnitPrice = 180,
+                MaxBuyPerRequest = 1,
+                LimitCount = 1,
+                LimitGroupId = SpiritShopModels.StarterLimitGroupId,
+                LimitGroupWeight = 120,
+            };
+            giftBox.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3001, ItemCount = 60, Bound = true });
+
+            Assert.AreEqual(SpiritShopBuyBlock.None, SpiritShopModels.EvaluateBuy(giftBox, group, 1, true, false));
+            StringAssert.Contains("180/300", SpiritShopModels.LimitLabel(giftBox, group));
+
+            group.UsedWeight = 240;
+            Assert.AreEqual(SpiritShopBuyBlock.GroupLimitReached, SpiritShopModels.EvaluateBuy(giftBox, group, 1, true, false));
+            StringAssert.Contains("240/300", SpiritShopModels.LimitLabel(giftBox, group));
+
+            group.UsedWeight = 120;
+            giftBox.BoughtCount = 1;
+            Assert.AreEqual(SpiritShopBuyBlock.LimitReached, SpiritShopModels.EvaluateBuy(giftBox, group, 1, true, false));
+            StringAssert.Contains("1/1", SpiritShopModels.LimitLabel(giftBox, group));
+        }
+
+        /// <summary>
+        /// 付款前要能看到完整说明：横屏卡片只画一行、竖屏卡片不画。原价划线的标签不能当文字显示，四选一的按钮不能伸出弹窗。
+        /// </summary>
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ConfirmDialog_ShowsWholeDescription_ParsesTags_AndKeepsChoicesInside(bool portrait)
+        {
+            // 现有商品里最长的一条英文说明（311 号），放得下它就放得下其余的
+            const string longest = "Spring Festival starter (10 Spirit Stones): 45s firecracker & red-gold spark show with crackle SFX " +
+                "(+10 Permanent Fortune, instantly unlocking the Spring Chat Bubble; zero RNG, zero currency drop).";
+            var info = SampleShopInfo();
+            foreach (var (id, grantMode) in new[]
+                     {
+                         (SpiritShopModels.GoodsSpringBundle401, SpiritShopModels.GrantModeAll),
+                         (SpiritShopModels.GoodsSpringChoice402, SpiritShopModels.GrantModeChooseOne),
+                     })
+            {
+                var goods = TableText.Describe(new global::SpiritShopGoodsView
+                {
+                    GoodsId = id,
+                    TabId = SpiritShopModels.TabFestival,
+                    CurrencyType = SpiritShopModels.CurrencyDiamond,
+                    UnitPrice = 180,
+                    OriginalPrice = 300,
+                    MaxBuyPerRequest = 1,
+                    GrantMode = grantMode,
+                }, new SpiritShopGoodsTable { Id = id, Name = "商品" + id, Description = longest });
+                foreach (uint item in new uint[] { 3408, 3412, 3411, 3405 })
+                    goods.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = item, ItemCount = 3, Bound = true });
+                info.Goods.Add(goods);
+            }
+
+            var net = new FakeTransport { Responder = (_, __) => (new global::GetSpiritShopInfoResponse { Info = info.Clone() }, null) };
+            object conn = new object();
+            using var client = new SpiritShopClient(net, () => conn, () => 10f);
+            var host = new GameObject("SpiritShopConfirmTest", typeof(RectTransform), typeof(Canvas));
+            SpiritShopWindow window = null;
+            try
+            {
+                window = new SpiritShopWindow(host.transform, portraitMode: portrait);
+                window.Bind(client);
+                window.Show(SpiritShopModels.TabFestival);
+                net.Flush();
+
+                RectTransform Open(uint goodsId)
+                {
+                    window.Root.GetComponentsInChildren<Button>().Single(b => b.name == "SpiritShopBuy_" + goodsId).onClick.Invoke();
+                    var area = (RectTransform)window.Root.Find("SpiritShopConfirmOverlay/SpiritShopConfirmFrame/SpiritShopConfirmChoices");
+                    Assert.IsTrue(area.gameObject.activeInHierarchy);
+                    foreach (var text in window.Root.GetComponentsInChildren<TMP_Text>().Where(t => t.text.Contains("</")))
+                        Assert.IsTrue(text.richText, "tags would be shown as text: " + text.text);
+                    return area;
+                }
+
+                var body = Open(SpiritShopModels.GoodsSpringBundle401);
+                var description = body.GetComponentsInChildren<TMP_Text>().Single();
+                Assert.AreEqual(longest, description.text);
+                Assert.That(description.GetPreferredValues(longest, body.rect.width, 0f).y, Is.LessThanOrEqualTo(body.rect.height));
+
+                var choices = Open(SpiritShopModels.GoodsSpringChoice402).GetComponentsInChildren<Button>();
+                Assert.AreEqual(4, choices.Length);
+                foreach (var choice in choices)
+                {
+                    var rect = (RectTransform)choice.transform;
+                    Assert.That(rect.anchoredPosition.x + rect.rect.width, Is.LessThanOrEqualTo(body.rect.width), choice.name);
+                }
+            }
+            finally
+            {
+                window?.Dispose();
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
         [Test]
         public void V2_ChooseOneQuoteAndBuy_SendsChosenIndexAndSingleExpectedItem()
         {
@@ -317,6 +426,8 @@ namespace MmorpgClient.Tests.EditMode.Role
                 EndTimeMs = endMs,
                 MinLevel = 10,
                 LimitCount = 1,
+                LimitGroupId = SpiritShopModels.StarterLimitGroupId,
+                LimitGroupWeight = 120,
             }, new SpiritShopGoodsTable { Id = SpiritShopModels.GoodsSpringBundle401, Name = "新春四喜大礼盒" });
             g401.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3001, ItemCount = 60, Bound = true });
             g401.Items.Add(new global::SpiritShopItemEntry { ItemConfigId = 3002, ItemCount = 60, Bound = true });

@@ -132,13 +132,14 @@ namespace MmorpgClient.UI.Ugui.Battle
         }
 
         /// <summary>在横屏圆环（2560×1080 右下）与竖屏底部 4+3 大拇指双排指令栏（1080×1920）之间零重建切换。</summary>
-        public void ApplyOrientationLayout(bool portrait)
+        public void ApplyOrientationLayout(bool portrait, float bottomLift = 0f)
         {
             _portraitMode = portrait;
             if (_ringRoot == null || _autoRoot == null) return;
 
             if (portrait)
             {
+                float lift = Mathf.Max(0f, bottomLift);
                 _ringRoot.anchoredPosition = Vector2.zero;
                 _ringRoot.sizeDelta = new Vector2(BattlePortraitProfile.DesignWidth, BattlePortraitProfile.DesignHeight);
                 if (_ringBaseImage != null) _ringBaseImage.gameObject.SetActive(false);
@@ -146,8 +147,9 @@ namespace MmorpgClient.UI.Ugui.Battle
                 for (int i = 0; i < _buttons.Count; i++)
                 {
                     var rect = BattlePortraitProfile.CommandButtonRect(i);
+                    float y = rect.y - lift;
                     var btn = _buttons[i];
-                    btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
+                    btn.Rect.anchoredPosition = new Vector2(rect.x, -y);
                     btn.Rect.sizeDelta = new Vector2(rect.width, rect.height);
                     btn.Plate.preserveAspect = false;
                     BattleRoundCounter.ApplyNineSlice(btn.Plate, "button_9slice");
@@ -163,14 +165,15 @@ namespace MmorpgClient.UI.Ugui.Battle
                 for (int i = 0; i < _autoButtons.Count; i++)
                 {
                     var rect = BattlePortraitProfile.AutoKeyRect(i);
+                    float y = rect.y - lift;
                     if (i < _autoFrames.Count && _autoFrames[i] != null)
                     {
                         var fr = _autoFrames[i].rectTransform;
-                        fr.anchoredPosition = new Vector2(rect.x - 4f, -(rect.y - 4f));
+                        fr.anchoredPosition = new Vector2(rect.x - 4f, -(y - 4f));
                         fr.sizeDelta = new Vector2(rect.width + 8f, rect.height + 8f);
                     }
                     var btn = _autoButtons[i];
-                    btn.Rect.anchoredPosition = new Vector2(rect.x, -rect.y);
+                    btn.Rect.anchoredPosition = new Vector2(rect.x, -y);
                     btn.Rect.sizeDelta = new Vector2(rect.width, rect.height);
                     btn.Label.fontSizeMax = 30f;
                     btn.Label.alignment = TextAlignmentOptions.Center;

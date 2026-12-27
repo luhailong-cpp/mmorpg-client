@@ -28,11 +28,14 @@ namespace MmorpgClient.UI.Ugui.Social
         public bool IsVisible => _root != null && _root.gameObject.activeSelf;
         public RectTransform Root => _root;
         public FriendLists CurrentTab { get; private set; } = FriendLists.Friends;
-        private readonly RectTransform _root, _rows;
+        private readonly RectTransform _root, _frame, _rows;
+        private readonly Image _shellImg;
         private readonly TMP_InputField _target;
-        private readonly TMP_Text _status, _page;
-        private readonly Button _refresh, _add, _previous, _next;
+        private readonly TMP_Text _titleText, _addLabel, _status, _page;
+        private readonly Button _closeBtn, _refresh, _add, _previous, _next;
         private readonly Dictionary<FriendLists, Button> _tabs = new();
+        private readonly Viewport.PortraitLayoutSnapshot _portraitSnapshot = new Viewport.PortraitLayoutSnapshot();
+        private bool _isPortraitLayout;
         private FriendClient _client;
         private GameObject _returnFocus;
         private int _pageIndex;
@@ -47,6 +50,7 @@ namespace MmorpgClient.UI.Ugui.Social
             shade.color = new Color(.025f, .11f, .08f, .76f); shade.raycastTarget = true;
             _root.gameObject.AddComponent<GameplayInputBlocker>();
             var frame = QdaoUguiFactory.CreateCenteredRect("FriendFrame", _root, 1800, 890);
+            _frame = frame;
             QdaoMaster1to1.AttachSafeFit(frame, 1913f, 1020f);
             string title = FriendClient.ListName(FriendLists.Friends);
             var shell = QdaoWindowShellV3.MountCenteredOnFrame(
@@ -55,11 +59,17 @@ namespace MmorpgClient.UI.Ugui.Social
                 titleObjectName: "FriendTitle",
                 closeButtonName: "FriendClose",
                 titleFontMax: 40f, titleFontMin: 24f);
-            if (!shell.Mounted)
+            if (shell.Mounted)
             {
-                Art(frame, "window_frame", 0, 0, 1800, 890);
-                Text(frame, title, 100, 24, 1200, 60, 40, Jade, heading: true);
-                Button(frame, "FriendClose", UiText.Get(UiTextIds.COMMON_CLOSE), 1530, 24, 180, 58, Hide);
+                _shellImg = shell.ShellImage;
+                _titleText = shell.TitleText;
+                _closeBtn = shell.CloseButton;
+            }
+            else
+            {
+                _shellImg = Art(frame, "window_frame", 0, 0, 1800, 890);
+                _titleText = Text(frame, title, 100, 24, 1200, 60, 40, Jade, heading: true);
+                _closeBtn = Button(frame, "FriendClose", UiText.Get(UiTextIds.COMMON_CLOSE), 1530, 24, 180, 58, Hide);
             }
             for (int i = 0; i < TabOrder.Length; ++i)
             {
@@ -68,7 +78,7 @@ namespace MmorpgClient.UI.Ugui.Social
                 ShrinkLongLabel(_tabs[tab]);
             }
             _refresh = Button(frame, "FriendRefresh", UiText.Get(UiTextIds.UI_BATTLE_0456), 1490, 92, 220, 62, RefreshTab);
-            Text(frame, UiText.Get(UiTextIds.UI_SOCIAL_0002), 100, 168, 190, 60, 28, Jade);
+            _addLabel = Text(frame, UiText.Get(UiTextIds.UI_SOCIAL_0002), 100, 168, 190, 60, 28, Jade);
             _target = Input(frame, "FriendTargetPlayerId", UiText.Get(UiTextIds.UI_SOCIAL_0003), "", 310, 168, 1120, 60, limit: 20);
             _target.contentType = TMP_InputField.ContentType.IntegerNumber;
             _add = Button(frame, "FriendAdd", UiText.Get(UiTextIds.UI_SOCIAL_0004), 1450, 168, 260, 60, AddEntered, true);
@@ -157,12 +167,14 @@ namespace MmorpgClient.UI.Ugui.Social
             _add.interactable = _refresh.interactable = _client != null && !_client.Busy;
             _previous.interactable = _pageIndex > 0;
             _next.interactable = _pageIndex + 1 < pages;
+            float rowStride = _isPortraitLayout ? 176f : RowHeight;
+            float rowW = _isPortraitLayout ? 892f : 1590f;
             if (count == 0)
-                Text(_rows, EmptyText(_client, CurrentTab), 40, 130, 1530, 130, 34, Muted, align: TextAlignmentOptions.Center, name: "FriendEmpty");
+                Text(_rows, EmptyText(_client, CurrentTab), 32, _isPortraitLayout ? 240f : 130f, rowW - 64f, 130, 32, Muted, align: TextAlignmentOptions.Center, name: "FriendEmpty");
             for (int row = 0, index = _pageIndex * PageSize; row < PageSize && index < count; ++row, ++index)
             {
-                DrawRow(index, row * RowHeight);
-                Line(_rows, 0, row * RowHeight + RowHeight - 3, 1590);
+                DrawRow(index, row * rowStride);
+                Line(_rows, 0, row * rowStride + rowStride - 3, rowW);
             }
             if (rowFocus == null) return;
             var buttons = _rows.GetComponentsInChildren<Button>().Where(button => button.interactable).ToList();
@@ -252,11 +264,12 @@ namespace MmorpgClient.UI.Ugui.Social
 
         private void DrawPerson(float y, ulong id, string name, Sprite portrait, string details, Color detailsColor)
         {
-            Portrait(_rows, "FriendPortrait_" + id, portrait, 6, y + 6, 70);
+            Portrait(_rows, "FriendPortrait_" + id, portrait, 6, y + 8, 72);
+            float textW = _isPortraitLayout ? 780f : 900f;
             // 资料还没同步到时只报编号，不编名字。
             Text(_rows, string.IsNullOrWhiteSpace(name) ? UiText.Format(UiTextIds.GAME_APPEARANCE_0163, id) : name,
-                96, y, 900, 46, 28, Jade, name: "FriendName_" + id);
-            Text(_rows, details, 96, y + 44, 900, 36, 21, detailsColor, name: "FriendDetails_" + id);
+                96, y + 4, textW, 46, 28, Jade, name: "FriendName_" + id);
+            Text(_rows, details, 96, y + 48, textW, 36, 21, detailsColor, name: "FriendDetails_" + id);
         }
 
         private void BlockButton(ulong playerId, float y, bool enabled) =>
@@ -283,8 +296,12 @@ namespace MmorpgClient.UI.Ugui.Social
         private void AskConfirmation(ulong playerId, bool block)
         { _confirmingPlayer = playerId; _confirmingBlock = block; Render(); }
 
-        private void RowButton(string name, uint label, int column, float y, Action clicked, bool primary, bool enabled) =>
-            ShrinkLongLabel(Button(_rows, name, UiText.Get(label), 1010 + column * 196, y + 12, 184, 58, clicked, primary, enabled, 26));
+        private void RowButton(string name, uint label, int column, float y, Action clicked, bool primary, bool enabled)
+        {
+            float bx = _isPortraitLayout ? (304f + column * 196f) : (1010f + column * 196f);
+            float by = _isPortraitLayout ? (y + 98f) : (y + 12f);
+            ShrinkLongLabel(Button(_rows, name, UiText.Get(label), bx, by, 184f, 60f, clicked, primary, enabled, 25f));
+        }
 
         /// <summary>英文比中文长，放不下时缩字而不是截断。</summary>
         private static void ShrinkLongLabel(Button button)
@@ -297,6 +314,69 @@ namespace MmorpgClient.UI.Ugui.Social
         {
             if (_client != null) _client.Changed -= Render;
             _client = null; Hide();
+        }
+
+        public void ApplyViewportLayout(Viewport.ViewportSnapshot snapshot)
+        {
+            if (_frame == null) return;
+            bool wasPortrait = _isPortraitLayout;
+            _isPortraitLayout = snapshot.IsPortrait;
+            var fit = _frame.GetComponent<QdaoMaster1to1Fit>();
+
+            if (!snapshot.IsPortrait)
+            {
+                _portraitSnapshot.RestoreAll();
+                fit?.Configure(1913f, 1020f);
+                if (wasPortrait && IsVisible) Render();
+                return;
+            }
+
+            const float fw = 996f;
+            const float fh = 1440f;
+            _portraitSnapshot.PlaceCentered(_frame, fw, fh);
+            fit?.Configure(fw, fh);
+
+            if (_shellImg != null)
+            {
+                var shellRt = _shellImg.rectTransform;
+                _portraitSnapshot.PlaceTopLeft(shellRt, 0f, 0f, fw, fh);
+                var grain = shellRt.Find("PaperGrainOverlay") as RectTransform;
+                if (grain != null) _portraitSnapshot.PlaceTopLeft(grain, 18f, 18f, fw - 36f, fh - 36f);
+                var well = shellRt.Find("InnerChamberWell") as RectTransform;
+                if (well != null) _portraitSnapshot.PlaceTopLeft(well, 22f, 34f, fw - 44f, fh - 58f);
+                var mtn = shellRt.Find("BottomMountain") as RectTransform;
+                if (mtn != null) _portraitSnapshot.PlaceTopLeft(mtn, 24f, fh - 72f, fw - 48f, 62f);
+                var br = shellRt.Find("BlossomBR") as RectTransform;
+                if (br != null) _portraitSnapshot.PlaceTopLeft(br, fw - 151f, fh - 165f, 172f, 170f);
+                var bl = shellRt.Find("BlossomBL") as RectTransform;
+                if (bl != null) _portraitSnapshot.PlaceTopLeft(bl, -20f, fh - 187f, 157f, 192f);
+                var plaque = shellRt.Find("TitlePlaque") as RectTransform;
+                if (plaque != null) _portraitSnapshot.PlaceTopLeft(plaque, (fw - 540f) * 0.5f, -58f, 540f, 100f);
+                var trTassel = shellRt.Find("CloseTassel") as RectTransform;
+                if (trTassel != null) _portraitSnapshot.PlaceTopLeft(trTassel, fw - 20f, 35f, 62f, 142f);
+            }
+            if (_titleText != null) _portraitSnapshot.PlaceTopLeft(_titleText.rectTransform, (fw - 380f) * 0.5f, -24f, 380f, 48f);
+            if (_closeBtn != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_closeBtn.transform, fw - 84f, -48f, 104f, 108f);
+
+            for (int i = 0; i < TabOrder.Length; i++)
+            {
+                if (_tabs.TryGetValue(TabOrder[i], out var tabBtn) && tabBtn != null)
+                    _portraitSnapshot.PlaceTopLeft((RectTransform)tabBtn.transform, 52f + i * 226f, 68f, 214f, 60f);
+            }
+
+            if (_addLabel != null) _portraitSnapshot.PlaceTopLeft(_addLabel.rectTransform, 52f, 146f, 144f, 60f);
+            if (_target != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_target.transform, 204f, 146f, 368f, 60f);
+            if (_add != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_add.transform, 584f, 146f, 180f, 60f);
+            if (_refresh != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_refresh.transform, 774f, 146f, 170f, 60f);
+
+            if (_rows != null) _portraitSnapshot.PlaceTopLeft(_rows, 52f, 224f, 892f, 888f);
+
+            if (_previous != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_previous.transform, 52f, 1144f, 220f, 68f);
+            if (_page != null) _portraitSnapshot.PlaceTopLeft(_page.rectTransform, 284f, 1148f, 428f, 60f);
+            if (_next != null) _portraitSnapshot.PlaceTopLeft((RectTransform)_next.transform, 724f, 1144f, 220f, 68f);
+            if (_status != null) _portraitSnapshot.PlaceTopLeft(_status.rectTransform, 56f, 1236f, 884f, 52f);
+
+            if (IsVisible) Render();
         }
     }
 }

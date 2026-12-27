@@ -70,8 +70,7 @@ namespace MmorpgClient.UI.Ugui
 
             var text = Label("PassportSignInButtonText", button.transform,
                 140f, 0f, 384f, 90f, UiText.Get(UiTextIds.UI_QDAOSERVERSELECTVIEWPASSPORT_0002), 34f, true, TextAlignmentOptions.Center);
-            text.fontStyle = FontStyles.Bold;
-            text.fontWeight = FontWeight.Bold;
+            QdaoUguiTheme.ApplyEmphasisTypography(text, true);
             return button;
         }
 
@@ -201,6 +200,8 @@ namespace MmorpgClient.UI.Ugui
                 _passportWaitingReopenButton.interactable = _passportWaitingOpen && PassportSignIn.IsWaiting;
             if (_passportWaitingCancelButton != null)
                 _passportWaitingCancelButton.interactable = _passportWaitingOpen;
+
+            ApplyChannelButtonsPortraitLayout();
         }
 
         private void HandlePassportSignInFailure(string error, bool forDeletion)

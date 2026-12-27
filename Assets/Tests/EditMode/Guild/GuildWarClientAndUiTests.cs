@@ -7,6 +7,7 @@ using MmorpgClient.Game.Battle;
 using MmorpgClient.Game.Guild;
 using MmorpgClient.Localization;
 using MmorpgClient.Net.Generated;
+using MmorpgClient.Table;
 using MmorpgClient.UI.Ugui.Guild;
 using NUnit.Framework;
 using TMPro;
@@ -316,6 +317,38 @@ namespace MmorpgClient.Tests.EditMode.Guild
                 _lastBattleEnd.Settlement.MatchMode = (uint)Match.MatchMode.GuildWarSiege;
                 _client.ObserveFinishedBattle();
                 Assert.That(_net.CallCount, Is.EqualTo(calls + 2), "攻守旗阵也是帮战");
+
+                window.Dispose();
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        // 帮战银两每人每周有额度:超出的部分少得多少,结算页要说出来;没被扣就不显示这一行。
+        [TestCase(0ul)]
+        [TestCase(2400ul)]
+        public void SettlementPageSaysHowMuchSilverTheWeeklyCapWithheld(ulong withheld)
+        {
+            var host = new GameObject("GuildWarSilverCapTestHost", typeof(RectTransform), typeof(Canvas));
+            try
+            {
+                var window = new GuildWarWindow(host.transform);
+                window.SetContext(_client, 10002UL, false);
+                _lastBattleEnd = WarBattleEnd(5UL);
+                _client.ObserveFinishedBattle();
+                _net.Reply(new GetGuildWarBattleResultResponse
+                {
+                    BattleId = 5UL, Settled = true, Outcome = 1, WarBattleKind = GuildWarBattleKind.PanelPvp, DiminishPercent = 100,
+                    ContributionGain = 80, SilverGain = 3000UL - withheld, SilverOverWeeklyCap = withheld,
+                });
+
+                var texts = window.Root.GetComponentsInChildren<TMP_Text>(true);
+                Assert.That(texts.Single(t => t.name == "SettlementGainLine").text, Does.Contain((3000UL - withheld).ToString()), "实得数不用再减一遍");
+                var capLine = texts.SingleOrDefault(t => t.name == "SettlementSilverCapLine");
+                if (withheld == 0) Assert.That(capLine, Is.Null);
+                else Assert.That(capLine.text, Is.EqualTo(UiText.Format(UiTextIds.UI_GUILD_0427, withheld)).And.Contain("2400"));
 
                 window.Dispose();
             }
@@ -864,6 +897,28 @@ namespace MmorpgClient.Tests.EditMode.Guild
             {
                 banner.Dispose();
                 UnityEngine.Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void BountyDialogTextFollowsTheGuildWarRuleTable()
+        {
+            var table = new TableRowOverlay();
+            try
+            {
+                table.Add(new GuildWarRuleTable
+                {
+                    Id = 1, BountyNormalSilver = 6000, BountyHeavySilver = 18000, BountyPublicFunds = 2500,
+                    BountyTaxBps = 1250, BountyTtlSec = 36 * 3600, BountyCounterKillTear = 3,
+                });
+                Assert.That(GuildWarText.BountyTierLabel(GuildWarBountyTier.NormalSilver), Does.Contain("6,000").And.Contain("12.5%"));
+                Assert.That(GuildWarText.BountyTierLabel(GuildWarBountyTier.HeavySilver), Does.Contain("18,000").And.Contain("12.5%"));
+                Assert.That(GuildWarText.BountyTierLabel(GuildWarBountyTier.GuildPublic), Does.Contain("2,500"));
+                Assert.That(GuildWarText.BountyRulesText(), Does.Contain("12.5%").And.Contain("36 小时").And.Contain("3 人"));
+            }
+            finally
+            {
+                table.Restore();
             }
         }
 

@@ -32,6 +32,11 @@ namespace MmorpgClient.UI.Ugui.Attribute
         private readonly TMP_Text[] _statValues = new TMP_Text[6];
         private readonly TMP_Text[] _overviewValues = new TMP_Text[6];
         private UiTextButton _createSchemeButton;
+        private UiTextButton _renameSchemeButton;
+        private RectTransform _renamePopup;
+        private TMP_InputField _renameInput;
+        private TMP_Text _renameStatus;
+        private uint _renameSchemeId;
         private readonly List<UiTextButton> _tabs = new();
         private readonly List<uint> _tabPoolIds = new();
         private TMP_Text _remainText;
@@ -95,6 +100,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _tooltipText = QdaoUguiFactory.CreateText("TooltipText", _tooltip, 20f, 0f, 640f, 76f,
                 string.Empty, 28f, AttributeUiStyle.TooltipText);
             _tooltip.gameObject.SetActive(false);
+            BuildRenamePopup();
             ApplyFidelityLayout();
             Hide();
         }
@@ -121,6 +127,10 @@ namespace MmorpgClient.UI.Ugui.Attribute
                 x, 792f, w, 96f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0014), true);
             _createSchemeButton.Button.onClick.AddListener(OnCreateSchemeClicked);
             _createSchemeButton.SetInteractable(false);
+            _renameSchemeButton = CharacterAttributeVisuals.Button("RenameScheme", _root,
+                x, 792f, w, 96f, UiText.Get(UiTextIds.UI_ATTRIBUTE_0142));
+            _renameSchemeButton.Button.onClick.AddListener(OpenRenamePopup);
+            _renameSchemeButton.SetInteractable(false);
 
             CharacterAttributeVisuals.Panel("ColumnDivider", _root, 643f, 92f, 40f, 776f, "divider");
         }
@@ -269,6 +279,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             CityPanelRegistry.HideOthers(_owner);
             if (_root != null) _root.gameObject.SetActive(true);
             CloseSchemeList();
+            CloseRenamePopup();
             HideTooltip();
             SetStatus(string.Empty);
             _owner.Client?.RequestPanel();
@@ -284,6 +295,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
         public void Hide()
         {
             CloseSchemeList();
+            CloseRenamePopup();
             HideTooltip();
             if (_root != null) _root.gameObject.SetActive(false);
         }
@@ -294,9 +306,10 @@ namespace MmorpgClient.UI.Ugui.Attribute
             else Show();
         }
 
-        /// <summary>先收起方案选择，再关闭人物面板，避免一次返回穿透两层。</summary>
+        /// <summary>先收起改名框或方案选择，再关闭人物面板，避免一次返回穿透两层。</summary>
         public void Back()
         {
+            if (_renamePopup.gameObject.activeSelf) { CloseRenamePopup(); return; }
             if (_schemeListOpen) { CloseSchemeList(); return; }
             Hide();
         }
@@ -319,6 +332,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _schemeButton.SetText(UiText.Get(UiTextIds.UI_ATTRIBUTE_0007));
             _schemeButton.SetInteractable(false);
             _createSchemeButton.SetInteractable(false);
+            _renameSchemeButton.SetInteractable(false);
             RefreshTabs();
             RefreshActionButtons();
             _remainText.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0016);
@@ -402,6 +416,7 @@ namespace MmorpgClient.UI.Ugui.Attribute
             _createSchemeButton?.SetText(canCreate && _panel.CreateSchemeCostGold > 0
                 ? UiText.Format(UiTextIds.UI_ATTRIBUTE_0029,_panel.CreateSchemeCostGold)
                 : UiText.Get(UiTextIds.UI_ATTRIBUTE_0014));
+            _renameSchemeButton?.SetInteractable(!(_owner.Client?.Busy ?? false));
         }
 
         private void RefreshDerived()
@@ -688,6 +703,74 @@ namespace MmorpgClient.UI.Ugui.Attribute
             }
             client.CreateScheme(string.Empty); // 空名 = 服务器按「方案N」命名
             SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0048));
+        }
+
+        // ── 方案改名 ────────────────────────────────────────
+
+        private void BuildRenamePopup()
+        {
+            _renamePopup = QdaoUguiFactory.CreateRect("SchemeRenamePopup", _root, 0f, 0f,
+                AttributeFidelityLayout.Width, AttributeFidelityLayout.Height);
+            _renamePopup.gameObject.AddComponent<Image>().color = new Color(0.02f, 0.04f, 0.03f, 0.56f);
+            var frame = CharacterAttributeVisuals.Panel("SchemeRenameFrame", _renamePopup,
+                689f, 246f, 900f, 400f, "window_frame").rectTransform;
+            QdaoUguiFactory.CreateText("SchemeRenameHeading", frame, 70f, 44f, 760f, 52f,
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0142), 34f, AttributeFidelityLayout.Ink, TextAlignmentOptions.Center);
+            _renameInput = QdaoUguiFactory.CreateInputField("SchemeRenameInput", frame, 70f, 120f, 760f, 74f,
+                UiText.Get(UiTextIds.UI_SKILLS_0277), Gameplay.EquipLoadoutModel.MaxNameCodePoints,
+                CharacterPetArt.Get("mail_row_normal"));
+            var plate = (Image)_renameInput.targetGraphic;
+            plate.type = Image.Type.Sliced;
+            plate.pixelsPerUnitMultiplier = 1.15f;
+            _renameInput.textComponent.fontSize = 30f;
+            _renameInput.textComponent.richText = false;
+            _renameStatus = QdaoUguiFactory.CreateText("SchemeRenameStatus", frame, 70f, 212f, 760f, 48f,
+                string.Empty, 24f, AttributeUiStyle.WarnText);
+            CharacterAttributeVisuals.Button("ConfirmSchemeRename", frame, 120f, 290f, 300f, 66f,
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0119), true, 28f).Button.onClick.AddListener(OnRenameConfirmed);
+            CharacterAttributeVisuals.Button("CancelSchemeRename", frame, 480f, 290f, 300f, 66f,
+                UiText.Get(UiTextIds.UI_ATTRIBUTE_0120), false, 28f).Button.onClick.AddListener(CloseRenamePopup);
+            _renamePopup.gameObject.SetActive(false);
+        }
+
+        /// <summary>给当前方案改名。改名回包是整张面板,会冲掉没确认的加点,所以和换方案一样先让玩家处理掉。</summary>
+        private void OpenRenamePopup()
+        {
+            var scheme = _panel?.Schemes.FirstOrDefault(s => s.SchemeId == _panel.ActiveSchemeId);
+            if (scheme == null) return;
+            if (PendingDelta() > 0)
+            {
+                SetStatus(UiText.Get(UiTextIds.UI_ATTRIBUTE_0041), true);
+                return;
+            }
+            // 记住打开时的方案:面板可能在输入途中被推送更新,换了当前方案也不能改错对象。
+            _renameSchemeId = scheme.SchemeId;
+            _renameInput.SetTextWithoutNotify(UiText.ResolveServerText(scheme.Name));
+            _renameStatus.text = string.Empty;
+            _renamePopup.SetAsLastSibling();
+            _renamePopup.gameObject.SetActive(true);
+            _renameInput.ActivateInputField();
+        }
+
+        private void CloseRenamePopup()
+        {
+            if (_renamePopup != null) _renamePopup.gameObject.SetActive(false);
+        }
+
+        /// <summary>这里只挡空白、超长和控制字符;敏感词与最终裁决在服务端,被拒时走统一的错误提示。</summary>
+        private void OnRenameConfirmed()
+        {
+            string name = _renameInput.text.Trim();
+            string error = UiText.Get(UiTextIds.GAME_ATTRIBUTE_0035);
+            if (name.Length == 0 || !Gameplay.EquipLoadoutModel.ValidateNameDraft(name, out error))
+            {
+                _renameStatus.text = error;
+                return;
+            }
+            var client = _owner.Client;
+            if (client == null) { _renameStatus.text = UiText.Get(UiTextIds.UI_ATTRIBUTE_0042); return; }
+            CloseRenamePopup();
+            client.RenameScheme(_renameSchemeId, name);
         }
 
         private void ToggleSchemeList()
