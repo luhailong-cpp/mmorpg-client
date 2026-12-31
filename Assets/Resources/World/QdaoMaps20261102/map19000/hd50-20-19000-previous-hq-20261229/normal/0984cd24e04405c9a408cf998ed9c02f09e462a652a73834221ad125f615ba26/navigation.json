@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "planSha256": "91c54a47c55daa23c088b967bfdadb6dfd817b5f6970b6c475098f7938836959",
+  "navigationPlanSha256": "91c54a47c55daa23c088b967bfdadb6dfd817b5f6970b6c475098f7938836959",
+  "source": {
+    "worldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 160
+    },
+    "effectiveWorldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 160
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 16384
+    },
+    "referenceWidth": 16384,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 320,
+    "spawnWorld": {
+      "x": 75.25,
+      "y": 0,
+      "z": 87.75
+    }
+  },
+  "stats": {
+    "walkableCells": 81350,
+    "totalCells": 102400,
+    "blockedCells": 21050,
+    "walkableFraction": 0.79443359375,
+    "componentCount": 1,
+    "componentSizes": [
+      81350
+    ],
+    "insetConnected": true
+  },
+  "portalRegions": {
+    "1120": {
+      "total": 129,
+      "walkable": 129,
+      "radius": 3.2,
+      "center": [
+        148.75,
+        102.25
+      ]
+    },
+    "1122": {
+      "total": 129,
+      "walkable": 129,
+      "radius": 3.2,
+      "center": [
+        126.75,
+        39.25
+      ]
+    },
+    "1123": {
+      "total": 129,
+      "walkable": 129,
+      "radius": 3.2,
+      "center": [
+        10.75,
+        87.75
+      ]
+    }
+  },
+  "shortestFourNeighborMetersFromSpawn": {
+    "spawn": 0.0,
+    "1119": 81.0,
+    "1120": 88.0,
+    "1121": 93.0,
+    "1122": 100.0,
+    "1123": 64.5,
+    "1124": 57.5,
+    "lotus": 8.0,
+    "gateSouth": 22.5,
+    "gateTop": 11.5,
+    "palaceApproach": 23.0,
+    "palaceLanding": 44.0,
+    "observatoryApproach": 51.5,
+    "observatoryLanding": 69.0,
+    "northPass": 48.5,
+    "southFork": 51.0,
+    "farSouth": 82.0,
+    "westPath": 68.0,
+    "eastPath": 96.0,
+    "lowerPine": 110.0,
+    "southwest": 85.0,
+    "centralSouth": 43.5,
+    "northExit": 81.0,
+    "northArc": 80.5
+  }
+}

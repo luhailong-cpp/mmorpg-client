@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "mapKey": "map19000",
+  "sceneId": 19000,
+  "planTag": "Plan2_16K_HD50_new-hq",
+  "displayName": "雪崖琼宫",
+  "name": "雪崖琼宫",
+  "sourceDir": "designs/hd50-20-19000-new-hq-20261229",
+  "hasAlpha": false,
+  "plateTarget": [
+    16384,
+    16384
+  ],
+  "worldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 16384,
+    "height": 16384
+  },
+  "effectiveWorldRect": {
+    "x": 0,
+    "y": 0,
+    "width": 160,
+    "height": 160
+  },
+  "terrain": {
+    "plate": "plates/overview_4k",
+    "tiled": true,
+    "streaming": true,
+    "masterWidth": 16384,
+    "masterHeight": 16384,
+    "tileMax": 2048,
+    "cols": 8,
+    "rows": 8,
+    "tiles": [
+      {
+        "id": "r01_c01",
+        "texture": "tiles/r01_c01",
+        "x": 0,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c02",
+        "texture": "tiles/r01_c02",
+        "x": 2048,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c03",
+        "texture": "tiles/r01_c03",
+        "x": 4096,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c04",
+        "texture": "tiles/r01_c04",
+        "x": 6144,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c05",
+        "texture": "tiles/r01_c05",
+        "x": 8192,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c06",
+        "texture": "tiles/r01_c06",
+        "x": 10240,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c07",
+        "texture": "tiles/r01_c07",
+        "x": 12288,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r01_c08",
+        "texture": "tiles/r01_c08",
+        "x": 14336,
+        "y": 0,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c01",
+        "texture": "tiles/r02_c01",
+        "x": 0,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c02",
+        "texture": "tiles/r02_c02",
+        "x": 2048,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c03",
+        "texture": "tiles/r02_c03",
+        "x": 4096,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c04",
+        "texture": "tiles/r02_c04",
+        "x": 6144,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c05",
+        "texture": "tiles/r02_c05",
+        "x": 8192,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c06",
+        "texture": "tiles/r02_c06",
+        "x": 10240,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c07",
+        "texture": "tiles/r02_c07",
+        "x": 12288,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r02_c08",
+        "texture": "tiles/r02_c08",
+        "x": 14336,
+        "y": 2048,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c01",
+        "texture": "tiles/r03_c01",
+        "x": 0,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c02",
+        "texture": "tiles/r03_c02",
+        "x": 2048,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c03",
+        "texture": "tiles/r03_c03",
+        "x": 4096,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c04",
+        "texture": "tiles/r03_c04",
+        "x": 6144,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c05",
+        "texture": "tiles/r03_c05",
+        "x": 8192,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c06",
+        "texture": "tiles/r03_c06",
+        "x": 10240,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c07",
+        "texture": "tiles/r03_c07",
+        "x": 12288,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r03_c08",
+        "texture": "tiles/r03_c08",
+        "x": 14336,
+        "y": 4096,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c01",
+        "texture": "tiles/r04_c01",
+        "x": 0,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c02",
+        "texture": "tiles/r04_c02",
+        "x": 2048,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c03",
+        "texture": "tiles/r04_c03",
+        "x": 4096,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c04",
+        "texture": "tiles/r04_c04",
+        "x": 6144,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c05",
+        "texture": "tiles/r04_c05",
+        "x": 8192,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c06",
+        "texture": "tiles/r04_c06",
+        "x": 10240,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c07",
+        "texture": "tiles/r04_c07",
+        "x": 12288,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r04_c08",
+        "texture": "tiles/r04_c08",
+        "x": 14336,
+        "y": 6144,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c01",
+        "texture": "tiles/r05_c01",
+        "x": 0,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c02",
+        "texture": "tiles/r05_c02",
+        "x": 2048,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c03",
+        "texture": "tiles/r05_c03",
+        "x": 4096,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c04",
+        "texture": "tiles/r05_c04",
+        "x": 6144,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c05",
+        "texture": "tiles/r05_c05",
+        "x": 8192,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c06",
+        "texture": "tiles/r05_c06",
+        "x": 10240,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c07",
+        "texture": "tiles/r05_c07",
+        "x": 12288,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r05_c08",
+        "texture": "tiles/r05_c08",
+        "x": 14336,
+        "y": 8192,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c01",
+        "texture": "tiles/r06_c01",
+        "x": 0,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c02",
+        "texture": "tiles/r06_c02",
+        "x": 2048,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c03",
+        "texture": "tiles/r06_c03",
+        "x": 4096,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c04",
+        "texture": "tiles/r06_c04",
+        "x": 6144,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c05",
+        "texture": "tiles/r06_c05",
+        "x": 8192,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c06",
+        "texture": "tiles/r06_c06",
+        "x": 10240,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c07",
+        "texture": "tiles/r06_c07",
+        "x": 12288,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r06_c08",
+        "texture": "tiles/r06_c08",
+        "x": 14336,
+        "y": 10240,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c01",
+        "texture": "tiles/r07_c01",
+        "x": 0,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c02",
+        "texture": "tiles/r07_c02",
+        "x": 2048,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c03",
+        "texture": "tiles/r07_c03",
+        "x": 4096,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c04",
+        "texture": "tiles/r07_c04",
+        "x": 6144,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c05",
+        "texture": "tiles/r07_c05",
+        "x": 8192,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c06",
+        "texture": "tiles/r07_c06",
+        "x": 10240,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c07",
+        "texture": "tiles/r07_c07",
+        "x": 12288,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r07_c08",
+        "texture": "tiles/r07_c08",
+        "x": 14336,
+        "y": 12288,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c01",
+        "texture": "tiles/r08_c01",
+        "x": 0,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c02",
+        "texture": "tiles/r08_c02",
+        "x": 2048,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c03",
+        "texture": "tiles/r08_c03",
+        "x": 4096,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c04",
+        "texture": "tiles/r08_c04",
+        "x": 6144,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c05",
+        "texture": "tiles/r08_c05",
+        "x": 8192,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c06",
+        "texture": "tiles/r08_c06",
+        "x": 10240,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c07",
+        "texture": "tiles/r08_c07",
+        "x": 12288,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "id": "r08_c08",
+        "texture": "tiles/r08_c08",
+        "x": 14336,
+        "y": 14336,
+        "width": 2048,
+        "height": 2048
+      }
+    ]
+  },
+  "props": [],
+  "placements": [],
+  "worldScaleFactor": 1,
+  "revision": "hd50-20-19000-new-hq-20261229",
+  "appearance": "normal",
+  "layoutSha256": "86aa2da92c33061f418f583a075ed4ca914f09bc6cfd1ad12007e7f1b80d5af8"
+}
