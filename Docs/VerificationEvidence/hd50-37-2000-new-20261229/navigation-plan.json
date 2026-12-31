@@ -1,0 +1,1974 @@
+{
+  "key": "map02000",
+  "sceneId": 2000,
+  "revision": "hd50-37-2000-new-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 31.875,
+      "width": 319.90625,
+      "height": 352.125
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 31.875,
+      "width": 319.90625,
+      "height": 352.125
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 14848,
+      "height": 16384
+    },
+    "referenceWidth": 14848,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 640,
+    "walkmaskRows": 705,
+    "spawnWorld": {
+      "x": 248.0,
+      "y": 0.0,
+      "z": 240.0
+    }
+  },
+  "context": {
+    "file": "designs/hd50-37-2000-new-20261229/plates/context.png",
+    "sha256": "b10f759fa1b627df44c9653a8db9f546c6cd3a5b18bb00b16a824cec67610c7f",
+    "bytes": 7515273,
+    "record": "designs/hd50-37-2000-new-20261229/plates/context.png.generation.json"
+  },
+  "clientCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "inputs": [
+    {
+      "file": "Assets/Resources/World/QdaoMaps20261102/map02000/map09-02000-1to1-20261204/spring/08ee8b26930662cbf8e4cec4f545023d22915a1b1baf8427201eca401891568d/source.json",
+      "blob": "c6b7ad18b2dd3cbcfda67ae6e9732b1dea672691",
+      "sha256": "2f51789c6601759d37cc4563b5324be9942b7f39a772319d64a3f0e10f9cdef2"
+    },
+    {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "blob": "c494a48e3af92d99ee9074ff629947d988e84311",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    }
+  ],
+  "priorMetadata": {
+    "key": "map02000",
+    "revision": "map09-02000-1to1-20261204",
+    "referenceWidth": 3634,
+    "referenceHeight": 4000,
+    "layoutPixels": {
+      "width": 2816,
+      "height": 3072
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 10279,
+      "height": 11314
+    },
+    "worldRect": {
+      "x": 0.0,
+      "y": 1.5690242241462897,
+      "width": 350.56172779453254,
+      "height": 382.4309757758537
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 31.875,
+      "width": 319.90625,
+      "height": 352.125
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 702,
+    "walkmaskRows": 765,
+    "spawnWorld": {
+      "x": 248.0,
+      "y": 0.0,
+      "z": 240.0
+    }
+  },
+  "portals": [
+    {
+      "portalId": 1067,
+      "pairPortalId": 1068,
+      "fromSceneId": 25,
+      "toSceneId": 2000,
+      "fromUnityX": 20.75,
+      "fromUnityZ": 10.75,
+      "toLandingUnityX": 223.25,
+      "toLandingUnityZ": 365.82,
+      "fromServerX": 10.75,
+      "fromServerY": 20.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 365.82,
+      "toLandingServerY": 223.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    },
+    {
+      "portalId": 1068,
+      "pairPortalId": 1067,
+      "fromSceneId": 2000,
+      "toSceneId": 25,
+      "fromUnityX": 230.25,
+      "fromUnityZ": 365.82,
+      "toLandingUnityX": 13.75,
+      "toLandingUnityZ": 11.25,
+      "fromServerX": 365.82,
+      "fromServerY": 230.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 11.25,
+      "toLandingServerY": 13.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往桃柳林",
+      "enabled": true
+    },
+    {
+      "portalId": 1069,
+      "pairPortalId": 1070,
+      "fromSceneId": 2000,
+      "toSceneId": 4000,
+      "fromUnityX": 294.75,
+      "fromUnityZ": 249.32,
+      "toLandingUnityX": 27.75,
+      "toLandingUnityZ": 72.25,
+      "fromServerX": 249.32,
+      "fromServerY": 294.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 72.25,
+      "toLandingServerY": 27.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往翠野石桥",
+      "enabled": true
+    },
+    {
+      "portalId": 1070,
+      "pairPortalId": 1069,
+      "fromSceneId": 4000,
+      "toSceneId": 2000,
+      "fromUnityX": 20.75,
+      "fromUnityZ": 72.25,
+      "toLandingUnityX": 287.75,
+      "toLandingUnityZ": 249.32,
+      "fromServerX": 72.25,
+      "fromServerY": 20.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 249.32,
+      "toLandingServerY": 287.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    },
+    {
+      "portalId": 1073,
+      "pairPortalId": 1074,
+      "fromSceneId": 2000,
+      "toSceneId": 7,
+      "fromUnityX": 32.25,
+      "fromUnityZ": 165.82,
+      "toLandingUnityX": 275.25,
+      "toLandingUnityZ": 193.54,
+      "fromServerX": 165.82,
+      "fromServerY": 32.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 193.54,
+      "toLandingServerY": 275.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往灵禾渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1074,
+      "pairPortalId": 1073,
+      "fromSceneId": 7,
+      "toSceneId": 2000,
+      "fromUnityX": 282.75,
+      "fromUnityZ": 193.54,
+      "toLandingUnityX": 39.25,
+      "toLandingUnityZ": 165.82,
+      "fromServerX": 193.54,
+      "fromServerY": 282.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 165.82,
+      "toLandingServerY": 39.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    },
+    {
+      "portalId": 1075,
+      "pairPortalId": 1076,
+      "fromSceneId": 2000,
+      "toSceneId": 3000,
+      "fromUnityX": 246.75,
+      "fromUnityZ": 49.82,
+      "toLandingUnityX": 81.75,
+      "toLandingUnityZ": 148.86,
+      "fromServerX": 49.82,
+      "fromServerY": 246.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 148.86,
+      "toLandingServerY": 81.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往碧溪石渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1076,
+      "pairPortalId": 1075,
+      "fromSceneId": 3000,
+      "toSceneId": 2000,
+      "fromUnityX": 74.75,
+      "fromUnityZ": 148.86,
+      "toLandingUnityX": 246.75,
+      "toLandingUnityZ": 56.82,
+      "fromServerX": 148.86,
+      "fromServerY": 74.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 56.82,
+      "toLandingServerY": 246.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    }
+  ],
+  "frame": {
+    "pixels": [
+      1160,
+      1280
+    ],
+    "origin": "NW",
+    "coordinates": "(X*1160/319.90625,(384-Z)*1280/352.125)",
+    "mapping": "Sample clipped cell centres, nearest pixel, top to bottom. Guard one cell around perimeter. Use only 4-connected main component.",
+    "gridOriginXZ": [
+      0,
+      31.875
+    ],
+    "colRow": "floor(2X),704-floor(2*(Z-31.875))"
+  },
+  "obstacles": {
+    "woodsXY": [
+      [
+        0,
+        0,
+        535,
+        0,
+        532,
+        53,
+        395,
+        66,
+        353,
+        37,
+        310,
+        41,
+        310,
+        74,
+        222,
+        67,
+        205,
+        39,
+        136,
+        35,
+        73,
+        80,
+        0,
+        112
+      ],
+      [
+        1000,
+        0,
+        1160,
+        0,
+        1160,
+        88,
+        1099,
+        83,
+        1037,
+        66
+      ],
+      [
+        0,
+        106,
+        55,
+        137,
+        103,
+        176,
+        74,
+        221,
+        72,
+        284,
+        107,
+        298,
+        126,
+        324,
+        94,
+        332,
+        63,
+        320,
+        40,
+        413,
+        0,
+        415
+      ],
+      [
+        109,
+        246,
+        143,
+        221,
+        204,
+        226,
+        219,
+        249,
+        260,
+        241,
+        293,
+        244,
+        301,
+        212,
+        335,
+        214,
+        389,
+        258,
+        407,
+        280,
+        430,
+        282,
+        447,
+        259,
+        509,
+        257,
+        565,
+        217,
+        635,
+        213,
+        669,
+        237,
+        639,
+        268,
+        594,
+        289,
+        536,
+        344,
+        494,
+        361,
+        414,
+        370,
+        373,
+        389,
+        269,
+        376,
+        240,
+        359,
+        190,
+        357,
+        188,
+        324,
+        145,
+        323,
+        122,
+        302
+      ],
+      [
+        696,
+        213,
+        728,
+        201,
+        763,
+        192,
+        811,
+        208,
+        833,
+        190,
+        907,
+        171,
+        961,
+        188,
+        974,
+        229,
+        1013,
+        232,
+        1046,
+        260,
+        1025,
+        313,
+        1080,
+        320,
+        1032,
+        360,
+        1013,
+        432,
+        959,
+        449,
+        931,
+        478,
+        863,
+        489,
+        833,
+        474,
+        803,
+        475,
+        825,
+        410,
+        846,
+        396,
+        826,
+        366,
+        880,
+        320,
+        883,
+        277,
+        824,
+        270,
+        788,
+        241,
+        704,
+        236
+      ],
+      [
+        0,
+        469,
+        81,
+        491,
+        122,
+        508,
+        109,
+        551,
+        43,
+        565,
+        0,
+        587
+      ],
+      [
+        148,
+        601,
+        189,
+        576,
+        173,
+        550,
+        239,
+        550,
+        300,
+        576,
+        335,
+        570,
+        379,
+        585,
+        392,
+        605,
+        364,
+        619,
+        419,
+        645,
+        377,
+        653,
+        326,
+        645,
+        298,
+        662,
+        231,
+        646,
+        181,
+        626
+      ],
+      [
+        0,
+        620,
+        61,
+        651,
+        118,
+        692,
+        108,
+        723,
+        32,
+        732,
+        0,
+        737
+      ],
+      [
+        0,
+        803,
+        57,
+        798,
+        98,
+        817,
+        125,
+        863,
+        176,
+        871,
+        198,
+        920,
+        260,
+        921,
+        319,
+        889,
+        342,
+        918,
+        284,
+        946,
+        173,
+        961,
+        83,
+        968,
+        0,
+        994
+      ],
+      [
+        0,
+        969,
+        47,
+        998,
+        64,
+        1070,
+        101,
+        1097,
+        85,
+        1114,
+        66,
+        1125,
+        93,
+        1181,
+        133,
+        1245,
+        63,
+        1255,
+        30,
+        1280,
+        0,
+        1280
+      ],
+      [
+        563,
+        449,
+        636,
+        409,
+        717,
+        394,
+        762,
+        358,
+        842,
+        372,
+        827,
+        439,
+        819,
+        480,
+        766,
+        501,
+        681,
+        507,
+        611,
+        489
+      ],
+      [
+        941,
+        537,
+        990,
+        503,
+        1027,
+        530,
+        1014,
+        604,
+        971,
+        584
+      ],
+      [
+        584,
+        920,
+        672,
+        888,
+        715,
+        911,
+        735,
+        890,
+        819,
+        887,
+        893,
+        851,
+        937,
+        834,
+        984,
+        803,
+        1041,
+        811,
+        1011,
+        880,
+        1029,
+        951,
+        925,
+        958,
+        829,
+        963,
+        742,
+        977,
+        678,
+        964,
+        649,
+        951,
+        594,
+        953
+      ],
+      [
+        1160,
+        962,
+        1113,
+        976,
+        1057,
+        1001,
+        1100,
+        1051,
+        1124,
+        1086,
+        1084,
+        1116,
+        1080,
+        1160,
+        1113,
+        1194,
+        1043,
+        1209,
+        1032,
+        1248,
+        1106,
+        1280,
+        1160,
+        1280
+      ]
+    ],
+    "insetKernel": "OpenCV ellipse 39x39 erode filled group, excludes crown overhang",
+    "poolXYRxRy": [
+      715,
+      460,
+      105,
+      38
+    ],
+    "rocksAndTrunksXYRxRy": [
+      [
+        579,
+        13,
+        32,
+        14
+      ],
+      [
+        259,
+        163,
+        21,
+        11
+      ],
+      [
+        634,
+        138,
+        39,
+        15
+      ],
+      [
+        1032,
+        229,
+        32,
+        13
+      ],
+      [
+        1132,
+        277,
+        24,
+        15
+      ],
+      [
+        1149,
+        307,
+        12,
+        7
+      ],
+      [
+        1130,
+        376,
+        15,
+        9
+      ],
+      [
+        368,
+        457,
+        76,
+        19
+      ],
+      [
+        454,
+        415,
+        28,
+        20
+      ],
+      [
+        512,
+        412,
+        21,
+        12
+      ],
+      [
+        766,
+        646,
+        69,
+        24
+      ],
+      [
+        914,
+        583,
+        21,
+        14
+      ],
+      [
+        551,
+        748,
+        48,
+        16
+      ],
+      [
+        246,
+        751,
+        31,
+        12
+      ],
+      [
+        997,
+        756,
+        30,
+        15
+      ],
+      [
+        932,
+        669,
+        29,
+        10
+      ],
+      [
+        164,
+        1092,
+        34,
+        11
+      ],
+      [
+        276,
+        1164,
+        43,
+        18
+      ],
+      [
+        970,
+        1091,
+        54,
+        15
+      ],
+      [
+        503,
+        1241,
+        32,
+        14
+      ],
+      [
+        172,
+        900,
+        22,
+        17
+      ],
+      [
+        288,
+        927,
+        19,
+        15
+      ],
+      [
+        425,
+        437,
+        17,
+        10
+      ],
+      [
+        307,
+        369,
+        30,
+        10
+      ],
+      [
+        66,
+        530,
+        18,
+        18
+      ],
+      [
+        59,
+        709,
+        23,
+        13
+      ],
+      [
+        891,
+        458,
+        24,
+        20
+      ],
+      [
+        608,
+        907,
+        20,
+        14
+      ],
+      [
+        1012,
+        750,
+        13,
+        21
+      ],
+      [
+        1089,
+        68,
+        16,
+        12
+      ]
+    ],
+    "waterXY": [
+      [
+        923,
+        418
+      ],
+      [
+        985,
+        455
+      ],
+      [
+        979,
+        475
+      ],
+      [
+        951,
+        495
+      ],
+      [
+        930,
+        505
+      ],
+      [
+        928,
+        527
+      ],
+      [
+        963,
+        551
+      ],
+      [
+        980,
+        560
+      ],
+      [
+        956,
+        578
+      ],
+      [
+        973,
+        601
+      ],
+      [
+        995,
+        621
+      ],
+      [
+        984,
+        642
+      ],
+      [
+        943,
+        661
+      ],
+      [
+        922,
+        684
+      ],
+      [
+        937,
+        703
+      ],
+      [
+        895,
+        725
+      ],
+      [
+        848,
+        752
+      ],
+      [
+        845,
+        779
+      ],
+      [
+        812,
+        811
+      ],
+      [
+        738,
+        842
+      ],
+      [
+        703,
+        867
+      ],
+      [
+        675,
+        885
+      ],
+      [
+        641,
+        925
+      ],
+      [
+        615,
+        954
+      ],
+      [
+        657,
+        991
+      ],
+      [
+        661,
+        1017
+      ],
+      [
+        626,
+        1044
+      ],
+      [
+        552,
+        1075
+      ],
+      [
+        486,
+        1099
+      ],
+      [
+        389,
+        1121
+      ],
+      [
+        345,
+        1151
+      ],
+      [
+        347,
+        1176
+      ],
+      [
+        249,
+        1223
+      ],
+      [
+        218,
+        1266
+      ],
+      [
+        226,
+        1280
+      ]
+    ],
+    "waterStrokeWidthPx": 33,
+    "clearFordXY": [
+      [
+        780,
+        744,
+        868,
+        729,
+        924,
+        749,
+        848,
+        769,
+        805,
+        763
+      ],
+      [
+        495,
+        1069,
+        570,
+        1050,
+        613,
+        1080,
+        538,
+        1102
+      ]
+    ],
+    "clearPassXY": [
+      [
+        128,
+        317
+      ],
+      [
+        115,
+        297
+      ],
+      [
+        111,
+        260
+      ],
+      [
+        98,
+        233
+      ],
+      [
+        100,
+        203
+      ]
+    ],
+    "passWidthPx": 24
+  },
+  "probes": {
+    "spawn": {
+      "world": {
+        "x": 248.0,
+        "y": 0,
+        "z": 240.0
+      },
+      "column": 496,
+      "row": 288,
+      "contextXY": [
+        1348.895,
+        785.176
+      ]
+    },
+    "1067": {
+      "world": {
+        "x": 223.25,
+        "y": 0,
+        "z": 365.82
+      },
+      "column": 446,
+      "row": 37,
+      "contextXY": [
+        1214.278,
+        99.128
+      ]
+    },
+    "1068": {
+      "world": {
+        "x": 230.25,
+        "y": 0,
+        "z": 365.82
+      },
+      "column": 460,
+      "row": 37,
+      "contextXY": [
+        1252.351,
+        99.128
+      ]
+    },
+    "1069": {
+      "world": {
+        "x": 294.75,
+        "y": 0,
+        "z": 249.32
+      },
+      "column": 589,
+      "row": 270,
+      "contextXY": [
+        1603.173,
+        734.357
+      ]
+    },
+    "1070": {
+      "world": {
+        "x": 287.75,
+        "y": 0,
+        "z": 249.32
+      },
+      "column": 575,
+      "row": 270,
+      "contextXY": [
+        1565.099,
+        734.357
+      ]
+    },
+    "1073": {
+      "world": {
+        "x": 32.25,
+        "y": 0,
+        "z": 165.82
+      },
+      "column": 64,
+      "row": 437,
+      "contextXY": [
+        175.411,
+        1189.65
+      ]
+    },
+    "1074": {
+      "world": {
+        "x": 39.25,
+        "y": 0,
+        "z": 165.82
+      },
+      "column": 78,
+      "row": 437,
+      "contextXY": [
+        213.484,
+        1189.65
+      ]
+    },
+    "1075": {
+      "world": {
+        "x": 246.75,
+        "y": 0,
+        "z": 49.82
+      },
+      "column": 493,
+      "row": 669,
+      "contextXY": [
+        1342.096,
+        1822.153
+      ]
+    },
+    "1076": {
+      "world": {
+        "x": 246.75,
+        "y": 0,
+        "z": 56.82
+      },
+      "column": 493,
+      "row": 655,
+      "contextXY": [
+        1342.096,
+        1783.985
+      ]
+    },
+    "northTrail": {
+      "world": {
+        "x": 229.45,
+        "y": 0,
+        "z": 377.39766
+      },
+      "column": 458,
+      "row": 13,
+      "contextXY": [
+        1248.0,
+        36.0
+      ]
+    },
+    "northBend": {
+      "world": {
+        "x": 147.26719,
+        "y": 0,
+        "z": 346.31162
+      },
+      "column": 294,
+      "row": 76,
+      "contextXY": [
+        801.0,
+        205.5
+      ]
+    },
+    "woodPass": {
+      "world": {
+        "x": 30.06016,
+        "y": 0,
+        "z": 311.37422
+      },
+      "column": 60,
+      "row": 146,
+      "contextXY": [
+        163.5,
+        396.0
+      ]
+    },
+    "westBend": {
+      "world": {
+        "x": 34.47266,
+        "y": 0,
+        "z": 286.61543
+      },
+      "column": 68,
+      "row": 195,
+      "contextXY": [
+        187.5,
+        531.0
+      ]
+    },
+    "belowWoods": {
+      "world": {
+        "x": 76.94297,
+        "y": 0,
+        "z": 278.9127
+      },
+      "column": 153,
+      "row": 210,
+      "contextXY": [
+        418.5,
+        573.0
+      ]
+    },
+    "logNorth": {
+      "world": {
+        "x": 84.38906,
+        "y": 0,
+        "z": 236.82275
+      },
+      "column": 168,
+      "row": 295,
+      "contextXY": [
+        459.0,
+        802.5
+      ]
+    },
+    "logEast": {
+      "world": {
+        "x": 121.89531,
+        "y": 0,
+        "z": 211.23867
+      },
+      "column": 243,
+      "row": 346,
+      "contextXY": [
+        663.0,
+        942.0
+      ]
+    },
+    "logSouth": {
+      "world": {
+        "x": 67.29063,
+        "y": 0,
+        "z": 190.88145
+      },
+      "column": 134,
+      "row": 386,
+      "contextXY": [
+        366.0,
+        1053.0
+      ]
+    },
+    "logWest": {
+      "world": {
+        "x": 35.3,
+        "y": 0,
+        "z": 215.64023
+      },
+      "column": 70,
+      "row": 337,
+      "contextXY": [
+        192.0,
+        918.0
+      ]
+    },
+    "westExit": {
+      "world": {
+        "x": 9.92812,
+        "y": 0,
+        "z": 175.20088
+      },
+      "column": 19,
+      "row": 418,
+      "contextXY": [
+        54.0,
+        1138.5
+      ]
+    },
+    "westBranch": {
+      "world": {
+        "x": 113.62188,
+        "y": 0,
+        "z": 180.15264
+      },
+      "column": 227,
+      "row": 408,
+      "contextXY": [
+        618.0,
+        1111.5
+      ]
+    },
+    "mainFork": {
+      "world": {
+        "x": 138.16641,
+        "y": 0,
+        "z": 218.39121
+      },
+      "column": 276,
+      "row": 331,
+      "contextXY": [
+        751.5,
+        903.0
+      ]
+    },
+    "waterApproach": {
+      "world": {
+        "x": 215.93672,
+        "y": 0,
+        "z": 245.07568
+      },
+      "column": 431,
+      "row": 278,
+      "contextXY": [
+        1174.5,
+        757.5
+      ]
+    },
+    "flowerMeadow": {
+      "world": {
+        "x": 199.66563,
+        "y": 0,
+        "z": 228.84492
+      },
+      "column": 399,
+      "row": 311,
+      "contextXY": [
+        1086.0,
+        846.0
+      ]
+    },
+    "spring": {
+      "world": {
+        "x": 155.54063,
+        "y": 0,
+        "z": 255.52939
+      },
+      "column": 311,
+      "row": 257,
+      "contextXY": [
+        846.0,
+        700.5
+      ]
+    },
+    "northBank": {
+      "world": {
+        "x": 293.15547,
+        "y": 0,
+        "z": 274.23604
+      },
+      "column": 586,
+      "row": 220,
+      "contextXY": [
+        1594.5,
+        598.5
+      ]
+    },
+    "eastTrail": {
+      "world": {
+        "x": 307.22031,
+        "y": 0,
+        "z": 231.5959
+      },
+      "column": 614,
+      "row": 305,
+      "contextXY": [
+        1671.0,
+        831.0
+      ]
+    },
+    "eastTrailLow": {
+      "world": {
+        "x": 301.70469,
+        "y": 0,
+        "z": 192.80713
+      },
+      "column": 603,
+      "row": 383,
+      "contextXY": [
+        1641.0,
+        1042.5
+      ]
+    },
+    "eastFordW": {
+      "world": {
+        "x": 209.86953,
+        "y": 0,
+        "z": 173.2752
+      },
+      "column": 419,
+      "row": 422,
+      "contextXY": [
+        1141.5,
+        1149.0
+      ]
+    },
+    "eastFord": {
+      "world": {
+        "x": 233.31094,
+        "y": 0,
+        "z": 177.67676
+      },
+      "column": 466,
+      "row": 413,
+      "contextXY": [
+        1269.0,
+        1125.0
+      ]
+    },
+    "eastFordE": {
+      "world": {
+        "x": 257.85547,
+        "y": 0,
+        "z": 177.40166
+      },
+      "column": 515,
+      "row": 413,
+      "contextXY": [
+        1402.5,
+        1126.5
+      ]
+    },
+    "southFork": {
+      "world": {
+        "x": 139.82109,
+        "y": 0,
+        "z": 151.81758
+      },
+      "column": 279,
+      "row": 465,
+      "contextXY": [
+        760.5,
+        1266.0
+      ]
+    },
+    "southRun": {
+      "world": {
+        "x": 127.9625,
+        "y": 0,
+        "z": 123.20742
+      },
+      "column": 255,
+      "row": 522,
+      "contextXY": [
+        696.0,
+        1422.0
+      ]
+    },
+    "southFordN": {
+      "world": {
+        "x": 129.89297,
+        "y": 0,
+        "z": 97.62334
+      },
+      "column": 259,
+      "row": 573,
+      "contextXY": [
+        706.5,
+        1561.5
+      ]
+    },
+    "southFord": {
+      "world": {
+        "x": 151.67969,
+        "y": 0,
+        "z": 89.64551
+      },
+      "column": 303,
+      "row": 589,
+      "contextXY": [
+        825.0,
+        1605.0
+      ]
+    },
+    "southFordS": {
+      "world": {
+        "x": 171.81172,
+        "y": 0,
+        "z": 81.94277
+      },
+      "column": 343,
+      "row": 604,
+      "contextXY": [
+        934.5,
+        1647.0
+      ]
+    },
+    "lowerWest": {
+      "world": {
+        "x": 83.28594,
+        "y": 0,
+        "z": 102.3
+      },
+      "column": 166,
+      "row": 564,
+      "contextXY": [
+        453.0,
+        1536.0
+      ]
+    },
+    "lowerEast": {
+      "world": {
+        "x": 242.96328,
+        "y": 0,
+        "z": 106.15137
+      },
+      "column": 485,
+      "row": 556,
+      "contextXY": [
+        1321.5,
+        1515.0
+      ]
+    },
+    "southExit": {
+      "world": {
+        "x": 238.275,
+        "y": 0,
+        "z": 42.60381
+      },
+      "column": 476,
+      "row": 683,
+      "contextXY": [
+        1296.0,
+        1861.5
+      ]
+    }
+  },
+  "blocked": {
+    "ancientTree": {
+      "world": {
+        "x": 240.75703,
+        "y": 0,
+        "z": 265.70801
+      },
+      "column": 481,
+      "row": 237,
+      "contextXY": [
+        1309.5,
+        645.0
+      ]
+    },
+    "fall": {
+      "world": {
+        "x": 214.28203,
+        "y": 0,
+        "z": 269.28428
+      },
+      "column": 428,
+      "row": 230,
+      "contextXY": [
+        1165.5,
+        625.5
+      ]
+    },
+    "pool": {
+      "world": {
+        "x": 196.08047,
+        "y": 0,
+        "z": 256.90488
+      },
+      "column": 392,
+      "row": 254,
+      "contextXY": [
+        1066.5,
+        693.0
+      ]
+    },
+    "upstream": {
+      "world": {
+        "x": 269.1625,
+        "y": 0,
+        "z": 252.22822
+      },
+      "column": 538,
+      "row": 264,
+      "contextXY": [
+        1464.0,
+        718.5
+      ]
+    },
+    "stream1": {
+      "world": {
+        "x": 261.99219,
+        "y": 0,
+        "z": 234.34688
+      },
+      "column": 523,
+      "row": 300,
+      "contextXY": [
+        1425.0,
+        816.0
+      ]
+    },
+    "stream2": {
+      "world": {
+        "x": 272.47188,
+        "y": 0,
+        "z": 209.86318
+      },
+      "column": 544,
+      "row": 349,
+      "contextXY": [
+        1482.0,
+        949.5
+      ]
+    },
+    "stream3": {
+      "world": {
+        "x": 252.33984,
+        "y": 0,
+        "z": 191.43164
+      },
+      "column": 504,
+      "row": 385,
+      "contextXY": [
+        1372.5,
+        1050.0
+      ]
+    },
+    "stream4": {
+      "world": {
+        "x": 222.27969,
+        "y": 0,
+        "z": 161.99619
+      },
+      "column": 444,
+      "row": 444,
+      "contextXY": [
+        1209.0,
+        1210.5
+      ]
+    },
+    "stream5": {
+      "world": {
+        "x": 180.9125,
+        "y": 0,
+        "z": 111.92842
+      },
+      "column": 361,
+      "row": 544,
+      "contextXY": [
+        984.0,
+        1483.5
+      ]
+    },
+    "stream6": {
+      "world": {
+        "x": 101.4875,
+        "y": 0,
+        "z": 72.31436
+      },
+      "column": 202,
+      "row": 624,
+      "contextXY": [
+        552.0,
+        1699.5
+      ]
+    },
+    "stream7": {
+      "world": {
+        "x": 63.98125,
+        "y": 0,
+        "z": 42.60381
+      },
+      "column": 127,
+      "row": 683,
+      "contextXY": [
+        348.0,
+        1861.5
+      ]
+    },
+    "log": {
+      "world": {
+        "x": 85.76797,
+        "y": 0,
+        "z": 214.26475
+      },
+      "column": 171,
+      "row": 340,
+      "contextXY": [
+        466.5,
+        925.5
+      ]
+    },
+    "grove": {
+      "world": {
+        "x": 100.66016,
+        "y": 0,
+        "z": 287.71582
+      },
+      "column": 201,
+      "row": 193,
+      "contextXY": [
+        547.5,
+        525.0
+      ]
+    },
+    "westTree": {
+      "world": {
+        "x": 18.20156,
+        "y": 0,
+        "z": 238.47334
+      },
+      "column": 36,
+      "row": 291,
+      "contextXY": [
+        99.0,
+        793.5
+      ]
+    },
+    "westRocks": {
+      "world": {
+        "x": 17.09844,
+        "y": 0,
+        "z": 188.68066
+      },
+      "column": 34,
+      "row": 391,
+      "contextXY": [
+        93.0,
+        1065.0
+      ]
+    },
+    "flowerRocks": {
+      "world": {
+        "x": 208.76641,
+        "y": 0,
+        "z": 204.36123
+      },
+      "column": 417,
+      "row": 360,
+      "contextXY": [
+        1135.5,
+        979.5
+      ]
+    },
+    "bamboo": {
+      "world": {
+        "x": 268.61094,
+        "y": 0,
+        "z": 138.88799
+      },
+      "column": 537,
+      "row": 490,
+      "contextXY": [
+        1461.0,
+        1336.5
+      ]
+    },
+    "rock": {
+      "world": {
+        "x": 138.16641,
+        "y": 0,
+        "z": 42.05361
+      },
+      "column": 276,
+      "row": 684,
+      "contextXY": [
+        751.5,
+        1864.5
+      ]
+    },
+    "westFern": {
+      "world": {
+        "x": 12.13438,
+        "y": 0,
+        "z": 140.26348
+      },
+      "column": 24,
+      "row": 488,
+      "contextXY": [
+        66.0,
+        1329.0
+      ]
+    },
+    "hill": {
+      "world": {
+        "x": 261.44063,
+        "y": 0,
+        "z": 309.17344
+      },
+      "column": 522,
+      "row": 150,
+      "contextXY": [
+        1422.0,
+        408.0
+      ]
+    }
+  },
+  "localCollisionPatch": {
+    "label": "清溪古林 · 空心倒木、枝桠及根部，落点移到北侧草地",
+    "blockPolygonsUnityXZ": [
+      [
+        [
+          40.988,
+          234.032
+        ],
+        [
+          43.787,
+          235.832
+        ],
+        [
+          51.385,
+          235.832
+        ],
+        [
+          47.586,
+          240.431
+        ],
+        [
+          50.585,
+          240.631
+        ],
+        [
+          58.583,
+          233.832
+        ],
+        [
+          68.38,
+          233.032
+        ],
+        [
+          76.378,
+          229.233
+        ],
+        [
+          81.976,
+          229.833
+        ],
+        [
+          86.575,
+          233.632
+        ],
+        [
+          93.173,
+          234.232
+        ],
+        [
+          85.575,
+          227.233
+        ],
+        [
+          92.773,
+          224.834
+        ],
+        [
+          98.371,
+          228.633
+        ],
+        [
+          104.369,
+          229.033
+        ],
+        [
+          107.169,
+          225.034
+        ],
+        [
+          100.571,
+          221.035
+        ],
+        [
+          102.37,
+          215.236
+        ],
+        [
+          111.167,
+          210.637
+        ],
+        [
+          119.365,
+          208.237
+        ],
+        [
+          117.366,
+          206.638
+        ],
+        [
+          99.971,
+          209.837
+        ],
+        [
+          109.368,
+          202.039
+        ],
+        [
+          98.371,
+          202.239
+        ],
+        [
+          89.374,
+          205.238
+        ],
+        [
+          82.976,
+          202.239
+        ],
+        [
+          74.978,
+          206.038
+        ],
+        [
+          66.181,
+          208.037
+        ],
+        [
+          57.183,
+          209.437
+        ],
+        [
+          47.786,
+          213.236
+        ],
+        [
+          45.987,
+          221.635
+        ],
+        [
+          52.185,
+          222.834
+        ],
+        [
+          46.586,
+          226.434
+        ],
+        [
+          46.186,
+          229.433
+        ],
+        [
+          53.984,
+          228.833
+        ],
+        [
+          47.986,
+          232.432
+        ]
+      ]
+    ],
+    "operation": "After original mask, remove cell centers in or on these polygons, then retain the 4-connected component containing spawn.",
+    "previousPlanSha256": "cad0334f0c767317046b8968e92c688c5cb1cbbf16aae2650a1e256e7908ab16",
+    "previousMaskPackedSha256": "ccb4dd01669077033e83586aa9b9b55b6d17f622ea97735f302086dea74c80e6",
+    "previousWalkable": 358575,
+    "walkableCells": 354850,
+    "changedCells": 3725,
+    "disconnectedCells": 2,
+    "triggerChanges": {}
+  }
+}
