@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "key": "waterfall-town",
+  "sceneId": 34,
+  "revision": "hd50-15-34-previous-charstyle-20261229",
+  "name": "清溪飞瀑镇",
+  "appearance": "normal",
+  "resourceRoot": "World/QdaoMaps20261102/waterfall-town/hd50-15-34-previous-charstyle-20261229/normal/65b19fb6b549cb58cba11e4c01ae8ee3b84afd4eab299300aa2b8d652d4be98d/",
+  "hasAlpha": true,
+  "clientOnly": true,
+  "authoritativeServerRegistered": false,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 2560,
+    "height": 1792
+  },
+  "layoutSha256": "65b19fb6b549cb58cba11e4c01ae8ee3b84afd4eab299300aa2b8d652d4be98d",
+  "layoutDerivation": "Resample plates/overview_4k.png to 2500 × 1541, align to north-west and pad transparent for the legacy 320 × 224 m world at 8px/m. 32K terrain itself remains RGB.",
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 320.0,
+    "height": 224.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 31.40625,
+    "width": 312.5,
+    "height": 192.59375
+  },
+  "cellSize": 0.5,
+  "walkmaskColumns": 640,
+  "walkmaskRows": 448,
+  "spawnWorld": {
+    "x": 167.5,
+    "y": 0.0,
+    "z": 111.0
+  },
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 32768,
+    "height": 20224
+  },
+  "referenceWidth": 32768,
+  "referenceHeight": 20224,
+  "navigationPlanPath": "Docs/VerificationEvidence/hd50-15-34-previous-charstyle-20261229/navigation-plan.json",
+  "navigationPlanSha256": "c12984eaacca60bf5ccdf57c360a68401bd535221d0a33e3374014db9806efae",
+  "navigationSha256": "bf37d0ae2b05a85d3b5d8affbe79e9257120e649f252c088a3091952c8c21ec3",
+  "walkmaskSha256": "67f8da2c28a3d9ca348d40b7ae6b7d42f98bfe05e4d57988198188036a146c42",
+  "walkmaskPackedSha256": "7a1ca5eb39401ae540d7088a73034234a69b894db4fc7a5cf9c91a94bf4c4596",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 192811,
+  "navigationStatus": "offline_bake_verified",
+  "runtimeEngineAcceptance": false,
+  "sceneBinSha256": "c5e33df1e0c23f4b39ccfb74499365468384ee78c2e86553d30862f88063b1f3"
+}

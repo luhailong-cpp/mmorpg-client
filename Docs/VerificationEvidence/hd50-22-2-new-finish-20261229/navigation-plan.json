@@ -1,0 +1,979 @@
+{
+  "key": "island",
+  "sceneId": 2,
+  "revision": "hd50-22-2-new-finish-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 420
+    },
+    "effectiveWorldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 420
+    },
+    "cellSize": 1,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 16384
+    },
+    "referenceWidth": 16384,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 420,
+    "walkmaskRows": 420,
+    "spawnWorld": {
+      "x": 205,
+      "y": 0,
+      "z": 70
+    }
+  },
+  "context": "plates/context.png",
+  "contextSha256": "2fa7471dd62b4d75af54c9ae47ffc9b81bb057b80779efd4c2254f87d53b26e6",
+  "contextSize": [
+    1536,
+    1536
+  ],
+  "grid": "420x420 cells sampled at floor((i+0.5)*1536/420) in each axis, 3x3 opening, keep 4-connected spawn region. NW origin. row=419-floor(Z), col=floor(X). Pixel [X*16384/420, (420-Z)*16384/420].",
+  "geometry": "Ground contacts only. OpenCV fillPoly from flat x,y pairs, or filled ellipses [cx,cy,rx,ry] in order [name,isWalkable,shapes]. Start walkable.",
+  "layers": [
+    [
+      "北崖松岩",
+      0,
+      [
+        0,
+        123,
+        74,
+        100,
+        177,
+        141,
+        224,
+        175,
+        257,
+        206,
+        229,
+        228,
+        114,
+        224,
+        0,
+        199
+      ]
+    ],
+    [
+      "北路小石",
+      0,
+      [
+        [
+          139,
+          300,
+          51,
+          17
+        ],
+        [
+          984,
+          392,
+          66,
+          16
+        ],
+        [
+          1140,
+          305,
+          98,
+          24
+        ],
+        [
+          673,
+          477,
+          95,
+          20
+        ]
+      ]
+    ],
+    [
+      "东北松崖",
+      0,
+      [
+        1185,
+        193,
+        1250,
+        168,
+        1349,
+        151,
+        1400,
+        134,
+        1473,
+        152,
+        1536,
+        171,
+        1536,
+        212,
+        1463,
+        220,
+        1321,
+        232,
+        1255,
+        211
+      ]
+    ],
+    [
+      "东北海湾",
+      0,
+      [
+        1536,
+        360,
+        1498,
+        394,
+        1514,
+        448,
+        1498,
+        491,
+        1458,
+        539,
+        1475,
+        587,
+        1536,
+        619
+      ]
+    ],
+    [
+      "西北灌丛",
+      0,
+      [
+        0,
+        462,
+        70,
+        475,
+        135,
+        521,
+        239,
+        511,
+        357,
+        549,
+        311,
+        573,
+        190,
+        565,
+        103,
+        545,
+        0,
+        515
+      ]
+    ],
+    [
+      "西松崖及西拱脚",
+      0,
+      [
+        0,
+        675,
+        62,
+        682,
+        95,
+        736,
+        126,
+        837,
+        157,
+        932,
+        172,
+        996,
+        139,
+        1073,
+        72,
+        1101,
+        0,
+        1091
+      ]
+    ],
+    [
+      "东拱脚",
+      0,
+      [
+        280,
+        852,
+        342,
+        832,
+        399,
+        814,
+        478,
+        866,
+        514,
+        920,
+        419,
+        970,
+        314,
+        947,
+        273,
+        928
+      ]
+    ],
+    [
+      "亭西偃松",
+      0,
+      [
+        777,
+        757,
+        811,
+        716,
+        874,
+        703,
+        936,
+        678,
+        1000,
+        680,
+        1004,
+        727,
+        935,
+        764,
+        882,
+        770,
+        808,
+        757
+      ]
+    ],
+    [
+      "三峰与栏基",
+      0,
+      [
+        977,
+        682,
+        1108,
+        665,
+        1170,
+        666,
+        1238,
+        641,
+        1321,
+        636,
+        1419,
+        664,
+        1536,
+        693,
+        1536,
+        734,
+        1467,
+        742,
+        1375,
+        726,
+        1299,
+        750,
+        1201,
+        758,
+        1175,
+        761,
+        1097,
+        778,
+        1022,
+        766,
+        974,
+        727
+      ]
+    ],
+    [
+      "观潮亭入口与台阶",
+      1,
+      [
+        1110,
+        689,
+        1190,
+        689,
+        1198,
+        801,
+        1100,
+        801
+      ]
+    ],
+    [
+      "崖左台沿",
+      0,
+      [
+        927,
+        776,
+        1001,
+        781,
+        1087,
+        815,
+        1186,
+        834,
+        1308,
+        800,
+        1379,
+        793,
+        1301,
+        910,
+        1242,
+        950,
+        1160,
+        939,
+        1102,
+        897,
+        1073,
+        885,
+        1021,
+        864,
+        983,
+        814,
+        927,
+        803
+      ]
+    ],
+    [
+      "亭西崖连续岩脚",
+      0,
+      [
+        864,
+        731,
+        973,
+        699,
+        1025,
+        732,
+        1091,
+        769,
+        1081,
+        850,
+        1003,
+        824,
+        889,
+        816,
+        836,
+        783
+      ]
+    ],
+    [
+      "崖右台沿",
+      0,
+      [
+        1536,
+        850,
+        1536,
+        1048,
+        1473,
+        1030,
+        1457,
+        988,
+        1376,
+        976,
+        1352,
+        969,
+        1394,
+        902,
+        1460,
+        837
+      ]
+    ],
+    [
+      "石阶",
+      1,
+      [
+        1259,
+        948,
+        1438,
+        783,
+        1507,
+        807,
+        1332,
+        969
+      ]
+    ],
+    [
+      "西南潮线",
+      0,
+      [
+        0,
+        1172,
+        70,
+        1186,
+        162,
+        1204,
+        261,
+        1246,
+        331,
+        1294,
+        384,
+        1333,
+        334,
+        1369,
+        380,
+        1408,
+        430,
+        1451,
+        358,
+        1493,
+        231,
+        1536,
+        0,
+        1536
+      ]
+    ],
+    [
+      "沙滩石",
+      0,
+      [
+        [
+          30,
+          1165,
+          39,
+          24
+        ],
+        [
+          289,
+          1216,
+          80,
+          27
+        ],
+        [
+          427,
+          1370,
+          92,
+          39
+        ],
+        [
+          373,
+          1432,
+          68,
+          31
+        ],
+        [
+          513,
+          1460,
+          84,
+          24
+        ],
+        [
+          550,
+          1171,
+          69,
+          15
+        ],
+        [
+          633,
+          1178,
+          31,
+          13
+        ]
+      ]
+    ],
+    [
+      "木栈台",
+      1,
+      [
+        63,
+        1184,
+        156,
+        1146,
+        235,
+        1171,
+        217,
+        1188,
+        137,
+        1210
+      ]
+    ],
+    [
+      "栈台侧栏",
+      0,
+      [
+        [
+          73,
+          1185,
+          7,
+          8
+        ],
+        [
+          138,
+          1206,
+          7,
+          8
+        ],
+        [
+          230,
+          1176,
+          6,
+          7
+        ],
+        [
+          161,
+          1146,
+          5,
+          6
+        ]
+      ]
+    ],
+    [
+      "贝铃石丛",
+      0,
+      [
+        1031,
+        1356,
+        1070,
+        1332,
+        1124,
+        1306,
+        1189,
+        1295,
+        1203,
+        1321,
+        1090,
+        1367
+      ]
+    ],
+    [
+      "海棠根及风铃",
+      0,
+      [
+        1281,
+        1293,
+        1330,
+        1292,
+        1388,
+        1265,
+        1478,
+        1300,
+        1536,
+        1322,
+        1536,
+        1358,
+        1487,
+        1342,
+        1424,
+        1350,
+        1385,
+        1334,
+        1310,
+        1324
+      ]
+    ],
+    [
+      "东南海岸石",
+      0,
+      [
+        1210,
+        1470,
+        1270,
+        1457,
+        1371,
+        1442,
+        1470,
+        1413,
+        1536,
+        1410,
+        1536,
+        1511,
+        1436,
+        1489,
+        1346,
+        1522,
+        1236,
+        1492
+      ]
+    ],
+    [
+      "南坡石草",
+      0,
+      [
+        [
+          894,
+          1253,
+          46,
+          17
+        ],
+        [
+          669,
+          1335,
+          38,
+          14
+        ],
+        [
+          943,
+          1361,
+          19,
+          8
+        ],
+        [
+          695,
+          1433,
+          20,
+          10
+        ]
+      ]
+    ]
+  ],
+  "landmarksXZ": {
+    "出生": [
+      205,
+      70
+    ],
+    "到达1025": [
+      206.17,
+      64.17
+    ],
+    "出发1026": [
+      199.17,
+      64.17
+    ],
+    "到达1031": [
+      385.17,
+      144.17
+    ],
+    "出发1032": [
+      392.17,
+      144.17
+    ],
+    "到达1137": [
+      162.17,
+      349.17
+    ],
+    "出发1138": [
+      167.17,
+      354.17
+    ],
+    "北道": [
+      220.1172,
+      413.9844
+    ],
+    "北弯": [
+      109.375,
+      314.1797
+    ],
+    "中轴": [
+      211.6406,
+      157.7734
+    ],
+    "西口": [
+      6.2891,
+      112.1094
+    ],
+    "岩洞北": [
+      62.8906,
+      187.8516
+    ],
+    "岩洞南": [
+      63.4375,
+      165.9766
+    ],
+    "西岔": [
+      92.6953,
+      142.4609
+    ],
+    "栈桥头": [
+      41.5625,
+      103.9062
+    ],
+    "栈桥尾": [
+      33.3594,
+      93.7891
+    ],
+    "东阶下": [
+      352.7344,
+      159.9609
+    ],
+    "东阶上": [
+      399.2188,
+      201.7969
+    ],
+    "东口": [
+      415.0781,
+      211.9141
+    ],
+    "亭前": [
+      314.4531,
+      205.8984
+    ],
+    "亭内": [
+      314.4531,
+      225.8594
+    ],
+    "海棠前": [
+      339.6094,
+      55.2344
+    ],
+    "海滩": [
+      148.2031,
+      51.6797
+    ],
+    "南路": [
+      222.3047,
+      12.8516
+    ],
+    "南口": [
+      204.2578,
+      5.1953
+    ],
+    "西草甸": [
+      80.6641,
+      251.2891
+    ],
+    "东草甸": [
+      259.7656,
+      334.9609
+    ],
+    "南草甸": [
+      287.1094,
+      108.0078
+    ],
+    "东路": [
+      305.4297,
+      152.3047
+    ]
+  },
+  "blockedXZ": {
+    "北松": [
+      26.25,
+      368.0469
+    ],
+    "古松根": [
+      256.4844,
+      226.9531
+    ],
+    "西石柱": [
+      25.1562,
+      151.7578
+    ],
+    "东石柱": [
+      89.1406,
+      176.6406
+    ],
+    "栈台外": [
+      31.1719,
+      73.5547
+    ],
+    "西南浪": [
+      62.8906,
+      48.3984
+    ],
+    "东海": [
+      413.9844,
+      269.0625
+    ],
+    "北岩": [
+      276.7188,
+      312.8125
+    ],
+    "观潮亭栏": [
+      287.3828,
+      226.4062
+    ],
+    "三峰": [
+      362.5781,
+      231.875
+    ],
+    "阶西": [
+      328.3984,
+      176.0938
+    ],
+    "阶东": [
+      393.75,
+      164.3359
+    ],
+    "海棠": [
+      376.5234,
+      63.1641
+    ],
+    "风铃架": [
+      322.6562,
+      60.9766
+    ],
+    "滩石": [
+      121.4062,
+      45.1172
+    ],
+    "南礁": [
+      394.2969,
+      18.8672
+    ],
+    "滩岸": [
+      8.2031,
+      9.5703
+    ],
+    "灌木": [
+      65.0781,
+      273.1641
+    ]
+  },
+  "portalSource": {
+    "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+    "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241",
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f"
+  },
+  "portals": [
+    {
+      "portalId": 1025,
+      "pairPortalId": 1026,
+      "fromSceneId": 3,
+      "toSceneId": 2,
+      "fromUnityX": 12.75,
+      "fromUnityZ": 252.25,
+      "toLandingUnityX": 206.17,
+      "toLandingUnityZ": 64.17,
+      "fromServerX": 252.25,
+      "fromServerY": 12.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 64.17,
+      "toLandingServerY": 206.17,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 2,
+      "displayName": "通往八景岛",
+      "enabled": true
+    },
+    {
+      "portalId": 1026,
+      "pairPortalId": 1025,
+      "fromSceneId": 2,
+      "toSceneId": 3,
+      "fromUnityX": 199.17,
+      "fromUnityZ": 64.17,
+      "toLandingUnityX": 12.75,
+      "toLandingUnityZ": 245.25,
+      "fromServerX": 64.17,
+      "fromServerY": 199.17,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 245.25,
+      "toLandingServerY": 12.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 2,
+      "displayName": "通往月汐湾",
+      "enabled": true
+    },
+    {
+      "portalId": 1031,
+      "pairPortalId": 1032,
+      "fromSceneId": 23,
+      "toSceneId": 2,
+      "fromUnityX": 2.75,
+      "fromUnityZ": 63.25,
+      "toLandingUnityX": 385.17,
+      "toLandingUnityZ": 144.17,
+      "fromServerX": 63.25,
+      "fromServerY": 2.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 144.17,
+      "toLandingServerY": 385.17,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 2,
+      "displayName": "通往八景岛",
+      "enabled": true
+    },
+    {
+      "portalId": 1032,
+      "pairPortalId": 1031,
+      "fromSceneId": 2,
+      "toSceneId": 23,
+      "fromUnityX": 392.17,
+      "fromUnityZ": 144.17,
+      "toLandingUnityX": 4.25,
+      "toLandingUnityZ": 56.25,
+      "fromServerX": 144.17,
+      "fromServerY": 392.17,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 56.25,
+      "toLandingServerY": 4.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 2,
+      "displayName": "通往北海沙滩",
+      "enabled": true
+    },
+    {
+      "portalId": 1137,
+      "pairPortalId": 1138,
+      "fromSceneId": 60000,
+      "toSceneId": 2,
+      "fromUnityX": 71.75,
+      "fromUnityZ": 29.75,
+      "toLandingUnityX": 162.17,
+      "toLandingUnityZ": 349.17,
+      "fromServerX": 29.75,
+      "fromServerY": 71.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 349.17,
+      "toLandingServerY": 162.17,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 4,
+      "displayName": "通往八景岛",
+      "enabled": true
+    },
+    {
+      "portalId": 1138,
+      "pairPortalId": 1137,
+      "fromSceneId": 2,
+      "toSceneId": 60000,
+      "fromUnityX": 167.17,
+      "fromUnityZ": 354.17,
+      "toLandingUnityX": 78.75,
+      "toLandingUnityZ": 29.75,
+      "fromServerX": 354.17,
+      "fromServerY": 167.17,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 29.75,
+      "toLandingServerY": 78.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 4,
+      "displayName": "通往仙海珠台",
+      "enabled": true
+    }
+  ],
+  "legacyReference": {
+    "worldRect": {
+      "x": -83.33333333333333,
+      "y": -3.3333333333333335,
+      "width": 586.6666666666666,
+      "height": 426.6666666666667
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": -4.440892098500626e-16,
+      "width": 419.99999999999994,
+      "height": 419.99999999999994
+    },
+    "cellSize": 1,
+    "imageRect": {
+      "x": 1600,
+      "y": 64,
+      "width": 8064,
+      "height": 8064
+    },
+    "referenceWidth": 1254,
+    "referenceHeight": 1254,
+    "walkmaskColumns": 587,
+    "walkmaskRows": 427,
+    "spawnWorld": {
+      "x": 205.0,
+      "y": 0.0,
+      "z": 70.00000000000001
+    },
+    "revision": "bajing-continuous-20261127-v001",
+    "appearance": "spring",
+    "source": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/island/bajing-continuous-20261127-v001/spring/85c5e282256b4e6b501102d84e20df366899defc1c4ca7e709fe2f6333544fed/source.json",
+      "sha256": "e401a7e41d1186eb5728af16038e6c22284f100f8a08cffa83403a06c1ddce1d",
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f"
+    },
+    "oldPixelConversion": "u=1600+19.2*X, v=64+19.2*(420-Z). Legacy grid includes margins. Do not reuse old occupancy.",
+    "server": "Unity [X,0,Z] to server [Z,X,0]. Checked for all 6 entries in both directions."
+  }
+}
