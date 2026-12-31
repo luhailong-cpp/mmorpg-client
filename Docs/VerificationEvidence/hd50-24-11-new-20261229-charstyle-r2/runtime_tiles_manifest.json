@@ -1,0 +1,812 @@
+{
+  "mapKey": "xuanyuan-tomb-f2",
+  "sceneId": 11,
+  "hasAlpha": false,
+  "masterWidth": 16384,
+  "masterHeight": 9984,
+  "tileMax": 2048,
+  "cols": 8,
+  "rows": 5,
+  "tiles": [
+    {
+      "id": "r01_c01",
+      "texture": "tiles/r01_c01",
+      "x": 0,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c01.png",
+      "sha256": "dce50967e8148dddc1f02f6523e60b1c8422db401bc464c5f8cd245f2d51612d",
+      "bytes": 4831044,
+      "row": 1,
+      "col": 1,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c02",
+      "texture": "tiles/r01_c02",
+      "x": 2048,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c02.png",
+      "sha256": "6c87bc4fa9ccbc58c04c120caee5dd16460ba3bd75fdbf4fc1f3507dc8094e37",
+      "bytes": 6136451,
+      "row": 1,
+      "col": 2,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c03",
+      "texture": "tiles/r01_c03",
+      "x": 4096,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c03.png",
+      "sha256": "ec6df3d5144869c53d5311582cd0dc4654897ad05ef0c07867a85531b1ad0803",
+      "bytes": 5566441,
+      "row": 1,
+      "col": 3,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c04",
+      "texture": "tiles/r01_c04",
+      "x": 6144,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c04.png",
+      "sha256": "4412410fa3fb2f5a5b4224653f8733b259edc8fd639e2974d1572cd8e32adb92",
+      "bytes": 5314295,
+      "row": 1,
+      "col": 4,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c05",
+      "texture": "tiles/r01_c05",
+      "x": 8192,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c05.png",
+      "sha256": "5ce59034e0367c28f53a4049c72d0073e9c33016efc79b19fa2dcfdad9009705",
+      "bytes": 6027785,
+      "row": 1,
+      "col": 5,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c06",
+      "texture": "tiles/r01_c06",
+      "x": 10240,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c06.png",
+      "sha256": "9a5cebf5421eeb25ba540355f05b95a4a29ace35ff35ddd6e7798f3ac1b35d41",
+      "bytes": 6304605,
+      "row": 1,
+      "col": 6,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c07",
+      "texture": "tiles/r01_c07",
+      "x": 12288,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c07.png",
+      "sha256": "35ddd0337f480a67870e75dc675f21c9980c9414177dc885519313b286fb880d",
+      "bytes": 6080490,
+      "row": 1,
+      "col": 7,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r01_c08",
+      "texture": "tiles/r01_c08",
+      "x": 14336,
+      "y": 0,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r01_c08.png",
+      "sha256": "b57847b4d0ba08282a2b13d1ad4b96026fed805f38ee9bcbea0f98040e759525",
+      "bytes": 6393977,
+      "row": 1,
+      "col": 8,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c01",
+      "texture": "tiles/r02_c01",
+      "x": 0,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c01.png",
+      "sha256": "b6c8aee1805c379ddbe378187d0f1b897a0e6171eb9bfd24dbafb9593144f868",
+      "bytes": 4669545,
+      "row": 2,
+      "col": 1,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c02",
+      "texture": "tiles/r02_c02",
+      "x": 2048,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c02.png",
+      "sha256": "a7d3dc738c836ec9c9614148be9c25d5a106e4b7d5dc039f823279947d2f4834",
+      "bytes": 5744607,
+      "row": 2,
+      "col": 2,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c03",
+      "texture": "tiles/r02_c03",
+      "x": 4096,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c03.png",
+      "sha256": "38a1cf2576cac9845bedd5cbd9caa65e1e06a245097b939eaad5d7a3fd04fcd8",
+      "bytes": 6122212,
+      "row": 2,
+      "col": 3,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c04",
+      "texture": "tiles/r02_c04",
+      "x": 6144,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c04.png",
+      "sha256": "c3d2b9e4ef7aecb994559f6dd262ac9d8addced2217324d8ee6aff527c044c10",
+      "bytes": 5598152,
+      "row": 2,
+      "col": 4,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c05",
+      "texture": "tiles/r02_c05",
+      "x": 8192,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c05.png",
+      "sha256": "1e4507d0b5679b0b1affb3046308ea4b1aab7ebd59e374b497b879001655e66e",
+      "bytes": 5255938,
+      "row": 2,
+      "col": 5,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c06",
+      "texture": "tiles/r02_c06",
+      "x": 10240,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c06.png",
+      "sha256": "d967b72bb21ddfef00e6567219d35527171e3bd6cd09a07f27047c30fe328466",
+      "bytes": 5225451,
+      "row": 2,
+      "col": 6,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c07",
+      "texture": "tiles/r02_c07",
+      "x": 12288,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c07.png",
+      "sha256": "3c203f9abb8703306808130731ce480feb234ead5fb238a5740d81dcbb70ccdd",
+      "bytes": 5674105,
+      "row": 2,
+      "col": 7,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r02_c08",
+      "texture": "tiles/r02_c08",
+      "x": 14336,
+      "y": 2048,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r02_c08.png",
+      "sha256": "5c0d1a6dca0128467c961994b589250fff7ff047b1fac3e28144af7fd81a567e",
+      "bytes": 5893263,
+      "row": 2,
+      "col": 8,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c01",
+      "texture": "tiles/r03_c01",
+      "x": 0,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c01.png",
+      "sha256": "4f53ef1eb133555ce82f5286ea9fd8cd8c611b28968a699a4479cfb58c499469",
+      "bytes": 4434643,
+      "row": 3,
+      "col": 1,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c02",
+      "texture": "tiles/r03_c02",
+      "x": 2048,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c02.png",
+      "sha256": "7d1156b9180ea664f0cc71725996718dea696bff844970d14fd3e17d2eb9d684",
+      "bytes": 4990725,
+      "row": 3,
+      "col": 2,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c03",
+      "texture": "tiles/r03_c03",
+      "x": 4096,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c03.png",
+      "sha256": "8156c94797a5d5ef558335c818efd3f5c052342b439020ae34f98f073c28cef3",
+      "bytes": 4876683,
+      "row": 3,
+      "col": 3,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c04",
+      "texture": "tiles/r03_c04",
+      "x": 6144,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c04.png",
+      "sha256": "c96c4641a1826fe1d16694fb4a7c4750e20e93d285f10a7da2c5762976c53f71",
+      "bytes": 5840691,
+      "row": 3,
+      "col": 4,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c05",
+      "texture": "tiles/r03_c05",
+      "x": 8192,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c05.png",
+      "sha256": "b1bb5b6df4584012cabee81c3544bcc025ed554b7b35118e87c3ddcda9b11e77",
+      "bytes": 5574780,
+      "row": 3,
+      "col": 5,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c06",
+      "texture": "tiles/r03_c06",
+      "x": 10240,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c06.png",
+      "sha256": "92fc702d0be7c3b7781b497213ef5ebd0ac745050505471fa7468f89439771e4",
+      "bytes": 4919976,
+      "row": 3,
+      "col": 6,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c07",
+      "texture": "tiles/r03_c07",
+      "x": 12288,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c07.png",
+      "sha256": "27cc1772965a821dfb333b01be1da67cafda07b1f3e6875902fee22847ae7af9",
+      "bytes": 4788458,
+      "row": 3,
+      "col": 7,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r03_c08",
+      "texture": "tiles/r03_c08",
+      "x": 14336,
+      "y": 4096,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r03_c08.png",
+      "sha256": "a5ccb32ac9cff964c6bc0e96929a6c80b12a46a67c480685159f1c328320a838",
+      "bytes": 5767702,
+      "row": 3,
+      "col": 8,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c01",
+      "texture": "tiles/r04_c01",
+      "x": 0,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c01.png",
+      "sha256": "48fa87a6d2831dff5e68a5c57ec3ac55b7410c21635f7a4a928cab3d61e1525c",
+      "bytes": 4392503,
+      "row": 4,
+      "col": 1,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c02",
+      "texture": "tiles/r04_c02",
+      "x": 2048,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c02.png",
+      "sha256": "4cd9569af14f2cf5c4d68e0d881fcbe6537a38e62e3e460bf2fb5a18709acc96",
+      "bytes": 5392909,
+      "row": 4,
+      "col": 2,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c03",
+      "texture": "tiles/r04_c03",
+      "x": 4096,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c03.png",
+      "sha256": "cab73846e7f6b75b9eb5500970028d51a6060280d936f1cc046e660982b0f525",
+      "bytes": 5368579,
+      "row": 4,
+      "col": 3,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c04",
+      "texture": "tiles/r04_c04",
+      "x": 6144,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c04.png",
+      "sha256": "3d39573db2be5414821c04230ad78cd49b1efdbd4da51296eca71b8eed25404d",
+      "bytes": 4771916,
+      "row": 4,
+      "col": 4,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c05",
+      "texture": "tiles/r04_c05",
+      "x": 8192,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c05.png",
+      "sha256": "34d64ee5fef333d8dba79988f9ebdef16b32d3859954aee2fe7d92577e64d87b",
+      "bytes": 4624169,
+      "row": 4,
+      "col": 5,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c06",
+      "texture": "tiles/r04_c06",
+      "x": 10240,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c06.png",
+      "sha256": "f4da748c6d12b0418a3ebf4faf9e7a7a48b5cef35171dfca354bf169814ac53a",
+      "bytes": 4858099,
+      "row": 4,
+      "col": 6,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c07",
+      "texture": "tiles/r04_c07",
+      "x": 12288,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c07.png",
+      "sha256": "94274b3b9ee1dfc298fc5378d8f9c4dba9ce20806a1027491f8123ed6b2a68b4",
+      "bytes": 5475681,
+      "row": 4,
+      "col": 7,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r04_c08",
+      "texture": "tiles/r04_c08",
+      "x": 14336,
+      "y": 6144,
+      "width": 2048,
+      "height": 2048,
+      "file": "runtime_tiles/r04_c08.png",
+      "sha256": "96176733600379730a95685d4421fc8cb7335bffaff60deff1327e643db16d20",
+      "bytes": 6334090,
+      "row": 4,
+      "col": 8,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c01",
+      "texture": "tiles/r05_c01",
+      "x": 0,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c01.png",
+      "sha256": "e3460237814b94759938f464ccf05247149c72176df6662459582c63682ba785",
+      "bytes": 4468067,
+      "row": 5,
+      "col": 1,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c02",
+      "texture": "tiles/r05_c02",
+      "x": 2048,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c02.png",
+      "sha256": "1257dc38d312df76f8f215ed8918b661a9a8982f8f69d131fd9809b01f6ef252",
+      "bytes": 4623987,
+      "row": 5,
+      "col": 2,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c03",
+      "texture": "tiles/r05_c03",
+      "x": 4096,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c03.png",
+      "sha256": "21e9a093270faf613b4c9a43de60880ad9ee1ad5ea84ef9e8614d11190b5b15a",
+      "bytes": 4805950,
+      "row": 5,
+      "col": 3,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c04",
+      "texture": "tiles/r05_c04",
+      "x": 6144,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c04.png",
+      "sha256": "6397c15e370e617cbf6840a900fc490e58f2c08a406978e00b9c1d62625261cc",
+      "bytes": 4359291,
+      "row": 5,
+      "col": 4,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c05",
+      "texture": "tiles/r05_c05",
+      "x": 8192,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c05.png",
+      "sha256": "4d25e43a40ea4f29de1dcb9bb9fdf10b55c58e6cc6b33b986dde9d89b4f440da",
+      "bytes": 5281910,
+      "row": 5,
+      "col": 5,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c06",
+      "texture": "tiles/r05_c06",
+      "x": 10240,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c06.png",
+      "sha256": "f203b4dc2b5db483373d2bc20be1bfa5286f39d5e52b0ec50f04e98ba750677c",
+      "bytes": 5125777,
+      "row": 5,
+      "col": 6,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c07",
+      "texture": "tiles/r05_c07",
+      "x": 12288,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c07.png",
+      "sha256": "a4cdb9705266d0ca621bc257c233ad445c440e548fdffb490e7049265b90d65a",
+      "bytes": 4958291,
+      "row": 5,
+      "col": 7,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    },
+    {
+      "id": "r05_c08",
+      "texture": "tiles/r05_c08",
+      "x": 14336,
+      "y": 8192,
+      "width": 2048,
+      "height": 1792,
+      "file": "runtime_tiles/r05_c08.png",
+      "sha256": "8ddafd2a1c153a487498ca0f5e0f20c271d009d7da08148020a8f7bdaddd1d75",
+      "bytes": 4932696,
+      "row": 5,
+      "col": 8,
+      "derivedFrom": {
+        "file": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png",
+        "sha256": "5827c4a53f2dd123e30551158956c9197887b4b72f51b3a5cd737250b5222f31",
+        "bytes": 214818955,
+        "record": "designs/hd50-24-11-new-1440p-local-20261230/plates/terrain_plate_16k.png.generation.json"
+      },
+      "operation": "lossless crop XYWH, no overlap or pad"
+    }
+  ]
+}

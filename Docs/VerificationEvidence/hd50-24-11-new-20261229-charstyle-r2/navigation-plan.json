@@ -1,0 +1,2515 @@
+{
+  "sceneId": 11,
+  "mapKey": "xuanyuan-tomb-f2",
+  "revision": "hd50-24-11-new-20261229-charstyle-r2",
+  "source": "receipts/scope.json",
+  "metadataCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "inheritedReference": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 180.0,
+      "height": 120.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 11.484375,
+      "width": 177.03125,
+      "height": 108.515625
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 360,
+    "walkmaskRows": 240,
+    "referenceWidth": 4532,
+    "referenceHeight": 2778,
+    "spawnWorld": {
+      "x": 93.75,
+      "y": 0.0,
+      "z": 77.75
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 9064,
+      "height": 5556
+    }
+  },
+  "portalSource": {
+    "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+    "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+  },
+  "portals": [
+    {
+      "portalId": 1141,
+      "pairPortalId": 1142,
+      "fromSceneId": 10,
+      "toSceneId": 11,
+      "fromUnityX": 92.75,
+      "fromUnityZ": 22.25,
+      "toLandingUnityX": 100.75,
+      "toLandingUnityZ": 96.75,
+      "fromServerX": 22.25,
+      "fromServerY": 92.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 96.75,
+      "toLandingServerY": 100.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟二层",
+      "enabled": true
+    },
+    {
+      "portalId": 1142,
+      "pairPortalId": 1141,
+      "fromSceneId": 11,
+      "toSceneId": 10,
+      "fromUnityX": 93.75,
+      "fromUnityZ": 96.75,
+      "toLandingUnityX": 99.75,
+      "toLandingUnityZ": 22.25,
+      "fromServerX": 96.75,
+      "fromServerY": 93.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 22.25,
+      "toLandingServerY": 99.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟一层",
+      "enabled": true
+    },
+    {
+      "portalId": 1143,
+      "pairPortalId": 1144,
+      "fromSceneId": 11,
+      "toSceneId": 22,
+      "fromUnityX": 69.75,
+      "fromUnityZ": 15.25,
+      "toLandingUnityX": 103.25,
+      "toLandingUnityZ": 103.75,
+      "fromServerX": 15.25,
+      "fromServerY": 69.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 103.75,
+      "toLandingServerY": 103.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟三层",
+      "enabled": true
+    },
+    {
+      "portalId": 1144,
+      "pairPortalId": 1143,
+      "fromSceneId": 22,
+      "toSceneId": 11,
+      "fromUnityX": 96.25,
+      "fromUnityZ": 105.25,
+      "toLandingUnityX": 69.75,
+      "toLandingUnityZ": 22.25,
+      "fromServerX": 105.25,
+      "fromServerY": 96.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 22.25,
+      "toLandingServerY": 69.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟二层",
+      "enabled": true
+    },
+    {
+      "portalId": 1151,
+      "pairPortalId": 1152,
+      "fromSceneId": 11,
+      "toSceneId": 8200,
+      "fromUnityX": 166.75,
+      "fromUnityZ": 64.75,
+      "toLandingUnityX": 17.25,
+      "toLandingUnityZ": 54.25,
+      "fromServerX": 64.75,
+      "fromServerY": 166.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 54.25,
+      "toLandingServerY": 17.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 3,
+      "displayName": "通往环坑石窟",
+      "enabled": true
+    },
+    {
+      "portalId": 1152,
+      "pairPortalId": 1151,
+      "fromSceneId": 8200,
+      "toSceneId": 11,
+      "fromUnityX": 17.25,
+      "fromUnityZ": 61.25,
+      "toLandingUnityX": 159.75,
+      "toLandingUnityZ": 64.75,
+      "fromServerX": 61.25,
+      "fromServerY": 17.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 64.75,
+      "toLandingServerY": 159.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟二层",
+      "enabled": true
+    }
+  ],
+  "coordinates": "Unity X east Z north, server (Z,X,0). SW origin (0,0). Grid [239-floor(Z*2),floor(X*2)]. Top-left art pixel (16384*X/177.03125,9984*(120-Z)/108.515625).",
+  "annotation": "1920x1170 context, XY from top left, contours of solid walls and footprints. Grid centers in effectiveWorldRect, excluding obstacle polygons, column 353 and row 216 reserved as an inside margin adjacent to fractional outer cells after first bake found 189 edge mismatches, cliff tops can occlude floor behind. Flat metal disk and stairs walkable. No online changes.",
+  "obstacles": {
+    "westSpurChestAndGuardians": [
+      [
+        285,
+        0
+      ],
+      [
+        530,
+        0
+      ],
+      [
+        549,
+        59
+      ],
+      [
+        579,
+        81
+      ],
+      [
+        623,
+        126
+      ],
+      [
+        658,
+        189
+      ],
+      [
+        692,
+        278
+      ],
+      [
+        706,
+        313
+      ],
+      [
+        754,
+        299
+      ],
+      [
+        797,
+        331
+      ],
+      [
+        795,
+        351
+      ],
+      [
+        749,
+        374
+      ],
+      [
+        693,
+        356
+      ],
+      [
+        686,
+        376
+      ],
+      [
+        549,
+        439
+      ],
+      [
+        511,
+        448
+      ],
+      [
+        517,
+        461
+      ],
+      [
+        471,
+        482
+      ],
+      [
+        400,
+        460
+      ],
+      [
+        387,
+        428
+      ],
+      [
+        337,
+        395
+      ],
+      [
+        325,
+        360
+      ],
+      [
+        290,
+        341
+      ],
+      [
+        261,
+        300
+      ],
+      [
+        240,
+        236
+      ],
+      [
+        189,
+        222
+      ],
+      [
+        215,
+        200
+      ],
+      [
+        270,
+        140
+      ],
+      [
+        326,
+        66
+      ]
+    ],
+    "northWallPotteryGateAndLamps": [
+      [
+        645,
+        0
+      ],
+      [
+        1920,
+        0
+      ],
+      [
+        1920,
+        511
+      ],
+      [
+        1867,
+        503
+      ],
+      [
+        1820,
+        466
+      ],
+      [
+        1764,
+        433
+      ],
+      [
+        1726,
+        408
+      ],
+      [
+        1707,
+        422
+      ],
+      [
+        1680,
+        402
+      ],
+      [
+        1683,
+        385
+      ],
+      [
+        1705,
+        357
+      ],
+      [
+        1558,
+        302
+      ],
+      [
+        1524,
+        314
+      ],
+      [
+        1496,
+        311
+      ],
+      [
+        1461,
+        327
+      ],
+      [
+        1423,
+        310
+      ],
+      [
+        1424,
+        296
+      ],
+      [
+        1347,
+        271
+      ],
+      [
+        1280,
+        253
+      ],
+      [
+        1235,
+        261
+      ],
+      [
+        1155,
+        245
+      ],
+      [
+        1130,
+        232
+      ],
+      [
+        1108,
+        228
+      ],
+      [
+        1081,
+        215
+      ],
+      [
+        1040,
+        203
+      ],
+      [
+        995,
+        194
+      ],
+      [
+        948,
+        171
+      ],
+      [
+        913,
+        164
+      ],
+      [
+        853,
+        147
+      ],
+      [
+        788,
+        119
+      ],
+      [
+        717,
+        48
+      ]
+    ],
+    "southwestStairWestWall": [
+      [
+        203,
+        1040
+      ],
+      [
+        356,
+        813
+      ],
+      [
+        310,
+        790
+      ],
+      [
+        370,
+        722
+      ],
+      [
+        405,
+        650
+      ],
+      [
+        475,
+        697
+      ],
+      [
+        518,
+        749
+      ],
+      [
+        521,
+        771
+      ],
+      [
+        474,
+        792
+      ],
+      [
+        228,
+        1054
+      ]
+    ],
+    "southwestStairEastWall": [
+      [
+        478,
+        1154
+      ],
+      [
+        712,
+        872
+      ],
+      [
+        741,
+        872
+      ],
+      [
+        799,
+        920
+      ],
+      [
+        812,
+        960
+      ],
+      [
+        728,
+        994
+      ],
+      [
+        647,
+        1028
+      ],
+      [
+        567,
+        1105
+      ],
+      [
+        502,
+        1164
+      ]
+    ],
+    "southRidge": [
+      [
+        886,
+        1170
+      ],
+      [
+        975,
+        1063
+      ],
+      [
+        1055,
+        1020
+      ],
+      [
+        1170,
+        1003
+      ],
+      [
+        1267,
+        966
+      ],
+      [
+        1364,
+        971
+      ],
+      [
+        1442,
+        989
+      ],
+      [
+        1502,
+        1023
+      ],
+      [
+        1562,
+        1078
+      ],
+      [
+        1635,
+        1129
+      ],
+      [
+        1715,
+        1160
+      ],
+      [
+        1790,
+        1137
+      ],
+      [
+        1920,
+        1089
+      ],
+      [
+        1920,
+        1170
+      ]
+    ],
+    "southLooseBlock": [
+      [
+        775,
+        1004
+      ],
+      [
+        794,
+        988
+      ],
+      [
+        823,
+        999
+      ],
+      [
+        822,
+        1010
+      ],
+      [
+        801,
+        1018
+      ]
+    ],
+    "westLooseBlock": [
+      [
+        390,
+        489
+      ],
+      [
+        408,
+        471
+      ],
+      [
+        435,
+        484
+      ],
+      [
+        426,
+        501
+      ],
+      [
+        407,
+        504
+      ]
+    ],
+    "eastLedge": [
+      [
+        1454,
+        832
+      ],
+      [
+        1520,
+        798
+      ],
+      [
+        1592,
+        764
+      ],
+      [
+        1661,
+        744
+      ],
+      [
+        1735,
+        717
+      ],
+      [
+        1778,
+        686
+      ],
+      [
+        1848,
+        650
+      ],
+      [
+        1920,
+        608
+      ],
+      [
+        1920,
+        1052
+      ],
+      [
+        1790,
+        984
+      ],
+      [
+        1638,
+        915
+      ],
+      [
+        1552,
+        875
+      ],
+      [
+        1492,
+        851
+      ]
+    ]
+  },
+  "walkableProbesXZ": {
+    "spawn": [
+      93.75,
+      77.75
+    ],
+    "entry1141": [
+      100.75,
+      96.75
+    ],
+    "exit1142": [
+      93.75,
+      96.75
+    ],
+    "exit1143": [
+      69.75,
+      15.25
+    ],
+    "entry1144": [
+      69.75,
+      22.25
+    ],
+    "exit1151": [
+      166.75,
+      64.75
+    ],
+    "entry1152": [
+      159.75,
+      64.75
+    ],
+    "northTop": [
+      55.506673,
+      117.495793
+    ],
+    "northMid": [
+      63.620605,
+      110.632412
+    ],
+    "northBase": [
+      71.918945,
+      103.398037
+    ],
+    "chestFront": [
+      57.350749,
+      79.46895
+    ],
+    "westFloor": [
+      7.837321,
+      96.998397
+    ],
+    "westMouth": [
+      5.532227,
+      67.226162
+    ],
+    "westNeck": [
+      38.356771,
+      67.968149
+    ],
+    "disc": [
+      86.118327,
+      72.420072
+    ],
+    "discWest": [
+      63.159587,
+      70.101362
+    ],
+    "discEast": [
+      108.800456,
+      70.286859
+    ],
+    "discNorth": [
+      88.607829,
+      88.836538
+    ],
+    "discSouth": [
+      86.763753,
+      54.890625
+    ],
+    "gateFront": [
+      147.618245,
+      85.961338
+    ],
+    "gateRoad": [
+      124.475098,
+      77.521234
+    ],
+    "eastEntry": [
+      173.343099,
+      68.895633
+    ],
+    "eastRoad": [
+      134.433105,
+      56.838341
+    ],
+    "southeast": [
+      165.32137,
+      20.944712
+    ],
+    "southeastRoad": [
+      142.178223,
+      32.167268
+    ],
+    "southLane": [
+      107.417399,
+      40.978365
+    ],
+    "southernNeck": [
+      77.727783,
+      21.408454
+    ],
+    "southEntry": [
+      71.642334,
+      13.339343
+    ],
+    "stairTop": [
+      55.506673,
+      46.543269
+    ],
+    "stairMid": [
+      41.583903,
+      30.497796
+    ],
+    "stairLow": [
+      30.703857,
+      16.40004
+    ],
+    "outerLanding": [
+      16.135661,
+      17.791266
+    ],
+    "westTurn": [
+      17.426514,
+      46.728766
+    ]
+  },
+  "blockedProbesXZ": {
+    "chest": [
+      52.648356,
+      87.630809
+    ],
+    "westGuard": [
+      41.952718,
+      79.46895
+    ],
+    "eastGuard": [
+      68.507406,
+      88.74379
+    ],
+    "westSpur": [
+      33.285563,
+      97.183894
+    ],
+    "wall": [
+      109.261475,
+      101.079327
+    ],
+    "pots": [
+      96.260742,
+      104.418269
+    ],
+    "door": [
+      149.831136,
+      97.091146
+    ],
+    "westLamp": [
+      134.709717,
+      91.711739
+    ],
+    "eastLamp": [
+      157.852865,
+      83.920873
+    ],
+    "stairRail": [
+      56.88973,
+      26.880609
+    ],
+    "stairCliff": [
+      40.200846,
+      50.345954
+    ],
+    "rootCliff": [
+      158.22168,
+      42.276843
+    ],
+    "ridge": [
+      117.744222,
+      17.234776
+    ],
+    "looseSouth": [
+      73.763021,
+      26.880609
+    ],
+    "looseWest": [
+      37.342529,
+      75.017027
+    ],
+    "eastBleed": [
+      178,
+      51
+    ],
+    "southBleed": [
+      70,
+      10
+    ]
+  },
+  "triggerTests": {
+    "1142": {
+      "total": 129,
+      "walkable": 129,
+      "radius": 3.2,
+      "edgeMargin": 20.05
+    },
+    "1143": {
+      "total": 129,
+      "walkable": 129,
+      "radius": 3.2,
+      "edgeMargin": 0.5656249999999998
+    },
+    "1151": {
+      "total": 129,
+      "walkable": 101,
+      "radius": 3.2,
+      "edgeMargin": 7.08125
+    }
+  },
+  "checks": [
+    {
+      "start": "northTop",
+      "end": "northMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northMid",
+      "end": "northTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northMid",
+      "end": "northBase",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northBase",
+      "end": "northMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairTop",
+      "end": "stairMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairMid",
+      "end": "stairTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairMid",
+      "end": "stairLow",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairLow",
+      "end": "stairMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discWest",
+      "end": "discEast",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discEast",
+      "end": "discWest",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discNorth",
+      "end": "discSouth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discSouth",
+      "end": "discNorth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastRoad",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "eastRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1141",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "entry1141",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1144",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "entry1144",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1152",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "entry1152",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southernNeck",
+      "end": "southEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southEntry",
+      "end": "southernNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "entry1141",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1141",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "spawn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "spawn",
+      "end": "entry1144",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "entry1144",
+      "end": "spawn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "spawn",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "entry1152",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1152",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "northTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northTop",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "northMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northMid",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "northBase",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northBase",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "chestFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "chestFront",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "westFloor",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westFloor",
+      "end": "spawn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "spawn",
+      "end": "westMouth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "westMouth",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "westNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "westNeck",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "disc",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "disc",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "discWest",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discWest",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "discEast",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discEast",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "discNorth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discNorth",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "discSouth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discSouth",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "gateFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateFront",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "gateRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateRoad",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "eastEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastEntry",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "eastRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastRoad",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "southeast",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeast",
+      "end": "spawn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "spawn",
+      "end": "southeastRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southeastRoad",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "southLane",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southLane",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "southernNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southernNeck",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "southEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southEntry",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "stairTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairTop",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "stairMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairMid",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "stairLow",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairLow",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "outerLanding",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "outerLanding",
+      "end": "spawn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "spawn",
+      "end": "westTurn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westTurn",
+      "end": "spawn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "entry1144",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "entry1144",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "entry1152",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1152",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "northTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northTop",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "northMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northMid",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "northBase",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northBase",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "chestFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "chestFront",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "westFloor",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westFloor",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "westMouth",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westMouth",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "westNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "westNeck",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "disc",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "disc",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "discWest",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discWest",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "discEast",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discEast",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "discNorth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discNorth",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "discSouth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discSouth",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "gateFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateFront",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "gateRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateRoad",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "eastEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastEntry",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "eastRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastRoad",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "southeast",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeast",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "southeastRoad",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeastRoad",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "southLane",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southLane",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "southernNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southernNeck",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "southEntry",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southEntry",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "stairTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairTop",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "stairMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairMid",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "stairLow",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairLow",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1142",
+      "end": "outerLanding",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "outerLanding",
+      "end": "exit1142",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1142",
+      "end": "westTurn",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "westTurn",
+      "end": "exit1142",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "entry1141",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "entry1141",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "entry1152",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1152",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "northTop",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "northTop",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "northMid",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "northMid",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "northBase",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "northBase",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "chestFront",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "chestFront",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "westFloor",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westFloor",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "westMouth",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westMouth",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "westNeck",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westNeck",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "disc",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "disc",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "discWest",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "discWest",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "discEast",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discEast",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "discNorth",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "discNorth",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "discSouth",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "discSouth",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "gateFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateFront",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "gateRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateRoad",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "eastEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastEntry",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "eastRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastRoad",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "southeast",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeast",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "southeastRoad",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeastRoad",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "southLane",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southLane",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "southernNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southernNeck",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "southEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southEntry",
+      "end": "exit1143",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1143",
+      "end": "stairTop",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "stairTop",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "stairMid",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "stairMid",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "stairLow",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "stairLow",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "outerLanding",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "outerLanding",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1143",
+      "end": "westTurn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westTurn",
+      "end": "exit1143",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "entry1141",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1141",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "entry1144",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "entry1144",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "northTop",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "northTop",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "northMid",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northMid",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "northBase",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "northBase",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "chestFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "chestFront",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "westFloor",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westFloor",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "westMouth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "westMouth",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "westNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "westNeck",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "disc",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "disc",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "discWest",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discWest",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "discEast",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discEast",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "discNorth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discNorth",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "discSouth",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "discSouth",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "gateFront",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateFront",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "gateRoad",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "gateRoad",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "eastEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "eastEntry",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "southeast",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeast",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "southeastRoad",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "southeastRoad",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "southLane",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southLane",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "southernNeck",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southernNeck",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "southEntry",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "southEntry",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "stairTop",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "stairTop",
+      "end": "exit1151",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "exit1151",
+      "end": "stairMid",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "stairMid",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "stairLow",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "stairLow",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "outerLanding",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "outerLanding",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "exit1151",
+      "end": "westTurn",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "westTurn",
+      "end": "exit1151",
+      "complete": true,
+      "straight": false
+    }
+  ],
+  "localCollisionPatch": {
+    "label": "轩辕坟二层 · 环坑石窟入口下方峭壁，保留传送点中心和左侧平地",
+    "blockPolygonsUnityXZ": [
+      [
+        [
+          152.81,
+          52.68
+        ],
+        [
+          159.02,
+          55.25
+        ],
+        [
+          161.07,
+          56.31
+        ],
+        [
+          161.54,
+          57.95
+        ],
+        [
+          162.25,
+          58.71
+        ],
+        [
+          163.59,
+          61.29
+        ],
+        [
+          164.65,
+          61.82
+        ],
+        [
+          167.11,
+          62.87
+        ],
+        [
+          167.87,
+          64.04
+        ],
+        [
+          170.98,
+          65.33
+        ],
+        [
+          173.79,
+          62.7
+        ],
+        [
+          171.8,
+          56.31
+        ],
+        [
+          167.58,
+          52.62
+        ],
+        [
+          160.78,
+          50.92
+        ]
+      ]
+    ],
+    "operation": "After original mask, remove cell centers in or on these polygons, then retain the 4-connected component containing spawn.",
+    "previousPlanSha256": "d58855eff9e5cee10a1a55ea257a8b81fdde3123c653e587fd95935ead6b3614",
+    "previousMaskPackedSha256": "ee3221d01f57b4cc1e61c7292056c3576e0eeb3fc41f9552343b4c4fa6c31b01",
+    "previousWalkable": 50009,
+    "walkableCells": 49731,
+    "changedCells": 278,
+    "disconnectedCells": 0,
+    "triggerChanges": {
+      "1151": {
+        "total": 129,
+        "walkable": 101
+      }
+    }
+  }
+}
