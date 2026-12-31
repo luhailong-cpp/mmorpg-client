@@ -1,0 +1,1195 @@
+{
+  "key": "hefeng-water-pavilion",
+  "sceneId": 12,
+  "revision": "hd50-25-12-new-20261229",
+  "name": "荷风水榭",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 240.0,
+      "height": 200.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 5.625,
+      "width": 234.375,
+      "height": 194.375
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 480,
+    "walkmaskRows": 400,
+    "spawnWorld": {
+      "x": 80.25,
+      "y": 0.0,
+      "z": 70.25
+    },
+    "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 13568
+    },
+    "referenceWidth": 1377,
+    "referenceHeight": 1142
+  },
+  "reference": {
+    "repo": "mmorpg-client",
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "source": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/hefeng-water-pavilion/hefeng-water-pavilion-20261128-v002/spring/79dc0ad3e52f86a55cbc6628c4e389697cdddd55a9d579dc393b57e905cdc035/source.json",
+      "sha256": "779ae23050e2e6dd9fb2b8c2835f950e7185ba1502eaaafb19450dec64f00d0f",
+      "bytes": 2170
+    },
+    "portalSource": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241",
+      "bytes": 205639
+    },
+    "oldBasis": {
+      "key": "hefeng-water-pavilion",
+      "sceneId": 12,
+      "revision": "hefeng-water-pavilion-20261128-v002",
+      "referenceWidth": 1377,
+      "referenceHeight": 1142,
+      "imageRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 6000.0,
+        "height": 4976.0
+      },
+      "layoutPixels": {
+        "width": 3072,
+        "height": 2560
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 240.0,
+        "height": 200.0
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 5.625,
+        "width": 234.375,
+        "height": 194.375
+      },
+      "spawnWorld": {
+        "x": 80.25,
+        "y": 0.0,
+        "z": 70.25
+      },
+      "walkmaskColumns": 480,
+      "walkmaskRows": 400,
+      "cellSize": 0.5,
+      "maskEncoding": "base64-msb-first-row-major-top-to-bottom"
+    },
+    "portals": [
+      {
+        "portalId": 1043,
+        "pairPortalId": 1044,
+        "fromSceneId": 1000,
+        "toSceneId": 12,
+        "fromUnityX": -39.75,
+        "fromUnityZ": -92.75,
+        "toLandingUnityX": 127.25,
+        "toLandingUnityZ": 191.25,
+        "fromServerX": -92.75,
+        "fromServerY": -39.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 191.25,
+        "toLandingServerY": 127.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 1,
+        "displayName": "通往荷风水榭",
+        "enabled": true
+      },
+      {
+        "portalId": 1044,
+        "pairPortalId": 1043,
+        "fromSceneId": 12,
+        "toSceneId": 1000,
+        "fromUnityX": 130.25,
+        "fromUnityZ": 197.75,
+        "toLandingUnityX": -46.75,
+        "toLandingUnityZ": -92.75,
+        "fromServerX": 197.75,
+        "fromServerY": 130.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": -92.75,
+        "toLandingServerY": -46.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 1,
+        "displayName": "通往青溪古镇",
+        "enabled": true
+      },
+      {
+        "portalId": 1045,
+        "pairPortalId": 1046,
+        "fromSceneId": 12,
+        "toSceneId": 7,
+        "fromUnityX": 232.25,
+        "fromUnityZ": 70.25,
+        "toLandingUnityX": 5.25,
+        "toLandingUnityZ": 7.54,
+        "fromServerX": 70.25,
+        "fromServerY": 232.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 7.54,
+        "toLandingServerY": 5.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "East",
+        "entryDirection": "West",
+        "portalKind": 2,
+        "displayName": "通往灵禾渡",
+        "enabled": true
+      },
+      {
+        "portalId": 1046,
+        "pairPortalId": 1045,
+        "fromSceneId": 7,
+        "toSceneId": 12,
+        "fromUnityX": 5.25,
+        "fromUnityZ": 15.04,
+        "toLandingUnityX": 224.75,
+        "toLandingUnityZ": 69.75,
+        "fromServerX": 15.04,
+        "fromServerY": 5.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 69.75,
+        "toLandingServerY": 224.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "West",
+        "entryDirection": "East",
+        "portalKind": 2,
+        "displayName": "通往荷风水榭",
+        "enabled": true
+      },
+      {
+        "portalId": 1049,
+        "pairPortalId": 1050,
+        "fromSceneId": 12,
+        "toSceneId": 20000,
+        "fromUnityX": 102.25,
+        "fromUnityZ": 14.25,
+        "toLandingUnityX": 127.5,
+        "toLandingUnityZ": 310.5,
+        "fromServerX": 14.25,
+        "fromServerY": 102.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 310.5,
+        "toLandingServerY": 127.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 1,
+        "displayName": "通往水车庭院",
+        "enabled": true
+      },
+      {
+        "portalId": 1050,
+        "pairPortalId": 1049,
+        "fromSceneId": 20000,
+        "toSceneId": 12,
+        "fromUnityX": 129.5,
+        "fromUnityZ": 317.5,
+        "toLandingUnityX": 109.25,
+        "toLandingUnityZ": 14.25,
+        "fromServerX": 317.5,
+        "fromServerY": 129.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 14.25,
+        "toLandingServerY": 109.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 1,
+        "displayName": "通往荷风水榭",
+        "enabled": true
+      }
+    ],
+    "portalScene": [
+      {
+        "sceneId": 12,
+        "key": "hefeng-water-pavilion",
+        "displayName": "荷风水榭",
+        "regionId": "riverlands",
+        "hopsFromMainCity": 2,
+        "neighborSceneIds": [
+          7,
+          1000,
+          20000
+        ]
+      }
+    ]
+  },
+  "layout": {
+    "pixels": [
+      3072,
+      2560
+    ],
+    "effectiveXYWH": [
+      0,
+      0,
+      3000,
+      2488
+    ],
+    "pixelsPerMetre": 12.8,
+    "edgeCoordinates": "u=12.8*X, v=12.8*(200-Z)",
+    "paddingLTRB": [
+      0,
+      0,
+      72,
+      72
+    ],
+    "sha256": "1865aa2f2692d2c0ee7769f670c650f9b74bfcb2e93bd14b540a8202bd732e0c"
+  },
+  "projection": "X east, Z north. u=1664*X/234.375, v=1378*(200-Z)/194.375. World grid south-west origin (0,0), row=399-floor(Z/0.5), col=floor(X/0.5).",
+  "maskRule": "Evaluate cell centers in effective rectangle. Round context pixels to nearest even, union filled OpenCV convex or concave polygons for structures and ellipses for ground contacts; keep largest four-connected landmass. Other cells blocked.",
+  "context": [
+    1664,
+    1378
+  ],
+  "obstacles": {
+    "荷塘": [
+      [
+        [
+          829,
+          1083
+        ],
+        [
+          861,
+          1045
+        ],
+        [
+          952,
+          1013
+        ],
+        [
+          1052,
+          989
+        ],
+        [
+          1242,
+          934
+        ],
+        [
+          1497,
+          848
+        ],
+        [
+          1497,
+          775
+        ],
+        [
+          1410,
+          746
+        ],
+        [
+          1458,
+          666
+        ],
+        [
+          1517,
+          654
+        ],
+        [
+          1573,
+          696
+        ],
+        [
+          1594,
+          758
+        ],
+        [
+          1610,
+          832
+        ],
+        [
+          1595,
+          888
+        ],
+        [
+          1554,
+          953
+        ],
+        [
+          1498,
+          1001
+        ],
+        [
+          1421,
+          1040
+        ],
+        [
+          1328,
+          1077
+        ],
+        [
+          1187,
+          1117
+        ],
+        [
+          1074,
+          1132
+        ],
+        [
+          942,
+          1126
+        ],
+        [
+          864,
+          1107
+        ]
+      ]
+    ],
+    "水榭与西廊墙基": [
+      [
+        [
+          1137,
+          763
+        ],
+        [
+          1384,
+          690
+        ],
+        [
+          1497,
+          757
+        ],
+        [
+          1497,
+          858
+        ],
+        [
+          1239,
+          928
+        ],
+        [
+          1145,
+          870
+        ]
+      ],
+      [
+        [
+          885,
+          868
+        ],
+        [
+          1121,
+          799
+        ],
+        [
+          1137,
+          817
+        ],
+        [
+          935,
+          891
+        ],
+        [
+          889,
+          908
+        ]
+      ]
+    ],
+    "廊柱与台阶挡边": [
+      [
+        [
+          888,
+          911
+        ],
+        [
+          1001,
+          881
+        ],
+        [
+          1019,
+          932
+        ],
+        [
+          895,
+          961
+        ]
+      ],
+      [
+        [
+          1109,
+          852
+        ],
+        [
+          1128,
+          850
+        ],
+        [
+          1160,
+          898
+        ],
+        [
+          1144,
+          903
+        ]
+      ],
+      [
+        [
+          1134,
+          886
+        ],
+        [
+          1161,
+          876
+        ],
+        [
+          1244,
+          912
+        ],
+        [
+          1244,
+          937
+        ],
+        [
+          1223,
+          946
+        ]
+      ]
+    ],
+    "临水石栏": [
+      [
+        [
+          856,
+          1042
+        ],
+        [
+          965,
+          998
+        ],
+        [
+          1080,
+          953
+        ],
+        [
+          1091,
+          972
+        ],
+        [
+          881,
+          1058
+        ]
+      ]
+    ],
+    "月门左右墙": [
+      [
+        [
+          89,
+          401
+        ],
+        [
+          343,
+          362
+        ],
+        [
+          357,
+          424
+        ],
+        [
+          104,
+          472
+        ]
+      ],
+      [
+        [
+          455,
+          389
+        ],
+        [
+          623,
+          348
+        ],
+        [
+          623,
+          397
+        ],
+        [
+          466,
+          450
+        ]
+      ]
+    ],
+    "桥外栏": [
+      [
+        [
+          1450,
+          572
+        ],
+        [
+          1525,
+          572
+        ],
+        [
+          1576,
+          594
+        ],
+        [
+          1632,
+          659
+        ],
+        [
+          1632,
+          679
+        ],
+        [
+          1623,
+          673
+        ],
+        [
+          1565,
+          610
+        ],
+        [
+          1523,
+          587
+        ],
+        [
+          1456,
+          589
+        ]
+      ]
+    ],
+    "桥内栏": [
+      [
+        [
+          1394,
+          621
+        ],
+        [
+          1477,
+          613
+        ],
+        [
+          1520,
+          628
+        ],
+        [
+          1577,
+          695
+        ],
+        [
+          1571,
+          714
+        ],
+        [
+          1531,
+          675
+        ],
+        [
+          1493,
+          648
+        ],
+        [
+          1444,
+          641
+        ],
+        [
+          1392,
+          643
+        ]
+      ]
+    ],
+    "门前柳石": [
+      [
+        236,
+        481,
+        37,
+        27
+      ],
+      [
+        319,
+        492,
+        37,
+        29
+      ],
+      [
+        159,
+        516,
+        49,
+        21
+      ],
+      [
+        90,
+        427,
+        29,
+        19
+      ],
+      [
+        37,
+        427,
+        28,
+        19
+      ]
+    ],
+    "门后灌木": [
+      [
+        156,
+        299,
+        46,
+        25
+      ],
+      [
+        230,
+        278,
+        44,
+        20
+      ],
+      [
+        294,
+        313,
+        31,
+        15
+      ],
+      [
+        570,
+        412,
+        46,
+        22
+      ],
+      [
+        672,
+        416,
+        59,
+        26
+      ],
+      [
+        750,
+        371,
+        38,
+        21
+      ],
+      [
+        676,
+        307,
+        37,
+        23
+      ],
+      [
+        761,
+        315,
+        56,
+        22
+      ],
+      [
+        855,
+        270,
+        32,
+        18
+      ]
+    ],
+    "北缘": [
+      [
+        98,
+        140,
+        74,
+        36
+      ],
+      [
+        229,
+        110,
+        48,
+        20
+      ],
+      [
+        1468,
+        103,
+        90,
+        27
+      ],
+      [
+        1580,
+        91,
+        69,
+        29
+      ]
+    ],
+    "东园": [
+      [
+        1011,
+        476,
+        37,
+        21
+      ],
+      [
+        1108,
+        460,
+        58,
+        26
+      ],
+      [
+        1206,
+        294,
+        49,
+        24
+      ],
+      [
+        1280,
+        313,
+        36,
+        19
+      ],
+      [
+        1372,
+        360,
+        44,
+        23
+      ],
+      [
+        1477,
+        377,
+        56,
+        26
+      ],
+      [
+        1547,
+        452,
+        45,
+        21
+      ],
+      [
+        1589,
+        342,
+        47,
+        23
+      ],
+      [
+        1624,
+        302,
+        35,
+        24
+      ],
+      [
+        1634,
+        614,
+        31,
+        27
+      ]
+    ],
+    "翠丛": [
+      [
+        139,
+        647,
+        56,
+        28
+      ],
+      [
+        76,
+        680,
+        44,
+        21
+      ],
+      [
+        430,
+        797,
+        61,
+        25
+      ],
+      [
+        1177,
+        710,
+        58,
+        28
+      ],
+      [
+        1090,
+        737,
+        58,
+        24
+      ],
+      [
+        854,
+        843,
+        46,
+        32
+      ],
+      [
+        829,
+        884,
+        60,
+        33
+      ],
+      [
+        770,
+        942,
+        67,
+        26
+      ]
+    ],
+    "茶案绣球": [
+      [
+        128,
+        919,
+        45,
+        24
+      ],
+      [
+        172,
+        982,
+        62,
+        40
+      ],
+      [
+        248,
+        1006,
+        49,
+        28
+      ],
+      [
+        200,
+        1086,
+        63,
+        43
+      ],
+      [
+        339,
+        1063,
+        50,
+        26
+      ],
+      [
+        256,
+        1092,
+        20,
+        16
+      ],
+      [
+        414,
+        1073,
+        19,
+        17
+      ]
+    ],
+    "南缘": [
+      [
+        113,
+        1310,
+        57,
+        36
+      ],
+      [
+        217,
+        1250,
+        58,
+        27
+      ],
+      [
+        510,
+        1204,
+        68,
+        29
+      ],
+      [
+        928,
+        1112,
+        76,
+        22
+      ],
+      [
+        1047,
+        1136,
+        37,
+        13
+      ],
+      [
+        944,
+        1250,
+        77,
+        26
+      ],
+      [
+        932,
+        1325,
+        55,
+        26
+      ],
+      [
+        1429,
+        1198,
+        80,
+        28
+      ],
+      [
+        1517,
+        1233,
+        73,
+        40
+      ],
+      [
+        1571,
+        1138,
+        58,
+        25
+      ],
+      [
+        1628,
+        1057,
+        38,
+        30
+      ]
+    ]
+  },
+  "shapeEncoding": "vertex arrays = polygons, [cx,cy,rx,ry] = ellipses",
+  "openWorldXZ": {
+    "spawn": [
+      80.25,
+      70.25
+    ],
+    "1043": [
+      127.25,
+      191.25
+    ],
+    "1044": [
+      130.25,
+      197.75
+    ],
+    "1045": [
+      232.25,
+      70.25
+    ],
+    "1046": [
+      224.75,
+      69.75
+    ],
+    "1049": [
+      102.25,
+      14.25
+    ],
+    "1050": [
+      109.25,
+      14.25
+    ],
+    "hub": [
+      105.3561,
+      115.6486
+    ],
+    "moon": [
+      57.8895,
+      141.4618
+    ],
+    "moon_back": [
+      59.4389,
+      151.3357
+    ],
+    "willow_walk": [
+      54.6499,
+      130.4595
+    ],
+    "west": [
+      3.6621,
+      96.0418
+    ],
+    "turn": [
+      67.3265,
+      73.896
+    ],
+    "south_fork": [
+      99.4404,
+      45.6849
+    ],
+    "tea": [
+      47.1849,
+      43.1459
+    ],
+    "terrace": [
+      136.7657,
+      64.0221
+    ],
+    "step": [
+      154.372,
+      70.9339
+    ],
+    "corridor": [
+      151.9775,
+      78.4098
+    ],
+    "pier": [
+      164.3724,
+      68.3949
+    ],
+    "bridge_w": [
+      200.2892,
+      114.8022
+    ],
+    "crest": [
+      212.9657,
+      114.8022
+    ],
+    "bridge_e": [
+      225.3606,
+      101.6841
+    ],
+    "east_curve": [
+      229.1635,
+      88.1427
+    ],
+    "east_path": [
+      228.4593,
+      130.8826
+    ],
+    "pond_s": [
+      187.1901,
+      44.1333
+    ],
+    "meadow": [
+      176.3447,
+      125.0993
+    ],
+    "north": [
+      143.6674,
+      162.7612
+    ],
+    "south": [
+      96.2008,
+      9.2925
+    ],
+    "north_west": [
+      67.0448,
+      179.2648
+    ],
+    "north_east": [
+      196.3454,
+      173.9047
+    ],
+    "east_bank": [
+      213.5291,
+      59.0852
+    ]
+  },
+  "blockedWorldXZ": {
+    "pond": [
+      150.1465,
+      50.3397
+    ],
+    "lotus": [
+      172.9642,
+      52.1734
+    ],
+    "pool": [
+      202.8245,
+      66.279
+    ],
+    "house": [
+      186.345,
+      83.6289
+    ],
+    "wall": [
+      81.8341,
+      145.5524
+    ],
+    "tree": [
+      34.5083,
+      130.6005
+    ],
+    "taihu": [
+      44.6496,
+      130.6005
+    ],
+    "tea_table": [
+      47.4666,
+      49.9165
+    ],
+    "seat_l": [
+      34.9309,
+      45.1206
+    ],
+    "seat_r": [
+      58.4529,
+      48.506
+    ],
+    "rock": [
+      59.8614,
+      87.2964
+    ],
+    "shrub": [
+      156.203,
+      135.9606
+    ],
+    "column": [
+      132.681,
+      75.5887
+    ],
+    "rail": [
+      136.9066,
+      57.8157
+    ],
+    "boulder": [
+      21.691,
+      127.2152
+    ],
+    "corner": [
+      214.6559,
+      27.2065
+    ],
+    "flowers": [
+      23.3812,
+      62.3295
+    ],
+    "south_tree": [
+      132.1176,
+      24.1033
+    ],
+    "north_rock": [
+      18.1697,
+      180.2522
+    ],
+    "east_tree": [
+      214.0925,
+      137.6533
+    ]
+  },
+  "triggerChecks": {
+    "1044": {
+      "center": [
+        130.25,
+        197.75
+      ],
+      "radius": 3.2,
+      "inside": 117,
+      "open": 117,
+      "beyondEffectiveMetres": 0.9500000000000002
+    },
+    "1045": {
+      "center": [
+        232.25,
+        70.25
+      ],
+      "radius": 3.2,
+      "inside": 117,
+      "open": 117,
+      "beyondEffectiveMetres": 1.0750000000000002
+    },
+    "1049": {
+      "center": [
+        102.25,
+        14.25
+      ],
+      "radius": 3.2,
+      "inside": 129,
+      "open": 129,
+      "beyondEffectiveMetres": 0
+    }
+  }
+}

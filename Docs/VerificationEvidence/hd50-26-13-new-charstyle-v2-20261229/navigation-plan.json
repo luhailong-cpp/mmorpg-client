@@ -1,0 +1,1470 @@
+{
+  "schemaVersion": 1,
+  "sceneId": 13,
+  "mapKey": "xuanchao-marsh",
+  "revision": "hd50-26-13-new-charstyle-v2-20261229",
+  "worldRevision": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "metadataSha256": {
+    "Assets/Resources/World/QdaoMaps20261102/xuanchao-marsh/xuanchao-marsh-20261128-v001/spring/a583a3fb66acb13c03a6c4efacfbd2e144134f93e4276dce4318a3758932fc50/source.json": "4090954c0983f6af80d4768ffe4f09406431f0fb071562cda552a190e21344e8",
+    "Assets/Resources/World/QdaoMaps20261102/world_portals.json": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+  },
+  "referencePixels": [
+    4096,
+    4096
+  ],
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 300.0,
+    "height": 300.0
+  },
+  "cellSize": 1,
+  "spawnWorld": {
+    "x": 199.5,
+    "y": 0.0,
+    "z": 174.5
+  },
+  "portals": [
+    {
+      "portalId": 1047,
+      "pairPortalId": 1048,
+      "fromSceneId": 7,
+      "toSceneId": 13,
+      "fromUnityX": 17.25,
+      "fromUnityZ": 19.54,
+      "toLandingUnityX": 161.5,
+      "toLandingUnityZ": 270.5,
+      "fromServerX": 19.54,
+      "fromServerY": 17.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 270.5,
+      "toLandingServerY": 161.5,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 2,
+      "displayName": "通往玄潮泽",
+      "enabled": true
+    },
+    {
+      "portalId": 1048,
+      "pairPortalId": 1047,
+      "fromSceneId": 13,
+      "toSceneId": 7,
+      "fromUnityX": 160.5,
+      "fromUnityZ": 277.5,
+      "toLandingUnityX": 17.25,
+      "toLandingUnityZ": 27.04,
+      "fromServerX": 277.5,
+      "fromServerY": 160.5,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 27.04,
+      "toLandingServerY": 17.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 2,
+      "displayName": "通往灵禾渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1051,
+      "pairPortalId": 1052,
+      "fromSceneId": 20000,
+      "toSceneId": 13,
+      "fromUnityX": 252.5,
+      "fromUnityZ": 135.5,
+      "toLandingUnityX": 9.5,
+      "toLandingUnityZ": 5.5,
+      "fromServerX": 135.5,
+      "fromServerY": 252.5,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 5.5,
+      "toLandingServerY": 9.5,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往玄潮泽",
+      "enabled": true
+    },
+    {
+      "portalId": 1052,
+      "pairPortalId": 1051,
+      "fromSceneId": 13,
+      "toSceneId": 20000,
+      "fromUnityX": 2.5,
+      "fromUnityZ": 5.5,
+      "toLandingUnityX": 245.5,
+      "toLandingUnityZ": 135.5,
+      "fromServerX": 5.5,
+      "fromServerY": 2.5,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 135.5,
+      "toLandingServerY": 245.5,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往水车庭院",
+      "enabled": true
+    },
+    {
+      "portalId": 1059,
+      "pairPortalId": 1060,
+      "fromSceneId": 24000,
+      "toSceneId": 13,
+      "fromUnityX": -56.75,
+      "fromUnityZ": 66.25,
+      "toLandingUnityX": 14.5,
+      "toLandingUnityZ": 2.5,
+      "fromServerX": 66.25,
+      "fromServerY": -56.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 2.5,
+      "toLandingServerY": 14.5,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往玄潮泽",
+      "enabled": true
+    },
+    {
+      "portalId": 1060,
+      "pairPortalId": 1059,
+      "fromSceneId": 13,
+      "toSceneId": 24000,
+      "fromUnityX": 21.5,
+      "fromUnityZ": 2.5,
+      "toLandingUnityX": -63.75,
+      "toLandingUnityZ": 66.25,
+      "fromServerX": 2.5,
+      "fromServerY": 21.5,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 66.25,
+      "toLandingServerY": -63.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往稻陌梯田",
+      "enabled": true
+    }
+  ],
+  "triggers": [
+    {
+      "id": 1048,
+      "center": [
+        160.5,
+        277.5
+      ],
+      "radius": 3.2,
+      "cells": 37,
+      "blocked": 0,
+      "overhangMeters": 0
+    },
+    {
+      "id": 1052,
+      "center": [
+        2.5,
+        5.5
+      ],
+      "radius": 3.2,
+      "cells": 34,
+      "blocked": 0,
+      "overhangMeters": 0.7
+    },
+    {
+      "id": 1060,
+      "center": [
+        21.5,
+        2.5
+      ],
+      "radius": 3.2,
+      "cells": 34,
+      "blocked": 0,
+      "overhangMeters": 0.7
+    }
+  ],
+  "pointsXZ": {
+    "spawn": [
+      199.5,
+      174.5
+    ],
+    "1047": [
+      161.5,
+      270.5
+    ],
+    "1048": [
+      160.5,
+      277.5
+    ],
+    "1051": [
+      9.5,
+      5.5
+    ],
+    "1052": [
+      2.5,
+      5.5
+    ],
+    "1059": [
+      14.5,
+      2.5
+    ],
+    "1060": [
+      21.5,
+      2.5
+    ],
+    "northPath": [
+      162.5,
+      297.5
+    ],
+    "northBend": [
+      180.5,
+      257.5
+    ],
+    "pineEast": [
+      137.5,
+      220.5
+    ],
+    "dialWest": [
+      59.5,
+      163.5
+    ],
+    "dialMid": [
+      84.5,
+      171.5
+    ],
+    "dialEast": [
+      115.5,
+      180.5
+    ],
+    "crossroads": [
+      152.5,
+      146.5
+    ],
+    "eastPath": [
+      287.5,
+      125.5
+    ],
+    "southPath": [
+      67.5,
+      104.5
+    ],
+    "westPath": [
+      16.5,
+      76.5
+    ],
+    "boatSouth": [
+      63.5,
+      50.5
+    ],
+    "westLanding": [
+      9.5,
+      21.5
+    ],
+    "approach": [
+      203.5,
+      139.5
+    ],
+    "planks": [
+      214.5,
+      144.5
+    ],
+    "pierMid": [
+      236.5,
+      156.5
+    ],
+    "pierEnd": [
+      258.5,
+      166.5
+    ],
+    "reeds": [
+      174.5,
+      94.5
+    ],
+    "south": [
+      166.5,
+      22.5
+    ],
+    "east": [
+      282.5,
+      201.5
+    ],
+    "mudflat": [
+      119.5,
+      110.5
+    ],
+    "northBank": [
+      233.5,
+      266.5
+    ],
+    "southBank": [
+      228.5,
+      72.5
+    ]
+  },
+  "blockedProbes": {
+    "roots": [
+      47.5,
+      187.5
+    ],
+    "dial": [
+      81.5,
+      186.5
+    ],
+    "westRock": [
+      26.5,
+      172.5
+    ],
+    "iris": [
+      133.5,
+      180.5
+    ],
+    "eastRock": [
+      245.5,
+      226.5
+    ],
+    "winch": [
+      269.5,
+      173.5
+    ],
+    "boat": [
+      61.5,
+      67.5
+    ],
+    "pole": [
+      33.5,
+      62.5
+    ],
+    "reeds": [
+      124.5,
+      49.5
+    ],
+    "southEast": [
+      271.5,
+      44.5
+    ],
+    "wet": [
+      219.5,
+      80.5
+    ],
+    "tide": [
+      246.5,
+      175.5
+    ],
+    "eastEdge": [
+      292.5,
+      107.5
+    ],
+    "southRock": [
+      199.5,
+      37.5
+    ],
+    "bank": [
+      187.5,
+      115.5
+    ],
+    "pierWater": [
+      245.5,
+      146.5
+    ],
+    "northStream": [
+      274.5,
+      280.5
+    ],
+    "bankPebbles": [
+      259.5,
+      79.5
+    ],
+    "eastCrag": [
+      283.5,
+      67.5
+    ],
+    "southPiedmont": [
+      214.5,
+      50.5
+    ],
+    "cragFoot": [
+      262.5,
+      34.5
+    ]
+  },
+  "geometry": "1536 square top-left context coordinates. Polygons and ellipses at ground contact. Water edges on the east refined from registered terrain. Open the wooden deck, exclude winch. Sample at metre centres. Keep only 4-connected spawn component. Final authority is walkmask.txt.",
+  "blocked": {
+    "pineRootsAndDial": [
+      [
+        0,
+        523
+      ],
+      [
+        63,
+        512
+      ],
+      [
+        121,
+        532
+      ],
+      [
+        204,
+        490
+      ],
+      [
+        284,
+        475
+      ],
+      [
+        332,
+        513
+      ],
+      [
+        461,
+        509
+      ],
+      [
+        540,
+        538
+      ],
+      [
+        593,
+        581
+      ],
+      [
+        494,
+        603
+      ],
+      [
+        330,
+        647
+      ],
+      [
+        350,
+        663
+      ],
+      [
+        300,
+        662
+      ],
+      [
+        251,
+        678
+      ],
+      [
+        198,
+        687
+      ],
+      [
+        155,
+        720
+      ],
+      [
+        85,
+        726
+      ],
+      [
+        0,
+        696
+      ]
+    ],
+    "pinesWest": [
+      [
+        0,
+        353
+      ],
+      [
+        67,
+        337
+      ],
+      [
+        89,
+        368
+      ],
+      [
+        49,
+        393
+      ],
+      [
+        0,
+        388
+      ]
+    ],
+    "westBoulders": [
+      [
+        0,
+        722
+      ],
+      [
+        152,
+        688
+      ],
+      [
+        180,
+        714
+      ],
+      [
+        234,
+        721
+      ],
+      [
+        267,
+        760
+      ],
+      [
+        205,
+        774
+      ],
+      [
+        86,
+        781
+      ],
+      [
+        112,
+        798
+      ],
+      [
+        0,
+        813
+      ]
+    ],
+    "stoneApronFlank": [
+      [
+        255,
+        733
+      ],
+      [
+        332,
+        715
+      ],
+      [
+        382,
+        701
+      ],
+      [
+        417,
+        733
+      ],
+      [
+        342,
+        752
+      ],
+      [
+        285,
+        748
+      ]
+    ],
+    "irisBank": [
+      [
+        571,
+        555
+      ],
+      [
+        646,
+        548
+      ],
+      [
+        686,
+        562
+      ],
+      [
+        723,
+        574
+      ],
+      [
+        735,
+        586
+      ],
+      [
+        703,
+        605
+      ],
+      [
+        709,
+        634
+      ],
+      [
+        662,
+        639
+      ],
+      [
+        638,
+        603
+      ],
+      [
+        588,
+        581
+      ]
+    ],
+    "northStream": [
+      [
+        1536,
+        30
+      ],
+      [
+        1460,
+        49
+      ],
+      [
+        1438,
+        72
+      ],
+      [
+        1381,
+        90
+      ],
+      [
+        1340,
+        116
+      ],
+      [
+        1379,
+        138
+      ],
+      [
+        1456,
+        159
+      ],
+      [
+        1536,
+        150
+      ],
+      [
+        1536,
+        121
+      ],
+      [
+        1462,
+        130
+      ],
+      [
+        1389,
+        114
+      ],
+      [
+        1428,
+        98
+      ],
+      [
+        1536,
+        65
+      ]
+    ],
+    "channel": [
+      [
+        1536,
+        184
+      ],
+      [
+        1445,
+        209
+      ],
+      [
+        1398,
+        245
+      ],
+      [
+        1415,
+        270
+      ],
+      [
+        1495,
+        308
+      ],
+      [
+        1409,
+        348
+      ],
+      [
+        1371,
+        430
+      ],
+      [
+        1342,
+        450
+      ],
+      [
+        1278,
+        472
+      ],
+      [
+        1249,
+        500
+      ],
+      [
+        1267,
+        534
+      ],
+      [
+        1184,
+        556
+      ],
+      [
+        1159,
+        599
+      ],
+      [
+        1240,
+        640
+      ],
+      [
+        1229,
+        660
+      ],
+      [
+        1204,
+        682
+      ],
+      [
+        1200,
+        708
+      ],
+      [
+        1140,
+        738
+      ],
+      [
+        1105,
+        808
+      ],
+      [
+        1137,
+        834
+      ],
+      [
+        1251,
+        828
+      ],
+      [
+        1380,
+        763
+      ],
+      [
+        1480,
+        699
+      ],
+      [
+        1494,
+        646
+      ],
+      [
+        1406,
+        625
+      ],
+      [
+        1330,
+        661
+      ],
+      [
+        1271,
+        672
+      ],
+      [
+        1286,
+        634
+      ],
+      [
+        1203,
+        599
+      ],
+      [
+        1229,
+        578
+      ],
+      [
+        1295,
+        555
+      ],
+      [
+        1304,
+        522
+      ],
+      [
+        1296,
+        497
+      ],
+      [
+        1358,
+        480
+      ],
+      [
+        1456,
+        443
+      ],
+      [
+        1516,
+        418
+      ],
+      [
+        1536,
+        405
+      ],
+      [
+        1536,
+        360
+      ],
+      [
+        1478,
+        398
+      ],
+      [
+        1436,
+        411
+      ],
+      [
+        1450,
+        376
+      ],
+      [
+        1536,
+        347
+      ],
+      [
+        1536,
+        282
+      ],
+      [
+        1459,
+        246
+      ],
+      [
+        1536,
+        218
+      ]
+    ],
+    "eastMarsh": [
+      [
+        1536,
+        950
+      ],
+      [
+        1483,
+        993
+      ],
+      [
+        1361,
+        1023
+      ],
+      [
+        1304,
+        1048
+      ],
+      [
+        1166,
+        1072
+      ],
+      [
+        1097,
+        1090
+      ],
+      [
+        1007,
+        1102
+      ],
+      [
+        949,
+        1142
+      ],
+      [
+        916,
+        1201
+      ],
+      [
+        815,
+        1249
+      ],
+      [
+        872,
+        1269
+      ],
+      [
+        965,
+        1250
+      ],
+      [
+        1024,
+        1220
+      ],
+      [
+        1018,
+        1188
+      ],
+      [
+        1088,
+        1156
+      ],
+      [
+        1150,
+        1152
+      ],
+      [
+        1201,
+        1117
+      ],
+      [
+        1264,
+        1115
+      ],
+      [
+        1345,
+        1082
+      ],
+      [
+        1432,
+        1054
+      ],
+      [
+        1536,
+        997
+      ]
+    ],
+    "boat": [
+      [
+        193,
+        1134
+      ],
+      [
+        219,
+        1127
+      ],
+      [
+        298,
+        1155
+      ],
+      [
+        375,
+        1193
+      ],
+      [
+        410,
+        1238
+      ],
+      [
+        357,
+        1254
+      ],
+      [
+        259,
+        1219
+      ],
+      [
+        200,
+        1185
+      ]
+    ],
+    "westGrasses": [
+      [
+        0,
+        995
+      ],
+      [
+        98,
+        989
+      ],
+      [
+        157,
+        1025
+      ],
+      [
+        128,
+        1048
+      ],
+      [
+        54,
+        1055
+      ],
+      [
+        0,
+        1061
+      ]
+    ],
+    "southBank": [
+      [
+        505,
+        1301
+      ],
+      [
+        582,
+        1243
+      ],
+      [
+        667,
+        1229
+      ],
+      [
+        762,
+        1215
+      ],
+      [
+        811,
+        1259
+      ],
+      [
+        763,
+        1294
+      ],
+      [
+        709,
+        1322
+      ],
+      [
+        631,
+        1321
+      ]
+    ],
+    "lowerReeds": [
+      [
+        747,
+        1181
+      ],
+      [
+        786,
+        1155
+      ],
+      [
+        848,
+        1135
+      ],
+      [
+        895,
+        1114
+      ],
+      [
+        980,
+        1110
+      ],
+      [
+        1012,
+        1144
+      ],
+      [
+        969,
+        1189
+      ],
+      [
+        945,
+        1220
+      ],
+      [
+        886,
+        1236
+      ],
+      [
+        838,
+        1202
+      ]
+    ],
+    "southEastCrags": [
+      [
+        1172,
+        1294
+      ],
+      [
+        1219,
+        1264
+      ],
+      [
+        1253,
+        1239
+      ],
+      [
+        1316,
+        1234
+      ],
+      [
+        1356,
+        1262
+      ],
+      [
+        1428,
+        1260
+      ],
+      [
+        1490,
+        1270
+      ],
+      [
+        1536,
+        1295
+      ],
+      [
+        1536,
+        1362
+      ],
+      [
+        1443,
+        1378
+      ],
+      [
+        1369,
+        1382
+      ],
+      [
+        1296,
+        1363
+      ],
+      [
+        1266,
+        1331
+      ],
+      [
+        1205,
+        1335
+      ],
+      [
+        1145,
+        1332
+      ]
+    ],
+    "quayBank": [
+      [
+        1022,
+        722
+      ],
+      [
+        1004,
+        692
+      ],
+      [
+        1056,
+        675
+      ],
+      [
+        1128,
+        674
+      ],
+      [
+        1145,
+        707
+      ],
+      [
+        1120,
+        721
+      ],
+      [
+        1061,
+        736
+      ]
+    ],
+    "wharfWestPost": [
+      [
+        1017,
+        771
+      ],
+      [
+        1056,
+        746
+      ],
+      [
+        1072,
+        749
+      ],
+      [
+        1058,
+        778
+      ],
+      [
+        1022,
+        799
+      ],
+      [
+        992,
+        800
+      ]
+    ],
+    "reedsSouthOfDeck": [
+      [
+        1305,
+        814
+      ],
+      [
+        1373,
+        779
+      ],
+      [
+        1444,
+        793
+      ],
+      [
+        1511,
+        835
+      ],
+      [
+        1431,
+        866
+      ],
+      [
+        1311,
+        862
+      ]
+    ]
+  },
+  "ellipsesCxCyRxRy": [
+    [
+      910,
+      30,
+      47,
+      20
+    ],
+    [
+      1100,
+      10,
+      37,
+      15
+    ],
+    [
+      1272,
+      17,
+      86,
+      25
+    ],
+    [
+      1362,
+      54,
+      66,
+      28
+    ],
+    [
+      1220,
+      122,
+      81,
+      21
+    ],
+    [
+      1087,
+      221,
+      69,
+      25
+    ],
+    [
+      1317,
+      238,
+      87,
+      24
+    ],
+    [
+      1249,
+      380,
+      120,
+      31
+    ],
+    [
+      1392,
+      413,
+      53,
+      25
+    ],
+    [
+      752,
+      339,
+      47,
+      14
+    ],
+    [
+      657,
+      403,
+      32,
+      11
+    ],
+    [
+      973,
+      444,
+      76,
+      19
+    ],
+    [
+      1114,
+      540,
+      46,
+      18
+    ],
+    [
+      1182,
+      553,
+      65,
+      28
+    ],
+    [
+      474,
+      1094,
+      46,
+      16
+    ],
+    [
+      170,
+      1210,
+      15,
+      19
+    ],
+    [
+      213,
+      1226,
+      31,
+      18
+    ],
+    [
+      346,
+      1150,
+      13,
+      13
+    ],
+    [
+      418,
+      1181,
+      13,
+      11
+    ],
+    [
+      484,
+      1214,
+      42,
+      14
+    ],
+    [
+      204,
+      1326,
+      95,
+      16
+    ],
+    [
+      955,
+      952,
+      93,
+      20
+    ],
+    [
+      1283,
+      1054,
+      79,
+      22
+    ],
+    [
+      1061,
+      1100,
+      55,
+      18
+    ],
+    [
+      1496,
+      1065,
+      54,
+      25
+    ],
+    [
+      1331,
+      1129,
+      49,
+      13
+    ],
+    [
+      1454,
+      1188,
+      81,
+      25
+    ],
+    [
+      1099,
+      1276,
+      33,
+      9
+    ],
+    [
+      1016,
+      1345,
+      81,
+      18
+    ],
+    [
+      1154,
+      1453,
+      132,
+      20
+    ],
+    [
+      1482,
+      1504,
+      76,
+      21
+    ]
+  ],
+  "deck": [
+    [
+      1035,
+      797
+    ],
+    [
+      1094,
+      760
+    ],
+    [
+      1391,
+      620
+    ],
+    [
+      1476,
+      642
+    ],
+    [
+      1391,
+      682
+    ],
+    [
+      1183,
+      779
+    ],
+    [
+      1112,
+      826
+    ]
+  ],
+  "winch": [
+    [
+      1316,
+      640
+    ],
+    [
+      1387,
+      615
+    ],
+    [
+      1435,
+      630
+    ],
+    [
+      1422,
+      660
+    ],
+    [
+      1369,
+      674
+    ]
+  ],
+  "removedComponents": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    14,
+    16,
+    21,
+    30,
+    33,
+    58,
+    92,
+    128,
+    252
+  ],
+  "packing": "base64-msb-first-row-major-top-to-bottom"
+}

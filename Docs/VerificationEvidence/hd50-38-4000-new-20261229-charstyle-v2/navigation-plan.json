@@ -1,0 +1,1087 @@
+{
+  "key": "map04000",
+  "sceneId": 4000,
+  "revision": "hd50-38-4000-new-20261229-charstyle-v2",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 224.0,
+      "height": 256.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.09375,
+      "y": 0.0,
+      "width": 223.8125,
+      "height": 256.0
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 14336,
+      "height": 16384
+    },
+    "referenceWidth": 7168,
+    "referenceHeight": 8192,
+    "walkmaskColumns": 448,
+    "walkmaskRows": 512,
+    "spawnWorld": {
+      "x": 112.0,
+      "y": 0.0,
+      "z": 160.0
+    }
+  },
+  "inputCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "metadataSha256": {
+    "Assets/Resources/World/QdaoMaps20261102/map04000/pc04000-hd4x-20261202-v001/spring/96e762126a1d37d5b75f63e4de69ad1d831d8981af2c64cecc090846eba5eed3/source.json": "eae838a566f942b845a6e8da354d0fa23237a0a32b3195b5b3ce6801ca3ad76f",
+    "Assets/Resources/World/QdaoMaps20261102/world_portals.json": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+  },
+  "portals": [
+    {
+      "portalId": 1069,
+      "pairPortalId": 1070,
+      "fromSceneId": 2000,
+      "toSceneId": 4000,
+      "fromUnityX": 294.75,
+      "fromUnityZ": 249.32,
+      "toLandingUnityX": 27.75,
+      "toLandingUnityZ": 72.25,
+      "fromServerX": 249.32,
+      "fromServerY": 294.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 72.25,
+      "toLandingServerY": 27.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往翠野石桥",
+      "enabled": true
+    },
+    {
+      "portalId": 1070,
+      "pairPortalId": 1069,
+      "fromSceneId": 4000,
+      "toSceneId": 2000,
+      "fromUnityX": 20.75,
+      "fromUnityZ": 72.25,
+      "toLandingUnityX": 287.75,
+      "toLandingUnityZ": 249.32,
+      "fromServerX": 72.25,
+      "fromServerY": 20.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 249.32,
+      "toLandingServerY": 287.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    },
+    {
+      "portalId": 1071,
+      "pairPortalId": 1072,
+      "fromSceneId": 35,
+      "toSceneId": 4000,
+      "fromUnityX": 154.75,
+      "fromUnityZ": 6.75,
+      "toLandingUnityX": 170.25,
+      "toLandingUnityZ": 253.75,
+      "fromServerX": 6.75,
+      "fromServerY": 154.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 253.75,
+      "toLandingServerY": 170.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往翠野石桥",
+      "enabled": true
+    },
+    {
+      "portalId": 1072,
+      "pairPortalId": 1071,
+      "fromSceneId": 4000,
+      "toSceneId": 35,
+      "fromUnityX": 163.25,
+      "fromUnityZ": 253.75,
+      "toLandingUnityX": 154.25,
+      "toLandingUnityZ": 13.75,
+      "fromServerX": 253.75,
+      "fromServerY": 163.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 13.75,
+      "toLandingServerY": 154.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往风月谷花坛",
+      "enabled": true
+    },
+    {
+      "portalId": 1079,
+      "pairPortalId": 1080,
+      "fromSceneId": 4000,
+      "toSceneId": 6000,
+      "fromUnityX": 112.25,
+      "fromUnityZ": 2.25,
+      "toLandingUnityX": 69.75,
+      "toLandingUnityZ": 86.75,
+      "fromServerX": 2.25,
+      "fromServerY": 112.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 86.75,
+      "toLandingServerY": 69.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往林地双坛",
+      "enabled": true
+    },
+    {
+      "portalId": 1080,
+      "pairPortalId": 1079,
+      "fromSceneId": 6000,
+      "toSceneId": 4000,
+      "fromUnityX": 62.75,
+      "fromUnityZ": 86.75,
+      "toLandingUnityX": 119.25,
+      "toLandingUnityZ": 2.25,
+      "fromServerX": 86.75,
+      "fromServerY": 62.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 2.25,
+      "toLandingServerY": 119.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往翠野石桥",
+      "enabled": true
+    }
+  ],
+  "context": "../../plates/context.png",
+  "contextSha256": "bd54d1b316b2f183b74b6d107dfd08a2af9352eaac9bcf0a4c2a213aa0b275b3",
+  "contextSize": [
+    1792,
+    2048
+  ],
+  "geometry": "OpenCV 4.13.0; 1120 x 1280, 5 px/m north at top. Start walkable. Ordered [label,walk,shape], flat XY vertices for fillPoly or list of [cx,cy,rx,ry] filled ellipses at ground contacts. Deck overrides stream and pier footprint.",
+  "grid": "Sample floor((col+.5)*2.5),floor((row+.5)*2.5), 3x3 opening then keep only the 4-connected spawn component. Unity X east Z north, server Z,X,0. Pixel u=64X, v=64(256-Z).",
+  "layers": [
+    [
+      "西北山石柳林",
+      0,
+      [
+        [
+          121,
+          47,
+          47,
+          12
+        ],
+        [
+          124,
+          83,
+          39,
+          15
+        ],
+        [
+          40,
+          119,
+          22,
+          12
+        ],
+        [
+          80,
+          155,
+          26,
+          11
+        ],
+        [
+          43,
+          178,
+          50,
+          13
+        ],
+        [
+          162,
+          117,
+          27,
+          9
+        ],
+        [
+          21,
+          337,
+          47,
+          16
+        ]
+      ]
+    ],
+    [
+      "北部草甸石丛",
+      0,
+      [
+        [
+          363,
+          185,
+          33,
+          13
+        ],
+        [
+          523,
+          54,
+          41,
+          10
+        ],
+        [
+          407,
+          302,
+          36,
+          12
+        ],
+        [
+          448,
+          314,
+          31,
+          10
+        ],
+        [
+          854,
+          132,
+          35,
+          9
+        ],
+        [
+          975,
+          270,
+          22,
+          10
+        ],
+        [
+          1036,
+          308,
+          33,
+          11
+        ],
+        [
+          681,
+          433,
+          32,
+          11
+        ]
+      ]
+    ],
+    [
+      "东北柳林杜鹃",
+      0,
+      [
+        [
+          979,
+          39,
+          32,
+          11
+        ],
+        [
+          1010,
+          141,
+          51,
+          12
+        ],
+        [
+          1077,
+          160,
+          49,
+          12
+        ],
+        [
+          1101,
+          198,
+          29,
+          11
+        ]
+      ]
+    ],
+    [
+      "西北溪头",
+      0,
+      [
+        [
+          131,
+          438,
+          60,
+          16
+        ],
+        [
+          216,
+          489,
+          54,
+          11
+        ],
+        [
+          315,
+          487,
+          27,
+          10
+        ]
+      ]
+    ],
+    [
+      "东北溪岸",
+      0,
+      [
+        [
+          1040,
+          469,
+          77,
+          19
+        ],
+        [
+          936,
+          497,
+          66,
+          13
+        ],
+        [
+          972,
+          576,
+          29,
+          13
+        ],
+        [
+          947,
+          556,
+          56,
+          18
+        ],
+        [
+          1050,
+          523,
+          79,
+          13
+        ]
+      ]
+    ],
+    [
+      "中部石花树根",
+      0,
+      [
+        [
+          402,
+          500,
+          23,
+          8
+        ],
+        [
+          540,
+          512,
+          36,
+          11
+        ],
+        [
+          474,
+          538,
+          22,
+          8
+        ],
+        [
+          633,
+          616,
+          43,
+          14
+        ],
+        [
+          700,
+          591,
+          27,
+          10
+        ],
+        [
+          812,
+          656,
+          27,
+          8
+        ],
+        [
+          953,
+          588,
+          26,
+          8
+        ]
+      ]
+    ],
+    [
+      "溪道与岸石",
+      0,
+      [
+        0,
+        432,
+        82,
+        463,
+        144,
+        493,
+        230,
+        526,
+        309,
+        569,
+        349,
+        611,
+        452,
+        636,
+        540,
+        692,
+        614,
+        718,
+        799,
+        721,
+        776,
+        755,
+        731,
+        772,
+        761,
+        814,
+        870,
+        858,
+        942,
+        889,
+        989,
+        961,
+        1030,
+        996,
+        1120,
+        1020,
+        1120,
+        1084,
+        1036,
+        1073,
+        924,
+        1048,
+        891,
+        991,
+        859,
+        952,
+        800,
+        927,
+        781,
+        901,
+        678,
+        873,
+        585,
+        854,
+        511,
+        808,
+        477,
+        776,
+        379,
+        706,
+        334,
+        669,
+        275,
+        635,
+        214,
+        600,
+        166,
+        577,
+        104,
+        555,
+        0,
+        491
+      ]
+    ],
+    [
+      "石桥拱圈与栏板",
+      0,
+      [
+        389,
+        832,
+        457,
+        794,
+        507,
+        752,
+        601,
+        705,
+        696,
+        677,
+        749,
+        683,
+        797,
+        703,
+        788,
+        729,
+        738,
+        735,
+        677,
+        758,
+        642,
+        799,
+        607,
+        801,
+        556,
+        818,
+        510,
+        847,
+        466,
+        857
+      ]
+    ],
+    [
+      "石桥桥面",
+      1,
+      [
+        370,
+        850,
+        425,
+        825,
+        504,
+        766,
+        580,
+        722,
+        647,
+        705,
+        748,
+        685,
+        810,
+        698,
+        716,
+        712,
+        647,
+        734,
+        578,
+        759,
+        518,
+        792,
+        459,
+        845,
+        395,
+        866
+      ]
+    ],
+    [
+      "驿亭、树根与杜鹃",
+      0,
+      [
+        [
+          205,
+          702,
+          31,
+          15
+        ],
+        [
+          258,
+          705,
+          34,
+          11
+        ],
+        [
+          329,
+          712,
+          25,
+          10
+        ],
+        [
+          98,
+          588,
+          18,
+          11
+        ],
+        [
+          47,
+          609,
+          58,
+          11
+        ]
+      ]
+    ],
+    [
+      "西岸花石",
+      0,
+      [
+        [
+          33,
+          750,
+          67,
+          17
+        ],
+        [
+          81,
+          787,
+          68,
+          16
+        ],
+        [
+          37,
+          836,
+          60,
+          20
+        ],
+        [
+          33,
+          883,
+          65,
+          12
+        ]
+      ]
+    ],
+    [
+      "西南柳丛和山石",
+      0,
+      [
+        [
+          169,
+          1009,
+          28,
+          11
+        ],
+        [
+          211,
+          1047,
+          22,
+          11
+        ],
+        [
+          135,
+          1044,
+          65,
+          20
+        ],
+        [
+          55,
+          1080,
+          65,
+          19
+        ],
+        [
+          111,
+          1107,
+          54,
+          20
+        ],
+        [
+          157,
+          1130,
+          50,
+          20
+        ],
+        [
+          199,
+          1173,
+          69,
+          20
+        ],
+        [
+          271,
+          1145,
+          65,
+          19
+        ],
+        [
+          37,
+          1229,
+          47,
+          20
+        ],
+        [
+          249,
+          1065,
+          31,
+          11
+        ],
+        [
+          304,
+          1099,
+          37,
+          13
+        ]
+      ]
+    ],
+    [
+      "南部散石",
+      0,
+      [
+        [
+          363,
+          812,
+          26,
+          9
+        ],
+        [
+          264,
+          903,
+          26,
+          9
+        ],
+        [
+          548,
+          937,
+          44,
+          15
+        ],
+        [
+          440,
+          1020,
+          44,
+          13
+        ],
+        [
+          595,
+          1125,
+          30,
+          12
+        ],
+        [
+          617,
+          1103,
+          26,
+          8
+        ]
+      ]
+    ],
+    [
+      "东岸草石",
+      0,
+      [
+        [
+          898,
+          544,
+          37,
+          20
+        ],
+        [
+          1066,
+          718,
+          68,
+          14
+        ],
+        [
+          1108,
+          741,
+          40,
+          12
+        ],
+        [
+          829,
+          748,
+          35,
+          9
+        ],
+        [
+          929,
+          879,
+          44,
+          14
+        ],
+        [
+          1057,
+          909,
+          58,
+          25
+        ],
+        [
+          1082,
+          990,
+          52,
+          24
+        ],
+        [
+          1006,
+          936,
+          22,
+          20
+        ],
+        [
+          894,
+          866,
+          22,
+          11
+        ],
+        [
+          778,
+          734,
+          32,
+          8
+        ],
+        [
+          840,
+          1038,
+          30,
+          13
+        ],
+        [
+          855,
+          1060,
+          51,
+          14
+        ]
+      ]
+    ],
+    [
+      "东南柳岸",
+      0,
+      [
+        [
+          1041,
+          1100,
+          72,
+          19
+        ],
+        [
+          926,
+          1121,
+          59,
+          19
+        ],
+        [
+          1004,
+          1156,
+          59,
+          25
+        ],
+        [
+          1105,
+          1211,
+          56,
+          25
+        ],
+        [
+          875,
+          1186,
+          85,
+          20
+        ],
+        [
+          1028,
+          1231,
+          55,
+          14
+        ]
+      ]
+    ]
+  ],
+  "walkableProbesXZ": {
+    "spawn": [
+      112,
+      160
+    ],
+    "1069": [
+      27.75,
+      72.25
+    ],
+    "1070": [
+      20.75,
+      72.25
+    ],
+    "1071": [
+      170.25,
+      253.75
+    ],
+    "1072": [
+      163.25,
+      253.75
+    ],
+    "1079": [
+      112.25,
+      2.25
+    ],
+    "1080": [
+      119.25,
+      2.25
+    ],
+    "westApproach": [
+      74.4,
+      85.19999999999999
+    ],
+    "westBridge": [
+      86.2,
+      88.6
+    ],
+    "westRamp": [
+      100.6,
+      99.80000000000001
+    ],
+    "midBridge": [
+      113.2,
+      107.4
+    ],
+    "eastRamp": [
+      130.6,
+      112.0
+    ],
+    "eastBridge": [
+      150.0,
+      116.19999999999999
+    ],
+    "eastApproach": [
+      160.4,
+      118.6
+    ],
+    "pavilion": [
+      51.8,
+      110.19999999999999
+    ],
+    "northPath": [
+      143.0,
+      182.2
+    ],
+    "upperMeadow": [
+      70.0,
+      204.0
+    ],
+    "southMeadow": [
+      113.6,
+      58.19999999999999
+    ],
+    "westPath": [
+      37.6,
+      105.19999999999999
+    ],
+    "westTurn": [
+      53.2,
+      83.4
+    ],
+    "eastPath": [
+      188.6,
+      124.4
+    ],
+    "northCross": [
+      97.6,
+      127.0
+    ],
+    "southPath": [
+      105.0,
+      20.80000000000001
+    ],
+    "eastCross": [
+      180.2,
+      112.6
+    ]
+  },
+  "blockedProbesXZ": {
+    "stream1": [
+      26.0,
+      150.0
+    ],
+    "stream2": [
+      67.6,
+      129.0
+    ],
+    "stream3": [
+      94.6,
+      113.4
+    ],
+    "pier": [
+      128.2,
+      101.0
+    ],
+    "stream4": [
+      143.4,
+      88.19999999999999
+    ],
+    "stream5": [
+      169.6,
+      81.6
+    ],
+    "stream6": [
+      194.0,
+      56.80000000000001
+    ],
+    "stream7": [
+      220.0,
+      46.19999999999999
+    ],
+    "pavilionBench": [
+      51.4,
+      116.0
+    ],
+    "willowRoot": [
+      41.0,
+      116.80000000000001
+    ],
+    "rockSouth": [
+      107.6,
+      70.0
+    ],
+    "rockNorth": [
+      71.0,
+      220.0
+    ],
+    "azalea": [
+      26.2,
+      99.0
+    ]
+  },
+  "localCollisionPatch": {
+    "label": "翠野石桥·凉亭、瓦檐和长凳",
+    "blockPolygonsUnityXZ": [
+      [
+        [
+          42.4,
+          122.6
+        ],
+        [
+          45.9,
+          125.2
+        ],
+        [
+          57.6,
+          127.7
+        ],
+        [
+          58.3,
+          125.7
+        ],
+        [
+          61.8,
+          122.6
+        ],
+        [
+          59.6,
+          121.1
+        ],
+        [
+          59.6,
+          115.1
+        ],
+        [
+          49,
+          112.7
+        ],
+        [
+          44.6,
+          114.5
+        ],
+        [
+          44.6,
+          120.8
+        ],
+        [
+          42.6,
+          121.4
+        ]
+      ]
+    ],
+    "operation": "After original mask, remove cell centers in or on these polygons, then retain the 4-connected component containing spawn.",
+    "previousPlanSha256": "e27c4dd08dea13f3f9fea85be6221fee1006393e0118a9c3aa5e0ca8c54e7501",
+    "previousMaskPackedSha256": "95a7eee2f7570ee6de772c6f0cf27399092fe5ad3e6e6ed1739194b33203b1c3",
+    "previousWalkable": 185087,
+    "walkableCells": 184487,
+    "changedCells": 600,
+    "disconnectedCells": 0,
+    "triggerChanges": {}
+  }
+}
