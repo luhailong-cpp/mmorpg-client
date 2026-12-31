@@ -1,0 +1,3016 @@
+{
+  "sceneId": 7001,
+  "key": "map07001",
+  "revision": "hd50-40-7001-new-20261229-charstyle-v2",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 192.0,
+      "height": 160.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 4.6875,
+      "width": 187.5,
+      "height": 155.3125
+    },
+    "cellSize": 0.5,
+    "spawnWorld": {
+      "x": 72.0,
+      "y": 0.0,
+      "z": 100.0
+    },
+    "walkmaskColumns": 384,
+    "walkmaskRows": 320,
+    "referenceWidth": 6000,
+    "referenceHeight": 4970,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 6000,
+      "height": 4970
+    }
+  },
+  "metadata": [
+    {
+      "file": "Assets/Resources/World/QdaoMaps20261102/map07001/pc07001-festivals-20261123-v001/spring/5d64d74625f15dab671965ebecc30d4253296797ee4509fc2f01754452fa9c79/source.json",
+      "sha256": "4ae37d68b3af048816f22f79b7c14676bbd53f368fdfc36a2b3f1906d274654b",
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f"
+    },
+    {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241",
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f"
+    }
+  ],
+  "portalRecords": [
+    {
+      "portalId": 1083,
+      "pairPortalId": 1084,
+      "fromSceneId": 7000,
+      "toSceneId": 7001,
+      "fromUnityX": 262.25,
+      "fromUnityZ": 123.75,
+      "toLandingUnityX": 14.75,
+      "toLandingUnityZ": 124.75,
+      "fromServerX": 123.75,
+      "fromServerY": 262.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 124.75,
+      "toLandingServerY": 14.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往溪洞草甸",
+      "enabled": true
+    },
+    {
+      "portalId": 1084,
+      "pairPortalId": 1083,
+      "fromSceneId": 7001,
+      "toSceneId": 7000,
+      "fromUnityX": 7.75,
+      "fromUnityZ": 124.75,
+      "toLandingUnityX": 255.25,
+      "toLandingUnityZ": 123.75,
+      "fromServerX": 124.75,
+      "fromServerY": 7.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 123.75,
+      "toLandingServerY": 255.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往幽谷溪桥",
+      "enabled": true
+    },
+    {
+      "portalId": 1085,
+      "pairPortalId": 1086,
+      "fromSceneId": 6000,
+      "toSceneId": 7001,
+      "fromUnityX": 60.25,
+      "fromUnityZ": 8.25,
+      "toLandingUnityX": 78.25,
+      "toLandingUnityZ": 142.75,
+      "fromServerX": 8.25,
+      "fromServerY": 60.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 142.75,
+      "toLandingServerY": 78.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往溪洞草甸",
+      "enabled": true
+    },
+    {
+      "portalId": 1086,
+      "pairPortalId": 1085,
+      "fromSceneId": 7001,
+      "toSceneId": 6000,
+      "fromUnityX": 78.25,
+      "fromUnityZ": 149.75,
+      "toLandingUnityX": 53.25,
+      "toLandingUnityZ": 8.25,
+      "fromServerX": 149.75,
+      "fromServerY": 78.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 8.25,
+      "toLandingServerY": 53.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往林地双坛",
+      "enabled": true
+    }
+  ],
+  "scenePixels": [
+    16384,
+    13568
+  ],
+  "contextPixels": [
+    1664,
+    1378
+  ],
+  "masterFromUnity": "[X*16384/187.5, (160-Z)*13568/155.3125]",
+  "referenceFromUnity": "[32*X, (160-Z)*32]",
+  "serverFromUnity": "[Z,X,0]",
+  "maskIndex": "[319-floor(Z/0.5), floor(X/0.5)]",
+  "sampling": "Cell centers from NW. Count centers in effective rect only. Block east/south padding and partial south row 310. Project center into context then floor. 4-connected spawn region only.",
+  "footprints": {
+    "nw": [
+      [
+        0,
+        0
+      ],
+      [
+        178,
+        0
+      ],
+      [
+        208,
+        24
+      ],
+      [
+        244,
+        22
+      ],
+      [
+        260,
+        61
+      ],
+      [
+        210,
+        72
+      ],
+      [
+        201,
+        102
+      ],
+      [
+        155,
+        125
+      ],
+      [
+        90,
+        133
+      ],
+      [
+        67,
+        174
+      ],
+      [
+        2,
+        194
+      ]
+    ],
+    "north": [
+      [
+        424,
+        0
+      ],
+      [
+        620,
+        0
+      ],
+      [
+        572,
+        28
+      ],
+      [
+        471,
+        30
+      ]
+    ],
+    "north-east": [
+      [
+        740,
+        0
+      ],
+      [
+        1001,
+        0
+      ],
+      [
+        966,
+        33
+      ],
+      [
+        907,
+        44
+      ],
+      [
+        838,
+        72
+      ],
+      [
+        794,
+        68
+      ],
+      [
+        775,
+        34
+      ]
+    ],
+    "ne": [
+      [
+        1362,
+        0
+      ],
+      [
+        1664,
+        0
+      ],
+      [
+        1664,
+        134
+      ],
+      [
+        1601,
+        128
+      ],
+      [
+        1545,
+        119
+      ],
+      [
+        1482,
+        113
+      ],
+      [
+        1468,
+        93
+      ],
+      [
+        1382,
+        80
+      ],
+      [
+        1352,
+        58
+      ]
+    ],
+    "west shrub": [
+      [
+        20,
+        475
+      ],
+      [
+        89,
+        433
+      ],
+      [
+        99,
+        397
+      ],
+      [
+        140,
+        364
+      ],
+      [
+        207,
+        356
+      ],
+      [
+        276,
+        386
+      ],
+      [
+        293,
+        412
+      ],
+      [
+        238,
+        431
+      ],
+      [
+        208,
+        477
+      ],
+      [
+        94,
+        493
+      ],
+      [
+        69,
+        481
+      ]
+    ],
+    "west bank": [
+      [
+        93,
+        536
+      ],
+      [
+        125,
+        480
+      ],
+      [
+        183,
+        469
+      ],
+      [
+        227,
+        483
+      ],
+      [
+        267,
+        532
+      ],
+      [
+        292,
+        563
+      ],
+      [
+        231,
+        587
+      ],
+      [
+        153,
+        612
+      ],
+      [
+        99,
+        608
+      ],
+      [
+        83,
+        580
+      ]
+    ],
+    "west flowers": [
+      [
+        61,
+        781
+      ],
+      [
+        126,
+        713
+      ],
+      [
+        185,
+        706
+      ],
+      [
+        243,
+        730
+      ],
+      [
+        265,
+        760
+      ],
+      [
+        190,
+        794
+      ],
+      [
+        146,
+        860
+      ],
+      [
+        76,
+        873
+      ],
+      [
+        42,
+        827
+      ]
+    ],
+    "west spur": [
+      [
+        264,
+        710
+      ],
+      [
+        290,
+        674
+      ],
+      [
+        324,
+        681
+      ],
+      [
+        348,
+        710
+      ],
+      [
+        318,
+        718
+      ]
+    ],
+    "west ledge": [
+      [
+        394,
+        357
+      ],
+      [
+        473,
+        346
+      ],
+      [
+        509,
+        364
+      ],
+      [
+        541,
+        405
+      ],
+      [
+        468,
+        423
+      ],
+      [
+        435,
+        451
+      ],
+      [
+        352,
+        463
+      ],
+      [
+        354,
+        438
+      ],
+      [
+        388,
+        410
+      ],
+      [
+        365,
+        387
+      ]
+    ],
+    "north ledge": [
+      [
+        525,
+        383
+      ],
+      [
+        599,
+        335
+      ],
+      [
+        674,
+        307
+      ],
+      [
+        741,
+        321
+      ],
+      [
+        819,
+        368
+      ],
+      [
+        868,
+        361
+      ],
+      [
+        926,
+        379
+      ],
+      [
+        905,
+        411
+      ],
+      [
+        865,
+        419
+      ],
+      [
+        887,
+        445
+      ],
+      [
+        822,
+        461
+      ],
+      [
+        715,
+        462
+      ],
+      [
+        667,
+        438
+      ],
+      [
+        634,
+        403
+      ],
+      [
+        569,
+        404
+      ]
+    ],
+    "north pebble": [
+      [
+        409,
+        559
+      ],
+      [
+        420,
+        539
+      ],
+      [
+        453,
+        532
+      ],
+      [
+        487,
+        551
+      ],
+      [
+        472,
+        563
+      ]
+    ],
+    "rock roses": [
+      [
+        907,
+        537
+      ],
+      [
+        951,
+        503
+      ],
+      [
+        1022,
+        491
+      ],
+      [
+        1056,
+        518
+      ],
+      [
+        1109,
+        520
+      ],
+      [
+        1138,
+        547
+      ],
+      [
+        1152,
+        574
+      ],
+      [
+        1077,
+        583
+      ],
+      [
+        1031,
+        568
+      ],
+      [
+        1013,
+        551
+      ],
+      [
+        934,
+        547
+      ]
+    ],
+    "east ridge": [
+      [
+        1099,
+        389
+      ],
+      [
+        1148,
+        358
+      ],
+      [
+        1210,
+        353
+      ],
+      [
+        1247,
+        316
+      ],
+      [
+        1353,
+        298
+      ],
+      [
+        1458,
+        277
+      ],
+      [
+        1476,
+        245
+      ],
+      [
+        1554,
+        209
+      ],
+      [
+        1664,
+        179
+      ],
+      [
+        1664,
+        367
+      ],
+      [
+        1620,
+        356
+      ],
+      [
+        1541,
+        391
+      ],
+      [
+        1441,
+        373
+      ],
+      [
+        1333,
+        423
+      ],
+      [
+        1250,
+        436
+      ],
+      [
+        1184,
+        406
+      ]
+    ],
+    "birch1": [
+      [
+        1351,
+        740
+      ],
+      [
+        1367,
+        701
+      ],
+      [
+        1392,
+        683
+      ],
+      [
+        1433,
+        696
+      ],
+      [
+        1436,
+        739
+      ],
+      [
+        1400,
+        762
+      ]
+    ],
+    "birch2": [
+      [
+        1443,
+        635
+      ],
+      [
+        1456,
+        583
+      ],
+      [
+        1484,
+        580
+      ],
+      [
+        1512,
+        610
+      ],
+      [
+        1497,
+        643
+      ],
+      [
+        1463,
+        645
+      ]
+    ],
+    "birch3": [
+      [
+        1549,
+        733
+      ],
+      [
+        1557,
+        684
+      ],
+      [
+        1581,
+        675
+      ],
+      [
+        1623,
+        695
+      ],
+      [
+        1613,
+        734
+      ]
+    ],
+    "birch4": [
+      [
+        1540,
+        573
+      ],
+      [
+        1550,
+        517
+      ],
+      [
+        1607,
+        513
+      ],
+      [
+        1625,
+        561
+      ],
+      [
+        1589,
+        583
+      ]
+    ],
+    "birch5": [
+      [
+        1633,
+        648
+      ],
+      [
+        1642,
+        596
+      ],
+      [
+        1664,
+        593
+      ],
+      [
+        1664,
+        668
+      ]
+    ],
+    "east pebbles": [
+      [
+        1388,
+        782
+      ],
+      [
+        1446,
+        752
+      ],
+      [
+        1472,
+        737
+      ],
+      [
+        1511,
+        743
+      ],
+      [
+        1555,
+        785
+      ],
+      [
+        1507,
+        811
+      ],
+      [
+        1430,
+        801
+      ]
+    ],
+    "loop west": [
+      [
+        468,
+        691
+      ],
+      [
+        500,
+        653
+      ],
+      [
+        573,
+        628
+      ],
+      [
+        631,
+        629
+      ],
+      [
+        658,
+        661
+      ],
+      [
+        609,
+        684
+      ],
+      [
+        568,
+        699
+      ],
+      [
+        521,
+        710
+      ]
+    ],
+    "limestone": [
+      [
+        751,
+        754
+      ],
+      [
+        779,
+        727
+      ],
+      [
+        826,
+        710
+      ],
+      [
+        791,
+        696
+      ],
+      [
+        813,
+        686
+      ],
+      [
+        868,
+        687
+      ],
+      [
+        902,
+        653
+      ],
+      [
+        965,
+        636
+      ],
+      [
+        993,
+        685
+      ],
+      [
+        1042,
+        693
+      ],
+      [
+        1084,
+        744
+      ],
+      [
+        1123,
+        750
+      ],
+      [
+        1146,
+        781
+      ],
+      [
+        1107,
+        788
+      ],
+      [
+        1062,
+        806
+      ],
+      [
+        978,
+        791
+      ],
+      [
+        930,
+        794
+      ],
+      [
+        900,
+        763
+      ],
+      [
+        805,
+        767
+      ]
+    ],
+    "south outcrop": [
+      [
+        704,
+        814
+      ],
+      [
+        762,
+        794
+      ],
+      [
+        803,
+        795
+      ],
+      [
+        864,
+        830
+      ],
+      [
+        882,
+        855
+      ],
+      [
+        848,
+        870
+      ],
+      [
+        768,
+        857
+      ],
+      [
+        741,
+        844
+      ]
+    ],
+    "loop south": [
+      [
+        882,
+        961
+      ],
+      [
+        901,
+        945
+      ],
+      [
+        925,
+        942
+      ],
+      [
+        952,
+        919
+      ],
+      [
+        979,
+        921
+      ],
+      [
+        1005,
+        950
+      ],
+      [
+        971,
+        967
+      ],
+      [
+        929,
+        962
+      ],
+      [
+        893,
+        972
+      ]
+    ],
+    "fork shrub": [
+      [
+        1284,
+        949
+      ],
+      [
+        1314,
+        917
+      ],
+      [
+        1366,
+        876
+      ],
+      [
+        1431,
+        878
+      ],
+      [
+        1480,
+        911
+      ],
+      [
+        1447,
+        934
+      ],
+      [
+        1380,
+        945
+      ],
+      [
+        1327,
+        965
+      ]
+    ],
+    "cave": [
+      [
+        0,
+        1140
+      ],
+      [
+        0,
+        1062
+      ],
+      [
+        38,
+        1017
+      ],
+      [
+        70,
+        975
+      ],
+      [
+        126,
+        950
+      ],
+      [
+        170,
+        901
+      ],
+      [
+        225,
+        876
+      ],
+      [
+        281,
+        861
+      ],
+      [
+        343,
+        833
+      ],
+      [
+        387,
+        796
+      ],
+      [
+        459,
+        805
+      ],
+      [
+        489,
+        869
+      ],
+      [
+        535,
+        892
+      ],
+      [
+        575,
+        935
+      ],
+      [
+        629,
+        982
+      ],
+      [
+        650,
+        1061
+      ],
+      [
+        614,
+        1079
+      ],
+      [
+        572,
+        1079
+      ],
+      [
+        570,
+        1107
+      ],
+      [
+        529,
+        1124
+      ],
+      [
+        481,
+        1105
+      ],
+      [
+        398,
+        1092
+      ],
+      [
+        373,
+        1069
+      ],
+      [
+        367,
+        1030
+      ],
+      [
+        314,
+        1024
+      ],
+      [
+        298,
+        1051
+      ],
+      [
+        293,
+        1090
+      ],
+      [
+        246,
+        1112
+      ],
+      [
+        187,
+        1128
+      ],
+      [
+        113,
+        1155
+      ],
+      [
+        52,
+        1162
+      ]
+    ],
+    "creek north": [
+      [
+        366,
+        1105
+      ],
+      [
+        407,
+        1080
+      ],
+      [
+        474,
+        1094
+      ],
+      [
+        507,
+        1116
+      ],
+      [
+        552,
+        1107
+      ],
+      [
+        562,
+        1135
+      ],
+      [
+        541,
+        1155
+      ],
+      [
+        461,
+        1162
+      ],
+      [
+        421,
+        1140
+      ],
+      [
+        387,
+        1147
+      ]
+    ],
+    "creek south": [
+      [
+        368,
+        1186
+      ],
+      [
+        420,
+        1183
+      ],
+      [
+        523,
+        1190
+      ],
+      [
+        510,
+        1218
+      ],
+      [
+        474,
+        1235
+      ],
+      [
+        538,
+        1256
+      ],
+      [
+        601,
+        1261
+      ],
+      [
+        659,
+        1277
+      ],
+      [
+        673,
+        1311
+      ],
+      [
+        635,
+        1336
+      ],
+      [
+        662,
+        1378
+      ],
+      [
+        503,
+        1378
+      ],
+      [
+        516,
+        1342
+      ],
+      [
+        451,
+        1315
+      ],
+      [
+        389,
+        1282
+      ],
+      [
+        338,
+        1255
+      ],
+      [
+        334,
+        1228
+      ]
+    ],
+    "sw": [
+      [
+        0,
+        1302
+      ],
+      [
+        56,
+        1263
+      ],
+      [
+        111,
+        1240
+      ],
+      [
+        182,
+        1253
+      ],
+      [
+        251,
+        1324
+      ],
+      [
+        307,
+        1326
+      ],
+      [
+        379,
+        1378
+      ],
+      [
+        0,
+        1378
+      ]
+    ],
+    "south rose": [
+      [
+        772,
+        1199
+      ],
+      [
+        799,
+        1168
+      ],
+      [
+        883,
+        1157
+      ],
+      [
+        910,
+        1183
+      ],
+      [
+        955,
+        1222
+      ],
+      [
+        911,
+        1237
+      ],
+      [
+        851,
+        1223
+      ],
+      [
+        780,
+        1221
+      ]
+    ],
+    "south": [
+      [
+        832,
+        1378
+      ],
+      [
+        915,
+        1332
+      ],
+      [
+        975,
+        1305
+      ],
+      [
+        1039,
+        1284
+      ],
+      [
+        1100,
+        1285
+      ],
+      [
+        1164,
+        1313
+      ],
+      [
+        1201,
+        1297
+      ],
+      [
+        1266,
+        1331
+      ],
+      [
+        1341,
+        1310
+      ],
+      [
+        1465,
+        1378
+      ]
+    ],
+    "se": [
+      [
+        1455,
+        1165
+      ],
+      [
+        1490,
+        1134
+      ],
+      [
+        1526,
+        1112
+      ],
+      [
+        1553,
+        1070
+      ],
+      [
+        1619,
+        1067
+      ],
+      [
+        1664,
+        1076
+      ],
+      [
+        1664,
+        1223
+      ],
+      [
+        1616,
+        1224
+      ],
+      [
+        1548,
+        1199
+      ],
+      [
+        1509,
+        1200
+      ]
+    ],
+    "south pebble": [
+      [
+        1387,
+        1257
+      ],
+      [
+        1408,
+        1238
+      ],
+      [
+        1438,
+        1237
+      ],
+      [
+        1454,
+        1258
+      ],
+      [
+        1421,
+        1267
+      ]
+    ]
+  },
+  "canopyHeightCaps": {
+    "nw": 41,
+    "north": 14,
+    "north-east": 14,
+    "ne": 41,
+    "west shrub": 41,
+    "west bank": 41,
+    "west flowers": 41,
+    "west spur": 14,
+    "west ledge": 31,
+    "north ledge": 31,
+    "north pebble": 10,
+    "rock roses": 10,
+    "east ridge": 53,
+    "birch1": 18,
+    "birch2": 18,
+    "birch3": 18,
+    "birch4": 18,
+    "birch5": 18,
+    "east pebbles": 10,
+    "loop west": 31,
+    "limestone": 10,
+    "south outcrop": 10,
+    "loop south": 10,
+    "fork shrub": 31,
+    "cave": 43,
+    "creek north": 0,
+    "creek south": 0,
+    "sw": 41,
+    "south rose": 10,
+    "south": 41,
+    "se": 41,
+    "south pebble": 10
+  },
+  "footprintRule": "Fill polygons as integer OpenCV contours in 1664x1378 context, inclusive edges. Per column exclude rows strictly above firstY+min(cap,0.44*(lastY-firstY)) to allow walking behind crowns, slopes and rocky overhangs. No canopy adjustment for creek. Four stepping stones span gap between creek polygons.",
+  "walkProbes": {
+    "出生": [
+      72,
+      0,
+      100
+    ],
+    "落点1083": [
+      14.75,
+      0,
+      124.75
+    ],
+    "传送1084": [
+      7.75,
+      0,
+      124.75
+    ],
+    "落点1085": [
+      78.25,
+      0,
+      142.75
+    ],
+    "传送1086": [
+      78.25,
+      0,
+      149.75
+    ],
+    "北口": [
+      74.93239,
+      0,
+      158.30937
+    ],
+    "西口": [
+      1.80288,
+      0,
+      125.84928
+    ],
+    "北岔": [
+      25.91647,
+      0,
+      124.7222
+    ],
+    "西路": [
+      31.32512,
+      0,
+      106.12527
+    ],
+    "洞后坡": [
+      28.17007,
+      0,
+      64.98662
+    ],
+    "洞口": [
+      37.52254,
+      0,
+      41.09239
+    ],
+    "洞前": [
+      35.49429,
+      0,
+      34.89341
+    ],
+    "西南口": [
+      2.47897,
+      0,
+      16.18378
+    ],
+    "踏石西": [
+      41.12831,
+      0,
+      29.25798
+    ],
+    "踏石一": [
+      46.42428,
+      0,
+      28.2436
+    ],
+    "踏石二": [
+      51.26953,
+      0,
+      27.79277
+    ],
+    "踏石三": [
+      56.22746,
+      0,
+      27.34194
+    ],
+    "踏石四": [
+      61.63612,
+      0,
+      26.8911
+    ],
+    "踏石东": [
+      65.69261,
+      0,
+      26.66568
+    ],
+    "南岔": [
+      101.41226,
+      0,
+      45.60073
+    ],
+    "外环西南": [
+      71.77734,
+      0,
+      61.94349
+    ],
+    "外环西": [
+      63.10096,
+      0,
+      73.8906
+    ],
+    "外环西北": [
+      80.003,
+      0,
+      90.00794
+    ],
+    "外环北": [
+      103.77855,
+      0,
+      96.88316
+    ],
+    "外环东北": [
+      131.27254,
+      0,
+      87.97918
+    ],
+    "外环东": [
+      137.80799,
+      0,
+      75.91936
+    ],
+    "外环东南": [
+      137.13191,
+      0,
+      54.84284
+    ],
+    "东岔": [
+      149.86478,
+      0,
+      65.43745
+    ],
+    "东口": [
+      185.35907,
+      0,
+      72.76352
+    ],
+    "东南口": [
+      182.54207,
+      0,
+      7.16709
+    ],
+    "南草甸": [
+      129.58233,
+      0,
+      30.38507
+    ],
+    "西草甸": [
+      51.49489,
+      0,
+      87.64106
+    ],
+    "东草甸": [
+      168.00631,
+      0,
+      52.25054
+    ],
+    "北草甸": [
+      126.20192,
+      0,
+      133.62618
+    ],
+    "白桦林间": [
+      169.80919,
+      0,
+      83.13271
+    ],
+    "林间通道": [
+      146.25901,
+      0,
+      104.20923
+    ],
+    "石群北": [
+      93.97536,
+      0,
+      87.19022
+    ],
+    "石群南": [
+      113.13101,
+      0,
+      61.37994
+    ],
+    "洞上岔": [
+      35.15625,
+      0,
+      74.45415
+    ]
+  },
+  "blockProbes": {
+    "西岩": [
+      24.11358,
+      0,
+      98.91192
+    ],
+    "山岩": [
+      101.97566,
+      0,
+      78.96249
+    ],
+    "环石": [
+      113.69441,
+      0,
+      73.43977
+    ],
+    "洞顶": [
+      38.19862,
+      0,
+      53.37763
+    ],
+    "洞左": [
+      22.76142,
+      0,
+      44.69907
+    ],
+    "洞右": [
+      59.04447,
+      0,
+      45.82615
+    ],
+    "溪起": [
+      51.83293,
+      0,
+      34.89341
+    ],
+    "溪弯": [
+      56.34014,
+      0,
+      32.41382
+    ],
+    "溪中": [
+      42.93119,
+      0,
+      20.80483
+    ],
+    "溪尾": [
+      64.34044,
+      0,
+      8.74501
+    ],
+    "溪南岸": [
+      62.19952,
+      0,
+      14.04232
+    ],
+    "白桦西": [
+      157.30168,
+      0,
+      76.59561
+    ],
+    "白桦东": [
+      178.59826,
+      0,
+      79.18791
+    ],
+    "白桦北": [
+      166.09075,
+      0,
+      89.21898
+    ],
+    "北岩": [
+      87.89062,
+      0,
+      112.54966
+    ],
+    "西北岩": [
+      12.73287,
+      0,
+      150.41977
+    ],
+    "东北岩": [
+      174.09105,
+      0,
+      150.8706
+    ],
+    "南岩": [
+      118.76502,
+      0,
+      8.74501
+    ],
+    "北花石": [
+      122.93419,
+      0,
+      97.55942
+    ],
+    "西南树": [
+      18.93029,
+      0,
+      7.84334
+    ],
+    "东南岩": [
+      180.6265,
+      0,
+      28.2436
+    ],
+    "南花石": [
+      100.84886,
+      0,
+      23.50984
+    ],
+    "东侧补边": [
+      190,
+      0,
+      80
+    ],
+    "南侧补边": [
+      75,
+      0,
+      2
+    ]
+  },
+  "triggerChecks": {
+    "传送1084": {
+      "radius": 3.2,
+      "cells": 129,
+      "allOpen": true
+    },
+    "传送1086": {
+      "radius": 3.2,
+      "cells": 129,
+      "allOpen": true
+    }
+  },
+  "queryRoutes": [
+    {
+      "start": "出生",
+      "end": "落点1083",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "传送1084",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "落点1085",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "传送1086",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "北口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "西口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "北岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "西路",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "洞后坡",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "洞口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "洞前",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "西南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "踏石西",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "踏石一",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "踏石二",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "踏石三",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "踏石四",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "踏石东",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "南岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "外环西南",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "外环西",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "外环西北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "外环北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "外环东北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "外环东",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "外环东南",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "东岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "东口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "东南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "南草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "西草甸",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "东草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "北草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "白桦林间",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "林间通道",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "石群北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "出生",
+      "end": "石群南",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "出生",
+      "end": "洞上岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "传送1084",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "落点1085",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "传送1086",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "北口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "西口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "洞口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1083",
+      "end": "西南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1083",
+      "end": "东口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1083",
+      "end": "东南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1084",
+      "end": "落点1085",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1084",
+      "end": "传送1086",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1084",
+      "end": "北口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1084",
+      "end": "西口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1084",
+      "end": "洞口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1084",
+      "end": "西南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1084",
+      "end": "东口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1084",
+      "end": "东南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "传送1086",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1085",
+      "end": "北口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1085",
+      "end": "西口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1085",
+      "end": "洞口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "西南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "东口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "东南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1086",
+      "end": "北口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1086",
+      "end": "西口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1086",
+      "end": "洞口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1086",
+      "end": "西南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1086",
+      "end": "东口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1086",
+      "end": "东南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "北岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "北岔",
+      "end": "西路",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西路",
+      "end": "洞上岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "洞上岔",
+      "end": "洞后坡",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "北岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西南口",
+      "end": "洞前",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞前",
+      "end": "洞口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞前",
+      "end": "踏石西",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石西",
+      "end": "踏石一",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石一",
+      "end": "踏石二",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石二",
+      "end": "踏石三",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石三",
+      "end": "踏石四",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石四",
+      "end": "踏石东",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石东",
+      "end": "南岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "南岔",
+      "end": "外环西南",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西南",
+      "end": "外环西",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西",
+      "end": "外环西北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西北",
+      "end": "外环北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环北",
+      "end": "外环东北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东北",
+      "end": "外环东",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东",
+      "end": "东岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "东岔",
+      "end": "外环东南",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东南",
+      "end": "南岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "东口",
+      "end": "东岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东岔",
+      "end": "东草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东草甸",
+      "end": "东南口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "洞上岔",
+      "end": "西草甸",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西草甸",
+      "end": "外环西",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "北草甸",
+      "end": "林间通道",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "林间通道",
+      "end": "白桦林间",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "白桦林间",
+      "end": "东岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石西",
+      "end": "踏石东",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1083",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1084",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1086",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "北口",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西口",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "北岔",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西路",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞后坡",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞口",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "洞前",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西南口",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石西",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石一",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石二",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石三",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石四",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石东",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "南岔",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "外环西南",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "外环西",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "外环西北",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环北",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东北",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "外环东南",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东岔",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东口",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东南口",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "南草甸",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西草甸",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "东草甸",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "北草甸",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "白桦林间",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "林间通道",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "石群北",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "石群南",
+      "end": "出生",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "洞上岔",
+      "end": "出生",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1084",
+      "end": "落点1083",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "落点1085",
+      "end": "落点1083",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1086",
+      "end": "落点1083",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "北口",
+      "end": "落点1083",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西口",
+      "end": "落点1083",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞口",
+      "end": "落点1083",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西南口",
+      "end": "落点1083",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东口",
+      "end": "落点1083",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东南口",
+      "end": "落点1083",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "落点1085",
+      "end": "传送1084",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "传送1086",
+      "end": "传送1084",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "北口",
+      "end": "传送1084",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西口",
+      "end": "传送1084",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞口",
+      "end": "传送1084",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西南口",
+      "end": "传送1084",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东口",
+      "end": "传送1084",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东南口",
+      "end": "传送1084",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "传送1086",
+      "end": "落点1085",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "北口",
+      "end": "落点1085",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西口",
+      "end": "落点1085",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞口",
+      "end": "落点1085",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西南口",
+      "end": "落点1085",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东口",
+      "end": "落点1085",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东南口",
+      "end": "落点1085",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "北口",
+      "end": "传送1086",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西口",
+      "end": "传送1086",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞口",
+      "end": "传送1086",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西南口",
+      "end": "传送1086",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东口",
+      "end": "传送1086",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东南口",
+      "end": "传送1086",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "北岔",
+      "end": "落点1085",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "西路",
+      "end": "北岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "洞上岔",
+      "end": "西路",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "洞后坡",
+      "end": "洞上岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "北岔",
+      "end": "落点1083",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞前",
+      "end": "西南口",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "洞口",
+      "end": "洞前",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石西",
+      "end": "洞前",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石一",
+      "end": "踏石西",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石二",
+      "end": "踏石一",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石三",
+      "end": "踏石二",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石四",
+      "end": "踏石三",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "踏石东",
+      "end": "踏石四",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "南岔",
+      "end": "踏石东",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西南",
+      "end": "南岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西",
+      "end": "外环西南",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西北",
+      "end": "外环西",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环北",
+      "end": "外环西北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东北",
+      "end": "外环北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东",
+      "end": "外环东北",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "东岔",
+      "end": "外环东",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环东南",
+      "end": "东岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "南岔",
+      "end": "外环东南",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "东岔",
+      "end": "东口",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东草甸",
+      "end": "东岔",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东南口",
+      "end": "东草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "西草甸",
+      "end": "洞上岔",
+      "complete": true,
+      "straight": true
+    },
+    {
+      "start": "外环西",
+      "end": "西草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "林间通道",
+      "end": "北草甸",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "白桦林间",
+      "end": "林间通道",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "东岔",
+      "end": "白桦林间",
+      "complete": true,
+      "straight": false
+    },
+    {
+      "start": "踏石东",
+      "end": "踏石西",
+      "complete": true,
+      "straight": true
+    }
+  ]
+}
