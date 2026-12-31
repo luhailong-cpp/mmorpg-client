@@ -1,0 +1,1916 @@
+{
+  "key": "linghe-ferry",
+  "sceneId": 7,
+  "revision": "hd50-23-7-new-hd3-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": -56.2139892578125,
+      "width": 348.1640625,
+      "height": 464.21875
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 340.00396728515625,
+      "height": 408.0047607421875
+    },
+    "cellSize": 1.5,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 13696,
+      "height": 16384
+    },
+    "referenceWidth": 13696,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 233,
+    "walkmaskRows": 310,
+    "spawnWorld": {
+      "x": 56.667327880859375,
+      "y": 0.0,
+      "z": 134.8682403564453
+    }
+  },
+  "reference": {
+    "source": {
+      "path": "Assets/Resources/World/QdaoMaps20261102/linghe-ferry/linghe-ferry-20261128-v001/spring/e1adb6c5f1f506b1e7d887cf3cf0220683fd8c41db781286d64433c6576bc7c4/source.json",
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+      "sha256": "701fec5958e771b33219aafa7ff311813007427ff07574d94794ef70cf5b0f64"
+    },
+    "worldPortals": {
+      "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    },
+    "metadata": {
+      "worldRect": {
+        "x": 0.0,
+        "y": -56.2139892578125,
+        "width": 348.1640625,
+        "height": 464.21875
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 340.00396728515625,
+        "height": 408.0047607421875
+      },
+      "referenceWidth": 6000,
+      "referenceHeight": 7200,
+      "layoutPixels": {
+        "width": 6144,
+        "height": 8192
+      },
+      "walkmaskColumns": 233,
+      "walkmaskRows": 310,
+      "cellSize": 1.5,
+      "spawnWorld": {
+        "x": 56.667327880859375,
+        "y": 0.0,
+        "z": 134.8682403564453
+      },
+      "imageRect": {
+        "x": 0,
+        "y": 0,
+        "width": 6000,
+        "height": 7200
+      },
+      "revision": "linghe-ferry-20261128-v001"
+    }
+  },
+  "portals": [
+    {
+      "portalId": 1041,
+      "pairPortalId": 1042,
+      "fromSceneId": 33,
+      "toSceneId": 7,
+      "fromUnityX": 27.25,
+      "fromUnityZ": 21.25,
+      "toLandingUnityX": 222.75,
+      "toLandingUnityZ": 336.04,
+      "fromServerX": 21.25,
+      "fromServerY": 27.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 336.04,
+      "toLandingServerY": 222.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往灵禾渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1042,
+      "pairPortalId": 1041,
+      "fromSceneId": 7,
+      "toSceneId": 33,
+      "fromUnityX": 216.75,
+      "fromUnityZ": 340.54,
+      "toLandingUnityX": 27.25,
+      "toLandingUnityZ": 28.25,
+      "fromServerX": 340.54,
+      "fromServerY": 216.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 28.25,
+      "toLandingServerY": 27.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往赤陶集",
+      "enabled": true
+    },
+    {
+      "portalId": 1045,
+      "pairPortalId": 1046,
+      "fromSceneId": 12,
+      "toSceneId": 7,
+      "fromUnityX": 232.25,
+      "fromUnityZ": 70.25,
+      "toLandingUnityX": 5.25,
+      "toLandingUnityZ": 7.54,
+      "fromServerX": 70.25,
+      "fromServerY": 232.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 7.54,
+      "toLandingServerY": 5.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 2,
+      "displayName": "通往灵禾渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1046,
+      "pairPortalId": 1045,
+      "fromSceneId": 7,
+      "toSceneId": 12,
+      "fromUnityX": 5.25,
+      "fromUnityZ": 15.04,
+      "toLandingUnityX": 224.75,
+      "toLandingUnityZ": 69.75,
+      "fromServerX": 15.04,
+      "fromServerY": 5.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 69.75,
+      "toLandingServerY": 224.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 2,
+      "displayName": "通往荷风水榭",
+      "enabled": true
+    },
+    {
+      "portalId": 1047,
+      "pairPortalId": 1048,
+      "fromSceneId": 7,
+      "toSceneId": 13,
+      "fromUnityX": 17.25,
+      "fromUnityZ": 19.54,
+      "toLandingUnityX": 161.5,
+      "toLandingUnityZ": 270.5,
+      "fromServerX": 19.54,
+      "fromServerY": 17.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 270.5,
+      "toLandingServerY": 161.5,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 2,
+      "displayName": "通往玄潮泽",
+      "enabled": true
+    },
+    {
+      "portalId": 1048,
+      "pairPortalId": 1047,
+      "fromSceneId": 13,
+      "toSceneId": 7,
+      "fromUnityX": 160.5,
+      "fromUnityZ": 277.5,
+      "toLandingUnityX": 17.25,
+      "toLandingUnityZ": 27.04,
+      "fromServerX": 277.5,
+      "fromServerY": 160.5,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 27.04,
+      "toLandingServerY": 17.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 2,
+      "displayName": "通往灵禾渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1073,
+      "pairPortalId": 1074,
+      "fromSceneId": 2000,
+      "toSceneId": 7,
+      "fromUnityX": 32.25,
+      "fromUnityZ": 165.82,
+      "toLandingUnityX": 275.25,
+      "toLandingUnityZ": 193.54,
+      "fromServerX": 165.82,
+      "fromServerY": 32.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 193.54,
+      "toLandingServerY": 275.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往灵禾渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1074,
+      "pairPortalId": 1073,
+      "fromSceneId": 7,
+      "toSceneId": 2000,
+      "fromUnityX": 282.75,
+      "fromUnityZ": 193.54,
+      "toLandingUnityX": 39.25,
+      "toLandingUnityZ": 165.82,
+      "fromServerX": 193.54,
+      "fromServerY": 282.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 165.82,
+      "toLandingServerY": 39.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    }
+  ],
+  "context": "../hd50-23-7-new-20261229/plates/context.png",
+  "contextSha256": "afec4959f8f2e2e66650e0e55ccfcb46d99c70aeaa5d746cb76b72b3733ba96b",
+  "contextSize": [
+    1926,
+    2304
+  ],
+  "polygonCoordinates": "Half of context, 963x1152 px, NW origin, right/east and down/south. uv=(963*X/340.00396728515625,1152*(1-Z/408.0047607421875)).",
+  "sampling": "Double coordinates and rasterize using fillPoly/ellipse on context, obstacle groups then ellipses then decks/stairs then props. Sample clipped cell centers with floor. Drop disconnected islands outside spawn component. Keep original 233x310 world grid including blocked padding.",
+  "gridMapping": "col=floor(X/1.5),row=309-floor((Z+56.2139892578125)/1.5), server=(Z,X,0)",
+  "blocked": {
+    "north shore": [
+      [
+        [
+          778,
+          0
+        ],
+        [
+          963,
+          0
+        ],
+        [
+          963,
+          127
+        ],
+        [
+          913,
+          111
+        ],
+        [
+          860,
+          63
+        ],
+        [
+          807,
+          43
+        ],
+        [
+          764,
+          36
+        ]
+      ]
+    ],
+    "north grove": [
+      [
+        [
+          148,
+          51
+        ],
+        [
+          175,
+          39
+        ],
+        [
+          206,
+          66
+        ],
+        [
+          246,
+          72
+        ],
+        [
+          308,
+          95
+        ],
+        [
+          305,
+          118
+        ],
+        [
+          232,
+          113
+        ],
+        [
+          216,
+          100
+        ],
+        [
+          200,
+          74
+        ]
+      ],
+      [
+        [
+          770,
+          163
+        ],
+        [
+          791,
+          154
+        ],
+        [
+          816,
+          162
+        ],
+        [
+          842,
+          156
+        ],
+        [
+          869,
+          170
+        ],
+        [
+          802,
+          179
+        ],
+        [
+          776,
+          176
+        ]
+      ],
+      [
+        [
+          873,
+          215
+        ],
+        [
+          890,
+          196
+        ],
+        [
+          959,
+          188
+        ],
+        [
+          963,
+          227
+        ],
+        [
+          894,
+          231
+        ]
+      ]
+    ],
+    "terraced rice and retaining stones": [
+      [
+        [
+          0,
+          218
+        ],
+        [
+          108,
+          197
+        ],
+        [
+          193,
+          231
+        ],
+        [
+          234,
+          240
+        ],
+        [
+          310,
+          226
+        ],
+        [
+          335,
+          270
+        ],
+        [
+          375,
+          296
+        ],
+        [
+          316,
+          336
+        ],
+        [
+          280,
+          384
+        ],
+        [
+          218,
+          400
+        ],
+        [
+          174,
+          377
+        ],
+        [
+          140,
+          383
+        ],
+        [
+          104,
+          407
+        ],
+        [
+          0,
+          402
+        ]
+      ]
+    ],
+    "west grove": [
+      [
+        [
+          0,
+          205
+        ],
+        [
+          47,
+          194
+        ],
+        [
+          69,
+          200
+        ],
+        [
+          61,
+          218
+        ],
+        [
+          0,
+          224
+        ]
+      ],
+      [
+        [
+          0,
+          376
+        ],
+        [
+          36,
+          375
+        ],
+        [
+          87,
+          405
+        ],
+        [
+          67,
+          413
+        ],
+        [
+          0,
+          411
+        ]
+      ],
+      [
+        [
+          142,
+          502
+        ],
+        [
+          177,
+          483
+        ],
+        [
+          210,
+          469
+        ],
+        [
+          253,
+          491
+        ],
+        [
+          178,
+          500
+        ]
+      ]
+    ],
+    "woodland behind granary": [
+      [
+        [
+          284,
+          256
+        ],
+        [
+          315,
+          235
+        ],
+        [
+          376,
+          231
+        ],
+        [
+          410,
+          262
+        ],
+        [
+          454,
+          278
+        ],
+        [
+          470,
+          308
+        ],
+        [
+          527,
+          322
+        ],
+        [
+          545,
+          314
+        ],
+        [
+          591,
+          323
+        ],
+        [
+          548,
+          339
+        ],
+        [
+          499,
+          342
+        ],
+        [
+          459,
+          324
+        ],
+        [
+          370,
+          322
+        ]
+      ],
+      [
+        [
+          205,
+          393
+        ],
+        [
+          276,
+          363
+        ],
+        [
+          324,
+          373
+        ],
+        [
+          320,
+          404
+        ],
+        [
+          366,
+          421
+        ],
+        [
+          298,
+          423
+        ]
+      ]
+    ],
+    "granary": [
+      [
+        [
+          330,
+          324
+        ],
+        [
+          395,
+          311
+        ],
+        [
+          464,
+          329
+        ],
+        [
+          455,
+          372
+        ],
+        [
+          389,
+          393
+        ],
+        [
+          337,
+          378
+        ]
+      ],
+      [
+        [
+          451,
+          365
+        ],
+        [
+          468,
+          343
+        ],
+        [
+          492,
+          344
+        ],
+        [
+          500,
+          367
+        ],
+        [
+          467,
+          374
+        ]
+      ],
+      [
+        [
+          466,
+          382
+        ],
+        [
+          526,
+          361
+        ],
+        [
+          556,
+          370
+        ],
+        [
+          496,
+          397
+        ]
+      ]
+    ],
+    "grain": [
+      [
+        [
+          406,
+          509
+        ],
+        [
+          434,
+          496
+        ],
+        [
+          442,
+          475
+        ],
+        [
+          495,
+          460
+        ],
+        [
+          530,
+          465
+        ],
+        [
+          564,
+          475
+        ],
+        [
+          563,
+          492
+        ],
+        [
+          596,
+          517
+        ],
+        [
+          548,
+          527
+        ],
+        [
+          520,
+          536
+        ],
+        [
+          469,
+          519
+        ],
+        [
+          435,
+          524
+        ]
+      ],
+      [
+        [
+          698,
+          562
+        ],
+        [
+          759,
+          536
+        ],
+        [
+          796,
+          544
+        ],
+        [
+          796,
+          563
+        ],
+        [
+          753,
+          582
+        ]
+      ]
+    ],
+    "stream above bridge": [
+      [
+        [
+          654,
+          260
+        ],
+        [
+          695,
+          242
+        ],
+        [
+          750,
+          258
+        ],
+        [
+          847,
+          224
+        ],
+        [
+          914,
+          218
+        ],
+        [
+          963,
+          218
+        ],
+        [
+          963,
+          273
+        ],
+        [
+          884,
+          285
+        ],
+        [
+          862,
+          302
+        ],
+        [
+          786,
+          306
+        ],
+        [
+          693,
+          290
+        ]
+      ]
+    ],
+    "stream below bridge": [
+      [
+        [
+          746,
+          319
+        ],
+        [
+          858,
+          321
+        ],
+        [
+          908,
+          340
+        ],
+        [
+          963,
+          326
+        ],
+        [
+          963,
+          675
+        ],
+        [
+          903,
+          693
+        ],
+        [
+          820,
+          665
+        ],
+        [
+          814,
+          631
+        ],
+        [
+          841,
+          607
+        ],
+        [
+          882,
+          590
+        ],
+        [
+          883,
+          566
+        ],
+        [
+          853,
+          539
+        ],
+        [
+          806,
+          509
+        ],
+        [
+          723,
+          458
+        ],
+        [
+          707,
+          406
+        ],
+        [
+          736,
+          362
+        ],
+        [
+          711,
+          349
+        ]
+      ]
+    ],
+    "landing outer wall": [
+      [
+        [
+          648,
+          463
+        ],
+        [
+          655,
+          441
+        ],
+        [
+          733,
+          416
+        ],
+        [
+          827,
+          419
+        ],
+        [
+          903,
+          449
+        ],
+        [
+          800,
+          510
+        ],
+        [
+          732,
+          489
+        ]
+      ]
+    ],
+    "wheel & mulberry": [
+      [
+        [
+          199,
+          651
+        ],
+        [
+          227,
+          627
+        ],
+        [
+          237,
+          606
+        ],
+        [
+          265,
+          604
+        ],
+        [
+          269,
+          628
+        ],
+        [
+          293,
+          646
+        ],
+        [
+          339,
+          638
+        ],
+        [
+          363,
+          658
+        ],
+        [
+          406,
+          676
+        ],
+        [
+          411,
+          692
+        ],
+        [
+          345,
+          683
+        ],
+        [
+          285,
+          665
+        ],
+        [
+          226,
+          669
+        ]
+      ],
+      [
+        [
+          170,
+          723
+        ],
+        [
+          209,
+          705
+        ],
+        [
+          251,
+          705
+        ],
+        [
+          282,
+          701
+        ],
+        [
+          327,
+          731
+        ],
+        [
+          268,
+          745
+        ],
+        [
+          213,
+          728
+        ]
+      ],
+      [
+        [
+          425,
+          692
+        ],
+        [
+          455,
+          686
+        ],
+        [
+          500,
+          713
+        ],
+        [
+          524,
+          724
+        ],
+        [
+          533,
+          740
+        ],
+        [
+          465,
+          733
+        ],
+        [
+          449,
+          707
+        ]
+      ]
+    ],
+    "west bamboo": [
+      [
+        [
+          0,
+          646
+        ],
+        [
+          46,
+          639
+        ],
+        [
+          91,
+          652
+        ],
+        [
+          60,
+          670
+        ],
+        [
+          0,
+          690
+        ]
+      ],
+      [
+        [
+          0,
+          799
+        ],
+        [
+          20,
+          789
+        ],
+        [
+          58,
+          808
+        ],
+        [
+          64,
+          824
+        ],
+        [
+          0,
+          816
+        ]
+      ]
+    ],
+    "lower grove": [
+      [
+        [
+          657,
+          710
+        ],
+        [
+          697,
+          689
+        ],
+        [
+          725,
+          725
+        ],
+        [
+          773,
+          720
+        ],
+        [
+          802,
+          733
+        ],
+        [
+          752,
+          753
+        ],
+        [
+          703,
+          745
+        ]
+      ],
+      [
+        [
+          742,
+          910
+        ],
+        [
+          784,
+          893
+        ],
+        [
+          855,
+          884
+        ],
+        [
+          884,
+          867
+        ],
+        [
+          937,
+          890
+        ],
+        [
+          891,
+          906
+        ],
+        [
+          806,
+          926
+        ]
+      ],
+      [
+        [
+          753,
+          1116
+        ],
+        [
+          780,
+          1097
+        ],
+        [
+          812,
+          1074
+        ],
+        [
+          845,
+          1080
+        ],
+        [
+          879,
+          1067
+        ],
+        [
+          886,
+          1040
+        ],
+        [
+          963,
+          1039
+        ],
+        [
+          963,
+          1087
+        ],
+        [
+          877,
+          1116
+        ]
+      ],
+      [
+        [
+          90,
+          1112
+        ],
+        [
+          115,
+          1087
+        ],
+        [
+          165,
+          1108
+        ],
+        [
+          214,
+          1106
+        ],
+        [
+          236,
+          1130
+        ],
+        [
+          155,
+          1124
+        ]
+      ]
+    ]
+  },
+  "ellipsesXYRadius": [
+    [
+      392,
+      20,
+      23,
+      8
+    ],
+    [
+      337,
+      72,
+      13,
+      6
+    ],
+    [
+      386,
+      192,
+      15,
+      8
+    ],
+    [
+      418,
+      196,
+      14,
+      8
+    ],
+    [
+      288,
+      190,
+      15,
+      7
+    ],
+    [
+      551,
+      246,
+      13,
+      7
+    ],
+    [
+      587,
+      316,
+      15,
+      8
+    ],
+    [
+      644,
+      157,
+      9,
+      5
+    ],
+    [
+      553,
+      690,
+      12,
+      7
+    ],
+    [
+      638,
+      775,
+      24,
+      8
+    ],
+    [
+      483,
+      840,
+      16,
+      7
+    ],
+    [
+      686,
+      937,
+      33,
+      8
+    ],
+    [
+      461,
+      992,
+      14,
+      6
+    ],
+    [
+      592,
+      1099,
+      13,
+      6
+    ],
+    [
+      414,
+      1074,
+      13,
+      5
+    ],
+    [
+      336,
+      196,
+      4,
+      4
+    ]
+  ],
+  "surfaces": {
+    "bridge": [
+      [
+        730,
+        300
+      ],
+      [
+        863,
+        303
+      ],
+      [
+        864,
+        321
+      ],
+      [
+        733,
+        317
+      ]
+    ],
+    "quay": [
+      [
+        668,
+        443
+      ],
+      [
+        763,
+        414
+      ],
+      [
+        837,
+        435
+      ],
+      [
+        863,
+        425
+      ],
+      [
+        909,
+        442
+      ],
+      [
+        848,
+        471
+      ],
+      [
+        804,
+        485
+      ],
+      [
+        792,
+        508
+      ],
+      [
+        757,
+        496
+      ],
+      [
+        773,
+        480
+      ],
+      [
+        730,
+        470
+      ],
+      [
+        711,
+        485
+      ],
+      [
+        679,
+        471
+      ],
+      [
+        695,
+        457
+      ]
+    ],
+    "east crossing": [
+      [
+        845,
+        297
+      ],
+      [
+        888,
+        289
+      ],
+      [
+        928,
+        285
+      ],
+      [
+        962,
+        262
+      ],
+      [
+        963,
+        292
+      ],
+      [
+        912,
+        310
+      ],
+      [
+        861,
+        329
+      ],
+      [
+        846,
+        323
+      ]
+    ],
+    "barn steps": [
+      [
+        411,
+        357
+      ],
+      [
+        430,
+        353
+      ],
+      [
+        454,
+        388
+      ],
+      [
+        432,
+        395
+      ]
+    ]
+  },
+  "props": {
+    "ferry crates": [
+      [
+        657,
+        437
+      ],
+      [
+        680,
+        422
+      ],
+      [
+        740,
+        424
+      ],
+      [
+        738,
+        439
+      ],
+      [
+        685,
+        452
+      ]
+    ],
+    "dock baskets": [
+      [
+        787,
+        443
+      ],
+      [
+        828,
+        423
+      ],
+      [
+        841,
+        438
+      ],
+      [
+        796,
+        456
+      ]
+    ],
+    "west pillar": [
+      [
+        701,
+        436
+      ],
+      [
+        715,
+        436
+      ],
+      [
+        716,
+        450
+      ],
+      [
+        700,
+        450
+      ]
+    ],
+    "dock pillar": [
+      [
+        774,
+        450
+      ],
+      [
+        788,
+        450
+      ],
+      [
+        789,
+        463
+      ],
+      [
+        776,
+        463
+      ]
+    ],
+    "bridge north rail": [
+      [
+        760,
+        291
+      ],
+      [
+        855,
+        296
+      ],
+      [
+        855,
+        306
+      ],
+      [
+        762,
+        303
+      ]
+    ],
+    "bridge south rail": [
+      [
+        761,
+        317
+      ],
+      [
+        855,
+        321
+      ],
+      [
+        851,
+        331
+      ],
+      [
+        760,
+        326
+      ]
+    ]
+  },
+  "passProbes": {
+    "spawn": [
+      56.667327880859375,
+      134.8682403564453
+    ],
+    "landing-1041": [
+      222.75,
+      336.04
+    ],
+    "exit-1042": [
+      216.75,
+      340.54
+    ],
+    "landing-1045": [
+      5.25,
+      7.54
+    ],
+    "exit-1046": [
+      5.25,
+      15.04
+    ],
+    "exit-1047": [
+      17.25,
+      19.54
+    ],
+    "landing-1048": [
+      17.25,
+      27.04
+    ],
+    "landing-1073": [
+      275.25,
+      193.54
+    ],
+    "exit-1074": [
+      282.75,
+      193.54
+    ],
+    "north_path": [
+      244.675752,
+      398.087978
+    ],
+    "north_fork": [
+      195.952442,
+      349.566579
+    ],
+    "west_lane": [
+      53.666254,
+      253.586292
+    ],
+    "terrace": [
+      52.253985,
+      269.878149
+    ],
+    "barn_yard": [
+      159.233426,
+      264.565587
+    ],
+    "barn_steps": [
+      150.406739,
+      278.378248
+    ],
+    "granary_foot": [
+      158.880359,
+      268.461466
+    ],
+    "north_plaza": [
+      189.24416,
+      262.794733
+    ],
+    "south_plaza": [
+      177.946002,
+      204.710722
+    ],
+    "plaza_west": [
+      130.634961,
+      238.356948
+    ],
+    "plaza_east": [
+      220.667165,
+      233.752728
+    ],
+    "bridge_w": [
+      259.857653,
+      298.565984
+    ],
+    "bridge_e": [
+      307.521761,
+      297.149301
+    ],
+    "east_lane": [
+      335.061023,
+      308.128595
+    ],
+    "quay_landed": [
+      243.61655,
+      236.940265
+    ],
+    "quay_top": [
+      251.030967,
+      246.502876
+    ],
+    "ferry_landed": [
+      271.861947,
+      227.023482
+    ],
+    "ferry_top": [
+      277.157959,
+      239.773631
+    ],
+    "deck": [
+      306.109491,
+      247.919559
+    ],
+    "under_canopy": [
+      267.625137,
+      251.815438
+    ],
+    "mulberry": [
+      88.266866,
+      164.689422
+    ],
+    "wheel_view": [
+      118.983735,
+      196.210623
+    ],
+    "south_fork": [
+      84.030056,
+      107.667923
+    ],
+    "south_road": [
+      177.239867,
+      10.270953
+    ],
+    "meadow": [
+      249.265629,
+      104.126215
+    ],
+    "north_approach": [
+      214.665018,
+      310.25362
+    ],
+    "west_exit": [
+      6.002147,
+      101.647019
+    ],
+    "lower_curve": [
+      12.357361,
+      32.583714
+    ],
+    "left_bypass": [
+      30.716869,
+      221.71092
+    ],
+    "reeds": [
+      311.75857,
+      300.336838
+    ]
+  },
+  "blockedProbes": {
+    "teal_stream": [
+      286.337713,
+      315.920353
+    ],
+    "below_bridge": [
+      287.749983,
+      285.815835
+    ],
+    "skiff": [
+      319.526054,
+      236.231923
+    ],
+    "rice": [
+      50.841715,
+      299.628496
+    ],
+    "wall": [
+      117.218398,
+      285.461664
+    ],
+    "barn": [
+      134.165636,
+      284.044981
+    ],
+    "north_bamboo": [
+      97.799687,
+      370.816827
+    ],
+    "trunk": [
+      89.326068,
+      179.918766
+    ],
+    "upper_trunk": [
+      88.266866,
+      189.835548
+    ],
+    "waterwheel": [
+      116.512263,
+      176.731229
+    ],
+    "sacks": [
+      156.055819,
+      226.669312
+    ],
+    "paddy_heap": [
+      191.362565,
+      227.377653
+    ],
+    "screen": [
+      158.527291,
+      236.940265
+    ],
+    "drying": [
+      269.743542,
+      207.189918
+    ],
+    "dry_north": [
+      180.064406,
+      273.419857
+    ],
+    "grove": [
+      252.796304,
+      147.335052
+    ],
+    "south_bamboo": [
+      321.291392,
+      27.625322
+    ],
+    "south_rocks": [
+      283.513173,
+      85.000992
+    ],
+    "dock_box": [
+      244.322685,
+      251.815438
+    ],
+    "dock_pillar": [
+      276.098756,
+      246.502876
+    ],
+    "rail": [
+      287.043848,
+      301.045179
+    ],
+    "boat_water": [
+      331.530348,
+      226.315141
+    ],
+    "dock_wall": [
+      264.800598,
+      236.231923
+    ]
+  },
+  "straightCrossings": [
+    [
+      "bridge_w",
+      "bridge_e"
+    ],
+    [
+      "quay_landed",
+      "quay_top"
+    ],
+    [
+      "ferry_landed",
+      "ferry_top"
+    ],
+    [
+      "barn_steps",
+      "granary_foot"
+    ]
+  ],
+  "triggerTests": {
+    "exit-1042": {
+      "center": [
+        216.75,
+        340.54
+      ],
+      "radius": 3.2,
+      "testedCellCenters": 13,
+      "blockedCellCenters": 0,
+      "edgeDistance": 67.46476074218748
+    },
+    "exit-1046": {
+      "center": [
+        5.25,
+        15.04
+      ],
+      "radius": 3.2,
+      "testedCellCenters": 13,
+      "blockedCellCenters": 0,
+      "edgeDistance": 5.25
+    },
+    "exit-1047": {
+      "center": [
+        17.25,
+        19.54
+      ],
+      "radius": 3.2,
+      "testedCellCenters": 13,
+      "blockedCellCenters": 0,
+      "edgeDistance": 17.25
+    },
+    "exit-1074": {
+      "center": [
+        282.75,
+        193.54
+      ],
+      "radius": 3.2,
+      "testedCellCenters": 13,
+      "blockedCellCenters": 0,
+      "edgeDistance": 57.25396728515625
+    }
+  },
+  "localCollisionPatch": {
+    "label": "灵禾渡·棚顶、立柱和筐篓",
+    "blockPolygonsUnityXZ": [
+      [
+        [
+          245,
+          266.5
+        ],
+        [
+          274.8,
+          276.9
+        ],
+        [
+          285.8,
+          274.4
+        ],
+        [
+          301.9,
+          262.4
+        ],
+        [
+          296,
+          259.8
+        ],
+        [
+          296,
+          250.2
+        ],
+        [
+          280.5,
+          245.1
+        ],
+        [
+          275,
+          243.4
+        ],
+        [
+          274.5,
+          254.3
+        ],
+        [
+          261,
+          252.5
+        ],
+        [
+          250,
+          249.4
+        ],
+        [
+          250,
+          264.2
+        ],
+        [
+          245,
+          264.2
+        ]
+      ]
+    ],
+    "operation": "After original mask, remove cell centers in or on these polygons, then retain the 4-connected component containing spawn.",
+    "previousPlanSha256": "cf1abce397c89c30392cb34293700838c2b55a1c940131b549ca7d6985e48d0e",
+    "previousMaskPackedSha256": "20f9fde7466c33f137811ade3e5375bd98179973f584e2d5c36eed040c5c49e3",
+    "previousWalkable": 48670,
+    "walkableCells": 48571,
+    "changedCells": 99,
+    "disconnectedCells": 0,
+    "triggerChanges": {}
+  }
+}
