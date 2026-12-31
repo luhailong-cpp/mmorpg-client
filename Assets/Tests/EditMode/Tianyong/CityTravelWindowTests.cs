@@ -37,21 +37,21 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void CurrentDualFestivalCity_SwitchesBetweenSpringAndMidAutumnAppearances()
         {
-            _window.Show(34, "spring");
+            _window.Show(15, "spring");
             Click("OpenCityTravelOptions");
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(15));
             Assert.That(_window.SelectedAppearance, Is.EqualTo("spring"));
             Assert.That(_window.TravelEnabled, Is.False);
             Assert.That(FindButton("DayAppearance").gameObject.activeSelf, Is.False);
             ClickAppearance("mid-autumn");
             Assert.That(_window.SelectedAppearance, Is.EqualTo("mid-autumn"));
             Assert.That(_window.TravelEnabled, Is.True);
-            _window.SetState(34, "mid-autumn", false, "");
+            _window.SetState(15, "mid-autumn", false, "");
             Assert.That(_window.TravelEnabled, Is.False);
         }
 
         [Test]
-        public void CurrentMapTravel_EmitsChosenServerDestinationWithSpringAppearance()
+        public void CurrentMapTravel_EmitsChosenServerDestinationWithDeliveredDefaultAppearance()
         {
             uint scene = 0;
             string appearance = null;
@@ -61,7 +61,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Click("CityDestination_34");
             Click("TravelToSelectedCity");
             Assert.That(scene, Is.EqualTo(34));
-            Assert.That(appearance, Is.EqualTo("spring"));
+            Assert.That(appearance, Is.EqualTo(CurrentMapCatalog.FindForOnline(34u).Appearance));
         }
 
         [Test]
@@ -73,7 +73,9 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             _window.SetState(1, "spring", true, "正在传送");
             Assert.That(_window.TravelEnabled, Is.False);
             Assert.That(FindButton("CityDestination_9000").interactable, Is.False);
-            Assert.That(FindButton("FestivalAppearance").interactable, Is.False);
+            var activeAppearance = FindAppearanceButton(CurrentMapCatalog.FindForOnline(34u).Appearance);
+            Assert.That(activeAppearance.gameObject.activeInHierarchy, Is.True);
+            Assert.That(activeAppearance.interactable, Is.False);
             Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
         }
 
@@ -87,10 +89,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Is.EquivalentTo(CurrentMapCatalog.All.Select(x => x.SceneConfigId)));
             foreach (var destination in destinations)
             {
-                Assert.That(destination.FestivalResourcePath, Does.StartWith(MapDeliveryContract.ResourceRoot), destination.Name);
-                Assert.That(destination.HasFestival, Is.True, destination.Name);
+                var map = CurrentMapCatalog.FindForOnline(destination.SceneConfigId);
+                Assert.That(destination.Map, Is.SameAs(map), destination.Name);
+                Assert.That(destination.DefaultAppearance, Is.EqualTo(map.Appearance), destination.Name);
+                Assert.That(destination.TexturePath(map.Appearance), Is.EqualTo(map.TexturePath), destination.Name);
+                Assert.That(map.TexturePath, Does.StartWith(MapDeliveryContract.ResourceRoot), destination.Name);
+                Assert.That(destination.HasFestival, Is.EqualTo(map.ForAppearance("spring") != null), destination.Name);
                 Assert.That(destination.OnlineAvailable, Is.True, destination.Name);
-                Assert.That(destination.DefaultAppearance, Is.EqualTo("spring"), destination.Name);
+                Assert.That(destination.Name, Is.EqualTo(WorldPortalCatalog.Graph.FindSceneMeta(map.SceneConfigId).DisplayName));
             }
         }
 
@@ -132,12 +138,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public void PendingTravel_RejectsDirectAppearanceCallbacksAndDestinationChanges()
         {
             _window.Show(1, "normal");
-            Click("CityDestination_34");
+            Click("CityDestination_15");
             ClickAppearance("mid-autumn");
             _window.SetState(1, "normal", true, "正在传送");
             ClickAppearance("spring");
             Click("CityDestination_9000");
-            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(34));
+            Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(15));
             Assert.That(_window.SelectedAppearance, Is.EqualTo("mid-autumn"));
             Assert.That(FindAppearanceButton("mid-autumn").interactable, Is.False);
             Assert.That(_window.TravelEnabled, Is.False);
@@ -146,7 +152,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [Test]
         public void UndeliveredHolidayButton_CannotSelectAbsentAppearance()
         {
-            // 现有地图都交付了中秋景色，这里装一张只有春景的图来走这条路。
+            // 使用独立的仅春节外观样本。
             InstallSpringOnlyMap("map14-courtyard", 30, clientOnly: false);
             _window.SetDestinations(CityTravelUiRoot.CreateDestinations());
             _window.Show(1, "normal");
@@ -245,7 +251,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
             _window.SetOverview(TideOverview(true), 10f);
             Assert.That(banner.gameObject.activeInHierarchy, Is.True);
-            Assert.That(FindText("WorldMapTideHeadline"), Is.EqualTo("灵潮涌动 · 瀑布镇"));
+            Assert.That(FindText("WorldMapTideHeadline"), Is.EqualTo("灵潮涌动 · " + CurrentMapCatalog.FindForOnline(34u).Name));
             Assert.That(FindText("WorldMapTideCountdown"), Is.EqualTo("剩余 34:50"));
             Assert.That(quickTravel.interactable, Is.True);
             quickTravel.onClick.Invoke();
@@ -269,15 +275,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void MapPins_CoverAllOnlineCitiesAsIrregularButtonsAndOpenMapPreview()
+        public void MapPins_CoverOnlineV3HotspotsAsIrregularButtonsAndOpenMapPreview()
         {
             _window.Show(1, "spring");
             _window.SetOverview(TideOverview(true));
             var onlinePins = _window.Root.GetComponentsInChildren<Button>(false)
                 .Where(button => button.name.StartsWith("WorldMapPin_")).Select(button => button.name).ToArray();
-            var expected = CurrentMapCatalog.All
-                .Where(m => m.CanTravelOnline)
-                .Select(m => "WorldMapPin_" + m.SceneConfigId)
+            var expected = V3Hotspots()
+                .Where(id => CurrentMapCatalog.FindForOnline(id) != null)
+                .Select(id => "WorldMapPin_" + id)
                 .ToArray();
             Assert.That(onlinePins, Is.EquivalentTo(expected));
 
@@ -346,10 +352,39 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(_window.TotalPages, Is.EqualTo((online.Length + CityTravelWindow.DestinationsPerPage - 1) / CityTravelWindow.DestinationsPerPage));
             for (int page = 0; page < _window.TotalPages; ++page)
             {
-                _window.SetPage(page);
-                AssertVisibleDestinations(online.Skip(page * CityTravelWindow.DestinationsPerPage).Take(CityTravelWindow.DestinationsPerPage).ToArray());
+                if (page > 0) Click("TravelDestinationsNextPage");
+                Assert.That(_window.CurrentPageIndex, Is.EqualTo(page));
+                var visible = online.Skip(page * CityTravelWindow.DestinationsPerPage).Take(CityTravelWindow.DestinationsPerPage).ToArray();
+                AssertVisibleDestinations(visible);
+                foreach (var entry in visible)
+                {
+                    var button = FindButton("CityDestination_" + entry.SceneConfigId);
+                    Assert.That(button.interactable, Is.True, entry.Name);
+                    Assert.That(button.GetComponentInChildren<TMP_Text>().text, Is.EqualTo(entry.Name));
+                    button.onClick.Invoke();
+                    Assert.That(_window.SelectedSceneConfigId, Is.EqualTo(entry.SceneConfigId));
+                    Assert.That(_window.SelectedAppearance, Is.EqualTo(entry.DefaultAppearance));
+                    Assert.That(_window.TravelEnabled, Is.EqualTo(entry.SceneConfigId != 1u));
+                    Assert.That(FindText("SelectedDestinationName"), Does.StartWith(entry.Name));
+                    var preview = FindRect(_root.transform, "SelectedMapPreview").GetComponent<RawImage>();
+                    Assert.That(preview.texture, Is.Not.Null, entry.Name);
+                    if (entry.DefaultAppearance == "normal")
+                    {
+                        Assert.That(CurrentMapPlan2Scene.TryResolveTier(entry.Map.Key, out _, out var prefix, out _), Is.True);
+                        Assert.That(preview.texture, Is.SameAs(Resources.Load<Texture2D>(prefix + "plates/overview_4k")), entry.Name);
+                    }
+                }
             }
             Assert.That(online.Any(d => d.SceneConfigId == _window.SelectedSceneConfigId), Is.True);
+        }
+
+        internal static uint[] V3Hotspots()
+        {
+            var layout = Resources.Load<TextAsset>("UI/Ugui/WorldMapV3/world_map_v3_layout");
+            Assert.That(layout, Is.Not.Null);
+            var ids = JsonUtility.FromJson<WorldMapV3LayoutDoc>(layout.text).cities.Select(c => c.sceneConfigId).ToArray();
+            Assert.That(ids, Is.EquivalentTo(new uint[] { 1, 15, 30, 34, 9000, 18000, 40140 }));
+            return ids;
         }
 
         /// <summary>把地图目录换成只有这一张、且只交付了春景的测试图；TearDown 会装回正式目录。</summary>

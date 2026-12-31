@@ -18,7 +18,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         [TestCase("map14-courtyard", 15)]
         public void Plan2MapAttachesStreamingTilesSortedQStylePropsAndSwapsFestivalsInPlace(string mapKey, int minProps)
         {
-            var definition = CurrentMapCatalog.Find(mapKey)?.ForAppearance("spring");
+            var definition = CurrentMapCatalog.FindForOnline(mapKey);
             Assert.That(definition, Is.Not.Null, $"缺少正式地图注册：{mapKey}");
 
             var parent = new GameObject($"CurrentMapPlan2SceneTest_{mapKey}");
@@ -31,8 +31,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(plan2, Is.Not.Null);
                 Assert.That(map.Plan2Scene, Is.SameAs(plan2));
                 Assert.That(plan2.TotalTileCount, Is.GreaterThan(0));
-                Assert.That(plan2.SpawnedPropCount, Is.GreaterThanOrEqualTo(minProps));
-                Assert.That(plan2.ActiveAppearance, Is.EqualTo("spring"));
+                Assert.That(plan2.ActiveAppearance, Is.EqualTo(definition.Appearance));
 
                 // 旧平面底图与分片流式加载必须关闭，避免叠加渲染
                 var legacyGround = map.Root.transform.Find(CurrentMapBuilder.GroundName);
@@ -44,6 +43,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 // 47 件道家 Q 版节庆摆件：无文字镜像、比例对齐人物身高，且支持 0ms 春节/中秋/常态原地切换
                 var plan2Root = map.Root.transform.Find(CurrentMapPlan2Scene.Plan2RootName);
                 Assert.That(plan2Root, Is.Not.Null);
+                if (definition.Appearance == "normal")
+                {
+                    Assert.That(plan2.ActiveAppearance, Is.EqualTo("normal"));
+                    Assert.That(definition.ForAppearance("mid-autumn"), Is.Null);
+                    Assert.That(map.Navigation.IsWalkable(definition.Spawn), Is.True);
+                    return;
+                }
+                Assert.That(plan2.ActiveAppearance, Is.EqualTo("spring"));
+                Assert.That(plan2.SpawnedPropCount, Is.GreaterThanOrEqualTo(minProps));
                 var propsRoot = plan2Root.Find("[Plan2Props]");
                 Assert.That(propsRoot, Is.Not.Null);
                 float actorHeight = MapVisualScalePolicy.BaseCharacterFigureHeight *

@@ -229,7 +229,7 @@ namespace MmorpgClient.World.CurrentMaps
     [Serializable]
     public sealed class MapDeliveryRegistration
     {
-        public string key, name, revision, defaultAppearance;
+        public string key, name, revision, defaultAppearance, plan2SceneSha256;
         public uint sceneId;
         // 临时复用已有正式图资产（如新主城出图前 sceneId=1 复用碧渊水宫），缺省与 key/sceneId 一致。
         public string assetKey;
@@ -249,6 +249,9 @@ namespace MmorpgClient.World.CurrentMaps
             if (sceneId == 0 || !MapDeliveryContract.IsKey(key) || string.IsNullOrWhiteSpace(name) ||
                 !MapDeliveryContract.IsKey(revision) || appearances == null || appearances.Length == 0)
                 throw new InvalidOperationException("Map identity, authoritative sceneId, revision and appearances are required.");
+            if (!string.IsNullOrEmpty(plan2SceneSha256) &&
+                (!MapDeliveryContract.IsSha256(plan2SceneSha256) || appearances.Length != 1 || !string.IsNullOrEmpty(assetKey)))
+                throw new InvalidOperationException("A signed Plan 2 delivery needs one dedicated map and appearance.");
             if (!string.IsNullOrEmpty(assetKey) && !MapDeliveryContract.IsKey(assetKey))
                 throw new InvalidOperationException("Invalid shared map assetKey.");
             if (!string.IsNullOrEmpty(assetKey) && assetSceneId == 0)
@@ -281,7 +284,7 @@ namespace MmorpgClient.World.CurrentMaps
             var copy = new MapDeliveryRegistration { key = key, name = name, revision = revision, sceneId = sceneId,
                 assetKey = assetKey, assetSceneId = assetSceneId,
                 clientOnly = clientOnly,
-                defaultAppearance = defaultAppearance,
+                defaultAppearance = defaultAppearance, plan2SceneSha256 = plan2SceneSha256,
                 appearances = new MapAppearanceDelivery[appearances.Length] };
             for (int i = 0; i < appearances.Length; i++)
             {

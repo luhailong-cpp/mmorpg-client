@@ -3,10 +3,28 @@
 using System;
 using System.Collections.Generic;
 
+namespace MmorpgClient.Audio
+{
+    public static class GameAudioService
+    {
+        public static void NotifyReturnToLogin() { }
+        public static void NotifySceneEntered(uint sceneId,string key) { }
+    }
+}
+namespace MmorpgClient.Game.WorldTravel
+{
+    public enum CrossMapNavEndReason { TransitionFailed }
+}
 namespace UnityEngine
 {
     [AttributeUsage(AttributeTargets.Class)] public sealed class DisallowMultipleComponent : Attribute { }
     [AttributeUsage(AttributeTargets.Field)] public sealed class SerializeField : Attribute { }
+    public static class Application { public const bool isEditor=false, isMobilePlatform=false; }
+    public static class Mathf
+    {
+        public static float Max(float a,float b) => Math.Max(a,b);
+        public static float Clamp(float v,float min,float max) => Math.Clamp(v,min,max);
+    }
     public class Object { public static void Destroy(Object value) { } }
     public sealed class Transform { public Vector3 position; }
     public class Component : Object
@@ -43,6 +61,7 @@ namespace UnityEngine
     public static class Time { public static float deltaTime; }
     public static class Debug
     {
+        public const bool isDebugBuild=false;
         public static readonly List<string> Errors = new();
         public static void Log(object value) { }
         public static void LogWarning(object value) { }
@@ -56,12 +75,16 @@ namespace MmorpgClient.Game
     public sealed class ActorWorld
     {
         public event Action<ActorView> OnLocalPlayerChanged;
+        public float ActorVisualScale { get; private set; } = 1f;
+        public void SetActorVisualScale(float value) => ActorVisualScale=value;
         public bool HasLocalPlayer;
         public int LocalEntity;
         public bool TryGetActor(int key,out ActorView actor) { actor=null;return false; }
     }
     public sealed class GameClient
     {
+        public ulong PlayerId;
+        public string GatewayBaseUrl,AssignedGate;
         public bool InGame;
         public uint CurrentSceneConfigId;
         public readonly ActorWorld World = new();
@@ -72,6 +95,10 @@ namespace MmorpgClient.Game
 }
 namespace MmorpgClient.World.CurrentMaps
 {
+    public static class FestivalMapLocalTestPolicy
+    {
+        public static bool CanUseLocalDelivery(CurrentMapDefinition map,string appearance,bool debug,string[] args,string gateway,string gate) => false;
+    }
     public static class MapDeliveryContract
     { public static bool IsAppearance(string value) => value is "normal" or "spring" or "lantern" or "mid-autumn"; }
     public sealed class CurrentMapDefinition
@@ -93,6 +120,7 @@ namespace MmorpgClient.World.CurrentMaps
         public static CurrentMapDefinition Selected;
         public static Action Reload;
         public static CurrentMapDefinition Find(uint sceneId) => Selected?.SceneConfigId == sceneId ? Selected : null;
+        public static CurrentMapDefinition FindForOnline(uint sceneId) => Find(sceneId);
         public static void ReloadDeliveries() => Reload?.Invoke();
     }
     public static class CurrentMapBuilder
@@ -108,6 +136,18 @@ namespace MmorpgClient.World.CurrentMaps
 namespace MmorpgClient.World.Tianyong
 {
     using UnityEngine;
+    public sealed class ScenePortalRuntimePresenter : MonoBehaviour
+    {
+        public void Initialize(TianyongMapRuntime runtime) { }
+        public void OnSessionReset(ulong playerId) { }
+        public void CaptureBeforeDirectSceneSwap(Camera camera,uint sceneId) { }
+        public void OnMapReady(uint id,CurrentMaps.CurrentMapDefinition map,TianyongPlayerController controller,ulong playerId) { }
+        public void CancelCrossMapNavigation(Game.WorldTravel.CrossMapNavEndReason reason) { }
+        public void OnLocalControllerReady(TianyongPlayerController controller) { }
+        public void TickRuntime(TianyongPlayerController controller,Game.GameClient client) { }
+        public void SyncEdgeCrossingVisuals() { }
+        public void OnMapUnloaded() { }
+    }
     public enum TianyongTheme { City }
     public sealed class TianyongMapConfig
     {
@@ -120,6 +160,7 @@ namespace MmorpgClient.World.Tianyong
     public static class TianyongMapDefinition { public const uint DefaultSceneConfigId=1; }
     public sealed class TianyongNavigationGrid
     {
+        public bool IsAuthoredFlat;
         public bool Walkable=true,RecoveryValid=true;
         public bool IsWalkable(Vector3 point) => Walkable;
         public bool TryFindNearestWalkable(Vector3 point,out Vector3 result) { result=point;return Walkable; }
@@ -128,6 +169,10 @@ namespace MmorpgClient.World.Tianyong
     {
         public readonly GameObject Root=new();
         public readonly TianyongNavigationGrid Navigation=new();
+        public TianyongNavigationGrid ActiveNavigation => Navigation;
+        public bool TrySwitchAppearanceInPlace(string appearance) => false;
+        public void ActivateNavigation() { }
+        public void DeactivateNavigation() { }
         public int DisposeCalls,UpdateCalls;
         public Action DuringUpdate;
         public void Dispose() => DisposeCalls++;
@@ -146,6 +191,10 @@ namespace MmorpgClient.World.Tianyong
         public Action CaptureMapBinding()
         { var target=Target;var bounds=Bounds;int changes=Changes;return () => { Target=target;Bounds=bounds;Changes=changes; }; }
         public void SetWorldBounds(Rect bounds) { Bounds=bounds;Changes++;DuringSetBounds?.Invoke(); }
+        public void ClearEntryGlide() { }
+        public static object ResolveSceneBackgroundColorOverride(uint sceneId) => null;
+        public void SetSceneBackgroundColorOverride(object color) { }
+        public void SetZoomRange(float min,float max,float initial,float step) { }
         public void SetTarget(Transform target) { Target=target;Changes++; }
         public void SetTheme(TianyongTheme theme,bool painted) => Changes++;
         public void Tick(float delta,bool input) { }
@@ -156,17 +205,19 @@ namespace MmorpgClient.World.Tianyong
         public TianyongNavigationGrid Navigation;
         public Vector3 FeetPosition => transform.position;
         public int Changes,Reports;
+        public float? MotorScale;
         public Action DuringApply;
         public static Vector3 ResolveFallbackSpawn(TianyongNavigationGrid nav,Vector3 feet,Vector3? requested)
         { if (!nav.RecoveryValid) throw new InvalidOperationException("No walkable recovery spawn");return requested??feet; }
         public Action CaptureMapBinding()
         { var nav=Navigation;int changes=Changes;var position=transform.position;bool active=enabled;
           return () => { Navigation=nav;Changes=changes;transform.position=position;enabled=active; }; }
-        public void ApplyPreparedMapNavigation(TianyongNavigationGrid nav,Vector3 fallback,Vector3 feet)
-        { Navigation=nav;Changes++;WarpTo(feet);DuringApply?.Invoke(); }
-        public void Initialize(MmorpgClient.Game.GameClient client,TianyongNavigationGrid nav,Camera camera,TianyongMapConfig config,Vector3 fallback)
-        { Navigation=nav;Changes++; }
+        public void ApplyPreparedMapNavigation(TianyongNavigationGrid nav,Vector3 fallback,Vector3 feet,float? motorScale=null)
+        { Navigation=nav;MotorScale=motorScale;Changes++;WarpTo(feet);DuringApply?.Invoke(); }
+        public void Initialize(MmorpgClient.Game.GameClient client,TianyongNavigationGrid nav,Camera camera,TianyongMapConfig config,Vector3 fallback,float? motorScale=null)
+        { Navigation=nav;MotorScale=motorScale;Changes++; }
         public void WarpTo(Vector3 feet) => transform.position=feet;
+        public void SuspendForMapChange() { }
         public void ReportPositionToServer() => Reports++;
     }
     public static class TianyongLighting { public static void Apply(TianyongTheme theme,Light sun) { } }

@@ -10,6 +10,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="RuntimeDoubles.cs" />
+    <Compile Include="../../../Assets/Scripts/World/CurrentMaps/MapVisualScalePolicy.cs" Link="MapVisualScalePolicy.cs" />
     <Compile Include="../../../Assets/Scripts/World/Tianyong/TianyongMapRuntime.cs" Link="TianyongMapRuntime.cs" />
   </ItemGroup>
 </Project>

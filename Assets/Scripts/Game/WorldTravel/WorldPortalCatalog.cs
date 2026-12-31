@@ -15,12 +15,15 @@ namespace MmorpgClient.Game.WorldTravel
         private static readonly Dictionary<uint, uint> SceneNameTextIds = new()
         {
             { 1u, UiTextIds.GAME_CITYNPC_0222 },
-            { 3u, UiTextIds.GAME_GUILD_0252 },
+            { 2u, UiTextIds.GAME_WORLDTRAVEL_0088 },
+            { 3u, UiTextIds.GAME_WORLDTRAVEL_0089 },
             { 4u, UiTextIds.UI_GAMEPLAY_1183 },
             { 6u, UiTextIds.UI_GAMEPLAY_1184 },
+            { 7u, UiTextIds.GAME_WORLDTRAVEL_0090 },
             { 10u, UiTextIds.UI_GAMEPLAY_1188 },
             { 11u, UiTextIds.UI_GAMEPLAY_1189 },
             { 12u, UiTextIds.UI_GAMEPLAY_1190 },
+            { 13u, UiTextIds.GAME_WORLDTRAVEL_0091 },
             { 14u, UiTextIds.UI_GAMEPLAY_1192 },
             { 15u, UiTextIds.UI_GAMEPLAY_1193 },
             { 16u, UiTextIds.UI_GAMEPLAY_1194 },
@@ -31,10 +34,10 @@ namespace MmorpgClient.Game.WorldTravel
             { 27u, UiTextIds.UI_GAMEPLAY_1200 },
             { 28u, UiTextIds.UI_GAMEPLAY_1201 },
             { 29u, UiTextIds.UI_GAMEPLAY_1202 },
-            { 30u, UiTextIds.UI_GAMEPLAY_1203 },
+            { 30u, UiTextIds.GAME_WORLDTRAVEL_0092 },
             { 31u, UiTextIds.GAME_WORLDTRAVEL_0083 },
             { 33u, UiTextIds.GAME_WORLDTRAVEL_0084 },
-            { 34u, UiTextIds.GAME_WORLDTRAVEL_0085 },
+            { 34u, UiTextIds.GAME_WORLDTRAVEL_0093 },
             { 35u, UiTextIds.GAME_WORLDTRAVEL_0086 },
             { 1000u, UiTextIds.UI_GAMEPLAY_1204 },
             { 1007u, UiTextIds.UI_GAMEPLAY_1205 },
@@ -47,17 +50,18 @@ namespace MmorpgClient.Game.WorldTravel
             { 8000u, UiTextIds.UI_GAMEPLAY_1211 },
             { 8100u, UiTextIds.UI_GAMEPLAY_1213 },
             { 8200u, UiTextIds.UI_GAMEPLAY_1214 },
-            { 9000u, UiTextIds.UI_GAMEPLAY_1215 },
+            { 9000u, UiTextIds.GAME_WORLDTRAVEL_0094 },
             { 10100u, UiTextIds.UI_GAMEPLAY_1216 },
             { 11000u, UiTextIds.UI_GAMEPLAY_1217 },
             { 15000u, UiTextIds.UI_GAMEPLAY_1219 },
-            { 18000u, UiTextIds.UI_GAMEPLAY_1220 },
+            { 18000u, UiTextIds.GAME_WORLDTRAVEL_0095 },
             { 19000u, UiTextIds.UI_GAMEPLAY_1221 },
             { 19002u, UiTextIds.UI_GAMEPLAY_1222 },
             { 20000u, UiTextIds.UI_GAMEPLAY_1223 },
             { 23000u, UiTextIds.UI_GAMEPLAY_1224 },
             { 23007u, UiTextIds.UI_GAMEPLAY_1225 },
             { 24000u, UiTextIds.UI_GAMEPLAY_1226 },
+            { 33009u, UiTextIds.GAME_WORLDTRAVEL_0096 },
             { 40140u, UiTextIds.UI_GAMEPLAY_1228 },
             { 41081u, UiTextIds.UI_GAMEPLAY_1229 },
             { 50001u, UiTextIds.UI_GAMEPLAY_1230 },
@@ -202,8 +206,11 @@ namespace MmorpgClient.Game.WorldTravel
         /// <summary>地图显示名，随界面语种变化。没登记的新图先用拓扑里的中文名，再用 <paramref name="fallback"/>。</summary>
         public static string ResolveFriendlyName(uint sceneId, string fallback)
         {
-            if (SceneNameTextIds.TryGetValue(sceneId, out uint textId)) return UiText.Get(textId);
             var meta = Graph?.FindSceneMeta(sceneId);
+            if ((!UiText.IsLoaded || UiText.CurrentLanguage == UiLanguageCatalog.ZhCn) &&
+                meta != null && !string.IsNullOrWhiteSpace(meta.DisplayName))
+                return meta.DisplayName;
+            if (SceneNameTextIds.TryGetValue(sceneId, out uint textId)) return UiText.Get(textId);
             if (meta != null && !string.IsNullOrWhiteSpace(meta.DisplayName))
                 return meta.DisplayName;
             return fallback ?? "";

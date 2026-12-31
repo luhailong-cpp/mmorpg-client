@@ -55,6 +55,48 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             }
         }
 
+        [TestCase(8, true)]
+        [TestCase(4, false)]
+        public void GroundSharpen_RestoresNearContrastAndPreservesDistantFiltering(int size, bool near)
+        {
+            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Assert.Ignore("Ground sampling requires a graphics device.");
+
+            for (int y = 0; y < 16; ++y)
+                for (int x = 0; x < 16; ++x)
+                    _testTex.SetPixel(x, y, Color.Lerp(Color.black, Color.white, x < 8 ? .4f : .6f));
+            _testTex.Apply();
+            var mat = CurrentMapSurfaceMaterial.CreateTransparent("GroundFilter", _testTex, 2000);
+            var before = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32);
+            var readback = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            try
+            {
+                float EdgeContrast(float strength)
+                {
+                    mat.SetFloat("_SharpenStrength", strength);
+                    Graphics.Blit(_testTex, target, mat, 0);
+                    RenderTexture.active = target;
+                    readback.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+                    int mid = size / 2;
+                    return readback.GetPixel(mid, mid).r - readback.GetPixel(mid - 1, mid).r;
+                }
+
+                float baseline = EdgeContrast(0f);
+                float enhanced = EdgeContrast(.55f);
+                Assert.That(baseline, Is.GreaterThan(.1f));
+                if (near) Assert.That(enhanced, Is.GreaterThan(baseline));
+                else Assert.That(enhanced, Is.EqualTo(baseline));
+            }
+            finally
+            {
+                RenderTexture.active = before;
+                RenderTexture.ReleaseTemporary(target);
+                Object.DestroyImmediate(readback);
+                Object.DestroyImmediate(mat);
+            }
+        }
+
         [Test]
         public void SurfaceMaterial_AppliesGroundGradingOnlyToMapGround_AndLeavesGenericTransparentNeutral()
         {

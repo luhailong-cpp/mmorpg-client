@@ -200,9 +200,9 @@ namespace MmorpgClient.Game.TrialJournal
 
         public static string WildSceneName(uint sceneConfigId) => sceneConfigId switch
         {
-            9000u => UiText.Get(UiTextIds.GAME_GUILD_0251),
-            30u => UiText.Get(UiTextIds.GAME_GUILD_0252),
-            34u => UiText.Get(UiTextIds.GAME_GUILD_0253),
+            9000u => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0094),
+            30u => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0092),
+            34u => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0093),
             _ => UiText.Format(UiTextIds.GAME_TRIALJOURNAL_0020,sceneConfigId),
         };
 

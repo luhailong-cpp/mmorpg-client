@@ -90,6 +90,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Invoke(runtime, "HandleLocalPlayerChanged", (object)null);
                     var oldController = actorObject.GetComponent<TianyongPlayerController>();
                     if (oldController != null) Assert.That(oldController.enabled, Is.False);
+                    var target = CurrentMapCatalog.FindForOnline(sceneId);
+                    var expected = target.ForAppearance(runtime.Appearance) ?? target;
                     Invoke(runtime, "EnterScene", sceneId);
                     Assert.That(previousRoot == null, Is.True, "The previous scene must be disposed.");
                     Assert.That(runtime.ActiveSceneConfigId, Is.EqualTo(sceneId));
@@ -103,11 +105,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     Assert.That(controller.Navigation, Is.SameAs(runtime.Map.Navigation));
                     Assert.That(controller.Navigation.IsWalkable(controller.FeetPosition), Is.True);
                     Assert.That(Vector3.Distance(controller.FeetPosition, runtime.CurrentSpawn), Is.LessThan(.01f));
-                    Assert.That(runtime.FestivalAppearance, Is.True, "Online Qdao festival maps default to spring.");
+                    Assert.That(runtime.Appearance, Is.EqualTo(expected.Appearance));
+                    Assert.That(runtime.FestivalAppearance, Is.EqualTo(expected.Appearance != "normal"));
                     var feet = controller.FeetPosition;
-                    bool hasMidAutumn = CurrentMapCatalog.FindForOnline(sceneId)?.ForAppearance("mid-autumn") != null;
+                    bool hasMidAutumn = target.ForAppearance("mid-autumn") != null;
                     Assert.That(runtime.TrySetAppearance("mid-autumn"), Is.EqualTo(hasMidAutumn));
-                    Assert.That(runtime.Appearance, Is.EqualTo(hasMidAutumn ? "mid-autumn" : "spring"));
+                    Assert.That(runtime.Appearance, Is.EqualTo(hasMidAutumn ? "mid-autumn" : expected.Appearance));
                     Assert.That(controller.Navigation, Is.SameAs(runtime.Map.Navigation));
                     Assert.That(controller.FeetPosition, Is.EqualTo(feet));
                     previousRoot = runtime.Map.Root;
@@ -119,7 +122,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(actorObject.GetComponent<TianyongPlayerController>().enabled, Is.False);
                 Assert.That(previousRoot == null, Is.True);
                 Invoke(runtime, "EnterScene", 34u);
-                Assert.That(runtime.Appearance, Is.EqualTo("spring"), "A fresh connection must reset to default appearance.");
+                Assert.That(runtime.Appearance, Is.EqualTo(CurrentMapCatalog.FindForOnline(34u).Appearance),
+                    "A fresh connection must reset to default appearance.");
                 Invoke(runtime, "EnterScene", 999u);
                 Assert.That(runtime.Map, Is.Null, "Unsupported scenes must never retain a different map's navigation.");
             }

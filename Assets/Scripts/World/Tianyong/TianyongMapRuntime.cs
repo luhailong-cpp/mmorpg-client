@@ -374,15 +374,16 @@ namespace MmorpgClient.World.Tianyong
 
             if (controller == null) controller = view.Go.AddComponent<TianyongPlayerController>();
             controller.enabled = true;
+            float motorScale = MapVisualScalePolicy.ResolveMovementScale(_currentMap.Key);
             if (controller.Motor == null)
             {
-                controller.Initialize(_client, _map.ActiveNavigation, worldCamera, config, CurrentSpawn);
+                controller.Initialize(_client, _map.ActiveNavigation, worldCamera, config, CurrentSpawn, motorScale);
                 controller.WarpTo(feetPosition);
             }
             else
             {
                 var fallback = TianyongPlayerController.ResolveFallbackSpawn(_map.ActiveNavigation, view.Go.transform.position, CurrentSpawn);
-                controller.ApplyPreparedMapNavigation(_map.ActiveNavigation, fallback, feetPosition);
+                controller.ApplyPreparedMapNavigation(_map.ActiveNavigation, fallback, feetPosition, motorScale);
             }
             if (relocated)
             {

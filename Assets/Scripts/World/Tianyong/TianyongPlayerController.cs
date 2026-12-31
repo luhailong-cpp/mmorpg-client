@@ -31,6 +31,7 @@ namespace MmorpgClient.World.Tianyong
         private Vector3 _fallbackSpawn = TianyongMapDefinition.DefaultSpawn;
         private Camera _camera;
         private CharacterController _motor;
+        private float _motorScale;
         private int _waypoint;
         private bool _moving;
         private float _nextSyncAt;
@@ -188,7 +189,8 @@ namespace MmorpgClient.World.Tianyong
             IMapNavigation navigation,
             Camera worldCamera,
             TianyongMapConfig config,
-            Vector3? fallbackSpawn = null)
+            Vector3? fallbackSpawn = null,
+            float? motorScale = null)
         {
             // Root position is the public/server feet coordinate. Do not infer
             // it from a prefab's pre-existing CharacterController settings;
@@ -238,7 +240,7 @@ namespace MmorpgClient.World.Tianyong
                 }
             }
 
-            ConfigureMotor(navigation);
+            ConfigureMotor(navigation, motorScale);
 
             // 上一轮服务器驱动可能把 CharacterController 关着留下(控制器被禁用后重新挂上):先复位成自己驱动。
             if (_serverDriven)
@@ -292,26 +294,28 @@ namespace MmorpgClient.World.Tianyong
             UiDomainEvents.PublishToast(message, isError: true);
         }
 
-        private void ConfigureMotor(IMapNavigation navigation)
+        private void ConfigureMotor(IMapNavigation navigation, float? motorScale)
         {
-            float visualScale = Mathf.Clamp(Mathf.Abs(transform.lossyScale.y), 0.1f, 4f);
-            _moveSpeed = (_mapConfig != null ? _mapConfig.MoveSpeed : DefaultMoveSpeed) * visualScale;
-            if (UsesPreciseNetworkMovement) _moveSpeed = Mathf.Min(_moveSpeed, BaseMoveSpeed);
+            var scale = transform.lossyScale;
+            float scaleY = Mathf.Max(0.05f, Mathf.Abs(scale.y));
+            float scaleXZ = Mathf.Max(0.05f, Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z)));
+            _motorScale = Mathf.Clamp(motorScale ?? scaleY, 0.1f, 4f);
+            _moveSpeed = (_mapConfig != null ? _mapConfig.MoveSpeed : DefaultMoveSpeed) * _motorScale;
             var height = navigation != null && navigation.IsAuthoredFlat ? 1.8f : _mapConfig != null ? _mapConfig.PlayerHeight : DefaultHeight;
             var radius = navigation != null && navigation.IsAuthoredFlat ? 0.4f : _mapConfig != null ? _mapConfig.PlayerRadius : DefaultRadius;
             var stepOffset = navigation != null && navigation.IsAuthoredFlat ? 0.3f : _mapConfig != null ? _mapConfig.PlayerStepOffset : DefaultStepOffset;
-            float scaleY = Mathf.Max(0.05f, Mathf.Abs(transform.lossyScale.y));
-            float scaleXZ = Mathf.Max(0.05f, Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.z)));
+            height = Mathf.Max(0.5f, height);
+            radius = Mathf.Clamp(radius, 0.1f, height * 0.49f);
+            // 胶囊尺寸随根节点缩放，反算局部尺寸以保留原地图的碰撞范围与落脚点。
             _motor.stepOffset = 0f;
-            _motor.height = Mathf.Max(0.5f, height);
-            _motor.radius = Mathf.Clamp(radius, 0.1f, _motor.height * 0.49f);
+            _motor.height = height * _motorScale / scaleY;
+            _motor.radius = radius * _motorScale / scaleXZ;
             _motor.center = Vector3.up * (_motor.height * 0.5f);
-            float scaledCapsuleHeight = Mathf.Max(_motor.height * scaleY, _motor.radius * 2f * scaleXZ);
-            _motor.stepOffset = Mathf.Clamp(stepOffset * visualScale, 0f, scaledCapsuleHeight * 0.49f);
+            _motor.stepOffset = Mathf.Clamp(stepOffset, 0f, height * 0.49f) * _motorScale;
             _motor.slopeLimit = 45f;
-            _motor.skinWidth = Mathf.Clamp(_motor.radius * 0.15f, 0.02f, 0.1f);
+            _motor.skinWidth = Mathf.Clamp(radius * 0.15f, 0.02f, 0.1f);
             _motor.minMoveDistance = 0f;
-            _arrivalDistance = Mathf.Max(0.25f * visualScale, _motor.radius * visualScale * 0.9f);
+            _arrivalDistance = Mathf.Max(0.25f, radius * 0.9f) * _motorScale;
         }
 
         private Vector3 ClampToMap(Vector3 world, float margin = 2f)
@@ -319,11 +323,11 @@ namespace MmorpgClient.World.Tianyong
 
         // A same-runtime map replacement only changes navigation and feet. It
         // must not destroy/recreate actor colliders as first initialization does.
-        internal void ApplyPreparedMapNavigation(IMapNavigation navigation, Vector3 fallback, Vector3 feet)
+        internal void ApplyPreparedMapNavigation(IMapNavigation navigation, Vector3 fallback, Vector3 feet, float? motorScale = null)
         {
             _navigation = navigation;
             _fallbackSpawn = fallback;
-            if (_motor != null) ConfigureMotor(navigation);
+            if (_motor != null) ConfigureMotor(navigation, motorScale);
             WarpTo(feet);
         }
 
@@ -349,6 +353,7 @@ namespace MmorpgClient.World.Tianyong
             var destination = _destination;
             var pendingReport = _pendingReport;
             var position = transform.position;
+            var motorScale = _motorScale;
             var motorEnabled = _motor != null && _motor.enabled;
             var wasEnabled = enabled;
             return () =>
@@ -357,7 +362,7 @@ namespace MmorpgClient.World.Tianyong
                 enabled = wasEnabled;
                 _navigation = navigation;
                 _fallbackSpawn = fallback;
-                if (_motor != null) ConfigureMotor(navigation);
+                if (_motor != null) ConfigureMotor(navigation, motorScale);
                 _path.Clear();
                 _path.AddRange(path);
                 _waypoint = waypoint;
@@ -766,7 +771,9 @@ namespace MmorpgClient.World.Tianyong
 
             var reportNow = Time.unscaledTime;
             var online = _client != null && _client.InGame;
-            bool turned = Vector3.Dot(heading, _reportedDirection) < TurnSyncCosine;
+            // Even a shallow path bend can cross a blocked corner between reports.
+            float turnCosine = exactGrid != null && PathDestination.HasValue ? 0.99999f : TurnSyncCosine;
+            bool turned = Vector3.Dot(heading, _reportedDirection) < turnCosine;
             if (online && _moving && exactGrid != null &&
                 (turned || !exactGrid.IsSegmentWalkable(_reportedFeet, candidateFeet)))
             {

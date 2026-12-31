@@ -44,6 +44,10 @@ namespace MmorpgClient.World.CurrentMaps
 
         private sealed class CandidateMap
         {
+            public CurrentMapDefinition SignedMap;
+            public bool IsNormal => SignedMap?.Appearance == "normal";
+            public bool SupportsMidAutumn => SignedMap == null || SignedMap.ForAppearance("mid-autumn") != null;
+            public string PrimaryLabel => IsNormal ? "常态" : "春节";
             public string Key;
             public uint SceneId;
             public string Name;
@@ -247,6 +251,27 @@ namespace MmorpgClient.World.CurrentMaps
                     _maps.Add(cand);
             }
 
+            // Offline variants share scene IDs with online maps but never enter the travel catalog.
+            var variants = Resources.Load<TextAsset>(MapDeliveryContract.ResourceRoot + "offline_variants");
+            if (variants != null)
+            {
+                var catalog = JsonUtility.FromJson<MapDeliveryCatalog>(variants.text);
+                catalog.Validate();
+                foreach (var delivery in catalog.maps)
+                {
+                    var online = CurrentMapCatalog.Find(delivery.sceneId);
+                    if (!delivery.clientOnly || string.IsNullOrEmpty(delivery.plan2SceneSha256) ||
+                        (online != null && (online.Key != delivery.key || online.Revision == delivery.revision)))
+                        throw new InvalidOperationException($"Invalid offline variant: {delivery.key}");
+                    var def = new CurrentMapDefinition(delivery.Snapshot(), delivery.DefaultAppearance);
+                    var variant = TryBuildCandidate(def);
+                    if (!HasAnyCharStyle(variant))
+                        throw new InvalidOperationException($"Missing offline artwork: {delivery.key}");
+                    int index = _maps.FindIndex(m => m.SceneId == delivery.sceneId);
+                    _maps.Insert(index < 0 ? _maps.Count : index + 1, variant);
+                }
+            }
+
             if (_maps.Count == 0)
             {
                 _maps.Add(new CandidateMap
@@ -270,15 +295,16 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (def == null || string.IsNullOrEmpty(def.Key)) return null;
             string key = def.Key;
+            string artKey = string.IsNullOrEmpty(def.Plan2SceneSha256) ? key : key + "/" + def.Revision;
 
             bool hasCharStyle_16K = false;
             string cs_16kPrefix = null;
             float cs_16kWorldScale = 1f;
-            var cs_16kJson = Resources.Load<TextAsset>(Plan2_16KCharStyleRootPrefix + key + "/scene");
+            var cs_16kJson = Resources.Load<TextAsset>(Plan2_16KCharStyleRootPrefix + artKey + "/scene");
             if (cs_16kJson != null)
             {
                 hasCharStyle_16K = true;
-                cs_16kPrefix = Plan2_16KCharStyleRootPrefix + key + "/";
+                cs_16kPrefix = Plan2_16KCharStyleRootPrefix + artKey + "/";
                 try
                 {
                     var docCs16 = JsonUtility.FromJson<Hd2dSceneDoc>(cs_16kJson.text);
@@ -291,11 +317,11 @@ namespace MmorpgClient.World.CurrentMaps
             bool hasCharStyle_32K = false;
             string cs_32kPrefix = null;
             float cs_32kWorldScale = 2f;
-            var cs_32kJson = Resources.Load<TextAsset>(Plan2_32KCharStyleRootPrefix + key + "/scene");
+            var cs_32kJson = Resources.Load<TextAsset>(Plan2_32KCharStyleRootPrefix + artKey + "/scene");
             if (cs_32kJson != null)
             {
                 hasCharStyle_32K = true;
-                cs_32kPrefix = Plan2_32KCharStyleRootPrefix + key + "/";
+                cs_32kPrefix = Plan2_32KCharStyleRootPrefix + artKey + "/";
                 try
                 {
                     var docCs32 = JsonUtility.FromJson<Hd2dSceneDoc>(cs_32kJson.text);
@@ -307,6 +333,7 @@ namespace MmorpgClient.World.CurrentMaps
 
             return new CandidateMap
             {
+                SignedMap = string.IsNullOrEmpty(def.Plan2SceneSha256) ? null : def,
                 Key = key,
                 SceneId = def.SceneConfigId,
                 Name = def.Name,
@@ -406,13 +433,11 @@ namespace MmorpgClient.World.CurrentMaps
                 scaledWorld,
                 scaledEff);
 
-            float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(_currentMap.Key, worldScale);
+            float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(_currentMap.Key, worldScale,
+                offlineVariant: _currentMap.SignedMap?.CanTravelOnline == false);
             EnsurePlayer(navigation, scaledSpawn, desiredFeet ?? scaledSpawn, actorScale);
 
-            var zoomWindow = MapVisualScalePolicy.ResolveZoomWindow(
-                _currentMap.Key,
-                MapVisualScalePolicy.IsMobileZoomProfile(),
-                worldScale);
+            var zoomWindow = MapVisualScalePolicy.BuildZoomWindow(actorScale, MapVisualScalePolicy.IsMobileZoomProfile());
             if (_cameraController == null)
                 _cameraController = new TianyongCameraController(_worldCamera, zoomWindow.Min, zoomWindow.Max, zoomWindow.Default);
             _cameraController.SetTheme(TianyongTheme.City, true);
@@ -445,7 +470,8 @@ namespace MmorpgClient.World.CurrentMaps
 
         private static PreviewMode ResolveAvailableMode(CandidateMap map, PreviewMode preferred)
         {
-            if (IsPlan2_16KMode(preferred) && HasAnyCharStyle(map)) return preferred;
+            if (IsPlan2_16KMode(preferred) && HasAnyCharStyle(map))
+                return map.SupportsMidAutumn ? preferred : PreviewMode.Plan2_16KSpring;
             if (preferred == PreviewMode.Original) return preferred;
             if (HasAnyCharStyle(map)) return PreviewMode.Plan2_16KSpring;
             return PreviewMode.Original;
@@ -455,6 +481,7 @@ namespace MmorpgClient.World.CurrentMaps
         {
             if (_currentMap == null || _currentMapData == null || _mapContainer == null) return;
             if (IsPlan2_16KMode(mode) && !HasAnyCharStyle(_currentMap)) return;
+            if (mode == PreviewMode.Plan2_16KMidAutumn && !_currentMap.SupportsMidAutumn) return;
 
             var desiredData = (mode == PreviewMode.Original || _plan2MapData == null) ? _originalMapData : _plan2MapData;
             bool navChanged = desiredData != _currentMapData;
@@ -492,7 +519,7 @@ namespace MmorpgClient.World.CurrentMaps
 
             if (IsPlan2_16KMode(mode))
             {
-                bool showSpring = mode == PreviewMode.Plan2_16KSpring;
+                bool showSpring = mode == PreviewMode.Plan2_16KSpring && !_currentMap.IsNormal;
                 bool showMidAutumn = mode == PreviewMode.Plan2_16KMidAutumn;
                 for (int i = 0; i < _plan2_16kSpringObjects.Count; i++)
                     if (_plan2_16kSpringObjects[i] != null) _plan2_16kSpringObjects[i].SetActive(showSpring);
@@ -518,6 +545,11 @@ namespace MmorpgClient.World.CurrentMaps
 
         private static CurrentMapData LoadOriginalMapData(CandidateMap map, out CurrentMapData plan2ExpandedData)
         {
+            if (map.SignedMap != null)
+            {
+                plan2ExpandedData = null;
+                return map.SignedMap.Data;
+            }
             var sourceAsset = Resources.Load<TextAsset>(map.SourcePath);
             if (sourceAsset == null)
                 throw new InvalidOperationException("Missing original source.json: " + map.SourcePath);
@@ -971,10 +1003,12 @@ namespace MmorpgClient.World.CurrentMaps
             }
             else
             {
+                if (_playerController.Motor != null) _playerController.Motor.stepOffset = 0f;
                 _playerController.transform.localScale = Vector3.one * actorScale;
             }
 
-            _playerController.Initialize(null, navigation, _worldCamera, config, spawn);
+            _playerController.Initialize(null, navigation, _worldCamera, config, spawn,
+                MapVisualScalePolicy.ResolveMovementScale(_currentMap.Key, _activeWorldScale));
             _playerController.WarpTo(feet);
         }
 
@@ -1089,9 +1123,9 @@ namespace MmorpgClient.World.CurrentMaps
                         badgeColor = new Color(0.92f, 0.92f, 0.92f);
                         break;
                     default:
-                        string festName = _activeMode == PreviewMode.Plan2_16KMidAutumn ? "中秋版" : "春节版";
+                        string festName = _activeMode == PreviewMode.Plan2_16KMidAutumn ? "中秋版" : _currentMap.PrimaryLabel + "版";
                         badgeText = Use32KActive(_currentMap)
-                            ? $"【角色画风·真32K大主城({_activeWorldScale:0.##}×流式) · {festName}】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
+                            ? $"【角色画风·32K({_activeWorldScale:0.##}×流式) · {festName}】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})"
                             : $"【角色画风·真16K极清({_activeWorldScale:0.##}×流式) · {festName}】{_currentMap.Name}  (ID {_currentMap.SceneId} · {_currentMap.Key})";
                         badgeColor = _activeMode == PreviewMode.Plan2_16KMidAutumn
                             ? new Color(1.0f, 0.90f, 0.58f)
@@ -1126,7 +1160,9 @@ namespace MmorpgClient.World.CurrentMaps
                     $"[{_currentMapIndex + 1}/{_maps.Count}] {_currentMap.Name}（{_currentMap.Key}）可用：{avail}");
 
                 GUI.Label(new Rect(28f, 124f, 516f, 22f),
-                    "0=原版 · 8=春节 · 9=中秋 · T切1× · H微纹 · [/]切图 · F5换角色");
+                    !_currentMap.SupportsMidAutumn
+                        ? $"0=原版 · 8={_currentMap.PrimaryLabel} · T切1× · H微纹 · [/]切图 · F5换角色"
+                        : "0=原版 · 8=春节 · 9=中秋 · T切1× · H微纹 · [/]切图 · F5换角色");
 
                 if (GUI.Button(new Rect(28f, 150f, 120f, 34f),
                     _activeMode == PreviewMode.Original ? "▶ [0] 原版" : "[0] 原版"))
@@ -1135,9 +1171,9 @@ namespace MmorpgClient.World.CurrentMaps
                 GUI.enabled = HasAnyCharStyle(_currentMap);
                 string tierLabel = Use32KActive(_currentMap) ? "真32K" : "真16K";
                 if (GUI.Button(new Rect(154f, 150f, 192f, 34f),
-                    _activeMode == PreviewMode.Plan2_16KSpring ? $"▶ [8] {tierLabel}·春节" : $"[8] {tierLabel}·春节"))
+                    _activeMode == PreviewMode.Plan2_16KSpring ? $"▶ [8] {tierLabel}·{_currentMap.PrimaryLabel}" : $"[8] {tierLabel}·{_currentMap.PrimaryLabel}"))
                     SetMode(PreviewMode.Plan2_16KSpring);
-                if (GUI.Button(new Rect(352f, 150f, 192f, 34f),
+                if (_currentMap.SupportsMidAutumn && GUI.Button(new Rect(352f, 150f, 192f, 34f),
                     _activeMode == PreviewMode.Plan2_16KMidAutumn ? $"▶ [9] {tierLabel}·中秋" : $"[9] {tierLabel}·中秋"))
                     SetMode(PreviewMode.Plan2_16KMidAutumn);
 

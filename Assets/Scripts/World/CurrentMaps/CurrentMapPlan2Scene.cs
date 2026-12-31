@@ -47,6 +47,8 @@ namespace MmorpgClient.World.CurrentMaps
         [Serializable]
         private sealed class Plan2SceneDoc
         {
+            public string mapKey, revision, appearance, layoutSha256;
+            public uint sceneId;
             public string planTag;
             public string displayName;
             public string name;
@@ -140,7 +142,7 @@ namespace MmorpgClient.World.CurrentMaps
         }
 
         /// <summary>按运行平台解析当前地图应使用的 Plan 2 资源档位与目录。</summary>
-        public static bool TryResolveTier(string mapKey, out string rootPrefix, out string mapPrefix, out TextAsset sceneAsset)
+        public static bool TryResolveTier(string mapKey, out string rootPrefix, out string mapPrefix, out TextAsset sceneAsset, CurrentMapDefinition definition = null)
         {
             rootPrefix = null;
             mapPrefix = null;
@@ -148,15 +150,25 @@ namespace MmorpgClient.World.CurrentMaps
             if (string.IsNullOrEmpty(mapKey)) return false;
 
             // 仅加载正式保留的角色同款极清画风目录（32K 优先，16K 兜底；WebGL 通过 TextureImporter 自动降半压缩）。
+            definition ??= CurrentMapCatalog.Find(mapKey);
+            bool signed = !string.IsNullOrEmpty(definition?.Plan2SceneSha256);
             string[] candidates = { Plan2_32KCharStyleRootPrefix, Plan2_16KCharStyleRootPrefix };
 
             for (int i = 0; i < candidates.Length; i++)
             {
                 string r = candidates[i];
-                string mp = r + mapKey + "/";
+                string mp = r + mapKey + "/" + (signed ? definition.Revision + "/" : "");
                 var asset = Resources.Load<TextAsset>(mp + "scene");
                 if (asset != null)
                 {
+                    if (signed)
+                    {
+                        using var sha = System.Security.Cryptography.SHA256.Create();
+                        var bytes = System.Text.Encoding.UTF8.GetBytes(asset.text.Replace("\r\n", "\n"));
+                        var digest = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
+                        if (!string.Equals(digest, definition.Plan2SceneSha256, StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidOperationException($"Plan 2 scene checksum mismatch: {mp}");
+                    }
                     rootPrefix = r;
                     mapPrefix = mp;
                     sceneAsset = asset;
@@ -167,15 +179,40 @@ namespace MmorpgClient.World.CurrentMaps
         }
 
         /// <summary>同步 Plan 2 高清像素密度（解锁近景推镜上限，不破坏服务端导航坐标系）。</summary>
-        public static bool TryApplyMetadataOverride(string mapKey, CurrentMapData data)
+        public static bool TryApplyMetadataOverride(string mapKey, CurrentMapData data, CurrentMapDefinition definition = null)
         {
             if (string.IsNullOrEmpty(mapKey) || data == null) return false;
-            if (!TryResolveTier(mapKey, out _, out _, out var sceneAsset)) return false;
+            definition ??= CurrentMapCatalog.Find(mapKey);
+            if (!TryResolveTier(mapKey, out _, out _, out var sceneAsset, definition)) return false;
 
             Plan2SceneDoc doc;
             try { doc = JsonUtility.FromJson<Plan2SceneDoc>(sceneAsset.text); }
             catch { return false; }
             if (doc?.terrain == null) return false;
+
+            if (!string.IsNullOrEmpty(definition?.Plan2SceneSha256))
+            {
+                var terrain = doc.terrain;
+                if (doc.mapKey != mapKey || doc.sceneId != definition.SceneConfigId || doc.revision != data.Revision ||
+                    doc.appearance != data.Appearance || doc.layoutSha256 != data.LayoutSha256 ||
+                    !terrain.tiled || !terrain.streaming || terrain.plate != "plates/overview_4k" ||
+                    terrain.masterWidth <= 0 || terrain.masterHeight <= 0 ||
+                    terrain.masterWidth > 32768 || terrain.masterHeight > 32768) return false;
+                const int size = 2048;
+                int columns = (terrain.masterWidth + size - 1) / size;
+                int rows = (terrain.masterHeight + size - 1) / size;
+                if (terrain.tiles == null || terrain.tiles.Length != columns * rows) return false;
+                var ids = new HashSet<string>(StringComparer.Ordinal);
+                for (int i = 0; i < terrain.tiles.Length; ++i)
+                {
+                    var tile = terrain.tiles[i];
+                    int x = i % columns * size, y = i / columns * size;
+                    if (tile == null || !MapDeliveryContract.IsKey(tile.id) || !ids.Add(tile.id) ||
+                        tile.texture != "tiles/" + tile.id || tile.x != x || tile.y != y ||
+                        tile.width != Math.Min(size, terrain.masterWidth - x) ||
+                        tile.height != Math.Min(size, terrain.masterHeight - y)) return false;
+                }
+            }
 
             float effW = data.EffectiveWorldRect.width > 0f ? data.EffectiveWorldRect.width : data.WorldRect.width;
             if (doc.terrain.masterWidth > 0 && effW > 0.1f)
@@ -189,8 +226,12 @@ namespace MmorpgClient.World.CurrentMaps
         public static CurrentMapPlan2Scene TryAttach(GameObject mapRoot, TianyongMapInstance instance, CurrentMapDefinition definition)
         {
             if (mapRoot == null || definition == null || string.IsNullOrEmpty(definition.Key)) return null;
-            if (!TryResolveTier(definition.Key, out var rootPrefix, out var mapPrefix, out var sceneAsset))
+            if (!TryResolveTier(definition.Key, out var rootPrefix, out var mapPrefix, out var sceneAsset, definition))
+            {
+                if (!string.IsNullOrEmpty(definition.Plan2SceneSha256))
+                    throw new InvalidOperationException($"Signed Plan 2 scene disappeared: {definition.Key}");
                 return null;
+            }
 
             Plan2SceneDoc doc;
             try { doc = JsonUtility.FromJson<Plan2SceneDoc>(sceneAsset.text); }

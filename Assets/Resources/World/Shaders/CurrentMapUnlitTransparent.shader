@@ -86,6 +86,34 @@ Shader "World/CurrentMapUnlitTransparent"
                 return OUT;
             }
 
+            // 地面切片缩小到屏幕时仍保留盒滤，用屏幕像素控制锐化半径，远景平滑退出。
+            half4 SharpenGround(half4 c, float2 uv, float2 uvMin, float2 uvMax, float2 footprint, float maxFootprint)
+            {
+                if (_SharpenStrength <= 0.001h || c.a < 0.999h || maxFootprint >= 3.6)
+                    return c;
+
+                float2 radius = max(_MainTex_TexelSize.xy, footprint * 1.75);
+                float2 tx = float2(radius.x, 0.0);
+                float2 ty = float2(0.0, radius.y);
+                half4 n = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + ty, uvMin, uvMax), 0);
+                half4 s = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - ty, uvMin, uvMax), 0);
+                half4 e = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + tx, uvMin, uvMax), 0);
+                half4 w = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - tx, uvMin, uvMax), 0);
+                if (min(min(n.a, s.a), min(e.a, w.a)) < 0.999h)
+                    return c;
+
+                half3 avg = (n.rgb + s.rgb + e.rgb + w.rgb) * 0.25h;
+                half3 mn = min(c.rgb, min(min(n.rgb, s.rgb), min(e.rgb, w.rgb)));
+                half3 mx = max(c.rgb, max(max(n.rgb, s.rgb), max(e.rgb, w.rgb)));
+                half gain = _SharpenStrength * 2.0h * (1.0h - smoothstep(2.0, 3.6, maxFootprint));
+                half delta = dot(c.rgb - avg, half3(0.2126h, 0.7152h, 0.0722h)) * gain;
+                // 限制超出邻域的明暗变化，在高光和暗部保留余量。
+                half3 lower = max(mn - 0.015h, c.rgb * 0.7h);
+                half3 upper = min(mx + 0.015h, c.rgb + (1.0h - c.rgb) * 0.3h);
+                c.rgb = clamp(c.rgb + clamp(delta, -0.07h, 0.07h), lower, upper);
+                return c;
+            }
+
             // 透明分片采用预乘权重累加后还原，避免透明边缘黑像素混入不透明边沿导致暗边。
             half4 SampleCurrentMapTransparent(float2 uv)
             {
@@ -107,22 +135,7 @@ Shader "World/CurrentMapUnlitTransparent"
                 if (maxFootprint <= 1.25)
                 {
                     half4 c = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv, 0);
-                    // 仅在近距且显式开启时执行防振铃 5-tap 对比自适应微锐化，边界严格锁在单块内防接缝渗色。
-                    if (_SharpenStrength > 0.001h && c.a > 0.5h)
-                    {
-                        float2 tx = float2(_MainTex_TexelSize.x, 0.0);
-                        float2 ty = float2(0.0, _MainTex_TexelSize.y);
-                        half3 n = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + ty, uvMin, uvMax), 0).rgb;
-                        half3 s = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - ty, uvMin, uvMax), 0).rgb;
-                        half3 e = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv + tx, uvMin, uvMax), 0).rgb;
-                        half3 w = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, clamp(uv - tx, uvMin, uvMax), 0).rgb;
-                        half3 mn = min(c.rgb, min(min(n, s), min(e, w)));
-                        half3 mx = max(c.rgb, max(max(n, s), max(e, w)));
-                        half3 avg = (n + s + e + w) * 0.25h;
-                        half3 sharp = c.rgb + (c.rgb - avg) * (_SharpenStrength * 1.35h);
-                        c.rgb = saturate(clamp(sharp, mn - 0.035h, mx + 0.035h));
-                    }
-                    return c;
+                    return SharpenGround(c, uv, uvMin, uvMax, footprint, maxFootprint);
                 }
 
                 half3 rgbSum = 0.0h;
@@ -182,7 +195,7 @@ Shader "World/CurrentMapUnlitTransparent"
 
                 half outAlpha = alphaSum * invCount;
                 half3 outRgb = alphaSum > 1e-4h ? (rgbSum / alphaSum) : 0.0h;
-                return half4(outRgb, outAlpha);
+                return SharpenGround(half4(outRgb, outAlpha), uv, uvMin, uvMax, footprint, maxFootprint);
             }
 
             half3 ApplyGroundGrading(half3 rgb)

@@ -474,6 +474,13 @@ namespace MmorpgClient.World.Tianyong
 
             if (eval.ShouldTrigger && WorldPortalCatalog.Graph.TryGetPortal(eval.TriggerPortalId, out var triggerEdge))
             {
+                // A route across a portal is not a request to leave the map.
+                if (controller.PathDestination is Vector3 destination)
+                {
+                    double dx = destination.x - triggerEdge.FromUnityX;
+                    double dz = destination.z - triggerEdge.FromUnityZ;
+                    if (dx * dx + dz * dz > triggerEdge.TriggerRadiusMeters * triggerEdge.TriggerRadiusMeters) return;
+                }
                 TriggerSeamlessPortalTransition(triggerEdge, client);
             }
         }

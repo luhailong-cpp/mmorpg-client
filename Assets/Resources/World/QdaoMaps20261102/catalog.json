@@ -25,22 +25,17 @@
     },
     {
       "key": "summit-snow",
+      "name": "琼华雪台",
       "sceneId": 18000,
-      "name": "山顶雪区",
-      "revision": "pc18000-summit-hd8-20261128",
+      "revision": "hd50-18-18000-new-charstyle-20261229",
       "clientOnly": false,
-      "defaultAppearance": "spring",
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "e196d1fcdf914ac3357dd763f1999f17bf1883b7cbd82fd591991ac92412d8ef",
       "appearances": [
         {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/summit-snow/pc18000-summit-hd8-20261128/spring/91919d2aa26611aca0b147b9561556f3c9ec0481525eb49c5e2eee0498ef8729/",
-          "layoutSha256": "91919d2aa26611aca0b147b9561556f3c9ec0481525eb49c5e2eee0498ef8729",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/summit-snow/pc18000-summit-hd8-20261128/mid-autumn/bbb55edcb8bfe0626ce0027dfd2570708934a819a9dcc5383217e1bcd0662861/",
-          "layoutSha256": "bbb55edcb8bfe0626ce0027dfd2570708934a819a9dcc5383217e1bcd0662861",
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/summit-snow/hd50-18-18000-new-charstyle-20261229/normal/235f7c1649c77ead38e95f00a730e83fb3545dff13d4ea4482c0ef3e5e4dbfe7/",
+          "layoutSha256": "235f7c1649c77ead38e95f00a730e83fb3545dff13d4ea4482c0ef3e5e4dbfe7",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -69,22 +64,17 @@
     },
     {
       "key": "map09000",
+      "name": "碧海渔湾",
       "sceneId": 9000,
-      "name": "地图 09000",
-      "revision": "pc09000-shoreline-v006-runtime2048-20261204",
+      "revision": "hd50-17-9000-new-hd-20261229",
       "clientOnly": false,
-      "defaultAppearance": "spring",
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "2bc118320ac16d70333fe9aed84868b73127d0b65f7e6a7ab7a82ae53af522aa",
       "appearances": [
         {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map09000/pc09000-shoreline-v006-runtime2048-20261204/spring/db03d91ed56d85b22b381040677e66fded579cea8a32a436ca865ea0baa41018/",
-          "layoutSha256": "db03d91ed56d85b22b381040677e66fded579cea8a32a436ca865ea0baa41018",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map09000/pc09000-shoreline-v006-runtime2048-20261204/mid-autumn/59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476/",
-          "layoutSha256": "59cc9dc75db3d1aabacc2489ca5face3ab273746c7d4ca354c994f8ad2e77476",
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map09000/hd50-17-9000-new-hd-20261229/normal/0dd928209499ec0ed894c74dbe08b4b402461a6b349132d96a0cd72fed49104d/",
+          "layoutSha256": "0dd928209499ec0ed894c74dbe08b4b402461a6b349132d96a0cd72fed49104d",
           "artStatus": "formal_art_delivery"
         }
       ]
@@ -113,44 +103,748 @@
     },
     {
       "key": "map14-courtyard",
+      "name": "丹崖古观",
       "sceneId": 30,
-      "name": "古庙庭院",
-      "revision": "pc08000-map14-courtyard-hd-v001",
+      "revision": "hd50-16-30-new-20261229",
       "clientOnly": false,
-      "defaultAppearance": "spring",
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "2d36a2d21680e9af928cb604a9a00c5560a6d7cb8493a9e21ef83e9f1acf17b5",
       "appearances": [
         {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/map14-courtyard/pc08000-map14-courtyard-hd-v001/spring/b0921927f8a596d515818f3d3a78bb710dc78d55007b3409d0f04aed22e62928/",
-          "layoutSha256": "b0921927f8a596d515818f3d3a78bb710dc78d55007b3409d0f04aed22e62928",
-          "artStatus": "formal_art_delivery"
-        },
-        {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/map14-courtyard/pc08000-map14-courtyard-hd-v001/mid-autumn/3c8511222c29ab341f14864218d1272f3451affbdc86c109398f25ddb259f097/",
-          "layoutSha256": "3c8511222c29ab341f14864218d1272f3451affbdc86c109398f25ddb259f097",
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map14-courtyard/hd50-16-30-new-20261229/normal/977f8fe14d12820136285db831430aa6ab8e2a4b254c375e4c72f20805d840c6/",
+          "layoutSha256": "977f8fe14d12820136285db831430aa6ab8e2a4b254c375e4c72f20805d840c6",
           "artStatus": "formal_art_delivery"
         }
       ]
     },
     {
       "key": "waterfall-town",
+      "name": "清溪飞瀑镇",
       "sceneId": 34,
-      "name": "瀑布镇",
-      "revision": "pc01000-map01-native-20261204",
+      "revision": "hd50-15-34-new-20261229",
       "clientOnly": false,
-      "defaultAppearance": "spring",
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "ffda261450812b53bcba58753d5abfc67a44e3f9b972f0a28de193461f45cc2b",
       "appearances": [
         {
-          "id": "spring",
-          "resourceRoot": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/spring/014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3/",
-          "layoutSha256": "014d995990f2cbd3d09fec3bd9de44553455dad1e2cc2e2a58653c8f1369e3f3",
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/waterfall-town/hd50-15-34-new-20261229/normal/d57f994d4104fa81bff24637c3894fc59db697b537598a7e79b531cbc0e30ffd/",
+          "layoutSha256": "d57f994d4104fa81bff24637c3894fc59db697b537598a7e79b531cbc0e30ffd",
           "artStatus": "formal_art_delivery"
-        },
+        }
+      ]
+    },
+    {
+      "key": "village",
+      "name": "月汐湾",
+      "sceneId": 3,
+      "revision": "hd50-01-3-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "a78b4f894cc7577d4f86439f1a8cbab5e0f1af4bf7a219cdc0c79f85b0d30dd0",
+      "appearances": [
         {
-          "id": "mid-autumn",
-          "resourceRoot": "World/QdaoMaps20261102/waterfall-town/pc01000-map01-native-20261204/mid-autumn/37af103f2e55bc07171bd5d77612c0ed86f86bda03382a1610c607735e2cae08/",
-          "layoutSha256": "37af103f2e55bc07171bd5d77612c0ed86f86bda03382a1610c607735e2cae08",
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/village/hd50-01-3-new-20261229-charstyle-v2/normal/ffc198f761f396947faa01c38d272beb7a19aa2b874e34442fe76bf9155ba88b/",
+          "layoutSha256": "ffc198f761f396947faa01c38d272beb7a19aa2b874e34442fe76bf9155ba88b",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map15000",
+      "name": "飞瀑仙潭",
+      "sceneId": 15000,
+      "revision": "hd50-05-15000-new-hd2-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "16b499d508cd6ef3353c855d84f141c0a1c2ce526c7ecfa84496088f44df1e65",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map15000/hd50-05-15000-new-hd2-20261229/normal/7b0fc41bdf979bc5d8088ef79a222b9bec415ce11865bf802f1f1f04ce992e1a/",
+          "layoutSha256": "7b0fc41bdf979bc5d8088ef79a222b9bec415ce11865bf802f1f1f04ce992e1a",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map50001",
+      "name": "云海莲台",
+      "sceneId": 50001,
+      "revision": "hd50-09-50001-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "cb558bee6aace357a15ec688ca51277bfc0bf2bf6f81207e646913918f83c53e",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map50001/hd50-09-50001-new-20261229/normal/0974d74f8050c33a363136577e1f45e5744bbeb5a9929bfd30db0a4678111dc2/",
+          "layoutSha256": "0974d74f8050c33a363136577e1f45e5744bbeb5a9929bfd30db0a4678111dc2",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "xuanyuan-tomb-f3",
+      "name": "轩辕坟三层",
+      "sceneId": 22,
+      "revision": "hd50-11-22-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "0b6958901c616d38166146eec950c10326b72816935c46ffb1ab8e432370956d",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f3/hd50-11-22-new-20261229/normal/c51d1a047ef039c6379b88171cb4e9b893e556f4568f24ccbf54385e1e55161f/",
+          "layoutSha256": "c51d1a047ef039c6379b88171cb4e9b893e556f4568f24ccbf54385e1e55161f",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "taoliu-forest",
+      "name": "桃柳林",
+      "sceneId": 25,
+      "revision": "hd50-12-25-new-20261229-r2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "338435a14066f257d83f15a623ab76c70248c7b85a3009fa1672f0849de92430",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/taoliu-forest/hd50-12-25-new-20261229-r2/normal/5f1eb04cf3a7e9632c5d441b4d2c75fd9067437dd131ac1714e87484b704d488/",
+          "layoutSha256": "5f1eb04cf3a7e9632c5d441b4d2c75fd9067437dd131ac1714e87484b704d488",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map23007",
+      "name": "听涛渔寨",
+      "sceneId": 23007,
+      "revision": "hd50-21-23007-new-v2-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "6376d354f357ece53855164d668894c4115191154b647608ac49e2ca10a6f6da",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map23007/hd50-21-23007-new-v2-20261229/normal/07adb0dc679e80634d845b2e3b1a5323d730c2e6b70b3b491884d6975b557402/",
+          "layoutSha256": "07adb0dc679e80634d845b2e3b1a5323d730c2e6b70b3b491884d6975b557402",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "island",
+      "name": "八景岛",
+      "sceneId": 2,
+      "revision": "hd50-22-2-new-finish-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "97a14d1bf070e5c0a660283df3f15c296afbe2b006321b8045b66e21b7bdf64e",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/island/hd50-22-2-new-finish-20261229/normal/91fe7979dd9ac8215fc1ea44f4bdf37557dd408224802aedc6f7cb3907d41007/",
+          "layoutSha256": "91fe7979dd9ac8215fc1ea44f4bdf37557dd408224802aedc6f7cb3907d41007",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "linghe-ferry",
+      "name": "灵禾渡",
+      "sceneId": 7,
+      "revision": "hd50-23-7-new-hd3-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "3fcfc25ed9b90816435649dacde4e503e206ee88a7b60089e7f9effcd042a099",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/linghe-ferry/hd50-23-7-new-hd3-20261229/normal/8e88e6174c7d95ad77363efb0ca3001d72fac48f86f4ad0897117f93ec5182c7/",
+          "layoutSha256": "8e88e6174c7d95ad77363efb0ca3001d72fac48f86f4ad0897117f93ec5182c7",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "xuanyuan-tomb-f2",
+      "name": "轩辕坟二层",
+      "sceneId": 11,
+      "revision": "hd50-24-11-new-20261229-charstyle-r2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "9364cec718c1568eba72c8f8b4dea81046a0edb187ee1094c73728405082e208",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f2/hd50-24-11-new-20261229-charstyle-r2/normal/16c7138b62bc60d415e473a429e0fc19fba591c321355c368c9a0a6359baf2c5/",
+          "layoutSha256": "16c7138b62bc60d415e473a429e0fc19fba591c321355c368c9a0a6359baf2c5",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "hefeng-water-pavilion",
+      "name": "荷风水榭",
+      "sceneId": 12,
+      "revision": "hd50-25-12-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "d4114dde2df5727dc99709609bf6a87560b8d3256ec3fc4300509d62a457e97c",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/hefeng-water-pavilion/hd50-25-12-new-20261229/normal/1865aa2f2692d2c0ee7769f670c650f9b74bfcb2e93bd14b540a8202bd732e0c/",
+          "layoutSha256": "1865aa2f2692d2c0ee7769f670c650f9b74bfcb2e93bd14b540a8202bd732e0c",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "xuanchao-marsh",
+      "name": "玄潮泽",
+      "sceneId": 13,
+      "revision": "hd50-26-13-new-charstyle-v2-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "c1312912b1e6a4470d899aeec0d38d80ed6e31b28d3284bc385d489ba896f043",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/xuanchao-marsh/hd50-26-13-new-charstyle-v2-20261229/normal/b316d886e1ccac7604318770429b0586e15518573e31c74ad48610f470537517/",
+          "layoutSha256": "b316d886e1ccac7604318770429b0586e15518573e31c74ad48610f470537517",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "tingzhu-village",
+      "name": "听竹里",
+      "sceneId": 14,
+      "revision": "hd50-27-14-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "01fccff004ee50acc075ebd873a3b4dd7459823ee069b3fb5feff46ef1be2bff",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/tingzhu-village/hd50-27-14-new-20261229-charstyle-v2/normal/19a1145e196de66dca41a29f94e95d69666a93562f57fd468d9bc45fec038dd4/",
+          "layoutSha256": "19a1145e196de66dca41a29f94e95d69666a93562f57fd468d9bc45fec038dd4",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "palace-gallery",
+      "name": "宫观阶台",
+      "sceneId": 16,
+      "revision": "hd50-28-16-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "ef02cea5ae35f7d3f0f2b80be6de5b3d3ab61a0de591cc5f011f824158132fd8",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/palace-gallery/hd50-28-16-new-20261229-charstyle-v2/normal/adecb94712e634f527a7e8b3330b10c6bb13a17f51d386cd7dd46e769c63b581/",
+          "layoutSha256": "adecb94712e634f527a7e8b3330b10c6bb13a17f51d386cd7dd46e769c63b581",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "beihai-beach",
+      "name": "北海沙滩",
+      "sceneId": 23,
+      "revision": "hd50-29-23-new-hd2-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "856091da73d0c79ee1f95a3b2a33ea7d515092d2d1a90974d593a185859337ec",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/beihai-beach/hd50-29-23-new-hd2-20261229/normal/31c74f9f49010e71d33527ceb925fa3d84238479d821a7b94e27185b400a2fc0/",
+          "layoutSha256": "31c74f9f49010e71d33527ceb925fa3d84238479d821a7b94e27185b400a2fc0",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "taixuan-temple",
+      "name": "太玄道观",
+      "sceneId": 27,
+      "revision": "hd50-31-27-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "b894822d71a89499ef7c100b6b7099e7082c306473d03111c527d46b9d526b3f",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/taixuan-temple/hd50-31-27-new-20261229/normal/66da293e22e926be98bbe8ec11dcdf2b2d802e115d1de609099631956f348838/",
+          "layoutSha256": "66da293e22e926be98bbe8ec11dcdf2b2d802e115d1de609099631956f348838",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "wulong-cavern",
+      "name": "五龙窟",
+      "sceneId": 28,
+      "revision": "hd50-32-28-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "30a25ade90a714dc598bd30fa718df5b9834dbcfe299494d5c12b1a540c1252a",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/wulong-cavern/hd50-32-28-new-20261229-charstyle-v2/normal/125151e932ac40bf240a1dc230647bb98f1332bbfd9a17d27dec07b6cbe69a96/",
+          "layoutSha256": "125151e932ac40bf240a1dc230647bb98f1332bbfd9a17d27dec07b6cbe69a96",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "fenghuang-mountain",
+      "name": "凤凰山",
+      "sceneId": 29,
+      "revision": "hd50-33-29-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "4001c379f9096275d4ddfe1197ced24ea26f3401433e5128944b9524bf58399e",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/fenghuang-mountain/hd50-33-29-new-20261229/normal/56bff8624e590f691e28df8b5febfa9dd90d96c9a5314bf645d8e7f74b28da33/",
+          "layoutSha256": "56bff8624e590f691e28df8b5febfa9dd90d96c9a5314bf645d8e7f74b28da33",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map02000",
+      "name": "清溪古林",
+      "sceneId": 2000,
+      "revision": "hd50-37-2000-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "5f7efe74a1b9cb737e32902627b4f9caf1e196280777d147fc48ed5aec6508ae",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map02000/hd50-37-2000-new-20261229/normal/16decd7003243c6f41a883eebf24a6dc545a0ddcfccfb25a89535b3b8ad4f299/",
+          "layoutSha256": "16decd7003243c6f41a883eebf24a6dc545a0ddcfccfb25a89535b3b8ad4f299",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map04000",
+      "name": "翠野石桥",
+      "sceneId": 4000,
+      "revision": "hd50-38-4000-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "346046d48b07e0edbcdc4b49070431853a9029c9e94fce553dead856ab0b7b0b",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map04000/hd50-38-4000-new-20261229-charstyle-v2/normal/e3e5d9927e2a6c2519058416ec3dfeca8626e2570d0c95ee4f45b88097ffce98/",
+          "layoutSha256": "e3e5d9927e2a6c2519058416ec3dfeca8626e2570d0c95ee4f45b88097ffce98",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map06000",
+      "name": "林地双坛",
+      "sceneId": 6000,
+      "revision": "hd50-39-6000-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "0a5d54a462d019900688d949e786144c43b927fe0b504a2636c49a828b8ae934",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map06000/hd50-39-6000-new-20261229/normal/692a233ad617faea2a00c5122a0e380def88b5022e413380cfb1b11c854dcbf1/",
+          "layoutSha256": "692a233ad617faea2a00c5122a0e380def88b5022e413380cfb1b11c854dcbf1",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map07001",
+      "name": "溪洞草甸",
+      "sceneId": 7001,
+      "revision": "hd50-40-7001-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "1e441d99e23316fe8cbe6cdbe86c3d0921cb198e4ae89130fc39be0673fcc2a8",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map07001/hd50-40-7001-new-20261229-charstyle-v2/normal/8437878c9776c0c767e92d5a689f635c53378783f889cb3f20c045f05c513294/",
+          "layoutSha256": "8437878c9776c0c767e92d5a689f635c53378783f889cb3f20c045f05c513294",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map08200",
+      "name": "环坑石窟",
+      "sceneId": 8200,
+      "revision": "hd50-42-8200-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "a3246bd65d099b3c413dd5cec5e5cf2a687f8a9328f5494fe5faaef78f07db4e",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map08200/hd50-42-8200-new-20261229/normal/f4fb2532ae6d77a3ecc17b68494f8d7d1453707b8f2726320494c5d919bdb94d/",
+          "layoutSha256": "f4fb2532ae6d77a3ecc17b68494f8d7d1453707b8f2726320494c5d919bdb94d",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map10100",
+      "name": "翠崖深谷",
+      "sceneId": 10100,
+      "revision": "hd50-43-10100-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "e4ae1897cca7d741a45ea1a49ebafcd7463d22ec6c1fe595139b9aa5aabdc9ae",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map10100/hd50-43-10100-new-20261229/normal/c87e6423de49c887a442433d272cd2332279256fa433bb2817beb2b5ac95d734/",
+          "layoutSha256": "c87e6423de49c887a442433d272cd2332279256fa433bb2817beb2b5ac95d734",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map11000",
+      "name": "翠林渔村",
+      "sceneId": 11000,
+      "revision": "hd50-44-11000-new-20261229-r2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "c426158923be4926b8dfd444caa9c2b2d6dbb37e06dc1915b55d6b318c86be7e",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map11000/hd50-44-11000-new-20261229-r2/normal/18e2c78836a274862f31aeacb141e8b00c47394821792e27628d1685d5674ab2/",
+          "layoutSha256": "18e2c78836a274862f31aeacb141e8b00c47394821792e27628d1685d5674ab2",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map19002",
+      "name": "望星古镇",
+      "sceneId": 19002,
+      "revision": "hd50-45-19002-new-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "97e7992f7a9feb9075785cfb6d9ef30d3cb9aa21a81b8bf124e6c60af64337f2",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map19002/hd50-45-19002-new-charstyle-v2/normal/91571a70da5431b3939909442a5f70263e547406d2d3db79d467c101a03bc633/",
+          "layoutSha256": "91571a70da5431b3939909442a5f70263e547406d2d3db79d467c101a03bc633",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map23000",
+      "name": "椰湾古村",
+      "sceneId": 23000,
+      "revision": "hd50-46-23000-new-charstyle-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "eb538ff77fe165fd8c138e7615b55398742339f9608084b2c8d9da709b009548",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map23000/hd50-46-23000-new-charstyle-20261229/normal/ea4205545dafbb9685b41df4ffac2196003a786c96229265452d87d515e37cae/",
+          "layoutSha256": "ea4205545dafbb9685b41df4ffac2196003a786c96229265452d87d515e37cae",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map60000",
+      "name": "仙海珠台",
+      "sceneId": 60000,
+      "revision": "hd50-50-60000-new-detail-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "4d1640bad9696ba1c72445cb628f368e1e8cb82af5d274df3a93c4e7bbd2e48b",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map60000/hd50-50-60000-new-detail-20261229/normal/2810c957c0cbeab0ea2766238bef7a0eee3fcbff6305b8ecc06cdfef37be737c/",
+          "layoutSha256": "2810c957c0cbeab0ea2766238bef7a0eee3fcbff6305b8ecc06cdfef37be737c",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "chitao-market",
+      "name": "赤陶集",
+      "sceneId": 33,
+      "revision": "hd50-35-33-new-detail-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "b865f6f9cd26cc2cfe8da1ceceff159909b318f8c6667dd7053a3f40a8c0fe1a",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/chitao-market/hd50-35-33-new-detail-20261229/normal/8fd1d6882b76ed0be6140d4e812e9a588d8573bd02c2e8b0a0478e1ff822d9e2/",
+          "layoutSha256": "8fd1d6882b76ed0be6140d4e812e9a588d8573bd02c2e8b0a0478e1ff822d9e2",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "xuanyuan-tomb-f1",
+      "name": "轩辕坟一层",
+      "sceneId": 10,
+      "revision": "hd50-10-10-new-charstyle-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "9016be011d08f5dac6c5db258d1bf9fa7523a6701a97042add859cd4f8fbe1f3",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/xuanyuan-tomb-f1/hd50-10-10-new-charstyle-20261229/normal/a358c933181f315904bfa0e305f12cb61563e2d9a087985a3f5d1b1f81a0d907/",
+          "layoutSha256": "a358c933181f315904bfa0e305f12cb61563e2d9a087985a3f5d1b1f81a0d907",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map33009",
+      "name": "九崖浮台",
+      "sceneId": 33009,
+      "revision": "hd50-48-33009-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "dc2a6e4e414b891c7f83e53fe0e678391def033bc0eab9b5ebddb129113559c3",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map33009/hd50-48-33009-new-20261229-charstyle-v2/normal/1ddccdab9610a4d4546a8689053a439b93f7de9fca685c2564f9704010acafe6/",
+          "layoutSha256": "1ddccdab9610a4d4546a8689053a439b93f7de9fca685c2564f9704010acafe6",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map07000",
+      "name": "幽谷溪桥",
+      "sceneId": 7000,
+      "revision": "hd50-04-7000-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "ea607ca734ba711142a31e0dd243772e6148067764753e504f2e200fa416c51b",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map07000/hd50-04-7000-new-20261229/normal/f5409b0e8ab1f85159b0d1e7d336e424522d63046970f86673d2ca05e3e50af7/",
+          "layoutSha256": "f5409b0e8ab1f85159b0d1e7d336e424522d63046970f86673d2ca05e3e50af7",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map08100",
+      "name": "幽洞石厅",
+      "sceneId": 8100,
+      "revision": "hd50-41-8100-new-hq-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "80a29d7f252940fd8c364d6305e273383dca575bf231bff9b17d7a434b339312",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map08100/hd50-41-8100-new-hq-20261229/normal/790b57e9f6de2e37a8bb7ed16cac39baa64a8a8d184e9403fda181a90884caf9/",
+          "layoutSha256": "790b57e9f6de2e37a8bb7ed16cac39baa64a8a8d184e9403fda181a90884caf9",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "windmoon-garden",
+      "name": "风月谷花坛",
+      "sceneId": 35,
+      "revision": "hd50-14-35-new-20261229-charstyle",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "6ece6ac27e390cf8b545d7d1c51932f77131a8cdc6ecc56e34f26ac85ae3ceb0",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/windmoon-garden/hd50-14-35-new-20261229-charstyle/normal/e9e09bfbcaa23af9a6c5423bbc35520fc5a139aa2dd593c449aacbb967e7554f/",
+          "layoutSha256": "e9e09bfbcaa23af9a6c5423bbc35520fc5a139aa2dd593c449aacbb967e7554f",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "dieyun-pass",
+      "name": "叠云关",
+      "sceneId": 31,
+      "revision": "hd50-34-31-new-charstyle-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "7e330d46617087ed2907ac75ba8b64702f20de98d98ea154a99234f3537e45ad",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/dieyun-pass/hd50-34-31-new-charstyle-20261229/normal/b6c535d5e3cd8a2c982bb558ea1edd512535f4f5381c622eb43cd3069ea902ab/",
+          "layoutSha256": "b6c535d5e3cd8a2c982bb558ea1edd512535f4f5381c622eb43cd3069ea902ab",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map41081",
+      "name": "石像演武台",
+      "sceneId": 41081,
+      "revision": "hd50-49-41081-new-20261229-charstyle-v2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "177e25ef05c4ac6423345676b5dd36f8cb0e1b6a4dea98da5cc57c676d1dad88",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map41081/hd50-49-41081-new-20261229-charstyle-v2/normal/f1c8559b75cfb10a8aee6ef7d0d2c09361454a4933d6ea64c1bc8e0b961b38c6/",
+          "layoutSha256": "f1c8559b75cfb10a8aee6ef7d0d2c09361454a4933d6ea64c1bc8e0b961b38c6",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "canglan-harbor",
+      "name": "沧澜港",
+      "sceneId": 6,
+      "revision": "hd50-06-6-new-20261229-hd2",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "1fb7869ce5aed745da9979b6e43cfff99a958bca27605083cb9183e2ea72f371",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/canglan-harbor/hd50-06-6-new-20261229-hd2/normal/7e0853ad842db47e79599be3a57279c78b6dd0469d83afa78934669f4d3ab1f2/",
+          "layoutSha256": "7e0853ad842db47e79599be3a57279c78b6dd0469d83afa78934669f4d3ab1f2",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "wuming-town",
+      "name": "无名小镇",
+      "sceneId": 24,
+      "revision": "hd50-30-24-new-char-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "0da22be8b2180e79b261f9ed656d7cf2f0cda8afaf079e5cfed3b7148f1f35a2",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/wuming-town/hd50-30-24-new-char-20261229/normal/1f7c25ab7adf8922ed033a4dbce8cd2a1fc9a0f51f1bd69ebd447dea049c7ba8/",
+          "layoutSha256": "1f7c25ab7adf8922ed033a4dbce8cd2a1fc9a0f51f1bd69ebd447dea049c7ba8",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map19000",
+      "name": "雪崖琼宫",
+      "sceneId": 19000,
+      "revision": "hd50-20-19000-new-hq-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "79c442467a39c102233b811bbe4aa5454d3a5a3f4465c448c231fe5731724e6e",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map19000/hd50-20-19000-new-hq-20261229/normal/86aa2da92c33061f418f583a075ed4ca914f09bc6cfd1ad12007e7f1b80d5af8/",
+          "layoutSha256": "86aa2da92c33061f418f583a075ed4ca914f09bc6cfd1ad12007e7f1b80d5af8",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map01000",
+      "name": "青溪古镇",
+      "sceneId": 1000,
+      "revision": "hd50-36-1000-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "3b339ff79509dd004913571da3e2ca789a7a004dcd5ca09287d10576c28ea587",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map01000/hd50-36-1000-new-20261229/normal/e06450dc6c6994b6119c92937ed19a055cebdb90d4965d60acf38028dd2952cf/",
+          "layoutSha256": "e06450dc6c6994b6119c92937ed19a055cebdb90d4965d60acf38028dd2952cf",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map01007",
+      "name": "溪桥梯田",
+      "sceneId": 1007,
+      "revision": "hd50-02-1007-new-detail-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "c5819d898ac8fead20a51d8182b9779ae736abd8467aab1207c63d5f4fa41785",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map01007/hd50-02-1007-new-detail-20261229/normal/81f4c2061dd1a21c0ea1b6f4f815c6ee47e8003170b16f274f576253bd44ff5e/",
+          "layoutSha256": "81f4c2061dd1a21c0ea1b6f4f815c6ee47e8003170b16f274f576253bd44ff5e",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map08000",
+      "name": "云纹太极崖",
+      "sceneId": 8000,
+      "revision": "hd50-07-8000-new-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "9e39e3662bc324c4af1d90cfffe105403c361afdcc7b91a1d69cf80f1ff418c8",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map08000/hd50-07-8000-new-20261229/normal/bcec2a6df03038e1bb79a8fd8526c5ad5ccbc118f51800d536351c28673fd74a/",
+          "layoutSha256": "bcec2a6df03038e1bb79a8fd8526c5ad5ccbc118f51800d536351c28673fd74a",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map03000",
+      "name": "碧溪石渡",
+      "sceneId": 3000,
+      "revision": "hd50-03-3000-new-detail-20261229",
+      "clientOnly": false,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "b1f61d0251ac8ffbb646810050076cef7a75fa466b64f0f12cd7246e1d17a3f7",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map03000/hd50-03-3000-new-detail-20261229/normal/fa2c5a84fe87569f741483d92a763b7fd00b8b9b343c65cf0e434742c58fe37a/",
+          "layoutSha256": "fa2c5a84fe87569f741483d92a763b7fd00b8b9b343c65cf0e434742c58fe37a",
           "artStatus": "formal_art_delivery"
         }
       ]

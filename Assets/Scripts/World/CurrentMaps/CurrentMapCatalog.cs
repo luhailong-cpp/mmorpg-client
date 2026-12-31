@@ -88,6 +88,7 @@ namespace MmorpgClient.World.CurrentMaps
         public bool CanTravelOnline => !_delivery.clientOnly;
         public string Appearance => _appearance.id;
         public string Revision => _delivery.revision;
+        internal string Plan2SceneSha256 => _delivery.plan2SceneSha256;
         public string ResourceFolder => _appearance.resourceRoot;
         public string ContentIdentity => Key + ":" + Revision + ":" + Appearance + ":" + _appearance.layoutSha256;
         public string TexturePath => ResourceFolder + "layout";
@@ -100,7 +101,8 @@ namespace MmorpgClient.World.CurrentMaps
         public float PixelsPerWorldUnit => Data.PixelsPerWorldUnit;
         public bool IsWalkable(Vector3 world) => Data.IsWalkable(world);
         public TianyongNavigationGrid CreateNavigation()
-            => new(Data.CellSize, IsWalkable, NavigationWorldRect, EffectiveWorldRect);
+            => new(Data.CellSize, IsWalkable, NavigationWorldRect, EffectiveWorldRect,
+                preciseNetworkMovement: CanTravelOnline && !string.IsNullOrEmpty(Plan2SceneSha256));
 
         public CurrentMapDefinition ForAppearance(string appearance)
             => !MapDeliveryContract.IsAppearance(appearance) ? null :
@@ -118,7 +120,7 @@ namespace MmorpgClient.World.CurrentMaps
             return texture;
         }
 
-        private CurrentMapData Data
+        internal CurrentMapData Data
         {
             get
             {
@@ -131,7 +133,7 @@ namespace MmorpgClient.World.CurrentMaps
                 if (IsModern && (loaded.SchemaVersion != 2 || loaded.Revision != Revision || loaded.Appearance != Appearance ||
                     loaded.LayoutSha256 != _appearance.layoutSha256))
                     throw new InvalidOperationException("Actual map source does not match the selected revision/appearance/SHA.");
-                if (IsModern)
+                if (IsModern && string.IsNullOrEmpty(Plan2SceneSha256))
                 {
                     var tiles = Resources.Load<TextAsset>(ResourceFolder + "tiles");
                     if (tiles == null) throw new InvalidOperationException("Formal runtime tile manifest of the new map is missing.");
@@ -140,8 +142,12 @@ namespace MmorpgClient.World.CurrentMaps
                         loaded.SetPixelsPerWorldUnit((float)((double)manifest.columns * manifest.tilePixels / manifest.worldRect.width));
                 }
                 // Plan 2 正式场景（True-16K/32K/WebGL）以自身签名导航为准，不得被退役的 ModularMaps 覆盖边界与可走格。
-                if (!CurrentMapPlan2Scene.TryApplyMetadataOverride(Key, loaded))
+                if (!CurrentMapPlan2Scene.TryApplyMetadataOverride(Key, loaded, this))
+                {
+                    if (!string.IsNullOrEmpty(Plan2SceneSha256))
+                        throw new InvalidOperationException($"Missing or invalid signed Plan 2 scene: {Key} {Revision}");
                     CurrentMapModularScene.TryApplyNavigationOverride(Key, loaded);
+                }
                 if (!loaded.IsWalkable(loaded.Spawn))
                     throw new InvalidOperationException($"Current map spawn is not walkable: {Key} {loaded.Spawn}");
                 _data = loaded;

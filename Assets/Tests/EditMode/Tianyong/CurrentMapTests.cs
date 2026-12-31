@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using MmorpgClient.World;
 using MmorpgClient.World.CurrentMaps;
+using MmorpgClient.World.Occlusion;
 using MmorpgClient.World.Tianyong;
 using NUnit.Framework;
 using UnityEngine;
@@ -71,8 +72,145 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(CurrentMapCatalog.FindForOnline("main"), Is.SameAs(main));
             Assert.That(main.SharesNavigationWith(waterfall), Is.False);
             Assert.That(main.Spawn, Is.EqualTo(new Vector3(150f, 0f, 64f)));
-            foreach (uint removedId in new[] { 2u, 4u, 5u, 6u, 7u, 8u, 9u, 10u, 13u, 26u, 27u, 32u, 8001u, 11005u, 19003u, 33009u })
+            foreach (uint removedId in new[] { 4u, 5u, 8u, 9u, 26u, 32u, 8001u, 11005u, 19003u, 20000u, 24000u })
                 Assert.That(CurrentMapCatalog.Find(removedId), Is.Null);
+        }
+
+        // Scene identity and source dimensions from the approved 46-map HD plan.
+        private static readonly System.Collections.Generic.Dictionary<uint, (string key, string name, int width, int height)>
+            HdPlan = new()
+            {
+                [2u] = ("island", "八景岛", 16384, 16384),
+                [3u] = ("village", "月汐湾", 16384, 13696),
+                [6u] = ("canglan-harbor", "沧澜港", 16384, 16384),
+                [7u] = ("linghe-ferry", "灵禾渡", 27392, 32768),
+                [10u] = ("xuanyuan-tomb-f1", "轩辕坟一层", 16384, 10496),
+                [11u] = ("xuanyuan-tomb-f2", "轩辕坟二层", 16384, 9984),
+                [12u] = ("hefeng-water-pavilion", "荷风水榭", 16384, 13568),
+                [13u] = ("xuanchao-marsh", "玄潮泽", 16384, 16384),
+                [14u] = ("tingzhu-village", "听竹里", 16384, 16384),
+                [16u] = ("palace-gallery", "宫观阶台", 16384, 10624),
+                [22u] = ("xuanyuan-tomb-f3", "轩辕坟三层", 16384, 10624),
+                [23u] = ("beihai-beach", "北海沙滩", 16384, 14720),
+                [24u] = ("wuming-town", "无名小镇", 13056, 16384),
+                [25u] = ("taoliu-forest", "桃柳林", 16384, 10240),
+                [27u] = ("taixuan-temple", "太玄道观", 16384, 16384),
+                [28u] = ("wulong-cavern", "五龙窟", 16384, 9344),
+                [29u] = ("fenghuang-mountain", "凤凰山", 16384, 16384),
+                [30u] = ("map14-courtyard", "丹崖古观", 32768, 24576),
+                [31u] = ("dieyun-pass", "叠云关", 16384, 13184),
+                [33u] = ("chitao-market", "赤陶集", 16384, 12288),
+                [34u] = ("waterfall-town", "清溪飞瀑镇", 32768, 20224),
+                [35u] = ("windmoon-garden", "风月谷花坛", 16384, 13568),
+                [1000u] = ("map01000", "青溪古镇", 32768, 20224),
+                [1007u] = ("map01007", "溪桥梯田", 16384, 10112),
+                [2000u] = ("map02000", "清溪古林", 29696, 32768),
+                [3000u] = ("map03000", "碧溪石渡", 16384, 16384),
+                [4000u] = ("map04000", "翠野石桥", 14336, 16384),
+                [6000u] = ("map06000", "林地双坛", 16384, 10240),
+                [7000u] = ("map07000", "幽谷溪桥", 16384, 13568),
+                [7001u] = ("map07001", "溪洞草甸", 16384, 13568),
+                [8000u] = ("map08000", "云纹太极崖", 16384, 12288),
+                [8100u] = ("map08100", "幽洞石厅", 16384, 10496),
+                [8200u] = ("map08200", "环坑石窟", 16384, 10112),
+                [9000u] = ("map09000", "碧海渔湾", 16384, 14720),
+                [10100u] = ("map10100", "翠崖深谷", 16384, 9344),
+                [11000u] = ("map11000", "翠林渔村", 16384, 11776),
+                [15000u] = ("map15000", "飞瀑仙潭", 13696, 16384),
+                [18000u] = ("summit-snow", "琼华雪台", 13056, 16384),
+                [19000u] = ("map19000", "雪崖琼宫", 16384, 16384),
+                [19002u] = ("map19002", "望星古镇", 16384, 11520),
+                [23000u] = ("map23000", "椰湾古村", 13056, 16384),
+                [23007u] = ("map23007", "听涛渔寨", 13056, 16384),
+                [33009u] = ("map33009", "九崖浮台", 16384, 12288),
+                [41081u] = ("map41081", "石像演武台", 16384, 10624),
+                [50001u] = ("map50001", "云海莲台", 16384, 12288),
+                [60000u] = ("map60000", "仙海珠台", 16384, 12288),
+            };
+
+        private static MapDeliveryCatalog ReadCatalog(string path)
+        {
+            var file = Resources.Load<TextAsset>(path);
+            Assert.That(file, Is.Not.Null, path);
+            var catalog = JsonUtility.FromJson<MapDeliveryCatalog>(file.text);
+            catalog.Validate();
+            return catalog;
+        }
+
+        [Test]
+        public void InstalledHdMapsMatchApprovedIdentitiesSignedScenesAndNativeTiles()
+        {
+            var formal = ReadCatalog(MapDeliveryContract.CatalogPath);
+            var offline = ReadCatalog(MapDeliveryContract.ResourceRoot + "offline_variants");
+            var baseline = new uint[] { 1, 15, 40140 };
+            Assert.That(HdPlan.Count, Is.EqualTo(46));
+            Assert.That(formal.maps.Select(m => m.sceneId), Is.EquivalentTo(baseline.Concat(HdPlan.Keys)));
+            Assert.That(formal.maps.Select(m => m.sceneId), Is.EquivalentTo(CurrentMapCatalog.All.Select(m => m.SceneConfigId)));
+            var previous = new uint[] { 1007, 34, 30, 9000, 18000, 19000, 23007 };
+            Assert.That(offline.maps.Select(m => m.sceneId), Is.EquivalentTo(previous));
+            foreach (var m in formal.maps.Concat(offline.maps))
+            {
+                bool local = offline.maps.Contains(m);
+                Assert.That(m.clientOnly, Is.EqualTo(local), m.key);
+                var online = CurrentMapCatalog.FindForOnline(m.sceneId);
+                Assert.That(online, Is.Not.Null, m.key);
+                Assert.That(CurrentMapCatalog.FindForOnline(m.key), Is.SameAs(online), m.key);
+                if (local) Assert.That(m.revision, Is.Not.EqualTo(online.Revision), m.key);
+                if (string.IsNullOrEmpty(m.plan2SceneSha256))
+                {
+                    Assert.That(local, Is.False);
+                    Assert.That(baseline, Does.Contain(m.sceneId));
+                    Assert.That(m.DefaultAppearance, Is.EqualTo("spring"), m.key);
+                    continue;
+                }
+
+                Assert.That(HdPlan.ContainsKey(m.sceneId), Is.True, m.key);
+                var expected = HdPlan[m.sceneId];
+                if (local && m.sceneId == 30u) expected = (expected.key, expected.name, 16384, 12288);
+                bool oldTerraces = local && m.sceneId == 1007u;
+                string suffix = oldTerraces ? "（旧图）" : local ? "（上一版）" : "";
+                string appearance = oldTerraces ? "spring" : "normal";
+                Assert.That(m.key, Is.EqualTo(expected.key));
+                Assert.That(m.name, Is.EqualTo(expected.name + suffix));
+                Assert.That(m.DefaultAppearance, Is.EqualTo(appearance));
+                Assert.That(m.appearances.Single().id, Is.EqualTo(appearance));
+                var map = local ? CreateDefinition(m) : online;
+                Assert.That(map.Revision, Is.EqualTo(m.revision));
+                Assert.That(map.Appearance, Is.EqualTo(appearance));
+                Assert.That(map.CanTravelOnline, Is.EqualTo(!local));
+                Assert.That(map.IsWalkable(map.Spawn), Is.True, m.key);
+                Assert.That(CurrentMapPlan2Scene.TryResolveTier(m.key, out var root, out var prefix, out var scene, map),
+                    Is.True, m.key);
+                Assert.That(root, Is.EqualTo(Math.Max(expected.width, expected.height) == 32768
+                    ? CurrentMapPlan2Scene.Plan2_32KCharStyleRootPrefix : CurrentMapPlan2Scene.Plan2_16KCharStyleRootPrefix));
+                Assert.That(prefix, Is.EqualTo(root + m.key + "/" + m.revision + "/"));
+                using var sha = System.Security.Cryptography.SHA256.Create();
+                var bytes = System.Text.Encoding.UTF8.GetBytes(scene.text.Replace("\r\n", "\n"));
+                Assert.That(BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", ""),
+                    Is.EqualTo(m.plan2SceneSha256).IgnoreCase, m.key);
+                // Read importer metadata without bringing a whole 32K scene into GPU memory.
+                for (int y = 0; y < expected.height; y += 2048)
+                for (int x = 0; x < expected.width; x += 2048)
+                {
+                    var path = $"Assets/Resources/{prefix}tiles/r{y / 2048 + 1:00}_c{x / 2048 + 1:00}.png";
+                    var importer = UnityEditor.AssetImporter.GetAtPath(path) as UnityEditor.TextureImporter;
+                    Assert.That(importer, Is.Not.Null, path);
+                    importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+                    Assert.That(width, Is.EqualTo(Math.Min(2048, expected.width - x)), path);
+                    Assert.That(height, Is.EqualTo(Math.Min(2048, expected.height - y)), path);
+                    Assert.That(importer.maxTextureSize, Is.GreaterThanOrEqualTo(Math.Max(width, height)), path);
+                    Assert.That(importer.npotScale, Is.EqualTo(UnityEditor.TextureImporterNPOTScale.None), path);
+                    Assert.That(importer.mipmapEnabled, Is.False, path);
+                    Assert.That(importer.wrapMode, Is.EqualTo(TextureWrapMode.Clamp), path);
+                }
+            }
+        }
+
+        private static CurrentMapDefinition CreateDefinition(MapDeliveryRegistration registration)
+        {
+            var constructor = typeof(CurrentMapDefinition).GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic,
+                null, new[] { typeof(MapDeliveryRegistration), typeof(string) }, null);
+            return (CurrentMapDefinition)constructor.Invoke(new object[] { registration.Snapshot(), registration.DefaultAppearance });
         }
 
         [Test]
@@ -90,8 +228,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     block: new[] { new Vector3(56f, 0f, 96f), new Vector3(32f, 0f, 48f), new Vector3(140f, 0f, 103.75f), new Vector3(208f, 0f, 122.5f), new Vector3(240f, 0f, 120f), new Vector3(95f, 0f, 76f), new Vector3(252f, 0f, 99f), new Vector3(53.125f, 0f, 24f) }),
                 (id: 40140u, key: "map40140", name: "地图 40140", rev: "pc40140-hd4x-20261202", alpha: false,
                     lw: 1536, lh: 1024, cornerTile: "r06_c09", tilePx: 1024,
-                    walk: new[] { new Vector3(14f, 0f, 63.5f), new Vector3(37.5f, 0f, 73.5f), new Vector3(68.5f, 0f, 87.5f), new Vector3(118f, 0f, 44f), new Vector3(83f, 0f, 80.5f), new Vector3(58f, 0f, 17.5f), new Vector3(46f, 0f, 10.5f), new Vector3(90f, 0f, 30f) },
-                    block: new[] { new Vector3(24f, 0f, 66f), new Vector3(14f, 0f, 36f), new Vector3(36f, 0f, 44f), new Vector3(92f, 0f, 46f), new Vector3(116f, 0f, 74f), new Vector3(148f, 0f, 48f), new Vector3(80f, 0f, 2f) }),
+                    walk: new[] { new Vector3(14f, 0f, 63.5f), new Vector3(37.5f, 0f, 73.5f), new Vector3(68.5f, 0f, 87.5f), new Vector3(118f, 0f, 44f), new Vector3(83f, 0f, 80.5f), new Vector3(58f, 0f, 17.5f), new Vector3(46f, 0f, 10.5f), new Vector3(90f, 0f, 30f), new Vector3(116f, 0f, 74f) },
+                    block: new[] { new Vector3(24f, 0f, 66f), new Vector3(14f, 0f, 36f), new Vector3(36f, 0f, 44f), new Vector3(92f, 0f, 46f), new Vector3(116f, 0f, 80f), new Vector3(148f, 0f, 48f), new Vector3(80f, 0f, 2f) }),
                 (id: 30u, key: "map14-courtyard", name: "古庙庭院", rev: "pc08000-map14-courtyard-hd-v001", alpha: false,
                     lw: 2048, lh: 1536, cornerTile: "r06_c08", tilePx: 1024,
                     walk: new[] { new Vector3(5.25f, 0f, 136.75f), new Vector3(185.25f, 0f, 6.75f), new Vector3(47.25f, 0f, 6.75f), new Vector3(139.25f, 0f, 132.75f), new Vector3(111.25f, 0f, 56.75f), new Vector3(5.25f, 0f, 64.75f) },
@@ -107,6 +245,12 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var spring = CurrentMapCatalog.Find(s.id);
                 Assert.That(spring, Is.Not.Null, s.key);
                 Assert.That(spring.Key, Is.EqualTo(s.key));
+                if (spring.Appearance == "normal")
+                {
+                    Assert.That(spring.Name, Is.EqualTo(HdPlan[s.id].name));
+                    Assert.That(spring.ForAppearance("mid-autumn"), Is.Null);
+                    continue;
+                }
                 Assert.That(spring.Name, Is.EqualTo(s.name));
                 Assert.That(spring.Revision, Is.EqualTo(s.rev));
                 Assert.That(spring.CanTravelOnline, Is.True);
@@ -150,6 +294,14 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var spring = CurrentMapCatalog.Find(18000u);
             Assert.That(spring, Is.Not.Null);
             Assert.That(spring.Key, Is.EqualTo("summit-snow"));
+            if (spring.Appearance == "normal")
+            {
+                Assert.That(spring.Name, Is.EqualTo(HdPlan[18000].name));
+                Assert.That(spring.CanTravelOnline, Is.True);
+                Assert.That(spring.ForAppearance("mid-autumn"), Is.Null);
+                Assert.That(spring.CreateNavigation().IsWalkable(spring.Spawn), Is.True);
+                return;
+            }
             Assert.That(spring.Name, Is.EqualTo("山顶雪区"));
             Assert.That(spring.Revision, Is.EqualTo("pc18000-summit-hd8-20261128"));
             Assert.That(spring.Appearance, Is.EqualTo("spring"));
@@ -414,10 +566,15 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 map = CurrentMapBuilder.Build(parent.transform, definition);
                 Assert.That(map.Navigation.IsWalkable(definition.Spawn), Is.True);
-                var hasEnhanced = map.Root.GetComponent<CurrentMapPlan2Scene>() != null
-                    || map.Root.GetComponent<CurrentMapModularScene>() != null;
-                Assert.That(map.Root.transform.childCount, Is.EqualTo(hasEnhanced ? 3 : 2));
+                Assert.That(map.Plan2Scene, Is.Not.Null);
+                Assert.That(map.Occlusion, Is.Not.Null);
+                Assert.That(map.Root.transform.Cast<UnityEngine.Transform>().Select(t => t.name), Is.EquivalentTo(new[]
+                {
+                    TianyongMapBuilder.GroundColliderName, CurrentMapBuilder.GroundName,
+                    CurrentMapPlan2Scene.Plan2RootName, MapOcclusionRenderer.ChildObjectName
+                }));
                 var ground = map.Root.transform.Find(CurrentMapBuilder.GroundName);
+                Assert.That(ground.gameObject.activeSelf, Is.False);
                 Assert.That(ground.GetComponent<MeshRenderer>().sharedMaterial.mainTexture, Is.SameAs(texture));
                 Assert.That(ground.GetComponent<MeshRenderer>().sharedMaterial.renderQueue,
                     Is.EqualTo((int)UnityEngine.Rendering.RenderQueue.Geometry),
@@ -425,7 +582,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(ground.localScale, Is.EqualTo(new Vector3(definition.WorldRect.width, definition.WorldRect.height, 1)));
                 Assert.That(ground.GetComponent<Collider>(), Is.Null);
                 Assert.That(map.Root.GetComponentsInChildren<BoxCollider>().Length, Is.EqualTo(1));
-                Assert.That(map.Root.GetComponent<CurrentMapTileStreaming>(), Is.Not.Null);
+                Assert.That(map.Root.GetComponent<CurrentMapTileStreaming>().enabled, Is.False);
                 Assert.That(map.Root.GetComponentInChildren<TianyongPaintedForeground>(), Is.Null);
                 Assert.That(map.Root.GetComponentInChildren<TianyongCityNpcs>(), Is.Null);
             }
@@ -436,9 +593,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         public void MissingResourceLeavesNoPartialMapUnderParent()
         {
             var registration = Registration("missing-delivery", 999u, false);
-            var constructor = typeof(CurrentMapDefinition).GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic,
-                null, new[] { typeof(MapDeliveryRegistration), typeof(string) }, null);
-            var missing = (CurrentMapDefinition)constructor.Invoke(new object[] { registration, "spring" });
+            var missing = CreateDefinition(registration);
             var parent = new GameObject("MissingCurrentMapTest");
             try
             {
@@ -462,8 +617,17 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             var definition = CurrentMapCatalog.FindForOnline(key);
             var navigation = definition.CreateNavigation();
             var invalid = new Vector3(-500f, 0f, -500f);
-            Assert.That(navigation.TryFindNearestWalkable(invalid, out _), Is.False,
-                "Exercise the recovery fallback, not the nearby-cell path.");
+            Assert.That(navigation.TryFindNearestWalkable(invalid, out var nearest), Is.True);
+            // Each point is inside a blocked area beyond the eight-cell recovery radius.
+            var blocked = key switch
+            {
+                "main" => new Vector3(164f, 0f, 120f),
+                "map09000" => new Vector3(370f, 0f, 190f),
+                "map14-courtyard" => new Vector3(160f, 0f, 72f),
+                "waterfall-town" => new Vector3(240f, 0f, 64f),
+                _ => throw new ArgumentOutOfRangeException(nameof(key))
+            };
+            Assert.That(navigation.TryFindNearestWalkable(blocked, out _), Is.False);
             var actor = new GameObject("CurrentMapRecoveryTest");
             try
             {
@@ -471,7 +635,10 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 var controller = actor.AddComponent<TianyongPlayerController>();
                 controller.Initialize(null, navigation, null, null, explicitSpawn ? definition.Spawn : (Vector3?)null);
                 Assert.That(Vector3.Distance(controller.FeetPosition, definition.Spawn), Is.LessThan(.001f));
-                Assert.That(controller.WarpFromServer(invalid), Is.True);
+                Assert.That(controller.WarpFromServer(invalid), Is.EqualTo(!navigation.IsWalkable(navigation.ClampXZ(invalid))));
+                Assert.That(navigation.IsWalkable(controller.FeetPosition), Is.True);
+                Assert.That(Vector3.Distance(controller.FeetPosition, navigation.ClampXZ(nearest)), Is.LessThan(.001f));
+                Assert.That(controller.WarpFromServer(blocked), Is.True);
                 Assert.That(navigation.IsWalkable(controller.FeetPosition), Is.True);
                 Assert.That(Vector3.Distance(controller.FeetPosition, definition.Spawn), Is.LessThan(.001f));
             }
@@ -502,7 +669,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                     var map = runtime.Map;
                     runtime.SetTheme(TianyongTheme.Snow);
                     Assert.That(runtime.Map, Is.SameAs(map));
-                    Assert.That(runtime.Appearance, Is.EqualTo("spring"));
+                    Assert.That(runtime.Appearance, Is.EqualTo(CurrentMapCatalog.FindForOnline(scene).Appearance));
                     Assert.That(runtime.Theme, Is.EqualTo(TianyongTheme.City));
                     previous = map.Root;
                 }

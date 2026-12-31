@@ -312,7 +312,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(eqCard.GetComponent<Shadow>(), Is.Not.Null, "EquipmentUiArt 卡片必须挂载接触投影");
             var eqBtn = MmorpgClient.UI.Ugui.Gameplay.EquipmentUiArt.Button(win.ContentRoot, "EqV4Btn", "强化", 20f, 340f, 360f, null, primary: true);
             Assert.That(eqBtn.GetComponent<Shadow>(), Is.Not.Null, "EquipmentUiArt 主钮必须挂载接触投影");
-            var lightEmph = QdaoUguiFactory.CreateText("LightEmph", win.ContentRoot, 0f, 0f, 200f, 40f, "翠玉钮字", 26f, QdaoTeamWindowShell.Ivory);
+            var lightEmph = QdaoUguiFactory.CreateText("LightEmph", win.ContentRoot, 0f, 0f, 200f, 40f, "翠玉钮字", 26f, MmorpgClient.UI.Ugui.TeamStyle.QdaoTeamWindowShell.Ivory);
             lightEmph.fontStyle = FontStyles.Bold;
             QdaoUguiTheme.ApplyEmphasisTypography(lightEmph, true);
             Assert.That((lightEmph.fontStyle & FontStyles.Bold) == 0, Is.True);

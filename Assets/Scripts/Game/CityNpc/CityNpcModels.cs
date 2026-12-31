@@ -625,15 +625,15 @@ namespace MmorpgClient.Game.CityNpc
         private static readonly UiLocalizationCache<IReadOnlyList<CityNpcErrandDefinition>> __ErrandsLocCache = new UiLocalizationCache<IReadOnlyList<CityNpcErrandDefinition>>(() => new[]
         {
             new CityNpcErrandDefinition(
-                "errand_canglan_ink", UiText.Get(UiTextIds.GAME_CITYNPC_0200), 9000u, UiText.Get(UiTextIds.GAME_GUILD_0251),
+                "errand_canglan_ink", UiText.Get(UiTextIds.GAME_CITYNPC_0200), 9000u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0094),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0201),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0202)),
             new CityNpcErrandDefinition(
-                "errand_yuexi_rope", UiText.Get(UiTextIds.GAME_CITYNPC_0203), 30u, UiText.Get(UiTextIds.GAME_GUILD_0252),
+                "errand_yuexi_rope", UiText.Get(UiTextIds.GAME_CITYNPC_0203), 30u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0092),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0204),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0205)),
             new CityNpcErrandDefinition(
-                "errand_biyuan_tea", UiText.Get(UiTextIds.GAME_CITYNPC_0206), 34u, UiText.Get(UiTextIds.GAME_GUILD_0253),
+                "errand_biyuan_tea", UiText.Get(UiTextIds.GAME_CITYNPC_0206), 34u, UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0093),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0207),
                 UiText.Get(UiTextIds.GAME_CITYNPC_0208))
         });
@@ -691,9 +691,9 @@ namespace MmorpgClient.Game.CityNpc
         public static string ResolveMapDisplayName(uint sceneConfigId) => sceneConfigId switch
         {
             1u => UiText.Get(UiTextIds.GAME_CITYNPC_0222),
-            9000u => UiText.Get(UiTextIds.GAME_GUILD_0251),
-            30u => UiText.Get(UiTextIds.GAME_GUILD_0252),
-            34u => UiText.Get(UiTextIds.GAME_GUILD_0253),
+            9000u => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0094),
+            30u => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0092),
+            34u => UiText.Get(UiTextIds.GAME_WORLDTRAVEL_0093),
             _ => UiText.Get(UiTextIds.GAME_CITYNPC_0223)
         };
 

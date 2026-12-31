@@ -32,9 +32,9 @@ namespace MmorpgClient.World.Tianyong
         [Header("Painted main city")]
         [Tooltip("City theme renders the painted city artwork as the ground instead of the generated 3D town (colliders and navigation stay active).")]
         [SerializeField] private bool paintedCityGround = true;
-        [SerializeField, Min(1f)] private float cameraZoomMin = 18f;
+        [SerializeField, Min(1f)] private float cameraZoomMin = 14f;
         [SerializeField, Min(1f)] private float cameraZoomMax = 40f;
-        [Tooltip("参照问道端游标准视野（1× 尺度默认 28，人物约占 14.4% 屏高；最近 18，最远 40），切图时再按地图建筑比例自动换算。")]
+        [Tooltip("参照问道端游标准视野（1× 尺度默认 28，人物约占 14.4% 屏高；最近 14，最远 40），切图时再按地图建筑比例自动换算。")]
         [SerializeField, Min(1f)] private float cameraZoomDefault = 28f;
 
         [Header("Ground presentation")]
@@ -63,7 +63,7 @@ namespace MmorpgClient.World.Tianyong
 
         // Zoom getters normalize because assets serialized before these fields
         // existed deserialize them as 0; OnValidate only runs in the editor.
-        public float CameraZoomMin => cameraZoomMin >= 1f ? cameraZoomMin : 18f;
+        public float CameraZoomMin => cameraZoomMin >= 1f ? cameraZoomMin : 14f;
         public float CameraZoomMax => Mathf.Max(CameraZoomMin, cameraZoomMax >= 1f ? cameraZoomMax : 40f);
         public float CameraZoomDefault => Mathf.Clamp(
             cameraZoomDefault >= 1f ? cameraZoomDefault : 28f, CameraZoomMin, CameraZoomMax);

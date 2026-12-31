@@ -99,9 +99,9 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
 
             // 地名映射表同样 100% 去问道化
             Assert.That(CityNpcCatalog.ResolveMapDisplayName(1u), Is.EqualTo("归元城"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(9000u), Is.EqualTo("观海长堤"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(30u), Is.EqualTo("古庙庭院"));
-            Assert.That(CityNpcCatalog.ResolveMapDisplayName(34u), Is.EqualTo("瀑布镇"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(9000u), Is.EqualTo("碧海渔湾"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(30u), Is.EqualTo("丹崖古观"));
+            Assert.That(CityNpcCatalog.ResolveMapDisplayName(34u), Is.EqualTo("清溪飞瀑镇"));
         }
 
         [Test]
@@ -188,8 +188,8 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             Assert.That(f1.ElementName, Is.EqualTo(f1Again.ElementName));
             Assert.That(f1.SignGrade, Is.EqualTo(f1Again.SignGrade));
             Assert.That(f1.OverheadTag, Is.EqualTo(f1Again.OverheadTag));
-            Assert.That(f1.TravelHint, Does.Contain("观海长堤"));
-            Assert.That(fTide4.TravelHint, Does.Contain("瀑布镇"));
+            Assert.That(f1.TravelHint, Does.Contain("碧海渔湾"));
+            Assert.That(fTide4.TravelHint, Does.Contain("清溪飞瀑镇"));
             Assert.That(fDay2.DateKeyUtc8, Is.Not.EqualTo(f1.DateKeyUtc8));
         }
 
@@ -232,7 +232,7 @@ namespace MmorpgClient.Tests.EditMode.CityNpc
             var state = new CityNpcState();
             state.BindPlayer(8801UL);
 
-            // 1. 顺路捎物：接单 -> 进入无关图不变 -> 进入目标图观海长堤(9000)送达 -> 归档计数 +1
+            // 1. 顺路捎物：接单 -> 进入无关图不变 -> 进入目标图碧海渔湾(9000)送达 -> 归档计数 +1
             Assert.That(state.AcceptErrand("errand_canglan_ink"), Is.True);
             Assert.That(state.AcceptErrand("errand_canglan_ink"), Is.False);
             Assert.That(state.GetErrandStatus("errand_canglan_ink"), Is.EqualTo(CityNpcErrandStatus.Active));

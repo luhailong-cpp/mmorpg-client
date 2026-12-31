@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "maps": [
+    {
+      "key": "map01007",
+      "name": "溪桥梯田（旧图）",
+      "sceneId": 1007,
+      "revision": "hd50-02-1007-old-detail-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "spring",
+      "plan2SceneSha256": "7a857e137162fcf45c2baefd6c149a749521170caa41463bceee66cf953a563f",
+      "appearances": [
+        {
+          "id": "spring",
+          "resourceRoot": "World/QdaoMaps20261102/map01007/hd50-02-1007-old-detail-20261229/spring/5bfc2b7f1f816559ab8b1b93c86a7e7024e1e5c3c95ac64d38d3bb2650a0c591/",
+          "layoutSha256": "5bfc2b7f1f816559ab8b1b93c86a7e7024e1e5c3c95ac64d38d3bb2650a0c591",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "waterfall-town",
+      "name": "清溪飞瀑镇（上一版）",
+      "sceneId": 34,
+      "revision": "hd50-15-34-previous-charstyle-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "375eb7356b72a8521679ea671b37b14197b07454e8d1fa2bcc05d9ec17e95a09",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/waterfall-town/hd50-15-34-previous-charstyle-20261229/normal/65b19fb6b549cb58cba11e4c01ae8ee3b84afd4eab299300aa2b8d652d4be98d/",
+          "layoutSha256": "65b19fb6b549cb58cba11e4c01ae8ee3b84afd4eab299300aa2b8d652d4be98d",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map14-courtyard",
+      "name": "丹崖古观（上一版）",
+      "sceneId": 30,
+      "revision": "hd50-16-30-previous-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "48a37742abb47e06bef1cd1b30d5f5a064a40827bbc1119370bcbddcf056d8ee",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map14-courtyard/hd50-16-30-previous-20261229/normal/fb23b1e0c4cf2cafa322c9a36f0db121cb3434eb72b32d5e7c3dcb751d7156d1/",
+          "layoutSha256": "fb23b1e0c4cf2cafa322c9a36f0db121cb3434eb72b32d5e7c3dcb751d7156d1",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map09000",
+      "name": "碧海渔湾（上一版）",
+      "sceneId": 9000,
+      "revision": "hd50-17-9000-prev-hd-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "350a6dbfd349b2424a4b7aa773bab55a66e70ef1320a0c291363d929d87fcd9c",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map09000/hd50-17-9000-prev-hd-20261229/normal/d804c089e8ab646507ff0cd1e673f132f01ba5f9db8c50edcc8dfb5944d505bd/",
+          "layoutSha256": "d804c089e8ab646507ff0cd1e673f132f01ba5f9db8c50edcc8dfb5944d505bd",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "summit-snow",
+      "name": "琼华雪台（上一版）",
+      "sceneId": 18000,
+      "revision": "hd50-18-18000-previous-charstyle-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "93ffc872ca3d4719cc1ae7b4903ee56f753cb5c0178b6af150617cb95d94b2c5",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/summit-snow/hd50-18-18000-previous-charstyle-20261229/normal/0c37d3a53c7e9dc90e117e9b05fb3c90f9e7822cfc43db22d3a64907117cb21e/",
+          "layoutSha256": "0c37d3a53c7e9dc90e117e9b05fb3c90f9e7822cfc43db22d3a64907117cb21e",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map19000",
+      "name": "雪崖琼宫（上一版）",
+      "sceneId": 19000,
+      "revision": "hd50-20-19000-previous-hq-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "592dabc808e86fb393409985e7ba7d662d97226621112ec133f60f779f7aa879",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map19000/hd50-20-19000-previous-hq-20261229/normal/0984cd24e04405c9a408cf998ed9c02f09e462a652a73834221ad125f615ba26/",
+          "layoutSha256": "0984cd24e04405c9a408cf998ed9c02f09e462a652a73834221ad125f615ba26",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    },
+    {
+      "key": "map23007",
+      "name": "听涛渔寨（上一版）",
+      "sceneId": 23007,
+      "revision": "hd50-21-23007-previous-v2-20261229",
+      "clientOnly": true,
+      "defaultAppearance": "normal",
+      "plan2SceneSha256": "3eb3539ea9c7dfbe2f18fd1acfe1fa17c61aef0604b2268357e7d839dc5241ae",
+      "appearances": [
+        {
+          "id": "normal",
+          "resourceRoot": "World/QdaoMaps20261102/map23007/hd50-21-23007-previous-v2-20261229/normal/ac93f0e1cd3e8f3e178929d2c9de3b0e0ee560599072cca7897d3324c4e40228/",
+          "layoutSha256": "ac93f0e1cd3e8f3e178929d2c9de3b0e0ee560599072cca7897d3324c4e40228",
+          "artStatus": "formal_art_delivery"
+        }
+      ]
+    }
+  ]
+}

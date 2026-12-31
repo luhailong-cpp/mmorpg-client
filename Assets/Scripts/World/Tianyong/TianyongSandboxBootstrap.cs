@@ -102,7 +102,11 @@ namespace MmorpgClient.World.Tianyong
         private TianyongCameraController CreateCameraController()
             => config != null
                 ? new TianyongCameraController(worldCamera, config.CameraZoomMin, config.CameraZoomMax, config.CameraZoomDefault)
-                : new TianyongCameraController(worldCamera);
+                : new TianyongCameraController(
+                    worldCamera,
+                    MapVisualScalePolicy.PcBaseZoomMin,
+                    MapVisualScalePolicy.PcBaseZoomMax,
+                    MapVisualScalePolicy.PcBaseZoomDefault);
 
         /// <summary>Load a delivered map locally; never sends a scene or movement request to a server.</summary>
         public bool SelectDeliveredMap(uint mapId, string appearance = null)
@@ -141,6 +145,7 @@ namespace MmorpgClient.World.Tianyong
                 restoreCamera = _cameraController?.CaptureMapBinding();
 
                 float actorScale = MapVisualScalePolicy.ResolveActorVisualScale(selected.Key);
+                float motorScale = MapVisualScalePolicy.ResolveMovementScale(selected.Key);
                 if (controller == null)
                 {
                     var prefab = debugPlayerPrefab != null ? debugPlayerPrefab : config?.DebugPlayerPrefab;
@@ -157,14 +162,15 @@ namespace MmorpgClient.World.Tianyong
                     WorldLabelBillboard.Attach(label.gameObject);
                     controller = newPlayer.GetComponent<TianyongPlayerController>();
                     if (controller == null) controller = newPlayer.AddComponent<TianyongPlayerController>();
-                    controller.Initialize(null, candidate.Navigation, worldCamera, config, spawn);
+                    controller.Initialize(null, candidate.Navigation, worldCamera, config, spawn, motorScale);
                     controller.WarpTo(feet);
                 }
                 else
                 {
                     restorePlayer = controller.CaptureMapBinding();
+                    if (controller.Motor != null) controller.Motor.stepOffset = 0f;
                     controller.transform.localScale = Vector3.one * actorScale;
-                    controller.ApplyPreparedMapNavigation(candidate.Navigation, fallback, feet);
+                    controller.ApplyPreparedMapNavigation(candidate.Navigation, fallback, feet, motorScale);
                 }
 
                 var zoomWindow = MapVisualScalePolicy.ResolveZoomWindow(
@@ -198,7 +204,11 @@ namespace MmorpgClient.World.Tianyong
                     newPlayer.SetActive(false);
                     if (Application.isPlaying) Destroy(newPlayer); else DestroyImmediate(newPlayer);
                 }
-                if (newPlayer == null && controller != null) controller.transform.localScale = previousPlayerScale;
+                if (restorePlayer != null)
+                {
+                    if (controller.Motor != null) controller.Motor.stepOffset = 0f;
+                    controller.transform.localScale = previousPlayerScale;
+                }
                 restorePlayer?.Invoke();
                 restoreCamera?.Invoke();
                 _deliveryStatus = UiText.Get(UiTextIds.WORLD_TIANYONG_0029) + error.Message;

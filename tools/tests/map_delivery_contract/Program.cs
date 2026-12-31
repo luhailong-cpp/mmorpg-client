@@ -119,6 +119,16 @@ internal static class Program
             {
                 var m = Map(); m.Validate(); Require(m.DefaultAppearance == "normal");
             });
+            Check("dedicated Plan 2 scene retains its checksum and rejects invalid bindings", () =>
+            {
+                var m = Map(); m.plan2SceneSha256 = Sha; m.Validate();
+                Require(m.Snapshot().plan2SceneSha256 == Sha);
+                m.plan2SceneSha256 = "invalid"; Reject(m.Validate);
+                m.plan2SceneSha256 = Sha; m.assetKey = "shared"; m.assetSceneId = 2; Reject(m.Validate);
+                m.assetKey = null; m.assetSceneId = 0;
+                m.appearances = new[] { m.appearances[0], Appearance(m.key, m.revision, "spring", Sha) };
+                Reject(m.Validate);
+            });
             Check("empty default preserves earlier normal catalogs", () =>
             {
                 var m = Map(); m.defaultAppearance = ""; m.Validate(); Require(m.DefaultAppearance == "normal");

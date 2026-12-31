@@ -34,6 +34,9 @@ namespace MmorpgClient.Editor.CurrentMaps
             if (dir.EndsWith("/tiles", StringComparison.OrdinalIgnoreCase))
                 dir = Path.GetDirectoryName(dir)?.Replace('\\', '/');
             string manifestPath = string.IsNullOrEmpty(dir) ? null : dir + "/tiles.json";
+            // A signed Plan 2 layout declares its alpha in source.json without a legacy tile set.
+            if (!File.Exists(manifestPath) && IsModernLayoutPath(assetPath))
+                manifestPath = dir + "/source.json";
             if (string.IsNullOrEmpty(manifestPath) || !File.Exists(manifestPath)) return null;
             return JsonUtility.FromJson<CurrentMapTilesManifest>(File.ReadAllText(manifestPath));
         }

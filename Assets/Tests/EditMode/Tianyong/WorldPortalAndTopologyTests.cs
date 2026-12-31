@@ -32,12 +32,13 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         {
             var graph = WorldPortalCatalog.Graph;
             Assert.That(graph, Is.Not.Null);
-            Assert.That(graph.Regions.Count, Is.EqualTo(5), "新世界地图应包含全部 5 大地理模块");
+            Assert.That(graph.Regions.Select(r => r.Id), Is.EquivalentTo(new[]
+                { "central", "east_sea", "riverlands", "woods", "west_peaks", "north_snow", "underworld" }));
 
-            var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-            Assert.That(catalogIds.Length, Is.EqualTo(7));
+            var catalogIds = CurrentMapCatalog.All.Where(m => m.CanTravelOnline).Select(m => m.SceneConfigId).ToArray();
+            Assert.That(graph.AllSceneIds, Is.EquivalentTo(catalogIds));
 
-            // 5 大地理模块应无遗漏、无重复地覆盖全部已接入地图
+            // 各地理模块应无遗漏、无重复地覆盖联网地图。
             var covered = new HashSet<uint>();
             foreach (var region in graph.Regions)
             {
@@ -45,7 +46,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 foreach (uint sid in region.SceneIds)
                     Assert.That(covered.Add(sid), Is.True, "地图重复出现在多个模块：" + sid);
             }
-            Assert.That(covered, Is.EquivalentTo(catalogIds), "5 大模块必须完整覆盖全部已接入地图");
+            Assert.That(covered, Is.EquivalentTo(catalogIds));
 
             // 校验全图可达性（BFS）、强连通分量（Tarjan SCC=1）、对称配对、真实 walkmask 可行走与防乒乓间距
             var issues = WorldTopologyValidator.Validate(
@@ -69,6 +70,36 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(hops.Count, Is.EqualTo(catalogIds.Length));
             Assert.That(hops[1u], Is.EqualTo(0));
             Assert.That(hops[34u], Is.EqualTo(1));
+            foreach (uint id in catalogIds)
+            {
+                var map = CurrentMapCatalog.FindForOnline(id);
+                var meta = graph.FindSceneMeta(id);
+                Assert.That(meta.Key, Is.EqualTo(map.Key), id.ToString());
+                Assert.That(meta.HopsFromMainCity, Is.EqualTo(hops[id]), map.Key);
+                if (id != 1u)
+                {
+                    Assert.That(CrossMapRoutePlanner.PlanMinHops(graph, 1u, id).Reachable, Is.True, map.Key);
+                    Assert.That(CrossMapRoutePlanner.PlanMinHops(graph, id, 1u).Reachable, Is.True, map.Key);
+                }
+                var nav = map.CreateNavigation();
+                var incoming = graph.GetIncomingPortals(id);
+                foreach (var exit in graph.GetOutgoingPortals(id))
+                {
+                    var target = new UnityEngine.Vector3((float)exit.FromUnityX, 0, (float)exit.FromUnityZ);
+                    Assert.That(nav.FindPath(map.Spawn, target), Is.Not.Empty, $"Exit {exit.PortalId} on {map.Key}");
+                    foreach (uint from in incoming.Select(p => p.PortalId).Prepend(0u))
+                    {
+                        Assert.That(graph.TryGetInnerWalkDistance(id, from, exit.PortalId, out var distance), Is.True,
+                            $"Missing distance {id}/{from} -> {exit.PortalId}");
+                        Assert.That(distance, Is.InRange(0.01f, float.MaxValue));
+                    }
+                }
+                foreach (var entry in incoming)
+                {
+                    var landing = new UnityEngine.Vector3((float)entry.ToLandingUnityX, 0, (float)entry.ToLandingUnityZ);
+                    Assert.That(nav.FindPath(landing, map.Spawn), Is.Not.Empty, $"Landing {entry.PortalId} on {map.Key}");
+                }
+            }
         }
 
         [Test]
@@ -119,7 +150,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             Assert.That(fast.HopCount, Is.EqualTo(2));
             Assert.That(fast.Steps[0].ToSceneId, Is.EqualTo(3u), "Dijkstra 应避开 600m 长步行中转图而选择总耗时更短路线");
 
-            // 真实 7 图跨图规划：归元城(1) -> 云隐仙府(15) 与 山顶雪区(18000)
+            // 实际传送表上的归元城与云隐仙府。
             var realGraph = WorldPortalCatalog.Graph;
             var toPeak = CrossMapRoutePlanner.PlanMinHops(realGraph, 1u, 15u);
             Assert.That(toPeak.Reachable, Is.True);
@@ -301,7 +332,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
         }
 
         [Test]
-        public void WorldMapNineCities_IrregularButtonsOpenMapPreview_AndSupportTravelNeighborAndAutoWalk()
+        public void WorldMapV3_IrregularButtonsOpenMapPreview_AndSupportTravelNeighborAndAutoWalk()
         {
             var root = new GameObject("WorldMapNineCitiesUiTest", typeof(RectTransform));
             try
@@ -311,10 +342,8 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 window.SetDestinations(CityTravelUiRoot.CreateDestinations());
                 window.Show(1u, "spring");
 
-                // 确认新版世界总地图覆盖全部 7 座正式开放小城市的不规则按钮，且每个点进去都是地图预览图
-                var catalogIds = CurrentMapCatalog.All.Select(m => m.SceneConfigId).ToArray();
-                Assert.That(catalogIds.Length, Is.EqualTo(7));
-                foreach (uint sid in catalogIds)
+                // 画面热点只对应 V3 的七处地标，全部目的地另由游历抽屉覆盖。
+                foreach (uint sid in CityTravelWindowTests.V3Hotspots())
                 {
                     var cityBtn = FindButton(root.transform, "WorldMapPin_" + sid);
                     Assert.That(cityBtn.gameObject.activeInHierarchy, Is.True, "小城市不规则按钮应可见：" + sid);
@@ -341,7 +370,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 Assert.That(window.PreviewSceneConfigId, Is.EqualTo(34u));
                 FindButton(root.transform, "CityPreviewTravelBtn").onClick.Invoke();
                 Assert.That(directScene, Is.EqualTo(34u));
-                Assert.That(directAppearance, Is.EqualTo("spring"));
+                Assert.That(directAppearance, Is.EqualTo(CurrentMapCatalog.FindForOnline(34u).Appearance));
 
                 // 点击地图预览图内「自动寻路前往」触发无缝跨图寻路事件并关闭预览
                 uint navScene = 0u;

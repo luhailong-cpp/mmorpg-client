@@ -71,6 +71,17 @@ internal static class Program
                     ReferenceEquals(f.Player.Navigation,f.Next.Built.Navigation) && f.Player.enabled && f.Player.Changes==1);
                 Require(ReferenceEquals(f.Camera.Target,f.Actor.Go.transform) && f.Camera.Bounds.width==100);
             });
+            Check("HD50 map visual calibration does not shrink player movement on spawn or rebind",() =>
+            {
+                foreach (bool rebind in new[] { false, true })
+                {
+                    var f=new Fixture();
+                    f.Next.Key="map01007";
+                    if (!rebind) f.Player.Motor=null;
+                    f.Runtime.RefreshCurrentDelivery();
+                    Require(ReferenceEquals(f.Runtime.Map,f.Next.Built) && f.Player.MotorScale==1f);
+                }
+            });
             Check("Appearance recovery preparation failure retains complete old runtime",() =>
             {
                 var f=new Fixture();var spring=new CurrentMapDefinition { Appearance="spring",ContentIdentity="test:v001:spring:cccc",Built=new() };

@@ -64,6 +64,19 @@ namespace MmorpgClient.World.Tianyong
         public Rect WorldBounds => _bounds;
         public float MinimumZoom => _mapZoomMin ?? _zoomMin;
         public float MaximumZoom => _mapZoomMax ?? _zoomMax;
+
+        /// <summary>当前视口宽高比与地图有效边界下的实际可拉远上限（消除触顶后继续滚轮/捏合产生的回拉空转死区）。</summary>
+        public float EffectiveMaximumZoom
+        {
+            get
+            {
+                if (!_topDown || _camera == null) return MaximumZoom;
+                float largestRendered = Mathf.Min(_bounds.height * 0.5f,
+                    _bounds.width * 0.5f / Mathf.Max(0.1f, _camera.aspect));
+                float boundsMaxRequested = largestRendered / ResolvePortraitCompensationFactor(_camera.aspect);
+                return Mathf.Clamp(boundsMaxRequested, MinimumZoom, MaximumZoom);
+            }
+        }
         public void SetWorldBounds(Rect bounds)
         {
             ValidateWorldBounds(bounds);
@@ -265,9 +278,9 @@ namespace MmorpgClient.World.Tianyong
             {
                 var wheel = Input.mouseScrollDelta.y;
                 if (Mathf.Abs(wheel) > 0.01f)
-                    SetZoom(_orthographicSize - wheel * (_scrollZoomStep ?? 4f));
+                    ApplyScrollZoomDelta(wheel);
 
-                // 手游双指捏合缩放：按双指间距比例平滑缩放并严格钳制在 [MinimumZoom, MaximumZoom]。
+                // 手游双指捏合缩放：按双指间距比例平滑缩放并严格钳制在 [MinimumZoom, EffectiveMaximumZoom]。
                 if (Input.touchCount == 2)
                 {
                     var t0 = Input.GetTouch(0);
@@ -275,7 +288,7 @@ namespace MmorpgClient.World.Tianyong
                     float prevDist = ((t0.position - t0.deltaPosition) - (t1.position - t1.deltaPosition)).magnitude;
                     float currDist = (t0.position - t1.position).magnitude;
                     if (prevDist > 1f && currDist > 1f && Mathf.Abs(currDist - prevDist) > 0.5f)
-                        SetZoom(_orthographicSize * (prevDist / currDist));
+                        ApplyPinchZoomRatio(prevDist / currDist);
                 }
             }
 
@@ -358,6 +371,24 @@ namespace MmorpgClient.World.Tianyong
         /// </summary>
         public void SetZoom(float orthographicSize)
             => _orthographicSize = Mathf.Clamp(orthographicSize, MinimumZoom, MaximumZoom);
+
+        /// <summary>按滚轮格数（正=拉近，负=拉远）推进缩放，严格钳制在地图有效边界上限内，杜绝拉远触顶后的回拉空转死区。</summary>
+        public void ApplyScrollZoomDelta(float wheelNotches)
+        {
+            if (Mathf.Abs(wheelNotches) <= 0.01f) return;
+            float maxInteractive = EffectiveMaximumZoom;
+            float baseRequested = Mathf.Min(_orthographicSize, maxInteractive);
+            _orthographicSize = Mathf.Clamp(baseRequested - wheelNotches * (_scrollZoomStep ?? 4f), MinimumZoom, maxInteractive);
+        }
+
+        /// <summary>按双指间距比值（prevDist / currDist，&lt;1 拉近、&gt;1 拉远）推进捏合缩放，杜绝触顶空转死区。</summary>
+        public void ApplyPinchZoomRatio(float distanceRatio)
+        {
+            if (float.IsNaN(distanceRatio) || float.IsInfinity(distanceRatio) || distanceRatio <= 0.01f) return;
+            float maxInteractive = EffectiveMaximumZoom;
+            float baseRequested = Mathf.Min(_orthographicSize, maxInteractive);
+            _orthographicSize = Mathf.Clamp(baseRequested * distanceRatio, MinimumZoom, maxInteractive);
+        }
 
         /// <summary>锁定当前地图的固定放大/缩小窗口（问道端游/手游参数），并可选重置默认焦距与滚轮步进。</summary>
         public void SetZoomRange(float minZoom, float maxZoom, float? resetZoom = null, float? scrollStep = null)
@@ -467,14 +498,19 @@ namespace MmorpgClient.World.Tianyong
         /// 竖屏正交视野补偿纯函数（横屏 aspect >= 1.0 时原样返回，零影响既有横屏画面）：
         /// 竖屏窄宽高比下按 16:9 基准保留 ~62% 水平视野，受 _zoomMax 与 FitZoomToPainting 边界双重钳制。
         /// </summary>
-        public float ApplyPortraitAspectCompensation(float requestedSize, float aspect)
+        public static float ResolvePortraitCompensationFactor(float aspect)
         {
-            if (aspect >= 1f || aspect <= 0.01f) return requestedSize;
+            if (aspect >= 1f || aspect <= 0.01f) return 1f;
             const float landscapeBaselineAspect = 16f / 9f;
             const float portraitHorizontalRetention = 0.62f;
             float clampedAspect = Mathf.Max(0.42f, aspect);
-            float factor = Mathf.Max(1f, (landscapeBaselineAspect * portraitHorizontalRetention) / clampedAspect);
-            return Mathf.Clamp(requestedSize * factor, MinimumZoom, Mathf.Max(MaximumZoom, requestedSize * 2.2f));
+            return Mathf.Clamp((landscapeBaselineAspect * portraitHorizontalRetention) / clampedAspect, 1f, 2.2f);
+        }
+
+        public float ApplyPortraitAspectCompensation(float requestedSize, float aspect)
+        {
+            if (aspect >= 1f || aspect <= 0.01f) return requestedSize;
+            return Mathf.Max(MinimumZoom, requestedSize * ResolvePortraitCompensationFactor(aspect));
         }
 
         private Vector3 ClampFocus(Vector3 world, float orthographicSize)

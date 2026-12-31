@@ -200,6 +200,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
         {
             if (destination == null) return null;
             string app = string.IsNullOrEmpty(appearance) ? "spring" : appearance;
+            if (!string.IsNullOrEmpty(destination.Map?.Plan2SceneSha256))
+            {
+                if (!CurrentMapPlan2Scene.TryResolveTier(destination.Map.Key, out _, out var prefix, out _, destination.Map))
+                    return null;
+                return Resources.Load<Texture2D>(prefix + "plates/overview_4k");
+            }
             var v3 = Resources.Load<Texture2D>(WorldMapV3ResourceRoot + "previews/preview_" + destination.SceneConfigId + "_" + app);
             if (v3 != null) return v3;
             if (!string.Equals(app, "spring", StringComparison.Ordinal))

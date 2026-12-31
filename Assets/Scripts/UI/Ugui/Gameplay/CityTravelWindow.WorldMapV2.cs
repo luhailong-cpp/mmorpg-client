@@ -405,6 +405,12 @@ namespace MmorpgClient.UI.Ugui.Gameplay
             var online = _onlineDestinations;
             int totalPages = TotalPages;
             _pageIndex = Mathf.Clamp(_pageIndex, 0, totalPages - 1);
+            if (_isPortraitLayout)
+            {
+                ReflowDestinationButtonsForOrientation();
+                RefreshDestinationPagination();
+                return;
+            }
             foreach (var button in _destinationButtons.Values) button.gameObject.SetActive(false);
             int start = _pageIndex * DestinationsPerPage;
             int end = Math.Min(online.Count, start + DestinationsPerPage);
