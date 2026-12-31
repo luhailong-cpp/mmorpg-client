@@ -1,0 +1,1081 @@
+{
+  "key": "summit-snow",
+  "sceneId": 18000,
+  "revision": "hd50-18-18000-previous-charstyle-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 320.0,
+      "height": 360.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 6.484375,
+      "width": 282.8125,
+      "height": 353.515625
+    },
+    "cellSize": 1,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 13056,
+      "height": 16384
+    },
+    "referenceWidth": 13056,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 360,
+    "spawnWorld": {
+      "x": 148.4375,
+      "y": 0.0,
+      "z": 249.84375
+    }
+  },
+  "context": "designs/summit-snow-qionghua-16k-20261229/plates/context.png",
+  "contextSha256": "ea98ec0556e9a505d55d4188c6e6a7825b5ad611afb15fe0f01e0d131c013210",
+  "contextSize": [
+    1536,
+    1928
+  ],
+  "postRegistration": "Use final terrain coordinates. Only change outside approved V3: the small pine in the southeast extension is 110 guide pixels farther south for portal clearance.",
+  "grid": "origin north-west, center at (column+0.5,359.5-row) in XZ. Effective map x maps to floor(1536*x/282.8125), z maps to floor(1928*(360-z)/353.515625). Block padding. 3x3 opening, retain 4-connected spawn region.",
+  "geometry": "OpenCV 4.13. Draw in order. [label,walkable,geometry]. Flat arrays = fillPoly [x,y,...]. Nested lists = filled ellipses [cx,cy,rx,ry]. Start walkable.",
+  "layers": [
+    [
+      "西北山脊、两叠冰瀑及青潭",
+      0,
+      [
+        0,
+        407,
+        50,
+        380,
+        125,
+        360,
+        204,
+        316,
+        324,
+        337,
+        422,
+        373,
+        525,
+        420,
+        589,
+        492,
+        630,
+        553,
+        715,
+        583,
+        721,
+        608,
+        684,
+        636,
+        704,
+        690,
+        688,
+        716,
+        590,
+        751,
+        412,
+        791,
+        323,
+        790,
+        223,
+        754,
+        183,
+        782,
+        87,
+        781,
+        0,
+        751
+      ]
+    ],
+    [
+      "冰瀑上游",
+      0,
+      [
+        81,
+        322,
+        150,
+        301,
+        212,
+        282,
+        248,
+        283,
+        310,
+        301,
+        374,
+        332,
+        450,
+        334,
+        515,
+        365,
+        571,
+        397,
+        526,
+        441,
+        371,
+        398,
+        274,
+        372,
+        208,
+        334
+      ]
+    ],
+    [
+      "泉前踏石",
+      1,
+      [
+        412,
+        754,
+        617,
+        707,
+        623,
+        737,
+        597,
+        750,
+        407,
+        791
+      ]
+    ],
+    [
+      "守潭石狮",
+      0,
+      [
+        [
+          366,
+          780,
+          40,
+          24
+        ],
+        [
+          654,
+          713,
+          37,
+          22
+        ]
+      ]
+    ],
+    [
+      "北岭松与石坡",
+      0,
+      [
+        [
+          730,
+          599,
+          43,
+          18
+        ],
+        [
+          605,
+          554,
+          60,
+          23
+        ],
+        [
+          804,
+          403,
+          70,
+          35
+        ],
+        [
+          878,
+          428,
+          58,
+          23
+        ],
+        [
+          1248,
+          197,
+          72,
+          29
+        ],
+        [
+          1341,
+          152,
+          70,
+          25
+        ],
+        [
+          1424,
+          334,
+          52,
+          22
+        ]
+      ]
+    ],
+    [
+      "东侧驿站石台及坡地",
+      0,
+      [
+        853,
+        694,
+        926,
+        607,
+        960,
+        573,
+        1079,
+        547,
+        1141,
+        539,
+        1214,
+        516,
+        1305,
+        474,
+        1396,
+        415,
+        1468,
+        408,
+        1536,
+        458,
+        1536,
+        720,
+        1517,
+        753,
+        1458,
+        800,
+        1342,
+        851,
+        1259,
+        820,
+        1198,
+        787,
+        1133,
+        793,
+        1034,
+        774,
+        929,
+        750,
+        941,
+        718
+      ]
+    ],
+    [
+      "驿站院坪",
+      1,
+      [
+        950,
+        596,
+        1074,
+        590,
+        1187,
+        584,
+        1307,
+        623,
+        1370,
+        644,
+        1464,
+        627,
+        1505,
+        655,
+        1396,
+        705,
+        1281,
+        727,
+        1214,
+        693,
+        1154,
+        700,
+        1046,
+        674,
+        987,
+        667
+      ]
+    ],
+    [
+      "驿舍与柴堆",
+      0,
+      [
+        1173,
+        554,
+        1384,
+        580,
+        1462,
+        616,
+        1454,
+        650,
+        1374,
+        687,
+        1173,
+        617
+      ]
+    ],
+    [
+      "入户台阶",
+      1,
+      [
+        1228,
+        633,
+        1289,
+        651,
+        1274,
+        668,
+        1212,
+        648
+      ]
+    ],
+    [
+      "篾篓、茶桌及石凳",
+      0,
+      [
+        [
+          1462,
+          637,
+          20,
+          16
+        ],
+        [
+          1136,
+          650,
+          33,
+          15
+        ],
+        [
+          1096,
+          655,
+          12,
+          7
+        ],
+        [
+          1143,
+          668,
+          11,
+          8
+        ],
+        [
+          1169,
+          659,
+          11,
+          7
+        ]
+      ]
+    ],
+    [
+      "西上驿道外栏",
+      0,
+      [
+        929,
+        714,
+        1024,
+        615,
+        1043,
+        616,
+        1027,
+        665,
+        997,
+        688,
+        944,
+        728
+      ]
+    ],
+    [
+      "西上驿道",
+      1,
+      [
+        867,
+        696,
+        967,
+        593,
+        1023,
+        612,
+        933,
+        717
+      ]
+    ],
+    [
+      "东下驿道",
+      1,
+      [
+        1268,
+        722,
+        1345,
+        694,
+        1438,
+        825,
+        1360,
+        849
+      ]
+    ],
+    [
+      "红梅、石亭及石座",
+      0,
+      [
+        32,
+        1202,
+        94,
+        1171,
+        155,
+        1158,
+        212,
+        1167,
+        324,
+        1140,
+        390,
+        1173,
+        400,
+        1201,
+        357,
+        1222,
+        239,
+        1213,
+        231,
+        1248,
+        173,
+        1275,
+        92,
+        1253,
+        46,
+        1226
+      ]
+    ],
+    [
+      "亭前台阶",
+      1,
+      [
+        289,
+        1193,
+        342,
+        1195,
+        347,
+        1226,
+        276,
+        1226
+      ]
+    ],
+    [
+      "东南雪松石岭",
+      0,
+      [
+        858,
+        1379,
+        954,
+        1341,
+        1068,
+        1288,
+        1174,
+        1242,
+        1258,
+        1200,
+        1341,
+        1178,
+        1431,
+        1154,
+        1535,
+        1098,
+        1535,
+        1193,
+        1477,
+        1233,
+        1387,
+        1247,
+        1437,
+        1291,
+        1341,
+        1325,
+        1307,
+        1300,
+        1252,
+        1331,
+        1181,
+        1374,
+        1095,
+        1400,
+        986,
+        1373
+      ]
+    ],
+    [
+      "雪野石组",
+      0,
+      [
+        [
+          123,
+          197,
+          40,
+          11
+        ],
+        [
+          294,
+          61,
+          23,
+          5
+        ],
+        [
+          593,
+          69,
+          43,
+          15
+        ],
+        [
+          560,
+          285,
+          42,
+          13
+        ],
+        [
+          779,
+          196,
+          28,
+          8
+        ],
+        [
+          820,
+          179,
+          23,
+          9
+        ],
+        [
+          1050,
+          296,
+          43,
+          14
+        ],
+        [
+          1498,
+          254,
+          27,
+          9
+        ],
+        [
+          209,
+          825,
+          48,
+          17
+        ],
+        [
+          61,
+          733,
+          55,
+          34
+        ],
+        [
+          26,
+          942,
+          31,
+          17
+        ],
+        [
+          389,
+          922,
+          32,
+          10
+        ],
+        [
+          629,
+          828,
+          26,
+          9
+        ],
+        [
+          832,
+          876,
+          29,
+          10
+        ],
+        [
+          1090,
+          922,
+          30,
+          12
+        ],
+        [
+          1203,
+          869,
+          26,
+          8
+        ],
+        [
+          1468,
+          960,
+          33,
+          9
+        ],
+        [
+          524,
+          1138,
+          38,
+          15
+        ],
+        [
+          890,
+          1192,
+          40,
+          16
+        ],
+        [
+          471,
+          1308,
+          32,
+          9
+        ],
+        [
+          540,
+          1363,
+          22,
+          7
+        ],
+        [
+          37,
+          1327,
+          46,
+          17
+        ],
+        [
+          124,
+          1351,
+          23,
+          10
+        ],
+        [
+          1426,
+          1331,
+          40,
+          15
+        ],
+        [
+          1424,
+          1772,
+          37,
+          21
+        ],
+        [
+          1374,
+          1785,
+          42,
+          11
+        ],
+        [
+          1160,
+          1817,
+          33,
+          13
+        ],
+        [
+          947,
+          1506,
+          35,
+          11
+        ],
+        [
+          176,
+          1560,
+          40,
+          10
+        ],
+        [
+          537,
+          1716,
+          34,
+          11
+        ],
+        [
+          598,
+          1691,
+          18,
+          8
+        ],
+        [
+          45,
+          1616,
+          33,
+          12
+        ],
+        [
+          203,
+          1834,
+          37,
+          13
+        ]
+      ]
+    ]
+  ],
+  "worldXZ": {
+    "spawn": [
+      148.4375,
+      249.84375
+    ],
+    "西口": [
+      3.5,
+      349.5
+    ],
+    "北弯": [
+      122.5,
+      317.5
+    ],
+    "北山径": [
+      129.5,
+      284.5
+    ],
+    "雪松间": [
+      152.5,
+      252.5
+    ],
+    "潭前": [
+      95.5,
+      212.5
+    ],
+    "踏石": [
+      97.5,
+      224.5
+    ],
+    "西梯脚": [
+      164.5,
+      230.5
+    ],
+    "西梯中": [
+      174.5,
+      241.5
+    ],
+    "西梯顶": [
+      183.5,
+      245.5
+    ],
+    "茶座北": [
+      206.5,
+      247.5
+    ],
+    "驿站门口": [
+      229.5,
+      240.5
+    ],
+    "院前": [
+      229.5,
+      234.5
+    ],
+    "东梯顶": [
+      241.5,
+      229.5
+    ],
+    "东梯中": [
+      248.5,
+      218.5
+    ],
+    "东梯脚": [
+      257.5,
+      207.5
+    ],
+    "西路口": [
+      3.5,
+      202.5
+    ],
+    "中路口": [
+      132.5,
+      158.5
+    ],
+    "南路": [
+      122.5,
+      99.5
+    ],
+    "梅亭前": [
+      57.5,
+      132.5
+    ],
+    "南岔": [
+      164.5,
+      64.5
+    ],
+    "东路口": [
+      276.5,
+      97.5
+    ],
+    "南端": [
+      171.5,
+      9.5
+    ],
+    "landing1117": [
+      188.5,
+      32.5
+    ],
+    "exit1118": [
+      181.5,
+      32.5
+    ],
+    "exit1119": [
+      6.5,
+      351.5
+    ],
+    "landing1120": [
+      13.5,
+      351.5
+    ],
+    "exit1127": [
+      150.5,
+      341.5
+    ],
+    "landing1128": [
+      157.5,
+      341.5
+    ]
+  },
+  "blockedXZ": {
+    "主屋": [
+      241.5,
+      247.5
+    ],
+    "茶桌": [
+      208.5,
+      241.5
+    ],
+    "柴堆": [
+      259.5,
+      242.5
+    ],
+    "篾篓": [
+      268.5,
+      243.5
+    ],
+    "侧崖": [
+      215.5,
+      222.5
+    ],
+    "东岩": [
+      270.5,
+      225.5
+    ],
+    "冰瀑": [
+      62.5,
+      265.5
+    ],
+    "潭心": [
+      85.5,
+      232.5
+    ],
+    "西狮": [
+      67.5,
+      217.5
+    ],
+    "东狮": [
+      119.5,
+      229.5
+    ],
+    "北松": [
+      111.5,
+      259.5
+    ],
+    "驿后松": [
+      207.5,
+      258.5
+    ],
+    "亭内石案": [
+      55.5,
+      143.5
+    ],
+    "梅根": [
+      28.5,
+      143.5
+    ],
+    "雪岭": [
+      241.5,
+      128.5
+    ],
+    "南石": [
+      98.5,
+      44.5
+    ]
+  },
+  "reviewChains": [
+    "西口 exit1119 landing1120 北弯 北山径 雪松间 spawn 潭前 踏石",
+    "西路口 中路口 梅亭前",
+    "中路口 西梯脚 西梯中 西梯顶 茶座北 驿站门口 院前 东梯顶 东梯中 东梯脚 中路口",
+    "中路口 南路 南岔 东路口",
+    "南岔 exit1118 landing1117 南端",
+    "spawn 北弯 exit1127 landing1128",
+    "spawn 南岔 exit1118 landing1117"
+  ],
+  "baseline": {
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "source": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/summit-snow/pc18000-summit-hd8-20261128/spring/91919d2aa26611aca0b147b9561556f3c9ec0481525eb49c5e2eee0498ef8729/source.json",
+      "sha256": "2c1111754e90bef785ebb6c9bb73310abe69da7a98fc8b2c36125883a4bdd143"
+    },
+    "worldPortals": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    },
+    "original": {
+      "referenceWidth": 7240,
+      "referenceHeight": 9050,
+      "worldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 320.0,
+        "height": 360.0
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 6.484375,
+        "width": 282.8125,
+        "height": 353.515625
+      },
+      "spawnWorld": {
+        "x": 148.4375,
+        "y": 0.0,
+        "z": 249.84375
+      },
+      "cellSize": 1.0,
+      "imageRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 7240.0,
+        "height": 9050.0
+      },
+      "walkmaskColumns": 320,
+      "walkmaskRows": 360
+    },
+    "portals": [
+      {
+        "portalId": 1117,
+        "pairPortalId": 1118,
+        "fromSceneId": 10100,
+        "toSceneId": 18000,
+        "fromUnityX": 97.25,
+        "fromUnityZ": 107.25,
+        "toLandingUnityX": 188.5,
+        "toLandingUnityZ": 32.5,
+        "fromServerX": 107.25,
+        "fromServerY": 97.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 32.5,
+        "toLandingServerY": 188.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 4,
+        "displayName": "通往山顶雪区",
+        "enabled": true
+      },
+      {
+        "portalId": 1118,
+        "pairPortalId": 1117,
+        "fromSceneId": 18000,
+        "toSceneId": 10100,
+        "fromUnityX": 181.5,
+        "fromUnityZ": 32.5,
+        "toLandingUnityX": 90.25,
+        "toLandingUnityZ": 104.75,
+        "fromServerX": 32.5,
+        "fromServerY": 181.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 104.75,
+        "toLandingServerY": 90.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 4,
+        "displayName": "通往翠崖深谷",
+        "enabled": true
+      },
+      {
+        "portalId": 1119,
+        "pairPortalId": 1120,
+        "fromSceneId": 18000,
+        "toSceneId": 19000,
+        "fromUnityX": 6.5,
+        "fromUnityZ": 351.5,
+        "toLandingUnityX": 141.75,
+        "toLandingUnityZ": 102.25,
+        "fromServerX": 351.5,
+        "fromServerY": 6.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 102.25,
+        "toLandingServerY": 141.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "West",
+        "entryDirection": "East",
+        "portalKind": 4,
+        "displayName": "通往雪崖琼宫",
+        "enabled": true
+      },
+      {
+        "portalId": 1120,
+        "pairPortalId": 1119,
+        "fromSceneId": 19000,
+        "toSceneId": 18000,
+        "fromUnityX": 148.75,
+        "fromUnityZ": 102.25,
+        "toLandingUnityX": 13.5,
+        "toLandingUnityZ": 351.5,
+        "fromServerX": 102.25,
+        "fromServerY": 148.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 351.5,
+        "toLandingServerY": 13.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "East",
+        "entryDirection": "West",
+        "portalKind": 4,
+        "displayName": "通往山顶雪区",
+        "enabled": true
+      },
+      {
+        "portalId": 1127,
+        "pairPortalId": 1128,
+        "fromSceneId": 18000,
+        "toSceneId": 50001,
+        "fromUnityX": 150.5,
+        "fromUnityZ": 341.5,
+        "toLandingUnityX": 68.25,
+        "toLandingUnityZ": 21.25,
+        "fromServerX": 341.5,
+        "fromServerY": 150.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 21.25,
+        "toLandingServerY": 68.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 4,
+        "displayName": "通往云海莲台",
+        "enabled": true
+      },
+      {
+        "portalId": 1128,
+        "pairPortalId": 1127,
+        "fromSceneId": 50001,
+        "toSceneId": 18000,
+        "fromUnityX": 68.25,
+        "fromUnityZ": 14.25,
+        "toLandingUnityX": 157.5,
+        "toLandingUnityZ": 341.5,
+        "fromServerX": 14.25,
+        "fromServerY": 68.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 341.5,
+        "toLandingServerY": 157.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 4,
+        "displayName": "通往山顶雪区",
+        "enabled": true
+      }
+    ]
+  },
+  "selection": "previous",
+  "portalTriggerChecks": {
+    "exit1118": {
+      "total": 37,
+      "blocked": 0
+    },
+    "exit1119": {
+      "total": 37,
+      "blocked": 0
+    },
+    "exit1127": {
+      "total": 37,
+      "blocked": 0
+    }
+  }
+}

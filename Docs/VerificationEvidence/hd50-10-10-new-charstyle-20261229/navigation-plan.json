@@ -1,0 +1,1055 @@
+{
+  "key": "xuanyuan-tomb-f1",
+  "sceneId": 10,
+  "revision": "hd50-10-10-new-charstyle-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 200.0,
+      "height": 120.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 8.9453125,
+      "width": 172.9296875,
+      "height": 111.0546875
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 400,
+    "walkmaskRows": 240,
+    "spawnWorld": {
+      "x": 90.0,
+      "y": 0.0,
+      "z": 55.0
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 10496
+    },
+    "referenceWidth": 16384,
+    "referenceHeight": 10496
+  },
+  "context": "designs/hd50-10-10-new-20261229/plates/context.png",
+  "contextSize": [
+    1664,
+    1066
+  ],
+  "contextSha256": "338ef581c740c0c13c7621b1ef5e35ac215b8a98c7a05705269970c0ba7c46c9",
+  "grid": "Effective rect only, context pixels u=1664*X/172.9296875,v=1066*(120-Z)/111.0546875. Original full world grid col=floor(2X), row=239-floor(2Z). Sample cell centers, floor to context pixels. OpenCV fillPoly blocked polygons first, then filled ellipses [cx,cy,rx,ry]. Binary opening with 3x3 square, retain four-connected spawn component. All exterior cells blocked.",
+  "geometry": "Ground contact, passable shallow stone risers and stairs. Closed rock pockets without a visible way in are excluded.",
+  "blockedPolygonsXY": {
+    "西北上壁": [
+      0,
+      0,
+      148,
+      0,
+      207,
+      55,
+      153,
+      84,
+      115,
+      78,
+      76,
+      110,
+      79,
+      163,
+      0,
+      196
+    ],
+    "西北坡": [
+      0,
+      201,
+      83,
+      176,
+      198,
+      220,
+      145,
+      255,
+      85,
+      236,
+      105,
+      267,
+      0,
+      330
+    ],
+    "北壁与墓门": [
+      331,
+      0,
+      477,
+      0,
+      429,
+      55,
+      518,
+      108,
+      690,
+      9,
+      864,
+      0,
+      866,
+      95,
+      813,
+      124,
+      730,
+      120,
+      680,
+      147,
+      626,
+      188,
+      565,
+      221,
+      414,
+      276,
+      315,
+      348,
+      286,
+      414,
+      230,
+      450,
+      179,
+      427,
+      101,
+      416,
+      42,
+      391,
+      84,
+      345,
+      213,
+      287,
+      310,
+      222,
+      201,
+      149,
+      283,
+      94,
+      374,
+      56
+    ],
+    "北壁东段": [
+      852,
+      0,
+      1061,
+      0,
+      1170,
+      52,
+      1260,
+      69,
+      1384,
+      124,
+      1480,
+      175,
+      1664,
+      269,
+      1664,
+      550,
+      1574,
+      571,
+      1485,
+      591,
+      1398,
+      580,
+      1426,
+      551,
+      1513,
+      537,
+      1570,
+      453,
+      1589,
+      378,
+      1527,
+      336,
+      1310,
+      291,
+      1196,
+      289,
+      1231,
+      239,
+      1161,
+      190,
+      1055,
+      131,
+      958,
+      104,
+      855,
+      131
+    ],
+    "东北岩顶": [
+      1576,
+      84,
+      1664,
+      18,
+      1664,
+      156
+    ],
+    "东北小径坡脚": [
+      1150,
+      0,
+      1301,
+      0,
+      1442,
+      84,
+      1467,
+      132,
+      1384,
+      117,
+      1290,
+      86,
+      1184,
+      81
+    ],
+    "兽骨": [
+      1310,
+      321,
+      1364,
+      299,
+      1485,
+      326,
+      1578,
+      386,
+      1558,
+      411,
+      1501,
+      394,
+      1404,
+      370,
+      1369,
+      345,
+      1322,
+      340
+    ],
+    "西梯侧岩": [
+      248,
+      456,
+      268,
+      413,
+      294,
+      387,
+      309,
+      390,
+      406,
+      406,
+      359,
+      497,
+      275,
+      480
+    ],
+    "双梯中脊": [
+      486,
+      524,
+      538,
+      445,
+      677,
+      368,
+      784,
+      354,
+      830,
+      418,
+      1028,
+      467,
+      1116,
+      399,
+      1146,
+      398,
+      1198,
+      470,
+      1158,
+      458,
+      1041,
+      510,
+      938,
+      514,
+      801,
+      466,
+      751,
+      420,
+      680,
+      407,
+      577,
+      466,
+      546,
+      512
+    ],
+    "东梯侧岩": [
+      1240,
+      361,
+      1282,
+      354,
+      1388,
+      441,
+      1385,
+      463,
+      1312,
+      439
+    ],
+    "西侧洞口背脊": [
+      40,
+      408,
+      158,
+      437,
+      220,
+      478,
+      232,
+      548,
+      323,
+      584,
+      377,
+      621,
+      540,
+      701,
+      528,
+      731,
+      426,
+      745,
+      314,
+      648,
+      240,
+      607,
+      137,
+      601,
+      92,
+      579,
+      143,
+      494,
+      36,
+      438
+    ],
+    "西南斜墙": [
+      88,
+      581,
+      153,
+      585,
+      256,
+      657,
+      268,
+      720,
+      132,
+      696,
+      110,
+      632,
+      77,
+      609
+    ],
+    "西南高台": [
+      0,
+      667,
+      166,
+      735,
+      263,
+      722,
+      292,
+      783,
+      360,
+      753,
+      409,
+      754,
+      153,
+      871,
+      178,
+      904,
+      0,
+      955,
+      0,
+      831,
+      143,
+      783,
+      0,
+      772
+    ],
+    "西南短墙": [
+      0,
+      967,
+      196,
+      903,
+      205,
+      921,
+      0,
+      1004
+    ],
+    "西南石岸": [
+      165,
+      1066,
+      288,
+      956,
+      426,
+      901,
+      531,
+      825,
+      609,
+      808,
+      699,
+      802,
+      818,
+      865,
+      819,
+      886,
+      747,
+      883,
+      679,
+      866,
+      618,
+      915,
+      530,
+      1010,
+      406,
+      1066
+    ],
+    "南口西沿": [
+      747,
+      873,
+      825,
+      902,
+      802,
+      1066,
+      724,
+      1066,
+      787,
+      922
+    ],
+    "南口东沿": [
+      954,
+      852,
+      1045,
+      807,
+      1143,
+      776,
+      1215,
+      816,
+      1389,
+      852,
+      1419,
+      922,
+      1618,
+      989,
+      1664,
+      1066,
+      1120,
+      1066,
+      1060,
+      948,
+      1036,
+      874,
+      1003,
+      884,
+      1019,
+      1066,
+      982,
+      1066,
+      986,
+      934,
+      951,
+      886
+    ],
+    "东南台地": [
+      1281,
+      728,
+      1370,
+      694,
+      1515,
+      674,
+      1664,
+      576,
+      1664,
+      910,
+      1525,
+      864,
+      1529,
+      808,
+      1560,
+      767,
+      1636,
+      665,
+      1517,
+      725,
+      1481,
+      775
+    ],
+    "下厅西矮墙": [
+      588,
+      635,
+      621,
+      603,
+      682,
+      635,
+      696,
+      675,
+      861,
+      765,
+      770,
+      740,
+      681,
+      694,
+      610,
+      650
+    ],
+    "下厅东矮墙": [
+      915,
+      758,
+      991,
+      689,
+      1118,
+      648,
+      1138,
+      624,
+      1183,
+      621,
+      1148,
+      650,
+      1030,
+      696,
+      968,
+      745
+    ]
+  },
+  "blockedEllipses": [
+    [
+      420,
+      299,
+      28,
+      16
+    ],
+    [
+      605,
+      229,
+      28,
+      18
+    ],
+    [
+      683,
+      274,
+      39,
+      13
+    ],
+    [
+      716,
+      276,
+      23,
+      10
+    ],
+    [
+      922,
+      207,
+      80,
+      20
+    ],
+    [
+      984,
+      185,
+      38,
+      20
+    ],
+    [
+      1019,
+      326,
+      60,
+      20
+    ],
+    [
+      344,
+      343,
+      26,
+      12
+    ],
+    [
+      1548,
+      441,
+      21,
+      13
+    ],
+    [
+      1144,
+      614,
+      32,
+      18
+    ],
+    [
+      899,
+      490,
+      22,
+      13
+    ],
+    [
+      709,
+      950,
+      41,
+      12
+    ],
+    [
+      600,
+      978,
+      32,
+      11
+    ],
+    [
+      1212,
+      883,
+      32,
+      15
+    ],
+    [
+      1616,
+      581,
+      16,
+      9
+    ],
+    [
+      518,
+      723,
+      19,
+      12
+    ],
+    [
+      584,
+      818,
+      21,
+      13
+    ],
+    [
+      349,
+      765,
+      18,
+      13
+    ],
+    [
+      793,
+      742,
+      17,
+      12
+    ],
+    [
+      796,
+      863,
+      17,
+      12
+    ],
+    [
+      964,
+      872,
+      19,
+      14
+    ],
+    [
+      959,
+      738,
+      18,
+      11
+    ],
+    [
+      699,
+      693,
+      19,
+      13
+    ],
+    [
+      1020,
+      677,
+      20,
+      10
+    ],
+    [
+      1139,
+      804,
+      21,
+      12
+    ],
+    [
+      1186,
+      823,
+      20,
+      12
+    ],
+    [
+      1324,
+      723,
+      22,
+      14
+    ]
+  ],
+  "walkableXZ": {
+    "spawn": [
+      90.0,
+      55.0
+    ],
+    "1139": [
+      73.75,
+      95.75
+    ],
+    "1140": [
+      73.75,
+      102.75
+    ],
+    "1141": [
+      92.75,
+      22.25
+    ],
+    "1142": [
+      99.75,
+      22.25
+    ],
+    "1145": [
+      151.75,
+      67.25
+    ],
+    "1146": [
+      144.75,
+      67.25
+    ],
+    "westUpper": [
+      49.77964,
+      79.99531
+    ],
+    "westLower": [
+      44.37559,
+      64.57684
+    ],
+    "eastUpper": [
+      123.66967,
+      84.57918
+    ],
+    "eastLower": [
+      130.11296,
+      69.78578
+    ],
+    "gateLanding": [
+      53.20913,
+      92.80931
+    ],
+    "gateApron": [
+      58.71711,
+      85.51679
+    ],
+    "fossil": [
+      146.53297,
+      76.66159
+    ],
+    "northHall": [
+      85.00991,
+      93.43439
+    ],
+    "upperCenter": [
+      94.8827,
+      84.89172
+    ],
+    "eastRoom": [
+      135.30917,
+      61.55565
+    ],
+    "center": [
+      79.29408,
+      64.88937
+    ],
+    "westRoom": [
+      36.37343,
+      62.18072
+    ],
+    "westGrotto": [
+      24.21431,
+      70.20249
+    ],
+    "westFork": [
+      51.02673,
+      38.32376
+    ],
+    "eastFork": [
+      135.10132,
+      36.136
+    ],
+    "southFork": [
+      92.90814,
+      38.74047
+    ],
+    "swEnd": [
+      17.45925,
+      14.25844
+    ],
+    "seEnd": [
+      167.73348,
+      19.67574
+    ],
+    "eastPass": [
+      154.95082,
+      55.72163
+    ],
+    "southernPass": [
+      92.28459,
+      12.27904
+    ],
+    "lowerWest": [
+      60.69167,
+      42.69927
+    ],
+    "lowerEast": [
+      122.00688,
+      45.61628
+    ]
+  },
+  "blockedXZ": {
+    "westRockJoin": [
+      11.84735,
+      57.59685
+    ],
+    "westWallTop": [
+      29.41052,
+      76.76576
+    ],
+    "gate": [
+      50.29926,
+      99.47676
+    ],
+    "leftPlinth": [
+      43.64812,
+      88.74634
+    ],
+    "rightPlinth": [
+      62.87408,
+      96.24722
+    ],
+    "ribs": [
+      152.97626,
+      83.22485
+    ],
+    "skull": [
+      139.25828,
+      85.82933
+    ],
+    "largeRock": [
+      97.0651,
+      98.33079
+    ],
+    "middleRock": [
+      106.00257,
+      86.55858
+    ],
+    "smallRock": [
+      71.91547,
+      92.08006
+    ],
+    "westernRidge": [
+      34.0871,
+      73.95293
+    ],
+    "centerRidge": [
+      73.37041,
+      79.37024
+    ],
+    "easternRidge": [
+      109.1203,
+      70.30667
+    ],
+    "wallW": [
+      53.20913,
+      68.84817
+    ],
+    "wallE": [
+      139.67398,
+      74.57801
+    ],
+    "lowerShard": [
+      68.48598,
+      53.11716
+    ],
+    "lowerStone": [
+      119.20093,
+      56.13835
+    ],
+    "columnW": [
+      82.4118,
+      42.90763
+    ],
+    "columnE": [
+      99.55928,
+      43.5327
+    ],
+    "columnSouth": [
+      82.93142,
+      30.30198
+    ],
+    "shelf": [
+      42.81673,
+      48.84582
+    ],
+    "swRocks": [
+      54.45622,
+      23.11364
+    ],
+    "seRocks": [
+      143.41525,
+      26.23901
+    ]
+  },
+  "portals": [
+    {
+      "portalId": 1139,
+      "pairPortalId": 1140,
+      "fromSceneId": 30,
+      "toSceneId": 10,
+      "fromUnityX": 116.25,
+      "fromUnityZ": 5.25,
+      "toLandingUnityX": 73.75,
+      "toLandingUnityZ": 95.75,
+      "fromServerX": 5.25,
+      "fromServerY": 116.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 95.75,
+      "toLandingServerY": 73.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟一层",
+      "enabled": true
+    },
+    {
+      "portalId": 1140,
+      "pairPortalId": 1139,
+      "fromSceneId": 10,
+      "toSceneId": 30,
+      "fromUnityX": 73.75,
+      "fromUnityZ": 102.75,
+      "toLandingUnityX": 123.25,
+      "toLandingUnityZ": 5.25,
+      "fromServerX": 102.75,
+      "fromServerY": 73.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 5.25,
+      "toLandingServerY": 123.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 3,
+      "displayName": "通往古庙庭院",
+      "enabled": true
+    },
+    {
+      "portalId": 1141,
+      "pairPortalId": 1142,
+      "fromSceneId": 10,
+      "toSceneId": 11,
+      "fromUnityX": 92.75,
+      "fromUnityZ": 22.25,
+      "toLandingUnityX": 100.75,
+      "toLandingUnityZ": 96.75,
+      "fromServerX": 22.25,
+      "fromServerY": 92.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 96.75,
+      "toLandingServerY": 100.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟二层",
+      "enabled": true
+    },
+    {
+      "portalId": 1142,
+      "pairPortalId": 1141,
+      "fromSceneId": 11,
+      "toSceneId": 10,
+      "fromUnityX": 93.75,
+      "fromUnityZ": 96.75,
+      "toLandingUnityX": 99.75,
+      "toLandingUnityZ": 22.25,
+      "fromServerX": 96.75,
+      "fromServerY": 93.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 22.25,
+      "toLandingServerY": 99.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟一层",
+      "enabled": true
+    },
+    {
+      "portalId": 1145,
+      "pairPortalId": 1146,
+      "fromSceneId": 10,
+      "toSceneId": 8100,
+      "fromUnityX": 151.75,
+      "fromUnityZ": 67.25,
+      "toLandingUnityX": 28.75,
+      "toLandingUnityZ": 54.75,
+      "fromServerX": 67.25,
+      "fromServerY": 151.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 54.75,
+      "toLandingServerY": 28.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 3,
+      "displayName": "通往幽洞石厅",
+      "enabled": true
+    },
+    {
+      "portalId": 1146,
+      "pairPortalId": 1145,
+      "fromSceneId": 8100,
+      "toSceneId": 10,
+      "fromUnityX": 21.75,
+      "fromUnityZ": 54.75,
+      "toLandingUnityX": 144.75,
+      "toLandingUnityZ": 67.25,
+      "fromServerX": 54.75,
+      "fromServerY": 21.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 67.25,
+      "toLandingServerY": 144.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟一层",
+      "enabled": true
+    }
+  ],
+  "metadata": {
+    "clientCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "sources": [
+      {
+        "file": "Assets/Resources/World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/source.json",
+        "sha256": "ef2bfc2272ca3cf15014c780077990b64da53e89df00b3eebbd8b90c2504a19a"
+      },
+      {
+        "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+        "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+      }
+    ],
+    "oldImageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 8854,
+      "height": 5686
+    },
+    "oldReferenceSize": [
+      4427,
+      2843
+    ],
+    "oldLayout": {
+      "width": 3840,
+      "height": 2304
+    },
+    "oldOrigin": [
+      0,
+      0
+    ],
+    "unityToServer": "(X,0,Z) -> (Z,X,0)",
+    "oldResource": "World/QdaoMaps20261102/xuanyuan-tomb-f1/xuanyuan-tomb-f1-hd4x-20261202-v001/spring/a8aa4187cd0a18109a63d8b538b069b4e2a53fe229be089279f1a12f669c9058/",
+    "existingStateUnchanged": true
+  }
+}

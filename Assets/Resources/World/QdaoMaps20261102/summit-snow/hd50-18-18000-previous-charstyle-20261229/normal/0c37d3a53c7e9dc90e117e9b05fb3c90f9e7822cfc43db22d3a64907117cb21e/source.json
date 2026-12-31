@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "key": "summit-snow",
+  "sceneId": 18000,
+  "revision": "hd50-18-18000-previous-charstyle-20261229",
+  "name": "琼华雪台",
+  "appearance": "normal",
+  "resourceRoot": "World/QdaoMaps20261102/summit-snow/hd50-18-18000-previous-charstyle-20261229/normal/0c37d3a53c7e9dc90e117e9b05fb3c90f9e7822cfc43db22d3a64907117cb21e/",
+  "hasAlpha": true,
+  "clientOnly": true,
+  "authoritativeServerRegistered": false,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 4096,
+    "height": 4608
+  },
+  "layoutSha256": "0c37d3a53c7e9dc90e117e9b05fb3c90f9e7822cfc43db22d3a64907117cb21e",
+  "layoutDerivation": "Plan2 terrain overview mapped to the effective world bounds at 12.8 pixels per meter. Northwest [0,0,3620,4525) occupied, transparent right 476 px and bottom 83 px. Only the navigation layout uses padding.",
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 320.0,
+    "height": 360.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 6.484375,
+    "width": 282.8125,
+    "height": 353.515625
+  },
+  "cellSize": 1,
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 13056,
+    "height": 16384
+  },
+  "referenceWidth": 13056,
+  "referenceHeight": 16384,
+  "walkmaskColumns": 320,
+  "walkmaskRows": 360,
+  "spawnWorld": {
+    "x": 148.4375,
+    "y": 0.0,
+    "z": 249.84375
+  },
+  "navigationPlanPath": "Docs/VerificationEvidence/hd50-18-18000-previous-charstyle-20261229/navigation-plan.json",
+  "navigationPlanSha256": "467d69f2b42dff77875b8211cb17555e751e1b2277093e2e2251ef99ee82cbc8",
+  "navigationSha256": "55e1765b1be7e928ef908f7516b2c5a445e392836cb02e84dfd6f6b9ac2b069a",
+  "walkmaskSha256": "7b2aefa9670912274d2aca2a3d323b86c947abbd5725810d37edcf34d85f4a61",
+  "walkmaskPackedSha256": "030d5f676831981ad6c076314092663ef401add4bab08d3091c3a4e0d506b70e",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 80712,
+  "navigationStatus": "offline_bake_verified",
+  "runtimeEngineAcceptance": false,
+  "sceneBinSha256": "f9504d5d8a1d1768cf934334fa322c328e69784dd6ffd98981c614d89709fdaa"
+}

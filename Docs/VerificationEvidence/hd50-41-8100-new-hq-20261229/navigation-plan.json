@@ -1,0 +1,2888 @@
+{
+  "key": "map08100",
+  "sceneId": 8100,
+  "revision": "hd50-41-8100-new-hq-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 120
+    },
+    "effectiveWorldRect": {
+      "x": 13.3984375,
+      "y": 4.453125,
+      "width": 173.1640625,
+      "height": 111.1328125
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 686,
+      "y": 226,
+      "width": 8866,
+      "height": 5690
+    },
+    "referenceWidth": 3743,
+    "referenceHeight": 2402,
+    "walkmaskColumns": 400,
+    "walkmaskRows": 240,
+    "spawnWorld": {
+      "x": 102.5,
+      "y": 0,
+      "z": 47.5
+    }
+  },
+  "metadata": {
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "source": {
+      "path": "Assets/Resources/World/QdaoMaps20261102/map08100/pc08100-hd4x-20261202/spring/096e7468ecf04eb11794b18a8a8cf20ed13441c628f2a626a6d522e8d2663ab6/source.json",
+      "sha256": "c5cbf96048d016052d3ad5ebdd50a69cd5bf0e00bbd482a2bec7745e0e186c8a"
+    },
+    "worldPortals": {
+      "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    },
+    "reference": {
+      "key": "map08100",
+      "sceneId": 8100,
+      "revision": "pc08100-hd4x-20261202",
+      "referenceWidth": 3743,
+      "referenceHeight": 2402,
+      "worldRect": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 120
+      },
+      "effectiveWorldRect": {
+        "x": 13.3984375,
+        "y": 4.453125,
+        "width": 173.1640625,
+        "height": 111.1328125
+      },
+      "imageRect": {
+        "x": 686,
+        "y": 226,
+        "width": 8866,
+        "height": 5690
+      },
+      "cellSize": 0.5,
+      "walkmaskColumns": 400,
+      "walkmaskRows": 240,
+      "spawnWorld": {
+        "x": 102.5,
+        "y": 0,
+        "z": 47.5
+      },
+      "maskEncoding": "base64-msb-first-row-major-top-to-bottom"
+    },
+    "portals": [
+      {
+        "portalId": 1145,
+        "pairPortalId": 1146,
+        "fromSceneId": 10,
+        "toSceneId": 8100,
+        "fromUnityX": 151.75,
+        "fromUnityZ": 67.25,
+        "toLandingUnityX": 28.75,
+        "toLandingUnityZ": 54.75,
+        "fromServerX": 67.25,
+        "fromServerY": 151.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 54.75,
+        "toLandingServerY": 28.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "East",
+        "entryDirection": "West",
+        "portalKind": 3,
+        "displayName": "通往幽洞石厅",
+        "enabled": true
+      },
+      {
+        "portalId": 1146,
+        "pairPortalId": 1145,
+        "fromSceneId": 8100,
+        "toSceneId": 10,
+        "fromUnityX": 21.75,
+        "fromUnityZ": 54.75,
+        "toLandingUnityX": 144.75,
+        "toLandingUnityZ": 67.25,
+        "fromServerX": 54.75,
+        "fromServerY": 21.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 67.25,
+        "toLandingServerY": 144.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "West",
+        "entryDirection": "East",
+        "portalKind": 3,
+        "displayName": "通往轩辕坟一层",
+        "enabled": true
+      },
+      {
+        "portalId": 1147,
+        "pairPortalId": 1148,
+        "fromSceneId": 19002,
+        "toSceneId": 8100,
+        "fromUnityX": 140.5,
+        "fromUnityZ": 14.5,
+        "toLandingUnityX": 86.25,
+        "toLandingUnityZ": 92.25,
+        "fromServerX": 14.5,
+        "fromServerY": 140.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 92.25,
+        "toLandingServerY": 86.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 3,
+        "displayName": "通往幽洞石厅",
+        "enabled": true
+      },
+      {
+        "portalId": 1148,
+        "pairPortalId": 1147,
+        "fromSceneId": 8100,
+        "toSceneId": 19002,
+        "fromUnityX": 86.25,
+        "fromUnityZ": 99.25,
+        "toLandingUnityX": 133.5,
+        "toLandingUnityZ": 14.5,
+        "fromServerX": 99.25,
+        "fromServerY": 86.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 14.5,
+        "toLandingServerY": 133.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 3,
+        "displayName": "通往望星古镇",
+        "enabled": true
+      },
+      {
+        "portalId": 1149,
+        "pairPortalId": 1150,
+        "fromSceneId": 8100,
+        "toSceneId": 8200,
+        "fromUnityX": 108.75,
+        "fromUnityZ": 16.25,
+        "toLandingUnityX": 96.25,
+        "toLandingUnityZ": 94.25,
+        "fromServerX": 16.25,
+        "fromServerY": 108.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 94.25,
+        "toLandingServerY": 96.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 3,
+        "displayName": "通往环坑石窟",
+        "enabled": true
+      },
+      {
+        "portalId": 1150,
+        "pairPortalId": 1149,
+        "fromSceneId": 8200,
+        "toSceneId": 8100,
+        "fromUnityX": 96.25,
+        "fromUnityZ": 101.25,
+        "toLandingUnityX": 115.75,
+        "toLandingUnityZ": 16.25,
+        "fromServerX": 101.25,
+        "fromServerY": 96.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 16.25,
+        "toLandingServerY": 115.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 3,
+        "displayName": "通往幽洞石厅",
+        "enabled": true
+      }
+    ],
+    "originalWorldXZ": {
+      "spawn": [
+        102.5,
+        47.5
+      ],
+      "1145": [
+        28.75,
+        54.75
+      ],
+      "1146": [
+        21.75,
+        54.75
+      ],
+      "1147": [
+        86.25,
+        92.25
+      ],
+      "1148": [
+        86.25,
+        99.25
+      ],
+      "1149": [
+        108.75,
+        16.25
+      ],
+      "1150": [
+        115.75,
+        16.25
+      ]
+    },
+    "contextXY": {
+      "spawn": [
+        823.28,
+        627.97
+      ],
+      "1145": [
+        141.845,
+        561.102
+      ],
+      "1146": [
+        77.167,
+        561.102
+      ],
+      "1147": [
+        673.133,
+        215.232
+      ],
+      "1148": [
+        673.133,
+        150.67
+      ],
+      "1149": [
+        881.029,
+        916.195
+      ],
+      "1150": [
+        945.707,
+        916.195
+      ]
+    }
+  },
+  "coordinateRule": "Origin Unity (X,Z)=(0,0) SW. row=239-floor(Z/0.5), col=floor(X/0.5). Server=(Z,X,0). Coordinates in polygons are 1600x1025 context minus (32,0).",
+  "sampling": "Cell centers inside effectiveWorldRect. Even-odd polygon fill by horizontal ray. Keep spawn 4-component only. Outside padding blocked. Vertical rock faces, ledges, stone rails, lamp shelves and pool blocked. Greenery overhangs passable ground.",
+  "blockedPolygons": {
+    "north_wall": [
+      [
+        -32,
+        0
+      ],
+      [
+        1568,
+        0
+      ],
+      [
+        1568,
+        605
+      ],
+      [
+        1500,
+        595
+      ],
+      [
+        1424,
+        577
+      ],
+      [
+        1445,
+        527
+      ],
+      [
+        1430,
+        503
+      ],
+      [
+        1290,
+        466
+      ],
+      [
+        1255,
+        424
+      ],
+      [
+        1230,
+        427
+      ],
+      [
+        1264,
+        405
+      ],
+      [
+        1336,
+        358
+      ],
+      [
+        1362,
+        315
+      ],
+      [
+        1310,
+        302
+      ],
+      [
+        1299,
+        279
+      ],
+      [
+        1312,
+        258
+      ],
+      [
+        1356,
+        214
+      ],
+      [
+        1406,
+        202
+      ],
+      [
+        1413,
+        166
+      ],
+      [
+        1407,
+        137
+      ],
+      [
+        1365,
+        132
+      ],
+      [
+        1318,
+        144
+      ],
+      [
+        1260,
+        161
+      ],
+      [
+        1240,
+        185
+      ],
+      [
+        1198,
+        178
+      ],
+      [
+        1165,
+        230
+      ],
+      [
+        1120,
+        225
+      ],
+      [
+        1030,
+        216
+      ],
+      [
+        965,
+        218
+      ],
+      [
+        881,
+        202
+      ],
+      [
+        797,
+        226
+      ],
+      [
+        792,
+        248
+      ],
+      [
+        761,
+        268
+      ],
+      [
+        733,
+        258
+      ],
+      [
+        744,
+        220
+      ],
+      [
+        761,
+        162
+      ],
+      [
+        771,
+        142
+      ],
+      [
+        682,
+        131
+      ],
+      [
+        617,
+        155
+      ],
+      [
+        568,
+        181
+      ],
+      [
+        539,
+        207
+      ],
+      [
+        477,
+        221
+      ],
+      [
+        435,
+        243
+      ],
+      [
+        482,
+        278
+      ],
+      [
+        515,
+        313
+      ],
+      [
+        478,
+        323
+      ],
+      [
+        457,
+        314
+      ],
+      [
+        365,
+        335
+      ],
+      [
+        304,
+        359
+      ],
+      [
+        219,
+        350
+      ],
+      [
+        139,
+        314
+      ],
+      [
+        124,
+        300
+      ],
+      [
+        85,
+        281
+      ],
+      [
+        35,
+        260
+      ],
+      [
+        21,
+        276
+      ],
+      [
+        34,
+        330
+      ],
+      [
+        73,
+        375
+      ],
+      [
+        99,
+        428
+      ],
+      [
+        68,
+        458
+      ],
+      [
+        -32,
+        493
+      ]
+    ],
+    "north_boulders": [
+      [
+        480,
+        260
+      ],
+      [
+        521,
+        254
+      ],
+      [
+        570,
+        278
+      ],
+      [
+        590,
+        301
+      ],
+      [
+        559,
+        311
+      ],
+      [
+        487,
+        294
+      ]
+    ],
+    "gallery_west": [
+      [
+        786,
+        212
+      ],
+      [
+        840,
+        241
+      ],
+      [
+        942,
+        284
+      ],
+      [
+        892,
+        298
+      ],
+      [
+        845,
+        365
+      ],
+      [
+        781,
+        318
+      ],
+      [
+        760,
+        283
+      ]
+    ],
+    "gallery_east": [
+      [
+        970,
+        409
+      ],
+      [
+        1023,
+        321
+      ],
+      [
+        1051,
+        310
+      ],
+      [
+        1212,
+        342
+      ],
+      [
+        1362,
+        307
+      ],
+      [
+        1425,
+        301
+      ],
+      [
+        1382,
+        408
+      ],
+      [
+        1245,
+        433
+      ],
+      [
+        1144,
+        432
+      ],
+      [
+        1059,
+        433
+      ]
+    ],
+    "pool": [
+      [
+        1260,
+        429
+      ],
+      [
+        1286,
+        397
+      ],
+      [
+        1390,
+        370
+      ],
+      [
+        1505,
+        399
+      ],
+      [
+        1491,
+        516
+      ],
+      [
+        1420,
+        527
+      ],
+      [
+        1341,
+        507
+      ],
+      [
+        1289,
+        479
+      ]
+    ],
+    "upper_west_rail": [
+      [
+        1199,
+        176
+      ],
+      [
+        1236,
+        182
+      ],
+      [
+        1183,
+        248
+      ],
+      [
+        1162,
+        242
+      ]
+    ],
+    "upper_east_rail": [
+      [
+        1342,
+        206
+      ],
+      [
+        1382,
+        211
+      ],
+      [
+        1353,
+        275
+      ],
+      [
+        1298,
+        283
+      ],
+      [
+        1285,
+        276
+      ]
+    ],
+    "lower_west_rail": [
+      [
+        914,
+        277
+      ],
+      [
+        946,
+        283
+      ],
+      [
+        864,
+        377
+      ],
+      [
+        840,
+        372
+      ],
+      [
+        852,
+        332
+      ]
+    ],
+    "lower_east_rail": [
+      [
+        1035,
+        310
+      ],
+      [
+        1060,
+        311
+      ],
+      [
+        989,
+        414
+      ],
+      [
+        963,
+        409
+      ],
+      [
+        984,
+        369
+      ]
+    ],
+    "center_west": [
+      [
+        363,
+        474
+      ],
+      [
+        410,
+        458
+      ],
+      [
+        472,
+        421
+      ],
+      [
+        538,
+        405
+      ],
+      [
+        564,
+        414
+      ],
+      [
+        592,
+        437
+      ],
+      [
+        561,
+        465
+      ],
+      [
+        494,
+        488
+      ],
+      [
+        414,
+        484
+      ]
+    ],
+    "west_shelf": [
+      [
+        69,
+        605
+      ],
+      [
+        98,
+        558
+      ],
+      [
+        166,
+        541
+      ],
+      [
+        196,
+        543
+      ],
+      [
+        241,
+        568
+      ],
+      [
+        278,
+        573
+      ],
+      [
+        236,
+        596
+      ],
+      [
+        169,
+        610
+      ],
+      [
+        75,
+        624
+      ]
+    ],
+    "west_bowl": [
+      [
+        -32,
+        534
+      ],
+      [
+        53,
+        557
+      ],
+      [
+        82,
+        578
+      ],
+      [
+        85,
+        633
+      ],
+      [
+        100,
+        674
+      ],
+      [
+        163,
+        702
+      ],
+      [
+        198,
+        735
+      ],
+      [
+        284,
+        742
+      ],
+      [
+        300,
+        771
+      ],
+      [
+        337,
+        793
+      ],
+      [
+        368,
+        812
+      ],
+      [
+        308,
+        846
+      ],
+      [
+        223,
+        834
+      ],
+      [
+        163,
+        844
+      ],
+      [
+        122,
+        878
+      ],
+      [
+        40,
+        918
+      ],
+      [
+        -32,
+        963
+      ]
+    ],
+    "east_bowl": [
+      [
+        816,
+        578
+      ],
+      [
+        868,
+        540
+      ],
+      [
+        931,
+        540
+      ],
+      [
+        990,
+        575
+      ],
+      [
+        1052,
+        586
+      ],
+      [
+        1082,
+        617
+      ],
+      [
+        1170,
+        629
+      ],
+      [
+        1202,
+        669
+      ],
+      [
+        1159,
+        699
+      ],
+      [
+        1042,
+        687
+      ],
+      [
+        938,
+        662
+      ],
+      [
+        892,
+        631
+      ],
+      [
+        825,
+        610
+      ]
+    ],
+    "south_west": [
+      [
+        52,
+        1025
+      ],
+      [
+        142,
+        988
+      ],
+      [
+        238,
+        966
+      ],
+      [
+        303,
+        930
+      ],
+      [
+        377,
+        896
+      ],
+      [
+        480,
+        867
+      ],
+      [
+        526,
+        889
+      ],
+      [
+        544,
+        952
+      ],
+      [
+        483,
+        993
+      ],
+      [
+        452,
+        1025
+      ]
+    ],
+    "south_east": [
+      [
+        650,
+        931
+      ],
+      [
+        686,
+        886
+      ],
+      [
+        771,
+        866
+      ],
+      [
+        823,
+        830
+      ],
+      [
+        904,
+        825
+      ],
+      [
+        957,
+        844
+      ],
+      [
+        1032,
+        850
+      ],
+      [
+        1089,
+        890
+      ],
+      [
+        1027,
+        909
+      ],
+      [
+        1040,
+        921
+      ],
+      [
+        1081,
+        930
+      ],
+      [
+        1122,
+        941
+      ],
+      [
+        1141,
+        949
+      ],
+      [
+        1174,
+        935
+      ],
+      [
+        1216,
+        928
+      ],
+      [
+        1308,
+        912
+      ],
+      [
+        1357,
+        851
+      ],
+      [
+        1354,
+        828
+      ],
+      [
+        1351,
+        791
+      ],
+      [
+        1421,
+        737
+      ],
+      [
+        1455,
+        683
+      ],
+      [
+        1517,
+        639
+      ],
+      [
+        1568,
+        601
+      ],
+      [
+        1568,
+        1025
+      ],
+      [
+        750,
+        1025
+      ],
+      [
+        696,
+        978
+      ]
+    ],
+    "east_rock": [
+      [
+        1257,
+        795
+      ],
+      [
+        1300,
+        779
+      ],
+      [
+        1334,
+        785
+      ],
+      [
+        1349,
+        802
+      ],
+      [
+        1307,
+        811
+      ]
+    ]
+  },
+  "originalPortalChecks": {
+    "1145": {
+      "centerXZ": [
+        28.75,
+        54.75
+      ],
+      "rowCol": [
+        130,
+        57
+      ],
+      "centerWalkable": false,
+      "inRangeCells": 129,
+      "walkableCells": 56
+    },
+    "1146": {
+      "centerXZ": [
+        21.75,
+        54.75
+      ],
+      "rowCol": [
+        130,
+        43
+      ],
+      "centerWalkable": false,
+      "inRangeCells": 129,
+      "walkableCells": 53
+    },
+    "1147": {
+      "centerXZ": [
+        86.25,
+        92.25
+      ],
+      "rowCol": [
+        55,
+        172
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    },
+    "1148": {
+      "centerXZ": [
+        86.25,
+        99.25
+      ],
+      "rowCol": [
+        41,
+        172
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 76
+    },
+    "1149": {
+      "centerXZ": [
+        108.75,
+        16.25
+      ],
+      "rowCol": [
+        207,
+        217
+      ],
+      "centerWalkable": false,
+      "inRangeCells": 129,
+      "walkableCells": 0
+    },
+    "1150": {
+      "centerXZ": [
+        115.75,
+        16.25
+      ],
+      "rowCol": [
+        207,
+        231
+      ],
+      "centerWalkable": false,
+      "inRangeCells": 129,
+      "walkableCells": 0
+    }
+  },
+  "proposedOfflineOnly": {
+    "1146": {
+      "centerXZ": [
+        21.75,
+        60.25
+      ],
+      "rowCol": [
+        119,
+        43
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    },
+    "1145": {
+      "centerXZ": [
+        28.75,
+        60.25
+      ],
+      "rowCol": [
+        119,
+        57
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    },
+    "1148": {
+      "centerXZ": [
+        87.75,
+        95.75
+      ],
+      "rowCol": [
+        48,
+        175
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    },
+    "1147": {
+      "centerXZ": [
+        87.75,
+        88.75
+      ],
+      "rowCol": [
+        62,
+        175
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    },
+    "1149": {
+      "centerXZ": [
+        78.75,
+        10.75
+      ],
+      "rowCol": [
+        218,
+        157
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    },
+    "1150": {
+      "centerXZ": [
+        78.75,
+        17.75
+      ],
+      "rowCol": [
+        204,
+        157
+      ],
+      "centerWalkable": true,
+      "inRangeCells": 129,
+      "walkableCells": 129
+    }
+  },
+  "triggerRadiusMeters": 3.2,
+  "probeWorldXZ": {
+    "west_cave": [
+      24.113,
+      82.1919
+    ],
+    "north_lane": [
+      88.1837,
+      96.612
+    ],
+    "bottom_pass": [
+      82.1229,
+      8.1395
+    ],
+    "lower_landing": [
+      114.9159,
+      72.6507
+    ],
+    "lower_steps": [
+      118.5956,
+      78.7224
+    ],
+    "terrace": [
+      130.2842,
+      85.8782
+    ],
+    "upper_landing": [
+      147.2759,
+      86.6372
+    ],
+    "upper_steps": [
+      153.8778,
+      91.0825
+    ],
+    "arch": [
+      161.4537,
+      97.1542
+    ],
+    "west_open": [
+      25.7364,
+      60.7243
+    ],
+    "low_lane": [
+      27.468,
+      13.1269
+    ],
+    "pool_side": [
+      147.3841,
+      63.6517
+    ],
+    "east_open": [
+      163.6183,
+      48.4726
+    ],
+    "south_east": [
+      140.2411,
+      27.4386
+    ],
+    "curve": [
+      91.3223,
+      34.2692
+    ],
+    "curve_west": [
+      65.4559,
+      50.3157
+    ],
+    "north_cross": [
+      81.2571,
+      76.9876
+    ],
+    "spawn": [
+      102.5,
+      47.5
+    ],
+    "1146": [
+      21.75,
+      60.25
+    ],
+    "1145": [
+      28.75,
+      60.25
+    ],
+    "1148": [
+      87.75,
+      95.75
+    ],
+    "1147": [
+      87.75,
+      88.75
+    ],
+    "1149": [
+      78.75,
+      10.75
+    ],
+    "1150": [
+      78.75,
+      17.75
+    ],
+    "old1147": [
+      86.25,
+      92.25
+    ],
+    "old1148": [
+      86.25,
+      99.25
+    ]
+  },
+  "blockedWorldXZ": {
+    "columns": [
+      50.8452,
+      82.3003
+    ],
+    "pool": [
+      165.2417,
+      66.037
+    ],
+    "left_oil": [
+      42.9446,
+      34.7029
+    ],
+    "right_oil": [
+      138.7259,
+      46.3041
+    ],
+    "south_rock": [
+      108.7469,
+      12.5848
+    ],
+    "low_wall": [
+      142.081,
+      73.9518
+    ],
+    "wall_west": [
+      66.9711,
+      66.2538
+    ],
+    "west_block": [
+      31.7971,
+      51.9421
+    ],
+    "arch_wall": [
+      174.0081,
+      99.5394
+    ],
+    "north_rock": [
+      113.2925,
+      100.9489
+    ],
+    "cliff_west": [
+      28.3338,
+      27.4386
+    ],
+    "cliff_east": [
+      178.9866,
+      33.7271
+    ],
+    "old1145": [
+      28.75,
+      54.75
+    ],
+    "old1146": [
+      21.75,
+      54.75
+    ],
+    "old1149": [
+      108.75,
+      16.25
+    ],
+    "old1150": [
+      115.75,
+      16.25
+    ]
+  },
+  "routeEndpoints": [
+    [
+      "west_cave",
+      "arch"
+    ],
+    [
+      "west_cave",
+      "spawn"
+    ],
+    [
+      "west_cave",
+      "1146"
+    ],
+    [
+      "west_cave",
+      "1148"
+    ],
+    [
+      "west_cave",
+      "1149"
+    ],
+    [
+      "north_lane",
+      "arch"
+    ],
+    [
+      "north_lane",
+      "spawn"
+    ],
+    [
+      "north_lane",
+      "1146"
+    ],
+    [
+      "north_lane",
+      "1148"
+    ],
+    [
+      "north_lane",
+      "1149"
+    ],
+    [
+      "bottom_pass",
+      "arch"
+    ],
+    [
+      "bottom_pass",
+      "spawn"
+    ],
+    [
+      "bottom_pass",
+      "1146"
+    ],
+    [
+      "bottom_pass",
+      "1148"
+    ],
+    [
+      "bottom_pass",
+      "1149"
+    ],
+    [
+      "lower_landing",
+      "arch"
+    ],
+    [
+      "lower_landing",
+      "spawn"
+    ],
+    [
+      "lower_landing",
+      "1146"
+    ],
+    [
+      "lower_landing",
+      "1148"
+    ],
+    [
+      "lower_landing",
+      "1149"
+    ],
+    [
+      "lower_steps",
+      "arch"
+    ],
+    [
+      "lower_steps",
+      "spawn"
+    ],
+    [
+      "lower_steps",
+      "1146"
+    ],
+    [
+      "lower_steps",
+      "1148"
+    ],
+    [
+      "lower_steps",
+      "1149"
+    ],
+    [
+      "terrace",
+      "arch"
+    ],
+    [
+      "terrace",
+      "spawn"
+    ],
+    [
+      "terrace",
+      "1146"
+    ],
+    [
+      "terrace",
+      "1148"
+    ],
+    [
+      "terrace",
+      "1149"
+    ],
+    [
+      "upper_landing",
+      "arch"
+    ],
+    [
+      "upper_landing",
+      "spawn"
+    ],
+    [
+      "upper_landing",
+      "1146"
+    ],
+    [
+      "upper_landing",
+      "1148"
+    ],
+    [
+      "upper_landing",
+      "1149"
+    ],
+    [
+      "upper_steps",
+      "arch"
+    ],
+    [
+      "upper_steps",
+      "spawn"
+    ],
+    [
+      "upper_steps",
+      "1146"
+    ],
+    [
+      "upper_steps",
+      "1148"
+    ],
+    [
+      "upper_steps",
+      "1149"
+    ],
+    [
+      "arch",
+      "west_cave"
+    ],
+    [
+      "arch",
+      "north_lane"
+    ],
+    [
+      "arch",
+      "bottom_pass"
+    ],
+    [
+      "arch",
+      "lower_landing"
+    ],
+    [
+      "arch",
+      "lower_steps"
+    ],
+    [
+      "arch",
+      "terrace"
+    ],
+    [
+      "arch",
+      "upper_landing"
+    ],
+    [
+      "arch",
+      "upper_steps"
+    ],
+    [
+      "arch",
+      "west_open"
+    ],
+    [
+      "arch",
+      "low_lane"
+    ],
+    [
+      "arch",
+      "pool_side"
+    ],
+    [
+      "arch",
+      "east_open"
+    ],
+    [
+      "arch",
+      "south_east"
+    ],
+    [
+      "arch",
+      "curve"
+    ],
+    [
+      "arch",
+      "curve_west"
+    ],
+    [
+      "arch",
+      "north_cross"
+    ],
+    [
+      "arch",
+      "spawn"
+    ],
+    [
+      "arch",
+      "1146"
+    ],
+    [
+      "arch",
+      "1145"
+    ],
+    [
+      "arch",
+      "1148"
+    ],
+    [
+      "arch",
+      "1147"
+    ],
+    [
+      "arch",
+      "1149"
+    ],
+    [
+      "arch",
+      "1150"
+    ],
+    [
+      "arch",
+      "old1147"
+    ],
+    [
+      "arch",
+      "old1148"
+    ],
+    [
+      "west_open",
+      "arch"
+    ],
+    [
+      "west_open",
+      "spawn"
+    ],
+    [
+      "west_open",
+      "1146"
+    ],
+    [
+      "west_open",
+      "1148"
+    ],
+    [
+      "west_open",
+      "1149"
+    ],
+    [
+      "low_lane",
+      "arch"
+    ],
+    [
+      "low_lane",
+      "spawn"
+    ],
+    [
+      "low_lane",
+      "1146"
+    ],
+    [
+      "low_lane",
+      "1148"
+    ],
+    [
+      "low_lane",
+      "1149"
+    ],
+    [
+      "pool_side",
+      "arch"
+    ],
+    [
+      "pool_side",
+      "spawn"
+    ],
+    [
+      "pool_side",
+      "1146"
+    ],
+    [
+      "pool_side",
+      "1148"
+    ],
+    [
+      "pool_side",
+      "1149"
+    ],
+    [
+      "east_open",
+      "arch"
+    ],
+    [
+      "east_open",
+      "spawn"
+    ],
+    [
+      "east_open",
+      "1146"
+    ],
+    [
+      "east_open",
+      "1148"
+    ],
+    [
+      "east_open",
+      "1149"
+    ],
+    [
+      "south_east",
+      "arch"
+    ],
+    [
+      "south_east",
+      "spawn"
+    ],
+    [
+      "south_east",
+      "1146"
+    ],
+    [
+      "south_east",
+      "1148"
+    ],
+    [
+      "south_east",
+      "1149"
+    ],
+    [
+      "curve",
+      "arch"
+    ],
+    [
+      "curve",
+      "spawn"
+    ],
+    [
+      "curve",
+      "1146"
+    ],
+    [
+      "curve",
+      "1148"
+    ],
+    [
+      "curve",
+      "1149"
+    ],
+    [
+      "curve_west",
+      "arch"
+    ],
+    [
+      "curve_west",
+      "spawn"
+    ],
+    [
+      "curve_west",
+      "1146"
+    ],
+    [
+      "curve_west",
+      "1148"
+    ],
+    [
+      "curve_west",
+      "1149"
+    ],
+    [
+      "north_cross",
+      "arch"
+    ],
+    [
+      "north_cross",
+      "spawn"
+    ],
+    [
+      "north_cross",
+      "1146"
+    ],
+    [
+      "north_cross",
+      "1148"
+    ],
+    [
+      "north_cross",
+      "1149"
+    ],
+    [
+      "spawn",
+      "west_cave"
+    ],
+    [
+      "spawn",
+      "north_lane"
+    ],
+    [
+      "spawn",
+      "bottom_pass"
+    ],
+    [
+      "spawn",
+      "lower_landing"
+    ],
+    [
+      "spawn",
+      "lower_steps"
+    ],
+    [
+      "spawn",
+      "terrace"
+    ],
+    [
+      "spawn",
+      "upper_landing"
+    ],
+    [
+      "spawn",
+      "upper_steps"
+    ],
+    [
+      "spawn",
+      "arch"
+    ],
+    [
+      "spawn",
+      "west_open"
+    ],
+    [
+      "spawn",
+      "low_lane"
+    ],
+    [
+      "spawn",
+      "pool_side"
+    ],
+    [
+      "spawn",
+      "east_open"
+    ],
+    [
+      "spawn",
+      "south_east"
+    ],
+    [
+      "spawn",
+      "curve"
+    ],
+    [
+      "spawn",
+      "curve_west"
+    ],
+    [
+      "spawn",
+      "north_cross"
+    ],
+    [
+      "spawn",
+      "1146"
+    ],
+    [
+      "spawn",
+      "1145"
+    ],
+    [
+      "spawn",
+      "1148"
+    ],
+    [
+      "spawn",
+      "1147"
+    ],
+    [
+      "spawn",
+      "1149"
+    ],
+    [
+      "spawn",
+      "1150"
+    ],
+    [
+      "spawn",
+      "old1147"
+    ],
+    [
+      "spawn",
+      "old1148"
+    ],
+    [
+      "1146",
+      "west_cave"
+    ],
+    [
+      "1146",
+      "north_lane"
+    ],
+    [
+      "1146",
+      "bottom_pass"
+    ],
+    [
+      "1146",
+      "lower_landing"
+    ],
+    [
+      "1146",
+      "lower_steps"
+    ],
+    [
+      "1146",
+      "terrace"
+    ],
+    [
+      "1146",
+      "upper_landing"
+    ],
+    [
+      "1146",
+      "upper_steps"
+    ],
+    [
+      "1146",
+      "arch"
+    ],
+    [
+      "1146",
+      "west_open"
+    ],
+    [
+      "1146",
+      "low_lane"
+    ],
+    [
+      "1146",
+      "pool_side"
+    ],
+    [
+      "1146",
+      "east_open"
+    ],
+    [
+      "1146",
+      "south_east"
+    ],
+    [
+      "1146",
+      "curve"
+    ],
+    [
+      "1146",
+      "curve_west"
+    ],
+    [
+      "1146",
+      "north_cross"
+    ],
+    [
+      "1146",
+      "spawn"
+    ],
+    [
+      "1146",
+      "1145"
+    ],
+    [
+      "1146",
+      "1148"
+    ],
+    [
+      "1146",
+      "1147"
+    ],
+    [
+      "1146",
+      "1149"
+    ],
+    [
+      "1146",
+      "1150"
+    ],
+    [
+      "1146",
+      "old1147"
+    ],
+    [
+      "1146",
+      "old1148"
+    ],
+    [
+      "1145",
+      "arch"
+    ],
+    [
+      "1145",
+      "spawn"
+    ],
+    [
+      "1145",
+      "1146"
+    ],
+    [
+      "1145",
+      "1148"
+    ],
+    [
+      "1145",
+      "1149"
+    ],
+    [
+      "1148",
+      "west_cave"
+    ],
+    [
+      "1148",
+      "north_lane"
+    ],
+    [
+      "1148",
+      "bottom_pass"
+    ],
+    [
+      "1148",
+      "lower_landing"
+    ],
+    [
+      "1148",
+      "lower_steps"
+    ],
+    [
+      "1148",
+      "terrace"
+    ],
+    [
+      "1148",
+      "upper_landing"
+    ],
+    [
+      "1148",
+      "upper_steps"
+    ],
+    [
+      "1148",
+      "arch"
+    ],
+    [
+      "1148",
+      "west_open"
+    ],
+    [
+      "1148",
+      "low_lane"
+    ],
+    [
+      "1148",
+      "pool_side"
+    ],
+    [
+      "1148",
+      "east_open"
+    ],
+    [
+      "1148",
+      "south_east"
+    ],
+    [
+      "1148",
+      "curve"
+    ],
+    [
+      "1148",
+      "curve_west"
+    ],
+    [
+      "1148",
+      "north_cross"
+    ],
+    [
+      "1148",
+      "spawn"
+    ],
+    [
+      "1148",
+      "1146"
+    ],
+    [
+      "1148",
+      "1145"
+    ],
+    [
+      "1148",
+      "1147"
+    ],
+    [
+      "1148",
+      "1149"
+    ],
+    [
+      "1148",
+      "1150"
+    ],
+    [
+      "1148",
+      "old1147"
+    ],
+    [
+      "1148",
+      "old1148"
+    ],
+    [
+      "1147",
+      "arch"
+    ],
+    [
+      "1147",
+      "spawn"
+    ],
+    [
+      "1147",
+      "1146"
+    ],
+    [
+      "1147",
+      "1148"
+    ],
+    [
+      "1147",
+      "1149"
+    ],
+    [
+      "1149",
+      "west_cave"
+    ],
+    [
+      "1149",
+      "north_lane"
+    ],
+    [
+      "1149",
+      "bottom_pass"
+    ],
+    [
+      "1149",
+      "lower_landing"
+    ],
+    [
+      "1149",
+      "lower_steps"
+    ],
+    [
+      "1149",
+      "terrace"
+    ],
+    [
+      "1149",
+      "upper_landing"
+    ],
+    [
+      "1149",
+      "upper_steps"
+    ],
+    [
+      "1149",
+      "arch"
+    ],
+    [
+      "1149",
+      "west_open"
+    ],
+    [
+      "1149",
+      "low_lane"
+    ],
+    [
+      "1149",
+      "pool_side"
+    ],
+    [
+      "1149",
+      "east_open"
+    ],
+    [
+      "1149",
+      "south_east"
+    ],
+    [
+      "1149",
+      "curve"
+    ],
+    [
+      "1149",
+      "curve_west"
+    ],
+    [
+      "1149",
+      "north_cross"
+    ],
+    [
+      "1149",
+      "spawn"
+    ],
+    [
+      "1149",
+      "1146"
+    ],
+    [
+      "1149",
+      "1145"
+    ],
+    [
+      "1149",
+      "1148"
+    ],
+    [
+      "1149",
+      "1147"
+    ],
+    [
+      "1149",
+      "1150"
+    ],
+    [
+      "1149",
+      "old1147"
+    ],
+    [
+      "1149",
+      "old1148"
+    ],
+    [
+      "1150",
+      "arch"
+    ],
+    [
+      "1150",
+      "spawn"
+    ],
+    [
+      "1150",
+      "1146"
+    ],
+    [
+      "1150",
+      "1148"
+    ],
+    [
+      "1150",
+      "1149"
+    ],
+    [
+      "old1147",
+      "arch"
+    ],
+    [
+      "old1147",
+      "spawn"
+    ],
+    [
+      "old1147",
+      "1146"
+    ],
+    [
+      "old1147",
+      "1148"
+    ],
+    [
+      "old1147",
+      "1149"
+    ],
+    [
+      "old1148",
+      "arch"
+    ],
+    [
+      "old1148",
+      "spawn"
+    ],
+    [
+      "old1148",
+      "1146"
+    ],
+    [
+      "old1148",
+      "1148"
+    ],
+    [
+      "old1148",
+      "1149"
+    ],
+    [
+      "lower_landing",
+      "lower_steps"
+    ],
+    [
+      "lower_steps",
+      "terrace"
+    ],
+    [
+      "upper_landing",
+      "upper_steps"
+    ],
+    [
+      "lower_steps",
+      "lower_landing"
+    ],
+    [
+      "terrace",
+      "lower_steps"
+    ],
+    [
+      "upper_steps",
+      "upper_landing"
+    ]
+  ],
+  "unmodifiedLiveData": true,
+  "offlineDelta": {
+    "affectedPolygon": "south_east",
+    "reason": "Exclude exposed rock cap in the southeast rim after comparing final artwork with offline occupancy.",
+    "removedCells": 114,
+    "addedCells": 0,
+    "newControlPoints": [
+      [
+        1040,
+        921
+      ],
+      [
+        1081,
+        930
+      ],
+      [
+        1122,
+        941
+      ],
+      [
+        1141,
+        949
+      ],
+      [
+        1174,
+        935
+      ]
+    ],
+    "previousPointRemoved": [
+      1085,
+      969
+    ],
+    "referenceXY": "same as blockedPolygons",
+    "changedGridRowColumn": [
+      [
+        208,
+        258
+      ],
+      [
+        209,
+        259
+      ],
+      [
+        209,
+        260
+      ],
+      [
+        209,
+        261
+      ],
+      [
+        209,
+        262
+      ],
+      [
+        210,
+        260
+      ],
+      [
+        210,
+        261
+      ],
+      [
+        210,
+        262
+      ],
+      [
+        210,
+        263
+      ],
+      [
+        210,
+        264
+      ],
+      [
+        210,
+        265
+      ],
+      [
+        210,
+        266
+      ],
+      [
+        210,
+        267
+      ],
+      [
+        210,
+        294
+      ],
+      [
+        210,
+        295
+      ],
+      [
+        211,
+        261
+      ],
+      [
+        211,
+        262
+      ],
+      [
+        211,
+        263
+      ],
+      [
+        211,
+        264
+      ],
+      [
+        211,
+        265
+      ],
+      [
+        211,
+        266
+      ],
+      [
+        211,
+        267
+      ],
+      [
+        211,
+        268
+      ],
+      [
+        211,
+        269
+      ],
+      [
+        211,
+        270
+      ],
+      [
+        211,
+        288
+      ],
+      [
+        211,
+        289
+      ],
+      [
+        211,
+        290
+      ],
+      [
+        211,
+        291
+      ],
+      [
+        212,
+        262
+      ],
+      [
+        212,
+        263
+      ],
+      [
+        212,
+        264
+      ],
+      [
+        212,
+        265
+      ],
+      [
+        212,
+        266
+      ],
+      [
+        212,
+        267
+      ],
+      [
+        212,
+        268
+      ],
+      [
+        212,
+        269
+      ],
+      [
+        212,
+        270
+      ],
+      [
+        212,
+        271
+      ],
+      [
+        212,
+        272
+      ],
+      [
+        212,
+        273
+      ],
+      [
+        212,
+        274
+      ],
+      [
+        212,
+        286
+      ],
+      [
+        212,
+        287
+      ],
+      [
+        212,
+        288
+      ],
+      [
+        213,
+        263
+      ],
+      [
+        213,
+        264
+      ],
+      [
+        213,
+        265
+      ],
+      [
+        213,
+        266
+      ],
+      [
+        213,
+        267
+      ],
+      [
+        213,
+        268
+      ],
+      [
+        213,
+        269
+      ],
+      [
+        213,
+        270
+      ],
+      [
+        213,
+        271
+      ],
+      [
+        213,
+        272
+      ],
+      [
+        213,
+        273
+      ],
+      [
+        213,
+        274
+      ],
+      [
+        213,
+        275
+      ],
+      [
+        213,
+        276
+      ],
+      [
+        213,
+        277
+      ],
+      [
+        213,
+        283
+      ],
+      [
+        213,
+        284
+      ],
+      [
+        213,
+        285
+      ],
+      [
+        214,
+        264
+      ],
+      [
+        214,
+        265
+      ],
+      [
+        214,
+        266
+      ],
+      [
+        214,
+        267
+      ],
+      [
+        214,
+        268
+      ],
+      [
+        214,
+        269
+      ],
+      [
+        214,
+        270
+      ],
+      [
+        214,
+        271
+      ],
+      [
+        214,
+        272
+      ],
+      [
+        214,
+        273
+      ],
+      [
+        214,
+        274
+      ],
+      [
+        214,
+        275
+      ],
+      [
+        214,
+        276
+      ],
+      [
+        214,
+        277
+      ],
+      [
+        214,
+        278
+      ],
+      [
+        214,
+        279
+      ],
+      [
+        214,
+        281
+      ],
+      [
+        214,
+        282
+      ],
+      [
+        215,
+        265
+      ],
+      [
+        215,
+        266
+      ],
+      [
+        215,
+        267
+      ],
+      [
+        215,
+        268
+      ],
+      [
+        215,
+        269
+      ],
+      [
+        215,
+        270
+      ],
+      [
+        215,
+        271
+      ],
+      [
+        215,
+        272
+      ],
+      [
+        215,
+        273
+      ],
+      [
+        215,
+        274
+      ],
+      [
+        215,
+        275
+      ],
+      [
+        215,
+        276
+      ],
+      [
+        215,
+        277
+      ],
+      [
+        215,
+        278
+      ],
+      [
+        215,
+        279
+      ],
+      [
+        216,
+        266
+      ],
+      [
+        216,
+        267
+      ],
+      [
+        216,
+        268
+      ],
+      [
+        216,
+        269
+      ],
+      [
+        216,
+        270
+      ],
+      [
+        216,
+        271
+      ],
+      [
+        216,
+        272
+      ],
+      [
+        216,
+        273
+      ],
+      [
+        216,
+        274
+      ],
+      [
+        216,
+        275
+      ],
+      [
+        217,
+        267
+      ],
+      [
+        217,
+        268
+      ],
+      [
+        217,
+        269
+      ],
+      [
+        217,
+        270
+      ],
+      [
+        217,
+        271
+      ],
+      [
+        217,
+        272
+      ],
+      [
+        218,
+        268
+      ],
+      [
+        218,
+        269
+      ]
+    ]
+  },
+  "geometryFrom": {
+    "file": "designs/hd50-41-8100-new-20261229/nav_snapshot/navigation-plan.json",
+    "sha256": "60d2ba34706f3ad189c0a6b096a8a244fb848061955e6a309f14b07b6cecc34c",
+    "bytes": 34041
+  }
+}

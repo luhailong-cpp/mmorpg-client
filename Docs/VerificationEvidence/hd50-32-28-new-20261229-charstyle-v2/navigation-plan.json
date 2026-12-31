@@ -1,0 +1,1242 @@
+{
+  "key": "wulong-cavern",
+  "sceneId": 28,
+  "clientCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "source": {
+    "path": "Assets/Resources/World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/source.json",
+    "sha256": "f49286e0f90a4943c83fabb8ead3b11f5c475f0aaa28f86272c67acb74a00917"
+  },
+  "worldPortals": {
+    "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+    "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+  },
+  "reference": {
+    "revision": "map20-wulong-hd-20261202-v003",
+    "resourceRoot": "World/QdaoMaps20261102/wulong-cavern/map20-wulong-hd-20261202-v003/spring/291de1a4868b2b8dece5ed2fddf6b988fc3e4a0d602d69c72b29772973d3f7c5/",
+    "referenceWidth": 4697,
+    "referenceHeight": 2684,
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 160.0,
+      "height": 96.0
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 9394,
+      "height": 5368
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 12.125,
+      "width": 146.78125,
+      "height": 83.875
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 192,
+    "spawnWorld": {
+      "x": 78.0,
+      "y": 0.0,
+      "z": 56.0
+    }
+  },
+  "oldPointsUnchanged": true,
+  "portalRows": [
+    {
+      "portalId": 1153,
+      "pairPortalId": 1154,
+      "fromSceneId": 8200,
+      "toSceneId": 28,
+      "fromUnityX": 162.25,
+      "fromUnityZ": 56.75,
+      "toLandingUnityX": 9.75,
+      "toLandingUnityZ": 41.25,
+      "fromServerX": 56.75,
+      "fromServerY": 162.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 41.25,
+      "toLandingServerY": 9.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 3,
+      "displayName": "通往五龙窟",
+      "enabled": true
+    },
+    {
+      "portalId": 1154,
+      "pairPortalId": 1153,
+      "fromSceneId": 28,
+      "toSceneId": 8200,
+      "fromUnityX": 2.75,
+      "fromUnityZ": 41.25,
+      "toLandingUnityX": 155.25,
+      "toLandingUnityZ": 56.75,
+      "fromServerX": 41.25,
+      "fromServerY": 2.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 56.75,
+      "toLandingServerY": 155.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 3,
+      "displayName": "通往环坑石窟",
+      "enabled": true
+    },
+    {
+      "portalId": 1155,
+      "pairPortalId": 1156,
+      "fromSceneId": 22,
+      "toSceneId": 28,
+      "fromUnityX": 167.25,
+      "fromUnityZ": 66.25,
+      "toLandingUnityX": 77.75,
+      "toLandingUnityZ": 22.75,
+      "fromServerX": 66.25,
+      "fromServerY": 167.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 22.75,
+      "toLandingServerY": 77.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "South",
+      "portalKind": 3,
+      "displayName": "通往五龙窟",
+      "enabled": true
+    },
+    {
+      "portalId": 1156,
+      "pairPortalId": 1155,
+      "fromSceneId": 28,
+      "toSceneId": 22,
+      "fromUnityX": 70.75,
+      "fromUnityZ": 20.75,
+      "toLandingUnityX": 160.25,
+      "toLandingUnityZ": 66.25,
+      "fromServerX": 20.75,
+      "fromServerY": 70.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 66.25,
+      "toLandingServerY": 160.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "East",
+      "portalKind": 3,
+      "displayName": "通往轩辕坟三层",
+      "enabled": true
+    },
+    {
+      "portalId": 1157,
+      "pairPortalId": 1158,
+      "fromSceneId": 28,
+      "toSceneId": 34,
+      "fromUnityX": 144.75,
+      "fromUnityZ": 66.75,
+      "toLandingUnityX": 28.25,
+      "toLandingUnityZ": 135.75,
+      "fromServerX": 66.75,
+      "fromServerY": 144.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 135.75,
+      "toLandingServerY": 28.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 3,
+      "displayName": "通往瀑布镇",
+      "enabled": true
+    },
+    {
+      "portalId": 1158,
+      "pairPortalId": 1157,
+      "fromSceneId": 34,
+      "toSceneId": 28,
+      "fromUnityX": 21.25,
+      "fromUnityZ": 138.25,
+      "toLandingUnityX": 138.25,
+      "toLandingUnityZ": 63.75,
+      "fromServerX": 138.25,
+      "fromServerY": 21.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 63.75,
+      "toLandingServerY": 138.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 3,
+      "displayName": "通往五龙窟",
+      "enabled": true
+    }
+  ],
+  "projection": "XZ m to context px from NW: X*2048/146.78125, (96-Z)*1168/83.875. Row 191-floor(Z*2), column floor(X*2).",
+  "rasterization": "Rasterize polygons with cv2.fillPoly on 2048x1168 at ground contact; take union of exclusions then allow overrides. Sample at floored projected cell centers inside effective bounds. Keep 4-connected spawn component only.",
+  "exclusions": {
+    "NW wall": [
+      [
+        0,
+        0
+      ],
+      [
+        600,
+        0
+      ],
+      [
+        599,
+        169
+      ],
+      [
+        609,
+        186
+      ],
+      [
+        609,
+        202
+      ],
+      [
+        603,
+        208
+      ],
+      [
+        577,
+        211
+      ],
+      [
+        543,
+        200
+      ],
+      [
+        499,
+        209
+      ],
+      [
+        464,
+        255
+      ],
+      [
+        443,
+        248
+      ],
+      [
+        421,
+        221
+      ],
+      [
+        372,
+        204
+      ],
+      [
+        325,
+        202
+      ],
+      [
+        312,
+        182
+      ],
+      [
+        273,
+        188
+      ],
+      [
+        210,
+        201
+      ],
+      [
+        169,
+        225
+      ],
+      [
+        136,
+        274
+      ],
+      [
+        113,
+        290
+      ],
+      [
+        76,
+        352
+      ],
+      [
+        53,
+        392
+      ],
+      [
+        0,
+        431
+      ]
+    ],
+    "NW spires": [
+      [
+        248,
+        338
+      ],
+      [
+        282,
+        303
+      ],
+      [
+        314,
+        275
+      ],
+      [
+        346,
+        211
+      ],
+      [
+        378,
+        198
+      ],
+      [
+        388,
+        228
+      ],
+      [
+        468,
+        259
+      ],
+      [
+        483,
+        295
+      ],
+      [
+        513,
+        338
+      ],
+      [
+        511,
+        390
+      ],
+      [
+        567,
+        444
+      ],
+      [
+        555,
+        472
+      ],
+      [
+        494,
+        480
+      ],
+      [
+        417,
+        457
+      ],
+      [
+        378,
+        448
+      ],
+      [
+        348,
+        365
+      ],
+      [
+        295,
+        362
+      ]
+    ],
+    "north wall, pool and gate back": [
+      [
+        594,
+        0
+      ],
+      [
+        2048,
+        0
+      ],
+      [
+        2048,
+        338
+      ],
+      [
+        1995,
+        344
+      ],
+      [
+        1931,
+        359
+      ],
+      [
+        1889,
+        398
+      ],
+      [
+        1848,
+        442
+      ],
+      [
+        1776,
+        493
+      ],
+      [
+        1715,
+        508
+      ],
+      [
+        1618,
+        521
+      ],
+      [
+        1582,
+        482
+      ],
+      [
+        1545,
+        482
+      ],
+      [
+        1577,
+        419
+      ],
+      [
+        1534,
+        382
+      ],
+      [
+        1480,
+        368
+      ],
+      [
+        1471,
+        337
+      ],
+      [
+        1402,
+        325
+      ],
+      [
+        1346,
+        319
+      ],
+      [
+        1316,
+        310
+      ],
+      [
+        1244,
+        306
+      ],
+      [
+        1180,
+        297
+      ],
+      [
+        1100,
+        284
+      ],
+      [
+        1033,
+        271
+      ],
+      [
+        970,
+        264
+      ],
+      [
+        931,
+        249
+      ],
+      [
+        880,
+        240
+      ],
+      [
+        826,
+        248
+      ],
+      [
+        767,
+        254
+      ],
+      [
+        742,
+        223
+      ],
+      [
+        764,
+        188
+      ],
+      [
+        745,
+        177
+      ],
+      [
+        711,
+        178
+      ],
+      [
+        695,
+        159
+      ],
+      [
+        676,
+        133
+      ],
+      [
+        626,
+        119
+      ],
+      [
+        594,
+        164
+      ]
+    ],
+    "west side of east arch": [
+      [
+        1704,
+        487
+      ],
+      [
+        1728,
+        486
+      ],
+      [
+        1744,
+        495
+      ],
+      [
+        1747,
+        513
+      ],
+      [
+        1731,
+        523
+      ],
+      [
+        1703,
+        519
+      ]
+    ],
+    "east pier": [
+      [
+        1834,
+        507
+      ],
+      [
+        1861,
+        503
+      ],
+      [
+        1877,
+        544
+      ],
+      [
+        1867,
+        561
+      ],
+      [
+        1831,
+        551
+      ]
+    ],
+    "east rocks": [
+      [
+        1770,
+        654
+      ],
+      [
+        1793,
+        618
+      ],
+      [
+        1840,
+        566
+      ],
+      [
+        1889,
+        558
+      ],
+      [
+        1957,
+        547
+      ],
+      [
+        2027,
+        497
+      ],
+      [
+        2048,
+        491
+      ],
+      [
+        2048,
+        703
+      ],
+      [
+        2010,
+        695
+      ],
+      [
+        1970,
+        668
+      ],
+      [
+        1904,
+        634
+      ],
+      [
+        1865,
+        675
+      ],
+      [
+        1790,
+        668
+      ]
+    ],
+    "west tree and stone lip": [
+      [
+        337,
+        713
+      ],
+      [
+        346,
+        689
+      ],
+      [
+        390,
+        696
+      ],
+      [
+        410,
+        725
+      ],
+      [
+        439,
+        753
+      ],
+      [
+        452,
+        787
+      ],
+      [
+        383,
+        802
+      ],
+      [
+        362,
+        770
+      ],
+      [
+        350,
+        759
+      ],
+      [
+        342,
+        752
+      ]
+    ],
+    "west spires": [
+      [
+        319,
+        581
+      ],
+      [
+        355,
+        548
+      ],
+      [
+        442,
+        588
+      ],
+      [
+        482,
+        622
+      ],
+      [
+        495,
+        655
+      ],
+      [
+        450,
+        692
+      ],
+      [
+        381,
+        708
+      ],
+      [
+        336,
+        698
+      ],
+      [
+        321,
+        670
+      ]
+    ],
+    "southwest ridge": [
+      [
+        0,
+        822
+      ],
+      [
+        78,
+        840
+      ],
+      [
+        107,
+        902
+      ],
+      [
+        160,
+        889
+      ],
+      [
+        225,
+        924
+      ],
+      [
+        292,
+        892
+      ],
+      [
+        331,
+        875
+      ],
+      [
+        361,
+        774
+      ],
+      [
+        401,
+        753
+      ],
+      [
+        453,
+        778
+      ],
+      [
+        477,
+        808
+      ],
+      [
+        513,
+        823
+      ],
+      [
+        570,
+        811
+      ],
+      [
+        672,
+        822
+      ],
+      [
+        712,
+        851
+      ],
+      [
+        775,
+        884
+      ],
+      [
+        878,
+        929
+      ],
+      [
+        865,
+        954
+      ],
+      [
+        811,
+        985
+      ],
+      [
+        753,
+        1056
+      ],
+      [
+        666,
+        1071
+      ],
+      [
+        610,
+        1131
+      ],
+      [
+        558,
+        1168
+      ],
+      [
+        0,
+        1168
+      ]
+    ],
+    "southeast ridge": [
+      [
+        1108,
+        943
+      ],
+      [
+        1146,
+        909
+      ],
+      [
+        1206,
+        898
+      ],
+      [
+        1240,
+        909
+      ],
+      [
+        1312,
+        887
+      ],
+      [
+        1382,
+        883
+      ],
+      [
+        1441,
+        857
+      ],
+      [
+        1511,
+        806
+      ],
+      [
+        1547,
+        810
+      ],
+      [
+        1583,
+        771
+      ],
+      [
+        1636,
+        779
+      ],
+      [
+        1700,
+        762
+      ],
+      [
+        1756,
+        769
+      ],
+      [
+        1832,
+        746
+      ],
+      [
+        1913,
+        754
+      ],
+      [
+        1986,
+        763
+      ],
+      [
+        2048,
+        734
+      ],
+      [
+        2048,
+        1168
+      ],
+      [
+        1580,
+        1168
+      ],
+      [
+        1492,
+        1114
+      ],
+      [
+        1434,
+        1081
+      ],
+      [
+        1353,
+        1048
+      ],
+      [
+        1245,
+        1029
+      ],
+      [
+        1199,
+        1005
+      ],
+      [
+        1158,
+        996
+      ],
+      [
+        1119,
+        971
+      ]
+    ]
+  },
+  "passages": {
+    "gate hall": [
+      [
+        599,
+        190
+      ],
+      [
+        599,
+        124
+      ],
+      [
+        617,
+        103
+      ],
+      [
+        645,
+        105
+      ],
+      [
+        687,
+        132
+      ],
+      [
+        694,
+        168
+      ],
+      [
+        704,
+        190
+      ]
+    ],
+    "bridge": [
+      [
+        725,
+        231
+      ],
+      [
+        737,
+        213
+      ],
+      [
+        749,
+        212
+      ],
+      [
+        788,
+        201
+      ],
+      [
+        822,
+        183
+      ],
+      [
+        858,
+        175
+      ],
+      [
+        898,
+        182
+      ],
+      [
+        924,
+        199
+      ],
+      [
+        920,
+        220
+      ],
+      [
+        882,
+        209
+      ],
+      [
+        843,
+        210
+      ],
+      [
+        809,
+        222
+      ],
+      [
+        787,
+        244
+      ],
+      [
+        768,
+        261
+      ],
+      [
+        739,
+        264
+      ]
+    ],
+    "east arch passage": [
+      [
+        1735,
+        522
+      ],
+      [
+        1745,
+        489
+      ],
+      [
+        1832,
+        448
+      ],
+      [
+        1887,
+        415
+      ],
+      [
+        1940,
+        394
+      ],
+      [
+        1972,
+        451
+      ],
+      [
+        1902,
+        479
+      ],
+      [
+        1822,
+        510
+      ],
+      [
+        1811,
+        547
+      ]
+    ]
+  },
+  "walkProbesXZ": {
+    "spawn": [
+      78.0,
+      56.0
+    ],
+    "landing1153": [
+      9.75,
+      41.25
+    ],
+    "trigger1154": [
+      2.75,
+      41.25
+    ],
+    "landing1155": [
+      77.75,
+      22.75
+    ],
+    "trigger1156": [
+      70.75,
+      20.75
+    ],
+    "trigger1157": [
+      144.75,
+      66.75
+    ],
+    "landing1158": [
+      138.25,
+      63.75
+    ],
+    "nwArch": [
+      46.29916,
+      85.372
+    ],
+    "nwApproach": [
+      48.30594,
+      80.05801
+    ],
+    "bridgeFoot": [
+      54.39793,
+      79.77076
+    ],
+    "bridgeDeck": [
+      61.13496,
+      82.14052
+    ],
+    "bridgeEnd": [
+      64.9335,
+      81.49422
+    ],
+    "green": [
+      71.09717,
+      74.6722
+    ],
+    "blue": [
+      78.90926,
+      72.94874
+    ],
+    "amber": [
+      86.72134,
+      71.79976
+    ],
+    "white": [
+      96.03851,
+      70.36355
+    ],
+    "red": [
+      103.92227,
+      68.78371
+    ],
+    "eastArch": [
+      128.29025,
+      59.52012
+    ],
+    "eastPath": [
+      138.61081,
+      63.82877
+    ],
+    "westBend": [
+      12.11232,
+      60.59728
+    ],
+    "westPass": [
+      15.69585,
+      46.52237
+    ],
+    "northwestLoop": [
+      16.84258,
+      79.55533
+    ],
+    "westGround": [
+      40.56552,
+      53.70345
+    ],
+    "center": [
+      73.89232,
+      62.39255
+    ],
+    "eastGround": [
+      109.65591,
+      50.83101
+    ],
+    "southRoad": [
+      70.5238,
+      27.34889
+    ],
+    "southExit": [
+      69.73543,
+      14.92562
+    ],
+    "swPlateau": [
+      50.5994,
+      41.71104
+    ],
+    "sePlateau": [
+      92.02496,
+      39.26948
+    ]
+  },
+  "blockedProbesXZ": {
+    "nwCliff": [
+      8.60046,
+      90.47057
+    ],
+    "spire": [
+      32.46675,
+      65.04955
+    ],
+    "nwColumn": [
+      41.85559,
+      82.64319
+    ],
+    "upperWall": [
+      55.54466,
+      89.10616
+    ],
+    "pool1": [
+      71.38385,
+      78.98084
+    ],
+    "pool2": [
+      79.12427,
+      78.19092
+    ],
+    "pool3": [
+      87.93974,
+      76.89833
+    ],
+    "pool4": [
+      96.39687,
+      75.46211
+    ],
+    "pool5": [
+      105.35568,
+      74.16952
+    ],
+    "eastCrag": [
+      115.67624,
+      66.34214
+    ],
+    "eastColumn": [
+      132.66216,
+      57.29399
+    ],
+    "eastArchLeft": [
+      123.56,
+      59.44831
+    ],
+    "eastSpire": [
+      132.59048,
+      51.54912
+    ],
+    "westRidge": [
+      28.30986,
+      50.54377
+    ],
+    "westRoot": [
+      25.94473,
+      42.28553
+    ],
+    "swRock": [
+      29.59993,
+      27.77975
+    ],
+    "seRock": [
+      114.67285,
+      26.91802
+    ],
+    "southFern": [
+      95.32181,
+      27.34889
+    ]
+  },
+  "triggerDisks": {
+    "1154": {
+      "x": 2.75,
+      "z": 41.25,
+      "radius": 3.2,
+      "centersInside": 124,
+      "walkable": 124,
+      "overhangMeters": 0.45
+    },
+    "1156": {
+      "x": 70.75,
+      "z": 20.75,
+      "radius": 3.2,
+      "centersInside": 129,
+      "walkable": 129,
+      "overhangMeters": 0
+    },
+    "1157": {
+      "x": 144.75,
+      "z": 66.75,
+      "radius": 3.2,
+      "centersInside": 117,
+      "walkable": 117,
+      "overhangMeters": 1.16875
+    }
+  },
+  "sourceArt": {
+    "file": "designs/hd50-32-28-new-20261229/charstyle-v2/plates/overview_4k.png",
+    "bytes": 20489644,
+    "sha256": "f8600ecd0581638ae0d5554770c691641632f50b6e46b734b544e7a620bc9e8c"
+  },
+  "coordinates": "All polygons in context pixels; all probe coordinates are Unity X,Z in meters. Server X,Y,Z = Unity Z,X,0."
+}

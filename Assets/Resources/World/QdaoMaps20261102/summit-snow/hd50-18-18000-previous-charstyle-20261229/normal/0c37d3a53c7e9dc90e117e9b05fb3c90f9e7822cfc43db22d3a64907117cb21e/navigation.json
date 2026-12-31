@@ -1,0 +1,5474 @@
+{
+  "schemaVersion": 1,
+  "planSha256": "467d69f2b42dff77875b8211cb17555e751e1b2277093e2e2251ef99ee82cbc8",
+  "navigationPlanSha256": "467d69f2b42dff77875b8211cb17555e751e1b2277093e2e2251ef99ee82cbc8",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 320.0,
+      "height": 360.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 6.484375,
+      "width": 282.8125,
+      "height": 353.515625
+    },
+    "cellSize": 1,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 13056,
+      "height": 16384
+    },
+    "referenceWidth": 13056,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 360,
+    "spawnWorld": {
+      "x": 148.4375,
+      "y": 0.0,
+      "z": 249.84375
+    }
+  },
+  "stats": {
+    "walkableCells": 80712,
+    "totalCells": 115200,
+    "blockedCells": 34488,
+    "walkableFraction": 0.700625,
+    "effectiveCells": 100182,
+    "effectiveBlockedCells": 19470,
+    "paddedCells": 15018,
+    "effectiveWalkableFraction": 0.8056537102473498,
+    "componentCount": 1,
+    "componentSizes": [
+      80712
+    ],
+    "spawnComponent": 0,
+    "landmarks": {
+      "spawn": {
+        "world": {
+          "x": 148.4375,
+          "y": 0,
+          "z": 249.84375
+        },
+        "pixel": [
+          6852.5967,
+          5105.2906
+        ],
+        "component": 0
+      },
+      "西口": {
+        "world": {
+          "x": 3.5,
+          "y": 0,
+          "z": 349.5
+        },
+        "pixel": [
+          161.577,
+          486.632
+        ],
+        "component": 0
+      },
+      "北弯": {
+        "world": {
+          "x": 122.5,
+          "y": 0,
+          "z": 317.5
+        },
+        "pixel": [
+          5655.1956,
+          1969.7008
+        ],
+        "component": 0
+      },
+      "北山径": {
+        "world": {
+          "x": 129.5,
+          "y": 0,
+          "z": 284.5
+        },
+        "pixel": [
+          5978.3496,
+          3499.1155
+        ],
+        "component": 0
+      },
+      "雪松间": {
+        "world": {
+          "x": 152.5,
+          "y": 0,
+          "z": 252.5
+        },
+        "pixel": [
+          7040.1414,
+          4982.1843
+        ],
+        "component": 0
+      },
+      "潭前": {
+        "world": {
+          "x": 95.5,
+          "y": 0,
+          "z": 212.5
+        },
+        "pixel": [
+          4408.7443,
+          6836.0203
+        ],
+        "component": 0
+      },
+      "踏石": {
+        "world": {
+          "x": 97.5,
+          "y": 0,
+          "z": 224.5
+        },
+        "pixel": [
+          4501.074,
+          6279.8695
+        ],
+        "component": 0
+      },
+      "西梯脚": {
+        "world": {
+          "x": 164.5,
+          "y": 0,
+          "z": 230.5
+        },
+        "pixel": [
+          7594.1198,
+          6001.7941
+        ],
+        "component": 0
+      },
+      "西梯中": {
+        "world": {
+          "x": 174.5,
+          "y": 0,
+          "z": 241.5
+        },
+        "pixel": [
+          8055.7684,
+          5491.9892
+        ],
+        "component": 0
+      },
+      "西梯顶": {
+        "world": {
+          "x": 183.5,
+          "y": 0,
+          "z": 245.5
+        },
+        "pixel": [
+          8471.2522,
+          5306.6056
+        ],
+        "component": 0
+      },
+      "茶座北": {
+        "world": {
+          "x": 206.5,
+          "y": 0,
+          "z": 247.5
+        },
+        "pixel": [
+          9533.044,
+          5213.9138
+        ],
+        "component": 0
+      },
+      "驿站门口": {
+        "world": {
+          "x": 229.5,
+          "y": 0,
+          "z": 240.5
+        },
+        "pixel": [
+          10594.8358,
+          5538.3351
+        ],
+        "component": 0
+      },
+      "院前": {
+        "world": {
+          "x": 229.5,
+          "y": 0,
+          "z": 234.5
+        },
+        "pixel": [
+          10594.8358,
+          5816.4105
+        ],
+        "component": 0
+      },
+      "东梯顶": {
+        "world": {
+          "x": 241.5,
+          "y": 0,
+          "z": 229.5
+        },
+        "pixel": [
+          11148.8141,
+          6048.14
+        ],
+        "component": 0
+      },
+      "东梯中": {
+        "world": {
+          "x": 248.5,
+          "y": 0,
+          "z": 218.5
+        },
+        "pixel": [
+          11471.9682,
+          6557.9449
+        ],
+        "component": 0
+      },
+      "东梯脚": {
+        "world": {
+          "x": 257.5,
+          "y": 0,
+          "z": 207.5
+        },
+        "pixel": [
+          11887.4519,
+          7067.7498
+        ],
+        "component": 0
+      },
+      "西路口": {
+        "world": {
+          "x": 3.5,
+          "y": 0,
+          "z": 202.5
+        },
+        "pixel": [
+          161.577,
+          7299.4793
+        ],
+        "component": 0
+      },
+      "中路口": {
+        "world": {
+          "x": 132.5,
+          "y": 0,
+          "z": 158.5
+        },
+        "pixel": [
+          6116.8442,
+          9338.699
+        ],
+        "component": 0
+      },
+      "南路": {
+        "world": {
+          "x": 122.5,
+          "y": 0,
+          "z": 99.5
+        },
+        "pixel": [
+          5655.1956,
+          12073.1071
+        ],
+        "component": 0
+      },
+      "梅亭前": {
+        "world": {
+          "x": 57.5,
+          "y": 0,
+          "z": 132.5
+        },
+        "pixel": [
+          2654.4796,
+          10543.6924
+        ],
+        "component": 0
+      },
+      "南岔": {
+        "world": {
+          "x": 164.5,
+          "y": 0,
+          "z": 64.5
+        },
+        "pixel": [
+          7594.1198,
+          13695.2136
+        ],
+        "component": 0
+      },
+      "东路口": {
+        "world": {
+          "x": 276.5,
+          "y": 0,
+          "z": 97.5
+        },
+        "pixel": [
+          12764.5843,
+          12165.7989
+        ],
+        "component": 0
+      },
+      "南端": {
+        "world": {
+          "x": 171.5,
+          "y": 0,
+          "z": 9.5
+        },
+        "pixel": [
+          7917.2738,
+          16244.2381
+        ],
+        "component": 0
+      },
+      "landing1117": {
+        "world": {
+          "x": 188.5,
+          "y": 0,
+          "z": 32.5
+        },
+        "pixel": [
+          8702.0765,
+          15178.2824
+        ],
+        "component": 0
+      },
+      "exit1118": {
+        "world": {
+          "x": 181.5,
+          "y": 0,
+          "z": 32.5
+        },
+        "pixel": [
+          8378.9224,
+          15178.2824
+        ],
+        "component": 0
+      },
+      "exit1119": {
+        "world": {
+          "x": 6.5,
+          "y": 0,
+          "z": 351.5
+        },
+        "pixel": [
+          300.0716,
+          393.9402
+        ],
+        "component": 0
+      },
+      "landing1120": {
+        "world": {
+          "x": 13.5,
+          "y": 0,
+          "z": 351.5
+        },
+        "pixel": [
+          623.2256,
+          393.9402
+        ],
+        "component": 0
+      },
+      "exit1127": {
+        "world": {
+          "x": 150.5,
+          "y": 0,
+          "z": 341.5
+        },
+        "pixel": [
+          6947.8117,
+          857.3992
+        ],
+        "component": 0
+      },
+      "landing1128": {
+        "world": {
+          "x": 157.5,
+          "y": 0,
+          "z": 341.5
+        },
+        "pixel": [
+          7270.9657,
+          857.3992
+        ],
+        "component": 0
+      }
+    },
+    "blockedLandmarks": {
+      "主屋": {
+        "world": {
+          "x": 241.5,
+          "y": 0,
+          "z": 247.5
+        },
+        "pixel": [
+          11148.8141,
+          5213.9138
+        ],
+        "component": -1
+      },
+      "茶桌": {
+        "world": {
+          "x": 208.5,
+          "y": 0,
+          "z": 241.5
+        },
+        "pixel": [
+          9625.3737,
+          5491.9892
+        ],
+        "component": -1
+      },
+      "柴堆": {
+        "world": {
+          "x": 259.5,
+          "y": 0,
+          "z": 242.5
+        },
+        "pixel": [
+          11979.7817,
+          5445.6433
+        ],
+        "component": -1
+      },
+      "篾篓": {
+        "world": {
+          "x": 268.5,
+          "y": 0,
+          "z": 243.5
+        },
+        "pixel": [
+          12395.2654,
+          5399.2974
+        ],
+        "component": -1
+      },
+      "侧崖": {
+        "world": {
+          "x": 215.5,
+          "y": 0,
+          "z": 222.5
+        },
+        "pixel": [
+          9948.5277,
+          6372.5613
+        ],
+        "component": -1
+      },
+      "东岩": {
+        "world": {
+          "x": 270.5,
+          "y": 0,
+          "z": 225.5
+        },
+        "pixel": [
+          12487.5951,
+          6233.5236
+        ],
+        "component": -1
+      },
+      "冰瀑": {
+        "world": {
+          "x": 62.5,
+          "y": 0,
+          "z": 265.5
+        },
+        "pixel": [
+          2885.3039,
+          4379.6876
+        ],
+        "component": -1
+      },
+      "潭心": {
+        "world": {
+          "x": 85.5,
+          "y": 0,
+          "z": 232.5
+        },
+        "pixel": [
+          3947.0957,
+          5909.1023
+        ],
+        "component": -1
+      },
+      "西狮": {
+        "world": {
+          "x": 67.5,
+          "y": 0,
+          "z": 217.5
+        },
+        "pixel": [
+          3116.1282,
+          6604.2908
+        ],
+        "component": -1
+      },
+      "东狮": {
+        "world": {
+          "x": 119.5,
+          "y": 0,
+          "z": 229.5
+        },
+        "pixel": [
+          5516.701,
+          6048.14
+        ],
+        "component": -1
+      },
+      "北松": {
+        "world": {
+          "x": 111.5,
+          "y": 0,
+          "z": 259.5
+        },
+        "pixel": [
+          5147.3821,
+          4657.763
+        ],
+        "component": -1
+      },
+      "驿后松": {
+        "world": {
+          "x": 207.5,
+          "y": 0,
+          "z": 258.5
+        },
+        "pixel": [
+          9579.2088,
+          4704.1089
+        ],
+        "component": -1
+      },
+      "亭内石案": {
+        "world": {
+          "x": 55.5,
+          "y": 0,
+          "z": 143.5
+        },
+        "pixel": [
+          2562.1498,
+          10033.8875
+        ],
+        "component": -1
+      },
+      "梅根": {
+        "world": {
+          "x": 28.5,
+          "y": 0,
+          "z": 143.5
+        },
+        "pixel": [
+          1315.6986,
+          10033.8875
+        ],
+        "component": -1
+      },
+      "雪岭": {
+        "world": {
+          "x": 241.5,
+          "y": 0,
+          "z": 128.5
+        },
+        "pixel": [
+          11148.8141,
+          10729.076
+        ],
+        "component": -1
+      },
+      "南石": {
+        "world": {
+          "x": 98.5,
+          "y": 0,
+          "z": 44.5
+        },
+        "pixel": [
+          4547.2389,
+          14622.1316
+        ],
+        "component": -1
+      }
+    },
+    "connectedRoutes": [
+      {
+        "start": "spawn",
+        "end": "西口",
+        "meters": 176.534,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "北弯",
+        "meters": 72.758,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "北山径",
+        "meters": 39.493,
+        "lineOfSight": true
+      },
+      {
+        "start": "spawn",
+        "end": "雪松间",
+        "meters": 4.854,
+        "lineOfSight": true
+      },
+      {
+        "start": "spawn",
+        "end": "潭前",
+        "meters": 66.605,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "踏石",
+        "meters": 62.242,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "西梯脚",
+        "meters": 27.449,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "西梯中",
+        "meters": 41.245,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "西梯顶",
+        "meters": 50.852,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "茶座北",
+        "meters": 73.95,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "驿站门口",
+        "meters": 97.506,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "院前",
+        "meters": 99.486,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "东梯顶",
+        "meters": 112.453,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "东梯中",
+        "meters": 124.097,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "东梯脚",
+        "meters": 137.932,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "西路口",
+        "meters": 158.446,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "中路口",
+        "meters": 92.724,
+        "lineOfSight": true
+      },
+      {
+        "start": "spawn",
+        "end": "南路",
+        "meters": 152.565,
+        "lineOfSight": true
+      },
+      {
+        "start": "spawn",
+        "end": "梅亭前",
+        "meters": 151.019,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "南岔",
+        "meters": 186.361,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "东路口",
+        "meters": 261.8,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "南端",
+        "meters": 242.99,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "landing1117",
+        "meters": 223.694,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "exit1118",
+        "meters": 221.342,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "exit1119",
+        "meters": 175.028,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "landing1120",
+        "meters": 169.194,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "exit1127",
+        "meters": 97.949,
+        "lineOfSight": false
+      },
+      {
+        "start": "spawn",
+        "end": "landing1128",
+        "meters": 99.162,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "spawn",
+        "meters": 176.495,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "北弯",
+        "meters": 123.913,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "北山径",
+        "meters": 141.778,
+        "lineOfSight": true
+      },
+      {
+        "start": "西口",
+        "end": "雪松间",
+        "meters": 177.978,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "潭前",
+        "meters": 236.284,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "踏石",
+        "meters": 231.92,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "西梯脚",
+        "meters": 202.976,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "西梯中",
+        "meters": 216.812,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "西梯顶",
+        "meters": 226.419,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "茶座北",
+        "meters": 249.517,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "驿站门口",
+        "meters": 273.073,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "院前",
+        "meters": 275.053,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "东梯顶",
+        "meters": 288.02,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "东梯中",
+        "meters": 299.664,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "东梯脚",
+        "meters": 313.499,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "西路口",
+        "meters": 328.124,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "中路口",
+        "meters": 265.047,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "南路",
+        "meters": 324.848,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "梅亭前",
+        "meters": 321.456,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "南岔",
+        "meters": 359.473,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "东路口",
+        "meters": 434.912,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "南端",
+        "meters": 416.094,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "landing1117",
+        "meters": 396.805,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "exit1118",
+        "meters": 394.454,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "exit1119",
+        "meters": 3.606,
+        "lineOfSight": true
+      },
+      {
+        "start": "西口",
+        "end": "landing1120",
+        "meters": 10.198,
+        "lineOfSight": true
+      },
+      {
+        "start": "西口",
+        "end": "exit1127",
+        "meters": 150.974,
+        "lineOfSight": false
+      },
+      {
+        "start": "西口",
+        "end": "landing1128",
+        "meters": 157.69,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "spawn",
+        "meters": 72.758,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "西口",
+        "meters": 123.913,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "北山径",
+        "meters": 33.761,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "雪松间",
+        "meters": 72.27,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "潭前",
+        "meters": 138.535,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "踏石",
+        "meters": 134.171,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "西梯脚",
+        "meters": 100.205,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "西梯中",
+        "meters": 114.0,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "西梯顶",
+        "meters": 123.607,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "茶座北",
+        "meters": 146.363,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "驿站门口",
+        "meters": 169.919,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "院前",
+        "meters": 171.899,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "东梯顶",
+        "meters": 184.866,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "东梯中",
+        "meters": 196.852,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "东梯脚",
+        "meters": 210.688,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "西路口",
+        "meters": 230.375,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "中路口",
+        "meters": 167.298,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "南路",
+        "meters": 227.099,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "梅亭前",
+        "meters": 223.707,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "南岔",
+        "meters": 257.415,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "东路口",
+        "meters": 332.854,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "南端",
+        "meters": 314.037,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "landing1117",
+        "meters": 294.748,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "exit1118",
+        "meters": 292.396,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "exit1119",
+        "meters": 121.889,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "landing1120",
+        "meters": 115.538,
+        "lineOfSight": false
+      },
+      {
+        "start": "北弯",
+        "end": "exit1127",
+        "meters": 36.878,
+        "lineOfSight": true
+      },
+      {
+        "start": "北弯",
+        "end": "landing1128",
+        "meters": 42.438,
+        "lineOfSight": true
+      },
+      {
+        "start": "北山径",
+        "end": "spawn",
+        "meters": 39.493,
+        "lineOfSight": true
+      },
+      {
+        "start": "北山径",
+        "end": "西口",
+        "meters": 141.778,
+        "lineOfSight": true
+      },
+      {
+        "start": "北山径",
+        "end": "北弯",
+        "meters": 33.761,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "雪松间",
+        "meters": 39.408,
+        "lineOfSight": true
+      },
+      {
+        "start": "北山径",
+        "end": "潭前",
+        "meters": 105.31,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "踏石",
+        "meters": 100.946,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "西梯脚",
+        "meters": 66.924,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "西梯中",
+        "meters": 80.72,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "西梯顶",
+        "meters": 90.327,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "茶座北",
+        "meters": 113.425,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "驿站门口",
+        "meters": 136.98,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "院前",
+        "meters": 138.96,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "东梯顶",
+        "meters": 151.927,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "东梯中",
+        "meters": 163.572,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "东梯脚",
+        "meters": 177.407,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "西路口",
+        "meters": 197.151,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "中路口",
+        "meters": 129.229,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "南路",
+        "meters": 189.031,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "梅亭前",
+        "meters": 185.639,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "南岔",
+        "meters": 223.872,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "东路口",
+        "meters": 299.311,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "南端",
+        "meters": 280.494,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "landing1117",
+        "meters": 261.205,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "exit1118",
+        "meters": 258.853,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "exit1119",
+        "meters": 140.064,
+        "lineOfSight": true
+      },
+      {
+        "start": "北山径",
+        "end": "landing1120",
+        "meters": 133.959,
+        "lineOfSight": true
+      },
+      {
+        "start": "北山径",
+        "end": "exit1127",
+        "meters": 61.707,
+        "lineOfSight": false
+      },
+      {
+        "start": "北山径",
+        "end": "landing1128",
+        "meters": 64.413,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "spawn",
+        "meters": 4.854,
+        "lineOfSight": true
+      },
+      {
+        "start": "雪松间",
+        "end": "西口",
+        "meters": 178.018,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "北弯",
+        "meters": 72.27,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "北山径",
+        "meters": 39.408,
+        "lineOfSight": true
+      },
+      {
+        "start": "雪松间",
+        "end": "潭前",
+        "meters": 71.384,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "踏石",
+        "meters": 67.02,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "西梯脚",
+        "meters": 28.644,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "西梯中",
+        "meters": 42.44,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "西梯顶",
+        "meters": 52.046,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "茶座北",
+        "meters": 75.144,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "驿站门口",
+        "meters": 98.7,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "院前",
+        "meters": 100.68,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "东梯顶",
+        "meters": 113.647,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "东梯中",
+        "meters": 125.292,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "东梯脚",
+        "meters": 139.127,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "西路口",
+        "meters": 163.224,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "中路口",
+        "meters": 96.104,
+        "lineOfSight": true
+      },
+      {
+        "start": "雪松间",
+        "end": "南路",
+        "meters": 155.913,
+        "lineOfSight": true
+      },
+      {
+        "start": "雪松间",
+        "end": "梅亭前",
+        "meters": 155.5,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "南岔",
+        "meters": 189.207,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "东路口",
+        "meters": 264.646,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "南端",
+        "meters": 245.836,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "landing1117",
+        "meters": 226.54,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "exit1118",
+        "meters": 224.189,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "exit1119",
+        "meters": 176.512,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "landing1120",
+        "meters": 170.678,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "exit1127",
+        "meters": 97.224,
+        "lineOfSight": false
+      },
+      {
+        "start": "雪松间",
+        "end": "landing1128",
+        "meters": 98.437,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "spawn",
+        "meters": 66.103,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "西口",
+        "meters": 236.107,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "北弯",
+        "meters": 134.009,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "北山径",
+        "meters": 100.466,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "雪松间",
+        "meters": 70.837,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "踏石",
+        "meters": 12.166,
+        "lineOfSight": true
+      },
+      {
+        "start": "潭前",
+        "end": "西梯脚",
+        "meters": 71.463,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "西梯中",
+        "meters": 85.355,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "西梯顶",
+        "meters": 94.962,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "茶座北",
+        "meters": 118.06,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "驿站门口",
+        "meters": 141.616,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "院前",
+        "meters": 143.596,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "东梯顶",
+        "meters": 156.562,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "东梯中",
+        "meters": 168.269,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "东梯脚",
+        "meters": 162.937,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "西路口",
+        "meters": 92.597,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "中路口",
+        "meters": 65.502,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "南路",
+        "meters": 116.181,
+        "lineOfSight": true
+      },
+      {
+        "start": "潭前",
+        "end": "梅亭前",
+        "meters": 93.944,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "南岔",
+        "meters": 163.294,
+        "lineOfSight": true
+      },
+      {
+        "start": "潭前",
+        "end": "东路口",
+        "meters": 241.711,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "南端",
+        "meters": 216.767,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "landing1117",
+        "meters": 203.349,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "exit1118",
+        "meters": 200.609,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "exit1119",
+        "meters": 234.6,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "landing1120",
+        "meters": 228.766,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "exit1127",
+        "meters": 159.589,
+        "lineOfSight": false
+      },
+      {
+        "start": "潭前",
+        "end": "landing1128",
+        "meters": 160.802,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "spawn",
+        "meters": 61.554,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "西口",
+        "meters": 231.558,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "北弯",
+        "meters": 129.461,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "北山径",
+        "meters": 95.918,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "雪松间",
+        "meters": 66.289,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "潭前",
+        "meters": 12.166,
+        "lineOfSight": true
+      },
+      {
+        "start": "踏石",
+        "end": "西梯脚",
+        "meters": 67.487,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "西梯中",
+        "meters": 81.371,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "西梯顶",
+        "meters": 90.977,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "茶座北",
+        "meters": 114.076,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "驿站门口",
+        "meters": 137.631,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "院前",
+        "meters": 139.611,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "东梯顶",
+        "meters": 152.578,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "东梯中",
+        "meters": 167.542,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "东梯脚",
+        "meters": 162.21,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "西路口",
+        "meters": 98.201,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "中路口",
+        "meters": 74.706,
+        "lineOfSight": true
+      },
+      {
+        "start": "踏石",
+        "end": "南路",
+        "meters": 127.475,
+        "lineOfSight": true
+      },
+      {
+        "start": "踏石",
+        "end": "梅亭前",
+        "meters": 106.03,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "南岔",
+        "meters": 173.462,
+        "lineOfSight": true
+      },
+      {
+        "start": "踏石",
+        "end": "东路口",
+        "meters": 250.918,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "南端",
+        "meters": 227.416,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "landing1117",
+        "meters": 212.556,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "exit1118",
+        "meters": 209.817,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "exit1119",
+        "meters": 230.052,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "landing1120",
+        "meters": 224.218,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "exit1127",
+        "meters": 155.041,
+        "lineOfSight": false
+      },
+      {
+        "start": "踏石",
+        "end": "landing1128",
+        "meters": 156.253,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "spawn",
+        "meters": 27.449,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "西口",
+        "meters": 203.016,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "北弯",
+        "meters": 100.205,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "北山径",
+        "meters": 66.924,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "雪松间",
+        "meters": 28.644,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "潭前",
+        "meters": 74.434,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "踏石",
+        "meters": 70.071,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "西梯中",
+        "meters": 14.866,
+        "lineOfSight": true
+      },
+      {
+        "start": "西梯脚",
+        "end": "西梯顶",
+        "meters": 24.207,
+        "lineOfSight": true
+      },
+      {
+        "start": "西梯脚",
+        "end": "茶座北",
+        "meters": 47.216,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "驿站门口",
+        "meters": 70.772,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "院前",
+        "meters": 72.752,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "东梯顶",
+        "meters": 85.719,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "东梯中",
+        "meters": 97.363,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "东梯脚",
+        "meters": 111.198,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "西路口",
+        "meters": 166.275,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "中路口",
+        "meters": 80.381,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "南路",
+        "meters": 137.962,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "梅亭前",
+        "meters": 147.763,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "南岔",
+        "meters": 166.808,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "东路口",
+        "meters": 244.21,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "南端",
+        "meters": 223.632,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "landing1117",
+        "meters": 204.141,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "exit1118",
+        "meters": 201.789,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "exit1119",
+        "meters": 201.51,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "landing1120",
+        "meters": 195.676,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "exit1127",
+        "meters": 125.354,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯脚",
+        "end": "landing1128",
+        "meters": 126.566,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "spawn",
+        "meters": 41.245,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "西口",
+        "meters": 216.812,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "北弯",
+        "meters": 114.0,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "北山径",
+        "meters": 80.72,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "雪松间",
+        "meters": 42.44,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "潭前",
+        "meters": 88.276,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "踏石",
+        "meters": 83.912,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "西梯脚",
+        "meters": 14.866,
+        "lineOfSight": true
+      },
+      {
+        "start": "西梯中",
+        "end": "西梯顶",
+        "meters": 9.849,
+        "lineOfSight": true
+      },
+      {
+        "start": "西梯中",
+        "end": "茶座北",
+        "meters": 33.081,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "驿站门口",
+        "meters": 56.637,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "院前",
+        "meters": 58.617,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "东梯顶",
+        "meters": 71.584,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "东梯中",
+        "meters": 83.229,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "东梯脚",
+        "meters": 97.064,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "西路口",
+        "meters": 180.117,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "中路口",
+        "meters": 93.64,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "南路",
+        "meters": 151.222,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "梅亭前",
+        "meters": 161.155,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "南岔",
+        "meters": 179.87,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "东路口",
+        "meters": 255.313,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "南端",
+        "meters": 236.694,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "landing1117",
+        "meters": 217.203,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "exit1118",
+        "meters": 214.852,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "exit1119",
+        "meters": 215.305,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "landing1120",
+        "meters": 209.472,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "exit1127",
+        "meters": 139.15,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯中",
+        "end": "landing1128",
+        "meters": 140.362,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "spawn",
+        "meters": 50.852,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "西口",
+        "meters": 226.419,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "北弯",
+        "meters": 123.607,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "北山径",
+        "meters": 90.327,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "雪松间",
+        "meters": 52.046,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "潭前",
+        "meters": 97.882,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "踏石",
+        "meters": 93.519,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "西梯脚",
+        "meters": 24.207,
+        "lineOfSight": true
+      },
+      {
+        "start": "西梯顶",
+        "end": "西梯中",
+        "meters": 9.849,
+        "lineOfSight": true
+      },
+      {
+        "start": "西梯顶",
+        "end": "茶座北",
+        "meters": 23.248,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "驿站门口",
+        "meters": 46.804,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "院前",
+        "meters": 48.784,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "东梯顶",
+        "meters": 61.751,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "东梯中",
+        "meters": 73.395,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "东梯脚",
+        "meters": 87.23,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "西路口",
+        "meters": 189.723,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "中路口",
+        "meters": 101.207,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "南路",
+        "meters": 158.749,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "梅亭前",
+        "meters": 170.372,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "南岔",
+        "meters": 187.376,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "东路口",
+        "meters": 262.673,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "南端",
+        "meters": 244.2,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "landing1117",
+        "meters": 224.709,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "exit1118",
+        "meters": 222.357,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "exit1119",
+        "meters": 224.912,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "landing1120",
+        "meters": 219.078,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "exit1127",
+        "meters": 148.756,
+        "lineOfSight": false
+      },
+      {
+        "start": "西梯顶",
+        "end": "landing1128",
+        "meters": 149.969,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "spawn",
+        "meters": 73.95,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "西口",
+        "meters": 249.517,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "北弯",
+        "meters": 146.705,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "北山径",
+        "meters": 113.425,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "雪松间",
+        "meters": 75.144,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "潭前",
+        "meters": 120.98,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "踏石",
+        "meters": 116.617,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "西梯脚",
+        "meters": 47.216,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "西梯中",
+        "meters": 33.081,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "西梯顶",
+        "meters": 23.248,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "驿站门口",
+        "meters": 24.042,
+        "lineOfSight": true
+      },
+      {
+        "start": "茶座北",
+        "end": "院前",
+        "meters": 26.42,
+        "lineOfSight": true
+      },
+      {
+        "start": "茶座北",
+        "end": "东梯顶",
+        "meters": 39.357,
+        "lineOfSight": true
+      },
+      {
+        "start": "茶座北",
+        "end": "东梯中",
+        "meters": 51.048,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "东梯脚",
+        "meters": 64.883,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "西路口",
+        "meters": 212.821,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "中路口",
+        "meters": 123.708,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "南路",
+        "meters": 181.251,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "梅亭前",
+        "meters": 193.166,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "南岔",
+        "meters": 209.877,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "东路口",
+        "meters": 285.174,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "南端",
+        "meters": 266.701,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "landing1117",
+        "meters": 247.21,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "exit1118",
+        "meters": 244.859,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "exit1119",
+        "meters": 248.01,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "landing1120",
+        "meters": 242.176,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "exit1127",
+        "meters": 171.854,
+        "lineOfSight": false
+      },
+      {
+        "start": "茶座北",
+        "end": "landing1128",
+        "meters": 173.067,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "spawn",
+        "meters": 97.506,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "西口",
+        "meters": 273.073,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "北弯",
+        "meters": 170.261,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "北山径",
+        "meters": 136.98,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "雪松间",
+        "meters": 98.7,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "潭前",
+        "meters": 144.536,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "踏石",
+        "meters": 140.173,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "西梯脚",
+        "meters": 70.772,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "西梯中",
+        "meters": 56.637,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "西梯顶",
+        "meters": 46.804,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "茶座北",
+        "meters": 24.042,
+        "lineOfSight": true
+      },
+      {
+        "start": "驿站门口",
+        "end": "院前",
+        "meters": 6.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "驿站门口",
+        "end": "东梯顶",
+        "meters": 16.279,
+        "lineOfSight": true
+      },
+      {
+        "start": "驿站门口",
+        "end": "东梯中",
+        "meters": 29.069,
+        "lineOfSight": true
+      },
+      {
+        "start": "驿站门口",
+        "end": "东梯脚",
+        "meters": 43.278,
+        "lineOfSight": true
+      },
+      {
+        "start": "驿站门口",
+        "end": "西路口",
+        "meters": 236.377,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "中路口",
+        "meters": 147.264,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "南路",
+        "meters": 205.977,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "梅亭前",
+        "meters": 216.722,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "南岔",
+        "meters": 217.21,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "东路口",
+        "meters": 293.706,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "南端",
+        "meters": 275.115,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "landing1117",
+        "meters": 255.6,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "exit1118",
+        "meters": 253.248,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "exit1119",
+        "meters": 271.566,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "landing1120",
+        "meters": 265.732,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "exit1127",
+        "meters": 195.41,
+        "lineOfSight": false
+      },
+      {
+        "start": "驿站门口",
+        "end": "landing1128",
+        "meters": 196.623,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "spawn",
+        "meters": 99.486,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "西口",
+        "meters": 275.053,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "北弯",
+        "meters": 172.241,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "北山径",
+        "meters": 138.96,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "雪松间",
+        "meters": 100.68,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "潭前",
+        "meters": 146.516,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "踏石",
+        "meters": 142.153,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "西梯脚",
+        "meters": 72.752,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "西梯中",
+        "meters": 58.617,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "西梯顶",
+        "meters": 48.784,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "茶座北",
+        "meters": 26.42,
+        "lineOfSight": true
+      },
+      {
+        "start": "院前",
+        "end": "驿站门口",
+        "meters": 6.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "院前",
+        "end": "东梯顶",
+        "meters": 13.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "院前",
+        "end": "东梯中",
+        "meters": 24.839,
+        "lineOfSight": true
+      },
+      {
+        "start": "院前",
+        "end": "东梯脚",
+        "meters": 38.897,
+        "lineOfSight": true
+      },
+      {
+        "start": "院前",
+        "end": "西路口",
+        "meters": 238.357,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "中路口",
+        "meters": 149.244,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "南路",
+        "meters": 200.929,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "梅亭前",
+        "meters": 218.702,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "南岔",
+        "meters": 212.162,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "东路口",
+        "meters": 288.658,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "南端",
+        "meters": 270.067,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "landing1117",
+        "meters": 250.552,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "exit1118",
+        "meters": 248.2,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "exit1119",
+        "meters": 273.546,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "landing1120",
+        "meters": 267.712,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "exit1127",
+        "meters": 197.39,
+        "lineOfSight": false
+      },
+      {
+        "start": "院前",
+        "end": "landing1128",
+        "meters": 198.603,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "spawn",
+        "meters": 112.453,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "西口",
+        "meters": 288.02,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "北弯",
+        "meters": 185.208,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "北山径",
+        "meters": 151.927,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "雪松间",
+        "meters": 113.647,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "潭前",
+        "meters": 159.483,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "踏石",
+        "meters": 155.12,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "西梯脚",
+        "meters": 85.719,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "西梯中",
+        "meters": 71.584,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "西梯顶",
+        "meters": 61.751,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "茶座北",
+        "meters": 39.357,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯顶",
+        "end": "驿站门口",
+        "meters": 16.279,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯顶",
+        "end": "院前",
+        "meters": 13.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯顶",
+        "end": "东梯中",
+        "meters": 13.038,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯顶",
+        "end": "东梯脚",
+        "meters": 27.203,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯顶",
+        "end": "西路口",
+        "meters": 251.324,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "中路口",
+        "meters": 151.803,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "南路",
+        "meters": 190.931,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "梅亭前",
+        "meters": 231.669,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "南岔",
+        "meters": 202.163,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "东路口",
+        "meters": 278.66,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "南端",
+        "meters": 260.068,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "landing1117",
+        "meters": 240.553,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "exit1118",
+        "meters": 238.202,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "exit1119",
+        "meters": 286.513,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "landing1120",
+        "meters": 280.679,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "exit1127",
+        "meters": 210.357,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯顶",
+        "end": "landing1128",
+        "meters": 211.57,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "spawn",
+        "meters": 124.097,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "西口",
+        "meters": 299.664,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "北弯",
+        "meters": 196.852,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "北山径",
+        "meters": 163.572,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "雪松间",
+        "meters": 125.292,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "潭前",
+        "meters": 171.128,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "踏石",
+        "meters": 166.764,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "西梯脚",
+        "meters": 97.363,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "西梯中",
+        "meters": 83.229,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "西梯顶",
+        "meters": 73.395,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "茶座北",
+        "meters": 51.048,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "驿站门口",
+        "meters": 29.069,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯中",
+        "end": "院前",
+        "meters": 24.839,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯中",
+        "end": "东梯顶",
+        "meters": 13.038,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯中",
+        "end": "东梯脚",
+        "meters": 14.213,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯中",
+        "end": "西路口",
+        "meters": 262.968,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "中路口",
+        "meters": 139.594,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "南路",
+        "meters": 178.722,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "梅亭前",
+        "meters": 221.494,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "南岔",
+        "meters": 189.955,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "东路口",
+        "meters": 266.451,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "南端",
+        "meters": 247.86,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "landing1117",
+        "meters": 228.345,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "exit1118",
+        "meters": 225.993,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "exit1119",
+        "meters": 298.157,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "landing1120",
+        "meters": 292.324,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "exit1127",
+        "meters": 222.001,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯中",
+        "end": "landing1128",
+        "meters": 223.214,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "spawn",
+        "meters": 137.932,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "西口",
+        "meters": 301.878,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "北弯",
+        "meters": 210.688,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "北山径",
+        "meters": 177.407,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "雪松间",
+        "meters": 139.127,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "潭前",
+        "meters": 163.953,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "踏石",
+        "meters": 162.114,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "西梯脚",
+        "meters": 111.198,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "西梯中",
+        "meters": 97.064,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "西梯顶",
+        "meters": 87.23,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "茶座北",
+        "meters": 64.883,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "驿站门口",
+        "meters": 43.278,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯脚",
+        "end": "院前",
+        "meters": 38.897,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯脚",
+        "end": "东梯顶",
+        "meters": 27.203,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯脚",
+        "end": "东梯中",
+        "meters": 14.213,
+        "lineOfSight": true
+      },
+      {
+        "start": "东梯脚",
+        "end": "西路口",
+        "meters": 256.075,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "中路口",
+        "meters": 134.263,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "南路",
+        "meters": 172.986,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "梅亭前",
+        "meters": 216.016,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "南岔",
+        "meters": 183.853,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "东路口",
+        "meters": 273.595,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "南端",
+        "meters": 241.217,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "landing1117",
+        "meters": 221.702,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "exit1118",
+        "meters": 219.351,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "exit1119",
+        "meters": 300.371,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "landing1120",
+        "meters": 294.538,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "exit1127",
+        "meters": 235.837,
+        "lineOfSight": false
+      },
+      {
+        "start": "东梯脚",
+        "end": "landing1128",
+        "meters": 237.049,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "spawn",
+        "meters": 157.943,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "西口",
+        "meters": 328.264,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "北弯",
+        "meters": 226.166,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "北山径",
+        "meters": 192.623,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "雪松间",
+        "meters": 162.678,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "潭前",
+        "meters": 92.597,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "踏石",
+        "meters": 97.863,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "西梯脚",
+        "meters": 163.784,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "西梯中",
+        "meters": 177.676,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "西梯顶",
+        "meters": 187.282,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "茶座北",
+        "meters": 210.38,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "驿站门口",
+        "meters": 233.936,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "院前",
+        "meters": 235.916,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "东梯顶",
+        "meters": 248.883,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "东梯中",
+        "meters": 260.425,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "东梯脚",
+        "meters": 255.094,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "中路口",
+        "meters": 137.7,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "南路",
+        "meters": 158.707,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "梅亭前",
+        "meters": 113.202,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "南岔",
+        "meters": 212.816,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "东路口",
+        "meters": 303.945,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "南端",
+        "meters": 262.733,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "landing1117",
+        "meters": 252.816,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "exit1118",
+        "meters": 248.977,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "exit1119",
+        "meters": 326.757,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "landing1120",
+        "meters": 320.923,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "exit1127",
+        "meters": 251.746,
+        "lineOfSight": false
+      },
+      {
+        "start": "西路口",
+        "end": "landing1128",
+        "meters": 252.959,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "spawn",
+        "meters": 92.724,
+        "lineOfSight": true
+      },
+      {
+        "start": "中路口",
+        "end": "西口",
+        "meters": 269.824,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "北弯",
+        "meters": 162.772,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "北山径",
+        "meters": 129.229,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "雪松间",
+        "meters": 96.104,
+        "lineOfSight": true
+      },
+      {
+        "start": "中路口",
+        "end": "潭前",
+        "meters": 65.502,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "踏石",
+        "meters": 74.706,
+        "lineOfSight": true
+      },
+      {
+        "start": "中路口",
+        "end": "西梯脚",
+        "meters": 80.381,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "西梯中",
+        "meters": 93.64,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "西梯顶",
+        "meters": 101.207,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "茶座北",
+        "meters": 123.708,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "驿站门口",
+        "meters": 147.264,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "院前",
+        "meters": 149.244,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "东梯顶",
+        "meters": 153.03,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "东梯中",
+        "meters": 140.821,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "东梯脚",
+        "meters": 134.263,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "西路口",
+        "meters": 137.7,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "南路",
+        "meters": 59.847,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "梅亭前",
+        "meters": 79.38,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "南岔",
+        "meters": 99.298,
+        "lineOfSight": true
+      },
+      {
+        "start": "中路口",
+        "end": "东路口",
+        "meters": 176.214,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "南端",
+        "meters": 154.306,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "landing1117",
+        "meters": 137.884,
+        "lineOfSight": true
+      },
+      {
+        "start": "中路口",
+        "end": "exit1118",
+        "meters": 135.192,
+        "lineOfSight": true
+      },
+      {
+        "start": "中路口",
+        "end": "exit1119",
+        "meters": 268.317,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "landing1120",
+        "meters": 262.484,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "exit1127",
+        "meters": 188.352,
+        "lineOfSight": false
+      },
+      {
+        "start": "中路口",
+        "end": "landing1128",
+        "meters": 189.565,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "spawn",
+        "meters": 153.037,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "西口",
+        "meters": 328.799,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "北弯",
+        "meters": 226.702,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "北山径",
+        "meters": 193.159,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "雪松间",
+        "meters": 156.645,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "潭前",
+        "meters": 116.181,
+        "lineOfSight": true
+      },
+      {
+        "start": "南路",
+        "end": "踏石",
+        "meters": 127.475,
+        "lineOfSight": true
+      },
+      {
+        "start": "南路",
+        "end": "西梯脚",
+        "meters": 138.969,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "西梯中",
+        "meters": 151.222,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "西梯顶",
+        "meters": 158.749,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "茶座北",
+        "meters": 181.251,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "驿站门口",
+        "meters": 204.806,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "院前",
+        "meters": 206.787,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "东梯顶",
+        "meters": 199.448,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "东梯中",
+        "meters": 187.239,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "东梯脚",
+        "meters": 174.948,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "西路口",
+        "meters": 158.707,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "中路口",
+        "meters": 59.847,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "梅亭前",
+        "meters": 73.257,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "南岔",
+        "meters": 54.672,
+        "lineOfSight": true
+      },
+      {
+        "start": "南路",
+        "end": "东路口",
+        "meters": 154.719,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "南端",
+        "meters": 102.474,
+        "lineOfSight": true
+      },
+      {
+        "start": "南路",
+        "end": "landing1117",
+        "meters": 94.048,
+        "lineOfSight": true
+      },
+      {
+        "start": "南路",
+        "end": "exit1118",
+        "meters": 89.275,
+        "lineOfSight": true
+      },
+      {
+        "start": "南路",
+        "end": "exit1119",
+        "meters": 327.292,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "landing1120",
+        "meters": 321.459,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "exit1127",
+        "meters": 248.323,
+        "lineOfSight": false
+      },
+      {
+        "start": "南路",
+        "end": "landing1128",
+        "meters": 249.535,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "spawn",
+        "meters": 151.019,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "西口",
+        "meters": 322.237,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "北弯",
+        "meters": 220.139,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "北山径",
+        "meters": 186.596,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "雪松间",
+        "meters": 155.5,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "潭前",
+        "meters": 93.944,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "踏石",
+        "meters": 106.03,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "西梯脚",
+        "meters": 150.206,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "西梯中",
+        "meters": 165.022,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "西梯顶",
+        "meters": 173.795,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "茶座北",
+        "meters": 199.039,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "驿站门口",
+        "meters": 222.595,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "院前",
+        "meters": 224.575,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "东梯顶",
+        "meters": 232.047,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "东梯中",
+        "meters": 219.839,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "东梯脚",
+        "meters": 213.762,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "西路口",
+        "meters": 122.566,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "中路口",
+        "meters": 79.38,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "南路",
+        "meters": 73.257,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "南岔",
+        "meters": 126.779,
+        "lineOfSight": true
+      },
+      {
+        "start": "梅亭前",
+        "end": "东路口",
+        "meters": 226.382,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "南端",
+        "meters": 167.705,
+        "lineOfSight": true
+      },
+      {
+        "start": "梅亭前",
+        "end": "landing1117",
+        "meters": 165.328,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "exit1118",
+        "meters": 159.506,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "exit1119",
+        "meters": 320.73,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "landing1120",
+        "meters": 314.896,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "exit1127",
+        "meters": 245.719,
+        "lineOfSight": false
+      },
+      {
+        "start": "梅亭前",
+        "end": "landing1128",
+        "meters": 246.931,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "spawn",
+        "meters": 186.361,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "西口",
+        "meters": 367.658,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "北弯",
+        "meters": 257.415,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "北山径",
+        "meters": 223.872,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "雪松间",
+        "meters": 189.207,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "潭前",
+        "meters": 163.294,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "踏石",
+        "meters": 173.462,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "西梯脚",
+        "meters": 166.808,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "西梯中",
+        "meters": 179.87,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "西梯顶",
+        "meters": 187.376,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "茶座北",
+        "meters": 209.877,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "驿站门口",
+        "meters": 217.21,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "院前",
+        "meters": 212.162,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "东梯顶",
+        "meters": 202.163,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "东梯中",
+        "meters": 189.955,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "东梯脚",
+        "meters": 198.91,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "西路口",
+        "meters": 212.746,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "中路口",
+        "meters": 99.298,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "南路",
+        "meters": 54.672,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "梅亭前",
+        "meters": 126.779,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "东路口",
+        "meters": 116.76,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "南端",
+        "meters": 55.444,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "landing1117",
+        "meters": 40.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "exit1118",
+        "meters": 36.235,
+        "lineOfSight": true
+      },
+      {
+        "start": "南岔",
+        "end": "exit1119",
+        "meters": 366.152,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "landing1120",
+        "meters": 360.318,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "exit1127",
+        "meters": 282.995,
+        "lineOfSight": false
+      },
+      {
+        "start": "南岔",
+        "end": "landing1128",
+        "meters": 284.207,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "spawn",
+        "meters": 261.8,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "西口",
+        "meters": 443.322,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "北弯",
+        "meters": 332.854,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "北山径",
+        "meters": 299.311,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "雪松间",
+        "meters": 264.646,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "潭前",
+        "meters": 241.433,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "踏石",
+        "meters": 250.918,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "西梯脚",
+        "meters": 242.247,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "西梯中",
+        "meters": 255.309,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "西梯顶",
+        "meters": 262.815,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "茶座北",
+        "meters": 285.316,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "驿站门口",
+        "meters": 292.649,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "院前",
+        "meters": 287.601,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "东梯顶",
+        "meters": 277.603,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "东梯中",
+        "meters": 265.394,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "东梯脚",
+        "meters": 259.293,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "西路口",
+        "meters": 300.783,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "中路口",
+        "meters": 176.214,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "南路",
+        "meters": 154.719,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "梅亭前",
+        "meters": 223.996,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "南岔",
+        "meters": 116.76,
+        "lineOfSight": true
+      },
+      {
+        "start": "东路口",
+        "end": "南端",
+        "meters": 137.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "东路口",
+        "end": "landing1117",
+        "meters": 109.403,
+        "lineOfSight": true
+      },
+      {
+        "start": "东路口",
+        "end": "exit1118",
+        "meters": 115.154,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "exit1119",
+        "meters": 441.815,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "landing1120",
+        "meters": 435.982,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "exit1127",
+        "meters": 358.434,
+        "lineOfSight": false
+      },
+      {
+        "start": "东路口",
+        "end": "landing1128",
+        "meters": 359.647,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "spawn",
+        "meters": 241.805,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "西口",
+        "meters": 423.532,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "北弯",
+        "meters": 312.859,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "北山径",
+        "meters": 279.316,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "雪松间",
+        "meters": 244.651,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "潭前",
+        "meters": 216.89,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "踏石",
+        "meters": 227.417,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "西梯脚",
+        "meters": 222.252,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "西梯中",
+        "meters": 235.314,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "西梯顶",
+        "meters": 242.82,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "茶座北",
+        "meters": 265.321,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "驿站门口",
+        "meters": 272.653,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "院前",
+        "meters": 267.606,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "东梯顶",
+        "meters": 257.607,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "东梯中",
+        "meters": 245.398,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "东梯脚",
+        "meters": 248.226,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "西路口",
+        "meters": 259.016,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "中路口",
+        "meters": 154.272,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "南路",
+        "meters": 102.474,
+        "lineOfSight": true
+      },
+      {
+        "start": "南端",
+        "end": "梅亭前",
+        "meters": 167.705,
+        "lineOfSight": true
+      },
+      {
+        "start": "南端",
+        "end": "南岔",
+        "meters": 55.444,
+        "lineOfSight": true
+      },
+      {
+        "start": "南端",
+        "end": "东路口",
+        "meters": 139.8,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "landing1117",
+        "meters": 28.601,
+        "lineOfSight": true
+      },
+      {
+        "start": "南端",
+        "end": "exit1118",
+        "meters": 25.08,
+        "lineOfSight": true
+      },
+      {
+        "start": "南端",
+        "end": "exit1119",
+        "meters": 422.026,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "landing1120",
+        "meters": 416.192,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "exit1127",
+        "meters": 338.438,
+        "lineOfSight": false
+      },
+      {
+        "start": "南端",
+        "end": "landing1128",
+        "meters": 339.651,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "spawn",
+        "meters": 223.694,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "西口",
+        "meters": 408.357,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "北弯",
+        "meters": 294.748,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "北山径",
+        "meters": 261.205,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "雪松间",
+        "meters": 226.54,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "潭前",
+        "meters": 203.461,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "踏石",
+        "meters": 213.698,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "西梯脚",
+        "meters": 204.141,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "西梯中",
+        "meters": 217.203,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "西梯顶",
+        "meters": 224.709,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "茶座北",
+        "meters": 247.21,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "驿站门口",
+        "meters": 254.542,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "院前",
+        "meters": 249.495,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "东梯顶",
+        "meters": 239.496,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "东梯中",
+        "meters": 227.287,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "东梯脚",
+        "meters": 225.145,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "西路口",
+        "meters": 252.502,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "中路口",
+        "meters": 137.884,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "南路",
+        "meters": 94.048,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "梅亭前",
+        "meters": 164.806,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "南岔",
+        "meters": 40.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "东路口",
+        "meters": 109.403,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "南端",
+        "meters": 28.601,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "exit1118",
+        "meters": 7.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1117",
+        "end": "exit1119",
+        "meters": 406.85,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "landing1120",
+        "meters": 401.016,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "exit1127",
+        "meters": 320.328,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1117",
+        "end": "landing1128",
+        "meters": 321.54,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "spawn",
+        "meters": 221.342,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "西口",
+        "meters": 404.518,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "北弯",
+        "meters": 292.396,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "北山径",
+        "meters": 258.853,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "雪松间",
+        "meters": 224.189,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "潭前",
+        "meters": 199.622,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "踏石",
+        "meters": 209.859,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "西梯脚",
+        "meters": 201.789,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "西梯中",
+        "meters": 214.852,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "西梯顶",
+        "meters": 222.357,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "茶座北",
+        "meters": 244.859,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "驿站门口",
+        "meters": 252.191,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "院前",
+        "meters": 247.143,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "东梯顶",
+        "meters": 237.145,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "东梯中",
+        "meters": 224.936,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "东梯脚",
+        "meters": 224.615,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "西路口",
+        "meters": 247.901,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "中路口",
+        "meters": 135.192,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1118",
+        "end": "南路",
+        "meters": 89.275,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1118",
+        "end": "梅亭前",
+        "meters": 159.308,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "南岔",
+        "meters": 36.235,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1118",
+        "end": "东路口",
+        "meters": 116.044,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "南端",
+        "meters": 25.08,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1118",
+        "end": "landing1117",
+        "meters": 7.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1118",
+        "end": "exit1119",
+        "meters": 403.011,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "landing1120",
+        "meters": 397.178,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "exit1127",
+        "meters": 317.976,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1118",
+        "end": "landing1128",
+        "meters": 319.189,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "spawn",
+        "meters": 175.011,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "西口",
+        "meters": 3.606,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1119",
+        "end": "北弯",
+        "meters": 121.889,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "北山径",
+        "meters": 140.064,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1119",
+        "end": "雪松间",
+        "meters": 176.494,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "潭前",
+        "meters": 234.8,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "踏石",
+        "meters": 230.436,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "西梯脚",
+        "meters": 201.492,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "西梯中",
+        "meters": 215.305,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "西梯顶",
+        "meters": 224.912,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "茶座北",
+        "meters": 248.01,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "驿站门口",
+        "meters": 271.566,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "院前",
+        "meters": 273.546,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "东梯顶",
+        "meters": 286.513,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "东梯中",
+        "meters": 298.157,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "东梯脚",
+        "meters": 311.993,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "西路口",
+        "meters": 326.641,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "中路口",
+        "meters": 263.563,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "南路",
+        "meters": 323.364,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "梅亭前",
+        "meters": 319.973,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "南岔",
+        "meters": 357.989,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "东路口",
+        "meters": 433.428,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "南端",
+        "meters": 414.611,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "landing1117",
+        "meters": 395.322,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "exit1118",
+        "meters": 392.97,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "landing1120",
+        "meters": 7.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1119",
+        "end": "exit1127",
+        "meters": 147.53,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1119",
+        "end": "landing1128",
+        "meters": 154.247,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "spawn",
+        "meters": 169.192,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "西口",
+        "meters": 10.198,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1120",
+        "end": "北弯",
+        "meters": 115.538,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "北山径",
+        "meters": 133.959,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1120",
+        "end": "雪松间",
+        "meters": 170.676,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "潭前",
+        "meters": 228.981,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "踏石",
+        "meters": 224.618,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "西梯脚",
+        "meters": 195.674,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "西梯中",
+        "meters": 209.472,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "西梯顶",
+        "meters": 219.078,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "茶座北",
+        "meters": 242.176,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "驿站门口",
+        "meters": 265.732,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "院前",
+        "meters": 267.712,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "东梯顶",
+        "meters": 280.679,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "东梯中",
+        "meters": 292.324,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "东梯脚",
+        "meters": 306.159,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "西路口",
+        "meters": 320.822,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "中路口",
+        "meters": 257.744,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "南路",
+        "meters": 317.545,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "梅亭前",
+        "meters": 314.154,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "南岔",
+        "meters": 352.17,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "东路口",
+        "meters": 427.609,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "南端",
+        "meters": 408.792,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "landing1117",
+        "meters": 389.503,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "exit1118",
+        "meters": 387.151,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "exit1119",
+        "meters": 7.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1120",
+        "end": "exit1127",
+        "meters": 140.866,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1120",
+        "end": "landing1128",
+        "meters": 147.583,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "spawn",
+        "meters": 97.949,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "西口",
+        "meters": 150.974,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "北弯",
+        "meters": 36.878,
+        "lineOfSight": true
+      },
+      {
+        "start": "exit1127",
+        "end": "北山径",
+        "meters": 61.707,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "雪松间",
+        "meters": 97.224,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "潭前",
+        "meters": 170.963,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "踏石",
+        "meters": 166.6,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "西梯脚",
+        "meters": 123.865,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "西梯中",
+        "meters": 137.661,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "西梯顶",
+        "meters": 147.268,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "茶座北",
+        "meters": 170.871,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "驿站门口",
+        "meters": 194.426,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "院前",
+        "meters": 196.406,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "东梯顶",
+        "meters": 209.373,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "东梯中",
+        "meters": 221.018,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "东梯脚",
+        "meters": 234.853,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "西路口",
+        "meters": 262.804,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "中路口",
+        "meters": 188.352,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "南路",
+        "meters": 248.153,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "梅亭前",
+        "meters": 255.226,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "南岔",
+        "meters": 282.995,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "东路口",
+        "meters": 361.876,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "南端",
+        "meters": 339.616,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "landing1117",
+        "meters": 320.328,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "exit1118",
+        "meters": 317.976,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "exit1119",
+        "meters": 147.53,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "landing1120",
+        "meters": 140.866,
+        "lineOfSight": false
+      },
+      {
+        "start": "exit1127",
+        "end": "landing1128",
+        "meters": 7.0,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1128",
+        "end": "spawn",
+        "meters": 99.162,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "西口",
+        "meters": 159.931,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "北弯",
+        "meters": 42.438,
+        "lineOfSight": true
+      },
+      {
+        "start": "landing1128",
+        "end": "北山径",
+        "meters": 64.413,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "雪松间",
+        "meters": 98.437,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "潭前",
+        "meters": 160.802,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "踏石",
+        "meters": 156.438,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "西梯脚",
+        "meters": 121.818,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "西梯中",
+        "meters": 135.614,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "西梯顶",
+        "meters": 145.221,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "茶座北",
+        "meters": 168.239,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "驿站门口",
+        "meters": 191.795,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "院前",
+        "meters": 193.775,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "东梯顶",
+        "meters": 206.741,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "东梯中",
+        "meters": 218.386,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "东梯脚",
+        "meters": 232.221,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "西路口",
+        "meters": 252.642,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "中路口",
+        "meters": 189.565,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "南路",
+        "meters": 249.366,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "梅亭前",
+        "meters": 245.974,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "南岔",
+        "meters": 283.886,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "东路口",
+        "meters": 359.245,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "南端",
+        "meters": 340.515,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "landing1117",
+        "meters": 321.218,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "exit1118",
+        "meters": 318.867,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "exit1119",
+        "meters": 156.488,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "landing1120",
+        "meters": 149.824,
+        "lineOfSight": false
+      },
+      {
+        "start": "landing1128",
+        "end": "exit1127",
+        "meters": 7.0,
+        "lineOfSight": true
+      }
+    ],
+    "separatedRoutes": [],
+    "maskSha256": "030d5f676831981ad6c076314092663ef401add4bab08d3091c3a4e0d506b70e",
+    "maskBytes": 14400,
+    "engineAccepted": false,
+    "serverNavigationPublished": false
+  },
+  "navigationPlanPath": "Docs/VerificationEvidence/hd50-18-18000-previous-charstyle-20261229/navigation-plan.json"
+}
