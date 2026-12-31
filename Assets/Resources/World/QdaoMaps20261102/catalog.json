@@ -105,15 +105,15 @@
       "key": "map14-courtyard",
       "name": "丹崖古观",
       "sceneId": 30,
-      "revision": "hd50-16-30-new-20261229",
+      "revision": "map14-courtyard-danya-16k-20261229",
       "clientOnly": false,
       "defaultAppearance": "normal",
-      "plan2SceneSha256": "2d36a2d21680e9af928cb604a9a00c5560a6d7cb8493a9e21ef83e9f1acf17b5",
+      "plan2SceneSha256": "43c82f447ef14b4b95adc14716651bb50c7d32c6bd0150961af73e9c966115ad",
       "appearances": [
         {
           "id": "normal",
-          "resourceRoot": "World/QdaoMaps20261102/map14-courtyard/hd50-16-30-new-20261229/normal/977f8fe14d12820136285db831430aa6ab8e2a4b254c375e4c72f20805d840c6/",
-          "layoutSha256": "977f8fe14d12820136285db831430aa6ab8e2a4b254c375e4c72f20805d840c6",
+          "resourceRoot": "World/QdaoMaps20261102/map14-courtyard/map14-courtyard-danya-16k-20261229/normal/8cc7c565bf9d2ab222c94019e82abcf1e5bffeff4629c1538337991cb2e5eb7f/",
+          "layoutSha256": "8cc7c565bf9d2ab222c94019e82abcf1e5bffeff4629c1538337991cb2e5eb7f",
           "artStatus": "formal_art_delivery"
         }
       ]

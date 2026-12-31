@@ -97,7 +97,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
                 [27u] = ("taixuan-temple", "太玄道观", 16384, 16384),
                 [28u] = ("wulong-cavern", "五龙窟", 16384, 9344),
                 [29u] = ("fenghuang-mountain", "凤凰山", 16384, 16384),
-                [30u] = ("map14-courtyard", "丹崖古观", 32768, 24576),
+                [30u] = ("map14-courtyard", "丹崖古观", 16384, 12288),
                 [31u] = ("dieyun-pass", "叠云关", 16384, 13184),
                 [33u] = ("chitao-market", "赤陶集", 16384, 12288),
                 [34u] = ("waterfall-town", "清溪飞瀑镇", 32768, 20224),
@@ -166,7 +166,6 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
 
                 Assert.That(HdPlan.ContainsKey(m.sceneId), Is.True, m.key);
                 var expected = HdPlan[m.sceneId];
-                if (local && m.sceneId == 30u) expected = (expected.key, expected.name, 16384, 12288);
                 bool oldTerraces = local && m.sceneId == 1007u;
                 string suffix = oldTerraces ? "（旧图）" : local ? "（上一版）" : "";
                 string appearance = oldTerraces ? "spring" : "normal";
@@ -623,7 +622,7 @@ namespace MmorpgClient.Tests.EditMode.Tianyong
             {
                 "main" => new Vector3(164f, 0f, 120f),
                 "map09000" => new Vector3(370f, 0f, 190f),
-                "map14-courtyard" => new Vector3(160f, 0f, 72f),
+                "map14-courtyard" => new Vector3(40.25f, 0f, 114.75f),
                 "waterfall-town" => new Vector3(240f, 0f, 64f),
                 _ => throw new ArgumentOutOfRangeException(nameof(key))
             };

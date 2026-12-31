@@ -5460,31 +5460,31 @@
       "sceneId": 30,
       "fromPortalId": 0,
       "toPortalId": 1014,
-      "walkDistanceMeters": 117.82
+      "walkDistanceMeters": 98.41
     },
     {
       "sceneId": 30,
       "fromPortalId": 0,
       "toPortalId": 1015,
-      "walkDistanceMeters": 73.81
+      "walkDistanceMeters": 71.74
     },
     {
       "sceneId": 30,
       "fromPortalId": 0,
       "toPortalId": 1110,
-      "walkDistanceMeters": 112.85
+      "walkDistanceMeters": 93.44
     },
     {
       "sceneId": 30,
       "fromPortalId": 0,
       "toPortalId": 1112,
-      "walkDistanceMeters": 139.94
+      "walkDistanceMeters": 111.21
     },
     {
       "sceneId": 30,
       "fromPortalId": 0,
       "toPortalId": 1139,
-      "walkDistanceMeters": 53.63
+      "walkDistanceMeters": 47.0
     },
     {
       "sceneId": 30,
@@ -5496,7 +5496,7 @@
       "sceneId": 30,
       "fromPortalId": 1013,
       "toPortalId": 1015,
-      "walkDistanceMeters": 129.52
+      "walkDistanceMeters": 159.87
     },
     {
       "sceneId": 30,
@@ -5508,19 +5508,19 @@
       "sceneId": 30,
       "fromPortalId": 1013,
       "toPortalId": 1112,
-      "walkDistanceMeters": 163.92
+      "walkDistanceMeters": 152.79
     },
     {
       "sceneId": 30,
       "fromPortalId": 1013,
       "toPortalId": 1139,
-      "walkDistanceMeters": 163.62
+      "walkDistanceMeters": 148.31
     },
     {
       "sceneId": 30,
       "fromPortalId": 1016,
       "toPortalId": 1014,
-      "walkDistanceMeters": 139.42
+      "walkDistanceMeters": 149.97
     },
     {
       "sceneId": 30,
@@ -5532,19 +5532,19 @@
       "sceneId": 30,
       "fromPortalId": 1016,
       "toPortalId": 1110,
-      "walkDistanceMeters": 151.42
+      "walkDistanceMeters": 145.0
     },
     {
       "sceneId": 30,
       "fromPortalId": 1016,
       "toPortalId": 1112,
-      "walkDistanceMeters": 202.2
+      "walkDistanceMeters": 175.54
     },
     {
       "sceneId": 30,
       "fromPortalId": 1016,
       "toPortalId": 1139,
-      "walkDistanceMeters": 83.48
+      "walkDistanceMeters": 81.73
     },
     {
       "sceneId": 30,
@@ -5556,7 +5556,7 @@
       "sceneId": 30,
       "fromPortalId": 1109,
       "toPortalId": 1015,
-      "walkDistanceMeters": 155.52
+      "walkDistanceMeters": 149.93
     },
     {
       "sceneId": 30,
@@ -5568,31 +5568,31 @@
       "sceneId": 30,
       "fromPortalId": 1109,
       "toPortalId": 1112,
-      "walkDistanceMeters": 147.88
+      "walkDistanceMeters": 131.77
     },
     {
       "sceneId": 30,
       "fromPortalId": 1109,
       "toPortalId": 1139,
-      "walkDistanceMeters": 150.8
+      "walkDistanceMeters": 138.37
     },
     {
       "sceneId": 30,
       "fromPortalId": 1111,
       "toPortalId": 1014,
-      "walkDistanceMeters": 154.61
+      "walkDistanceMeters": 138.79
     },
     {
       "sceneId": 30,
       "fromPortalId": 1111,
       "toPortalId": 1015,
-      "walkDistanceMeters": 206.3
+      "walkDistanceMeters": 175.54
     },
     {
       "sceneId": 30,
       "fromPortalId": 1111,
       "toPortalId": 1110,
-      "walkDistanceMeters": 147.88
+      "walkDistanceMeters": 127.67
     },
     {
       "sceneId": 30,
@@ -5604,31 +5604,31 @@
       "sceneId": 30,
       "fromPortalId": 1111,
       "toPortalId": 1139,
-      "walkDistanceMeters": 130.0
+      "walkDistanceMeters": 123.26
     },
     {
       "sceneId": 30,
       "fromPortalId": 1140,
       "toPortalId": 1014,
-      "walkDistanceMeters": 165.67
+      "walkDistanceMeters": 148.31
     },
     {
       "sceneId": 30,
       "fromPortalId": 1140,
       "toPortalId": 1015,
-      "walkDistanceMeters": 82.6
+      "walkDistanceMeters": 81.73
     },
     {
       "sceneId": 30,
       "fromPortalId": 1140,
       "toPortalId": 1110,
-      "walkDistanceMeters": 160.7
+      "walkDistanceMeters": 143.34
     },
     {
       "sceneId": 30,
       "fromPortalId": 1140,
       "toPortalId": 1112,
-      "walkDistanceMeters": 139.9
+      "walkDistanceMeters": 137.26
     },
     {
       "sceneId": 30,
