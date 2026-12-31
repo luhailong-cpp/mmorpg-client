@@ -1,0 +1,1478 @@
+{
+  "key": "map06000",
+  "sceneId": 6000,
+  "revision": "hd50-39-6000-new-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 96
+    },
+    "effectiveWorldRect": {
+      "x": 9.9375,
+      "y": 4.15625,
+      "width": 140.125,
+      "height": 87.6875
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 636,
+      "y": 266,
+      "width": 8968,
+      "height": 5612
+    },
+    "referenceWidth": 1585,
+    "referenceHeight": 992,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 192,
+    "spawnWorld": {
+      "x": 60,
+      "y": 0,
+      "z": 56
+    }
+  },
+  "context": "plates/context.png",
+  "contextSha256": "0d3b5c1896688b64c404e3ab0aa374e1d5774dceda37699c2b8ab3072033dc70",
+  "contextSize": [
+    1920,
+    1200
+  ],
+  "grid": "Origin SW (0,0), world (X,Z) east,north. Full grid [191-floor(2Z),floor(2X)]. Context pixel u=(X-9.9375)*1920/140.125, v=(91.84375-Z)*1200/87.6875, master = 128/15 times context. Sample floor(u),floor(v) at cell centers, outside effective rect blocked. Erode walkable guide by 7x7 ellipse before sampling, then grid 3x3 opening. Retain four-connected spawn component. Mask rows north to south, MSB-first.",
+  "geometry": "OpenCV 4.13.0 [name,value,items] in order over walkable background. Each item is a filled ellipse [cx,cy,rx,ry] or a filled polygon [x0,y0,...]. Ground footprints, not projected crowns. Altar surfaces reached via stairs.",
+  "layers": [
+    [
+      "西北林石与玉兰根盘",
+      0,
+      [
+        [
+          87,
+          131,
+          37,
+          22
+        ],
+        [
+          206,
+          145,
+          40,
+          30
+        ],
+        [
+          335,
+          122,
+          27,
+          13
+        ],
+        [
+          450,
+          69,
+          17,
+          9
+        ],
+        [
+          501,
+          137,
+          25,
+          15
+        ],
+        [
+          90,
+          371,
+          36,
+          19
+        ],
+        [
+          135,
+          396,
+          12,
+          10
+        ],
+        [
+          42,
+          508,
+          21,
+          12
+        ],
+        [
+          114,
+          472,
+          17,
+          11
+        ],
+        [
+          199,
+          228,
+          15,
+          11
+        ],
+        [
+          184,
+          552,
+          30,
+          15
+        ],
+        [
+          225,
+          541,
+          21,
+          14
+        ],
+        [
+          104,
+          583,
+          26,
+          13
+        ],
+        [
+          68,
+          618,
+          25,
+          15
+        ],
+        [
+          185,
+          398,
+          217,
+          333,
+          269,
+          307,
+          316,
+          292,
+          402,
+          322,
+          406,
+          394,
+          365,
+          434,
+          319,
+          430,
+          242,
+          418
+        ],
+        [
+          339,
+          444,
+          43,
+          27
+        ],
+        [
+          377,
+          466,
+          36,
+          21
+        ],
+        [
+          453,
+          489,
+          18,
+          11
+        ]
+      ]
+    ],
+    [
+      "北脊与垂柳",
+      0,
+      [
+        [
+          466,
+          169,
+          512,
+          127,
+          585,
+          104,
+          620,
+          129,
+          632,
+          179,
+          714,
+          164,
+          748,
+          204,
+          821,
+          226,
+          850,
+          296,
+          821,
+          317,
+          744,
+          309,
+          668,
+          294,
+          585,
+          254,
+          518,
+          231
+        ],
+        [
+          689,
+          134,
+          30,
+          12
+        ],
+        [
+          818,
+          190,
+          31,
+          16
+        ],
+        [
+          931,
+          116,
+          20,
+          11
+        ],
+        [
+          961,
+          238,
+          32,
+          19
+        ],
+        [
+          1074,
+          186,
+          34,
+          17
+        ],
+        [
+          1076,
+          240,
+          30,
+          14
+        ],
+        [
+          863,
+          312,
+          39,
+          21
+        ],
+        [
+          909,
+          322,
+          17,
+          10
+        ],
+        [
+          1196,
+          204,
+          21,
+          12
+        ],
+        [
+          1232,
+          151,
+          21,
+          11
+        ],
+        [
+          1304,
+          153,
+          25,
+          13
+        ],
+        [
+          1396,
+          138,
+          22,
+          12
+        ],
+        [
+          1450,
+          142,
+          28,
+          17
+        ]
+      ]
+    ],
+    [
+      "东北岩坡与路侧林",
+      0,
+      [
+        [
+          1080,
+          395,
+          1107,
+          353,
+          1165,
+          324,
+          1197,
+          320,
+          1237,
+          291,
+          1298,
+          280,
+          1386,
+          318,
+          1461,
+          334,
+          1497,
+          384,
+          1452,
+          403,
+          1418,
+          404,
+          1403,
+          435,
+          1287,
+          439,
+          1178,
+          423
+        ],
+        [
+          1653,
+          216,
+          29,
+          19
+        ],
+        [
+          1616,
+          326,
+          32,
+          21
+        ],
+        [
+          1683,
+          440,
+          34,
+          18
+        ],
+        [
+          1523,
+          258,
+          20,
+          12
+        ],
+        [
+          1629,
+          358,
+          25,
+          16
+        ],
+        [
+          1814,
+          168,
+          47,
+          23
+        ],
+        [
+          1804,
+          338,
+          28,
+          13
+        ],
+        [
+          1815,
+          440,
+          25,
+          12
+        ],
+        [
+          1857,
+          421,
+          19,
+          12
+        ],
+        [
+          1666,
+          129,
+          18,
+          11
+        ],
+        [
+          1830,
+          322,
+          14,
+          10
+        ],
+        [
+          1123,
+          234,
+          24,
+          18
+        ],
+        [
+          1035,
+          251,
+          17,
+          10
+        ]
+      ]
+    ],
+    [
+      "白玉坛石座与双侧扶栏",
+      0,
+      [
+        [
+          545,
+          349,
+          166,
+          101
+        ],
+        [
+          516,
+          411,
+          657,
+          360,
+          737,
+          401,
+          748,
+          440,
+          631,
+          493,
+          575,
+          462
+        ],
+        [
+          548,
+          475,
+          35,
+          19
+        ],
+        [
+          729,
+          392,
+          24,
+          25
+        ]
+      ]
+    ],
+    [
+      "白玉坛可走顶面和东南阶",
+      1,
+      [
+        [
+          544,
+          334,
+          126,
+          57
+        ],
+        [
+          554,
+          366,
+          650,
+          332,
+          735,
+          455,
+          652,
+          493
+        ]
+      ]
+    ],
+    [
+      "白坛护栏",
+      0,
+      [
+        [
+          552,
+          387,
+          569,
+          380,
+          644,
+          480,
+          620,
+          489
+        ],
+        [
+          644,
+          365,
+          662,
+          350,
+          751,
+          423,
+          735,
+          441
+        ]
+      ]
+    ],
+    [
+      "西麓花石与下方古墙",
+      0,
+      [
+        [
+          318,
+          654,
+          339,
+          604,
+          415,
+          575,
+          471,
+          601,
+          501,
+          601,
+          540,
+          644,
+          491,
+          673,
+          419,
+          690,
+          348,
+          673
+        ],
+        [
+          229,
+          898,
+          235,
+          873,
+          319,
+          861,
+          344,
+          899,
+          408,
+          891,
+          417,
+          917,
+          486,
+          946,
+          533,
+          943,
+          520,
+          998,
+          384,
+          1006,
+          281,
+          974,
+          221,
+          935
+        ],
+        [
+          208,
+          914,
+          29,
+          30
+        ],
+        [
+          389,
+          891,
+          35,
+          24
+        ],
+        [
+          307,
+          895,
+          52,
+          46
+        ],
+        [
+          203,
+          741,
+          22,
+          14
+        ],
+        [
+          46,
+          764,
+          20,
+          14
+        ],
+        [
+          515,
+          937,
+          39,
+          28
+        ],
+        [
+          545,
+          973,
+          593,
+          951,
+          624,
+          1001,
+          671,
+          1002,
+          707,
+          1059,
+          682,
+          1085,
+          593,
+          1083,
+          491,
+          1043,
+          470,
+          1011,
+          510,
+          962
+        ],
+        [
+          633,
+          991,
+          38,
+          20
+        ],
+        [
+          205,
+          1064,
+          25,
+          15
+        ],
+        [
+          276,
+          1156,
+          36,
+          16
+        ],
+        [
+          143,
+          1181,
+          21,
+          14
+        ],
+        [
+          445,
+          1149,
+          18,
+          11
+        ],
+        [
+          58,
+          1165,
+          21,
+          11
+        ]
+      ]
+    ],
+    [
+      "中南草地岩石",
+      0,
+      [
+        [
+          651,
+          807,
+          679,
+          785,
+          713,
+          780,
+          761,
+          758,
+          787,
+          769,
+          814,
+          805,
+          849,
+          840,
+          824,
+          871,
+          754,
+          861,
+          720,
+          833
+        ],
+        [
+          880,
+          827,
+          18,
+          12
+        ],
+        [
+          954,
+          688,
+          18,
+          10
+        ],
+        [
+          800,
+          982,
+          25,
+          12
+        ],
+        [
+          813,
+          1061,
+          43,
+          22
+        ],
+        [
+          753,
+          1040,
+          24,
+          13
+        ],
+        [
+          1008,
+          1080,
+          1040,
+          1028,
+          1088,
+          1008,
+          1147,
+          1048,
+          1198,
+          1063,
+          1196,
+          1099,
+          1096,
+          1111
+        ],
+        [
+          1040,
+          982,
+          37,
+          19
+        ]
+      ]
+    ],
+    [
+      "红枫林及东侧花石",
+      0,
+      [
+        [
+          1230,
+          670,
+          30,
+          19
+        ],
+        [
+          1341,
+          579,
+          20,
+          12
+        ],
+        [
+          1572,
+          673,
+          65,
+          38
+        ],
+        [
+          1624,
+          684,
+          31,
+          20
+        ],
+        [
+          1690,
+          717,
+          34,
+          25
+        ],
+        [
+          1636,
+          824,
+          32,
+          19
+        ],
+        [
+          1674,
+          872,
+          37,
+          28
+        ],
+        [
+          1580,
+          732,
+          33,
+          22
+        ],
+        [
+          1679,
+          568,
+          23,
+          16
+        ],
+        [
+          1551,
+          902,
+          32,
+          20
+        ],
+        [
+          1462,
+          947,
+          59,
+          36
+        ],
+        [
+          1533,
+          977,
+          28,
+          18
+        ],
+        [
+          1171,
+          958,
+          36,
+          21
+        ],
+        [
+          1242,
+          979,
+          24,
+          15
+        ],
+        [
+          1342,
+          873,
+          30,
+          19
+        ],
+        [
+          1814,
+          733,
+          27,
+          16
+        ],
+        [
+          1873,
+          632,
+          21,
+          14
+        ],
+        [
+          1890,
+          904,
+          29,
+          15
+        ],
+        [
+          1375,
+          1118,
+          36,
+          25
+        ],
+        [
+          1551,
+          1148,
+          19,
+          13
+        ],
+        [
+          1589,
+          1145,
+          27,
+          14
+        ],
+        [
+          1683,
+          1070,
+          32,
+          17
+        ],
+        [
+          1796,
+          1108,
+          49,
+          25
+        ],
+        [
+          1886,
+          1141,
+          25,
+          15
+        ],
+        [
+          1258,
+          1174,
+          26,
+          15
+        ],
+        [
+          1719,
+          1177,
+          17,
+          10
+        ]
+      ]
+    ],
+    [
+      "青石坛基座与台阶两翼",
+      0,
+      [
+        [
+          1380,
+          743,
+          169,
+          109
+        ],
+        [
+          1215,
+          728,
+          1286,
+          748,
+          1364,
+          799,
+          1331,
+          846,
+          1276,
+          884,
+          1154,
+          817,
+          1152,
+          786
+        ],
+        [
+          1168,
+          781,
+          28,
+          26
+        ],
+        [
+          1316,
+          846,
+          29,
+          24
+        ]
+      ]
+    ],
+    [
+      "青石坛可走顶面和西南阶",
+      1,
+      [
+        [
+          1381,
+          720,
+          131,
+          61
+        ],
+        [
+          1280,
+          711,
+          1355,
+          773,
+          1241,
+          886,
+          1157,
+          838
+        ]
+      ]
+    ],
+    [
+      "青坛护栏",
+      0,
+      [
+        [
+          1148,
+          806,
+          1252,
+          735,
+          1269,
+          748,
+          1167,
+          823
+        ],
+        [
+          1258,
+          863,
+          1346,
+          798,
+          1360,
+          818,
+          1274,
+          885
+        ]
+      ]
+    ]
+  ],
+  "landmarks": {
+    "spawn": {
+      "x": 60,
+      "y": 0,
+      "z": 56
+    },
+    "到达1077": {
+      "x": 19.25,
+      "y": 0,
+      "z": 11.75
+    },
+    "出发1078": {
+      "x": 12.25,
+      "y": 0,
+      "z": 11.75
+    },
+    "到达1079": {
+      "x": 69.75,
+      "y": 0,
+      "z": 86.75
+    },
+    "出发1080": {
+      "x": 62.75,
+      "y": 0,
+      "z": 86.75
+    },
+    "出发1085": {
+      "x": 60.25,
+      "y": 0,
+      "z": 8.25
+    },
+    "到达1086": {
+      "x": 53.25,
+      "y": 0,
+      "z": 8.25
+    },
+    "白坛": {
+      "x": 49.712565,
+      "y": 0,
+      "z": 67.583542
+    },
+    "白坛阶顶": {
+      "x": 55.040234,
+      "y": 0,
+      "z": 63.27224
+    },
+    "白坛阶脚": {
+      "x": 59.930013,
+      "y": 0,
+      "z": 58.157135
+    },
+    "石路西": {
+      "x": 66.060482,
+      "y": 0,
+      "z": 56.476458
+    },
+    "石路上弯": {
+      "x": 80.364909,
+      "y": 0,
+      "z": 57.791771
+    },
+    "石路上折": {
+      "x": 85.327669,
+      "y": 0,
+      "z": 53.699687
+    },
+    "石路中": {
+      "x": 74.599349,
+      "y": 0,
+      "z": 49.023021
+    },
+    "石路下折": {
+      "x": 68.687826,
+      "y": 0,
+      "z": 43.25026
+    },
+    "石路下弯": {
+      "x": 76.569857,
+      "y": 0,
+      "z": 38.646667
+    },
+    "石路东": {
+      "x": 90.947266,
+      "y": 0,
+      "z": 38.646667
+    },
+    "青坛北径": {
+      "x": 93.355664,
+      "y": 0,
+      "z": 41.131146
+    },
+    "青坛西径": {
+      "x": 90.217448,
+      "y": 0,
+      "z": 32.800833
+    },
+    "青坛阶脚": {
+      "x": 98.245443,
+      "y": 0,
+      "z": 29.804844
+    },
+    "青坛阶顶": {
+      "x": 104.594857,
+      "y": 0,
+      "z": 34.627656
+    },
+    "青坛": {
+      "x": 110.725326,
+      "y": 0,
+      "z": 39.23125
+    },
+    "北径": {
+      "x": 91.677083,
+      "y": 0,
+      "z": 88.555469
+    },
+    "东北弯": {
+      "x": 123.643099,
+      "y": 0,
+      "z": 83.148073
+    },
+    "柳径": {
+      "x": 114.812305,
+      "y": 0,
+      "z": 77.594531
+    },
+    "中坪": {
+      "x": 82.919271,
+      "y": 0,
+      "z": 66.998958
+    },
+    "东缘": {
+      "x": 142.837305,
+      "y": 0,
+      "z": 53.407396
+    },
+    "西径": {
+      "x": 30.95625,
+      "y": 0,
+      "z": 50.99599
+    },
+    "西弯": {
+      "x": 18.841276,
+      "y": 0,
+      "z": 41.131146
+    },
+    "古墙西": {
+      "x": 14.243424,
+      "y": 0,
+      "z": 24.105156
+    },
+    "古墙北": {
+      "x": 51.902018,
+      "y": 0,
+      "z": 39.23125
+    },
+    "南弯": {
+      "x": 78.905273,
+      "y": 0,
+      "z": 16.140208
+    },
+    "南径": {
+      "x": 79.343164,
+      "y": 0,
+      "z": 26.881927
+    },
+    "东南": {
+      "x": 138.09349,
+      "y": 0,
+      "z": 22.20526
+    },
+    "枫林东": {
+      "x": 137.728581,
+      "y": 0,
+      "z": 39.596615
+    }
+  },
+  "blockedLandmarks": {
+    "玉兰": {
+      "x": 32.853776,
+      "y": 0,
+      "z": 66.852812
+    },
+    "白栏": {
+      "x": 47.45013,
+      "y": 0,
+      "z": 62.103073
+    },
+    "青栏": {
+      "x": 111.966016,
+      "y": 0,
+      "z": 33.385417
+    },
+    "古墙": {
+      "x": 38.327409,
+      "y": 0,
+      "z": 21.255313
+    },
+    "枫根": {
+      "x": 124.372917,
+      "y": 0,
+      "z": 42.957969
+    },
+    "东岩": {
+      "x": 100.872786,
+      "y": 0,
+      "z": 65.829792
+    },
+    "西岩": {
+      "x": 42.779297,
+      "y": 0,
+      "z": 44.346354
+    },
+    "南岩": {
+      "x": 88.465885,
+      "y": 0,
+      "z": 14.67875
+    },
+    "柳根": {
+      "x": 80.072982,
+      "y": 0,
+      "z": 74.452396
+    },
+    "西墙古树": {
+      "x": 32.634831,
+      "y": 0,
+      "z": 26.662708
+    },
+    "中岩": {
+      "x": 64.308919,
+      "y": 0,
+      "z": 32.873906
+    },
+    "北石": {
+      "x": 51.756055,
+      "y": 0,
+      "z": 80.80974
+    },
+    "西南山石": {
+      "x": 51.318164,
+      "y": 0,
+      "z": 18.916979
+    },
+    "南枫": {
+      "x": 95.764062,
+      "y": 0,
+      "z": 21.474531
+    },
+    "南柳": {
+      "x": 125.905534,
+      "y": 0,
+      "z": 8.17526
+    }
+  },
+  "reviewChains": [
+    "到达1077 出发1078",
+    "到达1079 出发1080",
+    "到达1086 出发1085",
+    "出发1078 古墙西 西弯 西径 spawn",
+    "出发1080 北径 东北弯 柳径 中坪 石路上弯",
+    "柳径 东缘 枫林东 东南",
+    "出发1085 南弯 南径 青坛阶脚",
+    "白坛 白坛阶顶 白坛阶脚 spawn 石路西 石路上弯 石路上折 石路中 石路下折 石路下弯 石路东 青坛北径 青坛西径 青坛阶脚 青坛阶顶 青坛",
+    "西弯 古墙北 石路下折"
+  ],
+  "portalSource": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+  "portalSourceSha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241",
+  "worldMetadata": [
+    {
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+      "path": "Assets/Resources/World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-nearfix-20261205/spring/baf9d344ab65449ad609affa7c8decc39643a48f3967c896f235f755cc44bd27/source.json",
+      "sha256": "9f4484487a1e0d28909f9a8da0713a6724fa3c99021382f8c9286e3e42885580"
+    },
+    {
+      "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+      "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    }
+  ],
+  "portalFields": [
+    {
+      "portalId": 1077,
+      "pairPortalId": 1078,
+      "fromSceneId": 3000,
+      "toSceneId": 6000,
+      "fromUnityX": 133.25,
+      "fromUnityZ": 118.36,
+      "toLandingUnityX": 19.25,
+      "toLandingUnityZ": 11.75,
+      "fromServerX": 118.36,
+      "fromServerY": 133.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 11.75,
+      "toLandingServerY": 19.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往林地双坛",
+      "enabled": true
+    },
+    {
+      "portalId": 1078,
+      "pairPortalId": 1077,
+      "fromSceneId": 6000,
+      "toSceneId": 3000,
+      "fromUnityX": 12.25,
+      "fromUnityZ": 11.75,
+      "toLandingUnityX": 133.25,
+      "toLandingUnityZ": 111.36,
+      "fromServerX": 11.75,
+      "fromServerY": 12.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 111.36,
+      "toLandingServerY": 133.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往碧溪石渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1079,
+      "pairPortalId": 1080,
+      "fromSceneId": 4000,
+      "toSceneId": 6000,
+      "fromUnityX": 112.25,
+      "fromUnityZ": 2.25,
+      "toLandingUnityX": 69.75,
+      "toLandingUnityZ": 86.75,
+      "fromServerX": 2.25,
+      "fromServerY": 112.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 86.75,
+      "toLandingServerY": 69.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往林地双坛",
+      "enabled": true
+    },
+    {
+      "portalId": 1080,
+      "pairPortalId": 1079,
+      "fromSceneId": 6000,
+      "toSceneId": 4000,
+      "fromUnityX": 62.75,
+      "fromUnityZ": 86.75,
+      "toLandingUnityX": 119.25,
+      "toLandingUnityZ": 2.25,
+      "fromServerX": 86.75,
+      "fromServerY": 62.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 2.25,
+      "toLandingServerY": 119.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往翠野石桥",
+      "enabled": true
+    },
+    {
+      "portalId": 1085,
+      "pairPortalId": 1086,
+      "fromSceneId": 6000,
+      "toSceneId": 7001,
+      "fromUnityX": 60.25,
+      "fromUnityZ": 8.25,
+      "toLandingUnityX": 78.25,
+      "toLandingUnityZ": 142.75,
+      "fromServerX": 8.25,
+      "fromServerY": 60.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 142.75,
+      "toLandingServerY": 78.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往溪洞草甸",
+      "enabled": true
+    },
+    {
+      "portalId": 1086,
+      "pairPortalId": 1085,
+      "fromSceneId": 7001,
+      "toSceneId": 6000,
+      "fromUnityX": 78.25,
+      "fromUnityZ": 149.75,
+      "toLandingUnityX": 53.25,
+      "toLandingUnityZ": 8.25,
+      "fromServerX": 149.75,
+      "fromServerY": 78.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 8.25,
+      "toLandingServerY": 53.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往林地双坛",
+      "enabled": true
+    }
+  ],
+  "portalsTested": [
+    {
+      "exit": 1078,
+      "landing": 1077,
+      "toScene": 3000,
+      "direction": "West",
+      "radius": 3.2,
+      "fullWorldCells": 129,
+      "insideCells": 117,
+      "onMeshCells": 117,
+      "radiusBeyondEffectiveRectM": 0.8875,
+      "exitWorld": [
+        12.25,
+        11.75
+      ],
+      "landingWorld": [
+        19.25,
+        11.75
+      ],
+      "direct": true
+    },
+    {
+      "exit": 1080,
+      "landing": 1079,
+      "toScene": 4000,
+      "direction": "North",
+      "radius": 3.2,
+      "fullWorldCells": 129,
+      "insideCells": 129,
+      "onMeshCells": 129,
+      "radiusBeyondEffectiveRectM": 0,
+      "exitWorld": [
+        62.75,
+        86.75
+      ],
+      "landingWorld": [
+        69.75,
+        86.75
+      ],
+      "direct": true
+    },
+    {
+      "exit": 1085,
+      "landing": 1086,
+      "toScene": 7001,
+      "direction": "South",
+      "radius": 3.2,
+      "fullWorldCells": 129,
+      "insideCells": 129,
+      "onMeshCells": 129,
+      "radiusBeyondEffectiveRectM": 0,
+      "exitWorld": [
+        60.25,
+        8.25
+      ],
+      "landingWorld": [
+        53.25,
+        8.25
+      ],
+      "direct": true
+    }
+  ],
+  "legacyReference": {
+    "worldRect": {
+      "x": 0,
+      "y": 0,
+      "width": 160,
+      "height": 96
+    },
+    "effectiveWorldRect": {
+      "x": 9.9375,
+      "y": 4.15625,
+      "width": 140.125,
+      "height": 87.6875
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 636,
+      "y": 266,
+      "width": 8968,
+      "height": 5612
+    },
+    "referenceWidth": 1585,
+    "referenceHeight": 992,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 192,
+    "spawnWorld": {
+      "x": 60,
+      "y": 0,
+      "z": 56
+    },
+    "revision": "pc06000-lindi-hd4x-nearfix-20261205",
+    "sourcePath": "Assets/Resources/World/QdaoMaps20261102/map06000/pc06000-lindi-hd4x-nearfix-20261205/spring/baf9d344ab65449ad609affa7c8decc39643a48f3967c896f235f755cc44bd27/source.json",
+    "server": "Server XYZ = Unity (Z,X,0). All six local coordinates checked. No old imagery or walkmask used.",
+    "imageRectUnits": "Reference 10240x6144 runtime frame, effective x=636..9604 y=266..5878. New master uses full local pixel rect, no padding."
+  }
+}

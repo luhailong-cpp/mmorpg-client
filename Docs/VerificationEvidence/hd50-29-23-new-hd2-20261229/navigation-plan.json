@@ -1,0 +1,1225 @@
+{
+  "key": "beihai-beach",
+  "sceneId": 23,
+  "revision": "hd50-29-23-new-hd2-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 160.0,
+      "height": 160.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 19.375,
+      "width": 156.25,
+      "height": 140.625
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 320,
+    "spawnWorld": {
+      "x": 58.25,
+      "y": 0.0,
+      "z": 78.25
+    },
+    "referenceWidth": 4000,
+    "referenceHeight": 3600,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 8000,
+      "height": 7200
+    }
+  },
+  "legacyReference": {
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "path": "Assets/Resources/World/QdaoMaps20261102/beihai-beach/beihai-beach-hd4x-20261202-v001/spring/724bab8483f5e926713c1cf5d1ea390161a5e9f0e1be89652c50045f604890b9/source.json",
+    "sha256": "88b4ff391b08842f033c60d96d5a33b3da6bd156e9fb943f24fdebd788d5dd87"
+  },
+  "portalSource": {
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+    "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+  },
+  "localPortals": [
+    {
+      "portalId": 1029,
+      "pairPortalId": 1030,
+      "fromSceneId": 23007,
+      "toSceneId": 23,
+      "fromUnityX": 30.25,
+      "fromUnityZ": 315.75,
+      "toLandingUnityX": 55.25,
+      "toLandingUnityZ": 35.25,
+      "fromServerX": 315.75,
+      "fromServerY": 30.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 35.25,
+      "toLandingServerY": 55.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 2,
+      "displayName": "通往北海沙滩",
+      "enabled": true
+    },
+    {
+      "portalId": 1030,
+      "pairPortalId": 1029,
+      "fromSceneId": 23,
+      "toSceneId": 23007,
+      "fromUnityX": 55.25,
+      "fromUnityZ": 28.25,
+      "toLandingUnityX": 30.25,
+      "toLandingUnityZ": 308.75,
+      "fromServerX": 28.25,
+      "fromServerY": 55.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 308.75,
+      "toLandingServerY": 30.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 2,
+      "displayName": "通往听涛渔寨",
+      "enabled": true
+    },
+    {
+      "portalId": 1031,
+      "pairPortalId": 1032,
+      "fromSceneId": 23,
+      "toSceneId": 2,
+      "fromUnityX": 2.75,
+      "fromUnityZ": 63.25,
+      "toLandingUnityX": 385.17,
+      "toLandingUnityZ": 144.17,
+      "fromServerX": 63.25,
+      "fromServerY": 2.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 144.17,
+      "toLandingServerY": 385.17,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 2,
+      "displayName": "通往八景岛",
+      "enabled": true
+    },
+    {
+      "portalId": 1032,
+      "pairPortalId": 1031,
+      "fromSceneId": 2,
+      "toSceneId": 23,
+      "fromUnityX": 392.17,
+      "fromUnityZ": 144.17,
+      "toLandingUnityX": 4.25,
+      "toLandingUnityZ": 56.25,
+      "fromServerX": 144.17,
+      "fromServerY": 392.17,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 56.25,
+      "toLandingServerY": 4.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 2,
+      "displayName": "通往北海沙滩",
+      "enabled": true
+    },
+    {
+      "portalId": 1033,
+      "pairPortalId": 1034,
+      "fromSceneId": 23,
+      "toSceneId": 9000,
+      "fromUnityX": 152.25,
+      "fromUnityZ": 82.25,
+      "toLandingUnityX": 11.0,
+      "toLandingUnityZ": 85.0,
+      "fromServerX": 82.25,
+      "fromServerY": 152.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 85.0,
+      "toLandingServerY": 11.0,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 2,
+      "displayName": "通往观海长堤",
+      "enabled": true
+    },
+    {
+      "portalId": 1034,
+      "pairPortalId": 1033,
+      "fromSceneId": 9000,
+      "toSceneId": 23,
+      "fromUnityX": 3.0,
+      "fromUnityZ": 85.0,
+      "toLandingUnityX": 152.25,
+      "toLandingUnityZ": 89.25,
+      "fromServerX": 85.0,
+      "fromServerY": 3.0,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 89.25,
+      "toLandingServerY": 152.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 2,
+      "displayName": "通往北海沙滩",
+      "enabled": true
+    }
+  ],
+  "serverAxes": "Unity (X,0,Z) to server (Z,X,0)",
+  "coordinates": "1792x1610 context, top left, X east, Z north. u=1792*X/156.25, v=1610*(160-Z)/140.625. Artwork uses the effective rectangle only. Layout includes the full 160m square, east and south padding blocked.",
+  "sampling": "World Z row 319-floor(2*Z), X column floor(2*X), center of each clipped cell, base footprints of solid features. Protrusions above ground, surf on wet sand, reed tips, loose shells and sand remain passable. Keep spawn component (4-neighbours).",
+  "blockedPolygons": {
+    "海面礁群灯塔": [
+      [
+        0,
+        0
+      ],
+      [
+        1170,
+        0
+      ],
+      [
+        904,
+        104
+      ],
+      [
+        767,
+        159
+      ],
+      [
+        706,
+        218
+      ],
+      [
+        601,
+        261
+      ],
+      [
+        655,
+        309
+      ],
+      [
+        708,
+        345
+      ],
+      [
+        609,
+        367
+      ],
+      [
+        566,
+        372
+      ],
+      [
+        608,
+        428
+      ],
+      [
+        551,
+        444
+      ],
+      [
+        469,
+        436
+      ],
+      [
+        388,
+        488
+      ],
+      [
+        327,
+        479
+      ],
+      [
+        278,
+        511
+      ],
+      [
+        227,
+        501
+      ],
+      [
+        160,
+        532
+      ],
+      [
+        0,
+        540
+      ]
+    ],
+    "沉船主船和锚桶": [
+      [
+        1004,
+        500
+      ],
+      [
+        1067,
+        484
+      ],
+      [
+        1105,
+        459
+      ],
+      [
+        1165,
+        448
+      ],
+      [
+        1157,
+        406
+      ],
+      [
+        1190,
+        407
+      ],
+      [
+        1284,
+        436
+      ],
+      [
+        1445,
+        447
+      ],
+      [
+        1557,
+        464
+      ],
+      [
+        1529,
+        471
+      ],
+      [
+        1400,
+        482
+      ],
+      [
+        1298,
+        487
+      ],
+      [
+        1254,
+        504
+      ],
+      [
+        1266,
+        534
+      ],
+      [
+        1237,
+        553
+      ],
+      [
+        1192,
+        530
+      ],
+      [
+        1191,
+        507
+      ],
+      [
+        1139,
+        503
+      ],
+      [
+        1085,
+        519
+      ],
+      [
+        1058,
+        530
+      ],
+      [
+        1029,
+        519
+      ],
+      [
+        1063,
+        502
+      ]
+    ],
+    "断肋船与木桶": [
+      [
+        1263,
+        606
+      ],
+      [
+        1303,
+        589
+      ],
+      [
+        1313,
+        575
+      ],
+      [
+        1372,
+        583
+      ],
+      [
+        1466,
+        572
+      ],
+      [
+        1573,
+        536
+      ],
+      [
+        1587,
+        569
+      ],
+      [
+        1641,
+        577
+      ],
+      [
+        1624,
+        598
+      ],
+      [
+        1558,
+        612
+      ],
+      [
+        1511,
+        620
+      ],
+      [
+        1383,
+        618
+      ],
+      [
+        1350,
+        634
+      ],
+      [
+        1313,
+        611
+      ],
+      [
+        1261,
+        614
+      ]
+    ],
+    "西松与芒草": [
+      [
+        83,
+        907
+      ],
+      [
+        158,
+        894
+      ],
+      [
+        180,
+        877
+      ],
+      [
+        216,
+        900
+      ],
+      [
+        283,
+        906
+      ],
+      [
+        302,
+        921
+      ],
+      [
+        372,
+        918
+      ],
+      [
+        410,
+        926
+      ],
+      [
+        435,
+        889
+      ],
+      [
+        535,
+        876
+      ],
+      [
+        654,
+        892
+      ],
+      [
+        570,
+        905
+      ],
+      [
+        492,
+        920
+      ],
+      [
+        579,
+        927
+      ],
+      [
+        625,
+        969
+      ],
+      [
+        521,
+        970
+      ],
+      [
+        502,
+        1014
+      ],
+      [
+        448,
+        1007
+      ],
+      [
+        386,
+        982
+      ],
+      [
+        330,
+        994
+      ],
+      [
+        298,
+        1032
+      ],
+      [
+        163,
+        1019
+      ],
+      [
+        125,
+        951
+      ],
+      [
+        73,
+        970
+      ],
+      [
+        159,
+        920
+      ]
+    ],
+    "东部石脊": [
+      [
+        1234,
+        877
+      ],
+      [
+        1356,
+        847
+      ],
+      [
+        1392,
+        826
+      ],
+      [
+        1468,
+        815
+      ],
+      [
+        1457,
+        850
+      ],
+      [
+        1540,
+        864
+      ],
+      [
+        1499,
+        887
+      ],
+      [
+        1380,
+        886
+      ],
+      [
+        1371,
+        875
+      ],
+      [
+        1315,
+        881
+      ]
+    ],
+    "东北风化石": [
+      [
+        1534,
+        810
+      ],
+      [
+        1580,
+        790
+      ],
+      [
+        1641,
+        782
+      ],
+      [
+        1661,
+        795
+      ],
+      [
+        1601,
+        805
+      ]
+    ],
+    "东部石孔": [
+      [
+        1233,
+        1051
+      ],
+      [
+        1300,
+        1023
+      ],
+      [
+        1346,
+        1002
+      ],
+      [
+        1395,
+        1009
+      ],
+      [
+        1422,
+        980
+      ],
+      [
+        1496,
+        954
+      ],
+      [
+        1534,
+        963
+      ],
+      [
+        1500,
+        1002
+      ],
+      [
+        1561,
+        1023
+      ],
+      [
+        1648,
+        1015
+      ],
+      [
+        1673,
+        1061
+      ],
+      [
+        1563,
+        1075
+      ],
+      [
+        1439,
+        1054
+      ],
+      [
+        1370,
+        1066
+      ],
+      [
+        1406,
+        1020
+      ],
+      [
+        1333,
+        1041
+      ]
+    ],
+    "中段断岩": [
+      [
+        1122,
+        1007
+      ],
+      [
+        1182,
+        984
+      ],
+      [
+        1247,
+        963
+      ],
+      [
+        1269,
+        968
+      ],
+      [
+        1242,
+        1001
+      ]
+    ],
+    "西南角": [
+      [
+        0,
+        1472
+      ],
+      [
+        116,
+        1465
+      ],
+      [
+        183,
+        1486
+      ],
+      [
+        219,
+        1506
+      ],
+      [
+        264,
+        1515
+      ],
+      [
+        336,
+        1519
+      ],
+      [
+        358,
+        1537
+      ],
+      [
+        226,
+        1555
+      ],
+      [
+        135,
+        1572
+      ],
+      [
+        0,
+        1545
+      ]
+    ],
+    "东南角": [
+      [
+        1270,
+        1530
+      ],
+      [
+        1351,
+        1506
+      ],
+      [
+        1434,
+        1486
+      ],
+      [
+        1518,
+        1453
+      ],
+      [
+        1607,
+        1418
+      ],
+      [
+        1648,
+        1404
+      ],
+      [
+        1636,
+        1440
+      ],
+      [
+        1664,
+        1451
+      ],
+      [
+        1738,
+        1440
+      ],
+      [
+        1792,
+        1464
+      ],
+      [
+        1792,
+        1552
+      ],
+      [
+        1668,
+        1543
+      ],
+      [
+        1540,
+        1552
+      ],
+      [
+        1502,
+        1530
+      ],
+      [
+        1428,
+        1574
+      ],
+      [
+        1377,
+        1558
+      ],
+      [
+        1418,
+        1525
+      ]
+    ],
+    "松根外延": [
+      [
+        44,
+        935
+      ],
+      [
+        159,
+        901
+      ],
+      [
+        167,
+        936
+      ],
+      [
+        70,
+        972
+      ],
+      [
+        100,
+        942
+      ]
+    ],
+    "东船断木": [
+      [
+        1531,
+        467
+      ],
+      [
+        1588,
+        453
+      ],
+      [
+        1629,
+        534
+      ],
+      [
+        1578,
+        567
+      ],
+      [
+        1551,
+        510
+      ]
+    ]
+  },
+  "blockedEllipsesCenterRadii": [
+    [
+      436,
+      535,
+      48,
+      17
+    ],
+    [
+      462,
+      493,
+      36,
+      12
+    ],
+    [
+      1122,
+      208,
+      53,
+      16
+    ],
+    [
+      1640,
+      133,
+      48,
+      17
+    ],
+    [
+      967,
+      526,
+      32,
+      11
+    ],
+    [
+      1623,
+      445,
+      37,
+      13
+    ],
+    [
+      1587,
+      463,
+      18,
+      23
+    ],
+    [
+      609,
+      893,
+      38,
+      15
+    ],
+    [
+      173,
+      1058,
+      23,
+      14
+    ],
+    [
+      305,
+      1057,
+      27,
+      11
+    ],
+    [
+      1071,
+      956,
+      34,
+      13
+    ],
+    [
+      1597,
+      927,
+      41,
+      17
+    ],
+    [
+      1458,
+      1111,
+      62,
+      13
+    ],
+    [
+      1145,
+      1120,
+      30,
+      11
+    ],
+    [
+      1643,
+      878,
+      47,
+      14
+    ],
+    [
+      1509,
+      648,
+      43,
+      12
+    ],
+    [
+      1149,
+      530,
+      34,
+      8
+    ],
+    [
+      1333,
+      1081,
+      34,
+      14
+    ],
+    [
+      1371,
+      1105,
+      21,
+      10
+    ],
+    [
+      470,
+      1010,
+      33,
+      12
+    ]
+  ],
+  "openStairs": [
+    [
+      392,
+      395
+    ],
+    [
+      438,
+      381
+    ],
+    [
+      515,
+      446
+    ],
+    [
+      473,
+      471
+    ]
+  ],
+  "probesXZ": {
+    "出生": [
+      58.25,
+      78.25
+    ],
+    "1029": [
+      55.25,
+      35.25
+    ],
+    "1030": [
+      55.25,
+      28.25
+    ],
+    "1031": [
+      2.75,
+      63.25
+    ],
+    "1032": [
+      4.25,
+      56.25
+    ],
+    "1033": [
+      152.25,
+      82.25
+    ],
+    "1034": [
+      152.25,
+      89.25
+    ],
+    "塔门": [
+      36.27232,
+      125.41149
+    ],
+    "中阶": [
+      39.32408,
+      123.14053
+    ],
+    "阶底": [
+      43.16057,
+      120.43284
+    ],
+    "潮线": [
+      57.89621,
+      123.14053
+    ],
+    "北滩": [
+      106.37556,
+      152.13898
+    ],
+    "船北": [
+      123.20382,
+      134.75738
+    ],
+    "船首": [
+      90.50642,
+      123.92663
+    ],
+    "锚南": [
+      104.45731,
+      110.56289
+    ],
+    "船南": [
+      119.45452,
+      99.47011
+    ],
+    "东径": [
+      151.10561,
+      100.25621
+    ],
+    "滩心": [
+      74.72447,
+      94.5788
+    ],
+    "松西": [
+      3.66211,
+      89.60016
+    ],
+    "松北": [
+      31.82547,
+      100.95497
+    ],
+    "松南": [
+      43.07338,
+      63.57143
+    ],
+    "西潮口": [
+      6.80106,
+      107.94255
+    ],
+    "东石北": [
+      108.72977,
+      89.16343
+    ],
+    "东石南": [
+      118.93136,
+      58.50543
+    ],
+    "南岗": [
+      82.04869,
+      45.75311
+    ],
+    "东南滩": [
+      114.13574,
+      40.33773
+    ],
+    "西南滩": [
+      23.01897,
+      40.77446
+    ]
+  },
+  "blockedXZ": {
+    "海": [
+      11.50949,
+      149.78067
+    ],
+    "灯塔": [
+      30.69196,
+      129.60404
+    ],
+    "塔基": [
+      30.69196,
+      123.40256
+    ],
+    "礁群": [
+      18.22335,
+      129.25466
+    ],
+    "右礁": [
+      46.03795,
+      128.46856
+    ],
+    "大船": [
+      105.67801,
+      121.1316
+    ],
+    "锚": [
+      107.77065,
+      113.35792
+    ],
+    "木桶": [
+      117.01311,
+      107.59317
+    ],
+    "断船": [
+      131.92313,
+      108.90334
+    ],
+    "松根": [
+      17.00265,
+      81.38975
+    ],
+    "芒草": [
+      38.53934,
+      78.07065
+    ],
+    "南角草": [
+      8.89369,
+      27.93478
+    ],
+    "石洞": [
+      129.56892,
+      73.17935
+    ],
+    "东石": [
+      125.38365,
+      84.53416
+    ],
+    "南崖": [
+      136.89314,
+      30.1184
+    ]
+  },
+  "reviewRoutes": [
+    [
+      "出生",
+      "滩心",
+      "潮线",
+      "阶底",
+      "中阶",
+      "塔门"
+    ],
+    [
+      "1030",
+      "1029",
+      "西南滩",
+      "1032",
+      "1031",
+      "西潮口",
+      "松北",
+      "阶底"
+    ],
+    [
+      "1033",
+      "1034",
+      "东径",
+      "船北",
+      "北滩",
+      "潮线"
+    ],
+    [
+      "1029",
+      "南岗",
+      "东石南",
+      "船南",
+      "1034"
+    ],
+    [
+      "出生",
+      "松南",
+      "1031"
+    ],
+    [
+      "滩心",
+      "船首",
+      "锚南",
+      "船南"
+    ],
+    [
+      "南岗",
+      "东南滩",
+      "1033"
+    ]
+  ],
+  "triggerChecks": {
+    "1030": {
+      "center": [
+        55.25,
+        28.25
+      ],
+      "triggerRadiusMeters": 3.2,
+      "withinEffectiveRect": 129,
+      "walkable": 129,
+      "overhangMeters": 0
+    },
+    "1031": {
+      "center": [
+        2.75,
+        63.25
+      ],
+      "triggerRadiusMeters": 3.2,
+      "withinEffectiveRect": 124,
+      "walkable": 124,
+      "overhangMeters": 0.45
+    },
+    "1033": {
+      "center": [
+        152.25,
+        82.25
+      ],
+      "triggerRadiusMeters": 3.2,
+      "withinEffectiveRect": 129,
+      "walkable": 129,
+      "overhangMeters": 0
+    }
+  }
+}
