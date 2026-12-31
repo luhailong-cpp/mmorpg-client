@@ -1,0 +1,1622 @@
+{
+  "schemaVersion": 1,
+  "planSha256": "196e26fdc5707c710d87d9b740d1079cf66b541f688aa38610ca15087aa7ca67",
+  "navigationPlanSha256": "196e26fdc5707c710d87d9b740d1079cf66b541f688aa38610ca15087aa7ca67",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": -1.9547511312217125,
+      "width": 227.04072398190044,
+      "height": 145.9547511312217
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 5.953125,
+      "width": 224.0,
+      "height": 138.046875
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 455,
+    "walkmaskRows": 292,
+    "spawnWorld": {
+      "x": 112.1875,
+      "y": 0.0,
+      "z": 64.0
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 10112
+    },
+    "referenceWidth": 16384,
+    "referenceHeight": 10112
+  },
+  "stats": {
+    "walkableCells": 63553,
+    "totalCells": 132860,
+    "blockedCells": 69307,
+    "walkableFraction": 0.47834562697576394,
+    "effectiveCenterCount": 123648,
+    "effectiveFraction": 0.5139832427536232,
+    "componentCount": 1,
+    "componentSizes": [
+      63553
+    ],
+    "spawnComponent": 0,
+    "landmarks": {
+      "spawn": {
+        "world": {
+          "x": 112.1875,
+          "y": 0,
+          "z": 64
+        },
+        "component": 0
+      },
+      "1055": {
+        "world": {
+          "x": 23.25,
+          "y": 0,
+          "z": 78.8
+        },
+        "component": 0
+      },
+      "1056": {
+        "world": {
+          "x": 16.25,
+          "y": 0,
+          "z": 78.8
+        },
+        "component": 0
+      },
+      "1057": {
+        "world": {
+          "x": 218.25,
+          "y": 0,
+          "z": 53.8
+        },
+        "component": 0
+      },
+      "1058": {
+        "world": {
+          "x": 211.25,
+          "y": 0,
+          "z": 54.3
+        },
+        "component": 0
+      },
+      "northGate": {
+        "world": {
+          "x": 119.34222222222222,
+          "y": 0,
+          "z": 138.90556086858686
+        },
+        "component": 0
+      },
+      "plaza": {
+        "world": {
+          "x": 134.4,
+          "y": 0,
+          "z": 99.64110317281728
+        },
+        "component": 0
+      },
+      "cliffWalk": {
+        "world": {
+          "x": 44.92444444444445,
+          "y": 0,
+          "z": 121.6341696669667
+        },
+        "component": 0
+      },
+      "northShrine": {
+        "world": {
+          "x": 71.92888888888889,
+          "y": 0,
+          "z": 108.8359445319532
+        },
+        "component": 0
+      },
+      "pavilion": {
+        "world": {
+          "x": 32.48,
+          "y": 0,
+          "z": 49.81500337533754
+        },
+        "component": 0
+      },
+      "kiln": {
+        "world": {
+          "x": 82.00888888888889,
+          "y": 0,
+          "z": 73.67188906390639
+        },
+        "component": 0
+      },
+      "taiChi": {
+        "world": {
+          "x": 112.24888888888889,
+          "y": 0,
+          "z": 65.59533922142214
+        },
+        "component": 0
+      },
+      "eastGate": {
+        "world": {
+          "x": 175.71555555555557,
+          "y": 0,
+          "z": 99.51684855985599
+        },
+        "component": 0
+      },
+      "eastCourt": {
+        "world": {
+          "x": 191.64444444444445,
+          "y": 0,
+          "z": 105.1083061431143
+        },
+        "component": 0
+      },
+      "island": {
+        "world": {
+          "x": 170.61333333333334,
+          "y": 0,
+          "z": 127.8469003150315
+        },
+        "component": 0
+      },
+      "westMeadow": {
+        "world": {
+          "x": 33.47555555555556,
+          "y": 0,
+          "z": 74.16890751575157
+        },
+        "component": 0
+      },
+      "southPath": {
+        "world": {
+          "x": 100.05333333333333,
+          "y": 0,
+          "z": 12.041601035103497
+        },
+        "component": 0
+      },
+      "terraces": {
+        "world": {
+          "x": 202.84444444444443,
+          "y": 0,
+          "z": 42.85674504950495
+        },
+        "component": 0
+      },
+      "southShore": {
+        "world": {
+          "x": 172.85333333333332,
+          "y": 0,
+          "z": 20.366660103510355
+        },
+        "component": 0
+      },
+      "hut": {
+        "world": {
+          "x": 26.506666666666668,
+          "y": 0,
+          "z": 14.27818406840683
+        },
+        "component": 0
+      },
+      "bridge1_0": {
+        "world": {
+          "x": 112.12444444444445,
+          "y": 0,
+          "z": 77.52378206570657
+        },
+        "component": 0
+      },
+      "bridge1_1": {
+        "world": {
+          "x": 119.46666666666667,
+          "y": 0,
+          "z": 84.60629500450045
+        },
+        "component": 0
+      },
+      "bridge1_2": {
+        "world": {
+          "x": 123.82222222222222,
+          "y": 0,
+          "z": 85.60033190819081
+        },
+        "component": 0
+      },
+      "bridge1_3": {
+        "world": {
+          "x": 129.54666666666665,
+          "y": 0,
+          "z": 86.34585958595859
+        },
+        "component": 0
+      },
+      "bridge2_0": {
+        "world": {
+          "x": 176.33777777777777,
+          "y": 0,
+          "z": 66.34086689918992
+        },
+        "component": 0
+      },
+      "bridge2_1": {
+        "world": {
+          "x": 182.56,
+          "y": 0,
+          "z": 66.8378853510351
+        },
+        "component": 0
+      },
+      "bridge2_2": {
+        "world": {
+          "x": 186.79111111111112,
+          "y": 0,
+          "z": 65.71959383438343
+        },
+        "component": 0
+      },
+      "bridge2_3": {
+        "world": {
+          "x": 194.38222222222223,
+          "y": 0,
+          "z": 59.879627025202524
+        },
+        "component": 0
+      },
+      "bridge2_4": {
+        "world": {
+          "x": 198.48888888888888,
+          "y": 0,
+          "z": 59.38260857335733
+        },
+        "component": 0
+      },
+      "bridge3_0": {
+        "world": {
+          "x": 143.98222222222222,
+          "y": 0,
+          "z": 31.301066044104417
+        },
+        "component": 0
+      },
+      "bridge3_1": {
+        "world": {
+          "x": 152.94222222222223,
+          "y": 0,
+          "z": 30.92830220522052
+        },
+        "component": 0
+      },
+      "bridge3_2": {
+        "world": {
+          "x": 159.2888888888889,
+          "y": 0,
+          "z": 29.312992236723673
+        },
+        "component": 0
+      },
+      "bridge3_3": {
+        "world": {
+          "x": 167.37777777777777,
+          "y": 0,
+          "z": 23.84578926642665
+        },
+        "component": 0
+      },
+      "bridge3_4": {
+        "world": {
+          "x": 171.11111111111111,
+          "y": 0,
+          "z": 21.484951620162022
+        },
+        "component": 0
+      },
+      "bridge4_0": {
+        "world": {
+          "x": 27.875555555555554,
+          "y": 0,
+          "z": 15.272220972097216
+        },
+        "component": 0
+      },
+      "bridge4_1": {
+        "world": {
+          "x": 34.346666666666664,
+          "y": 0,
+          "z": 20.73942394239424
+        },
+        "component": 0
+      },
+      "bridge4_2": {
+        "world": {
+          "x": 38.702222222222225,
+          "y": 0,
+          "z": 22.727497749774983
+        },
+        "component": 0
+      },
+      "bridge4_3": {
+        "world": {
+          "x": 46.791111111111114,
+          "y": 0,
+          "z": 24.715571557155712
+        },
+        "component": 0
+      }
+    },
+    "routeMeasurements": [
+      {
+        "start": "spawn",
+        "end": "1055",
+        "meters": 90.1753,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1055",
+        "end": "spawn",
+        "meters": 91.0012,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "1056",
+        "meters": 97.6934,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "spawn",
+        "meters": 97.6934,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "1057",
+        "meters": 132.0438,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1057",
+        "end": "spawn",
+        "meters": 132.1791,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "1058",
+        "meters": 125.2816,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1058",
+        "end": "spawn",
+        "meters": 125.4169,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1055",
+        "end": "1056",
+        "meters": 7.0,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "1055",
+        "meters": 7.0,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1055",
+        "end": "1057",
+        "meters": 211.0631,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1057",
+        "end": "1055",
+        "meters": 209.7741,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1055",
+        "end": "1058",
+        "meters": 204.3009,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1058",
+        "end": "1055",
+        "meters": 203.0119,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "1057",
+        "meters": 217.7553,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1057",
+        "end": "1056",
+        "meters": 217.8899,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "1058",
+        "meters": 210.9931,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1058",
+        "end": "1056",
+        "meters": 211.1277,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1057",
+        "end": "1058",
+        "meters": 7.0178,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1058",
+        "end": "1057",
+        "meters": 7.0178,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "northGate",
+        "meters": 77.0289,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "northGate",
+        "end": "spawn",
+        "meters": 77.0289,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "northGate",
+        "meters": 160.087,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "northGate",
+        "end": "1056",
+        "meters": 163.0942,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "plaza",
+        "meters": 42.9117,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "plaza",
+        "end": "spawn",
+        "meters": 42.9117,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "plaza",
+        "meters": 126.6167,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "plaza",
+        "end": "1056",
+        "meters": 127.8078,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "cliffWalk",
+        "meters": 112.2959,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "cliffWalk",
+        "end": "spawn",
+        "meters": 111.5896,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "cliffWalk",
+        "meters": 195.3522,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "cliffWalk",
+        "end": "1056",
+        "meters": 196.5301,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "northShrine",
+        "meters": 76.5819,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "northShrine",
+        "end": "spawn",
+        "meters": 76.5819,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "northShrine",
+        "meters": 159.6383,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "northShrine",
+        "end": "1056",
+        "meters": 161.7428,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "pavilion",
+        "meters": 91.9265,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "pavilion",
+        "end": "spawn",
+        "meters": 91.212,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "pavilion",
+        "meters": 35.1216,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "pavilion",
+        "end": "1056",
+        "meters": 35.1216,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "kiln",
+        "meters": 31.6906,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "kiln",
+        "end": "spawn",
+        "meters": 31.6906,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "kiln",
+        "meters": 66.0892,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "kiln",
+        "end": "1056",
+        "meters": 67.1418,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "taiChi",
+        "meters": 1.5965,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "taiChi",
+        "end": "spawn",
+        "meters": 1.5965,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "taiChi",
+        "meters": 97.497,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "taiChi",
+        "end": "1056",
+        "meters": 97.497,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "eastGate",
+        "meters": 78.8331,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "eastGate",
+        "end": "spawn",
+        "meters": 78.8887,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "eastGate",
+        "meters": 163.3533,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "eastGate",
+        "end": "1056",
+        "meters": 164.5995,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "eastCourt",
+        "meters": 95.7015,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "eastCourt",
+        "end": "spawn",
+        "meters": 95.8464,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "eastCourt",
+        "meters": 180.2217,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "eastCourt",
+        "end": "1056",
+        "meters": 186.5122,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "island",
+        "meters": 90.261,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "island",
+        "end": "spawn",
+        "meters": 88.9381,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "island",
+        "meters": 174.0932,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "island",
+        "end": "1056",
+        "meters": 174.5662,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "westMeadow",
+        "meters": 79.8477,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "westMeadow",
+        "end": "spawn",
+        "meters": 79.8477,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "westMeadow",
+        "meters": 17.846,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "westMeadow",
+        "end": "1056",
+        "meters": 17.846,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "southPath",
+        "meters": 131.2623,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "southPath",
+        "end": "spawn",
+        "meters": 131.2623,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "southPath",
+        "meters": 144.542,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "southPath",
+        "end": "1056",
+        "meters": 147.2738,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "terraces",
+        "meters": 126.5417,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "terraces",
+        "end": "spawn",
+        "meters": 126.6769,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "terraces",
+        "meters": 212.2531,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "terraces",
+        "end": "1056",
+        "meters": 212.3878,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "southShore",
+        "meters": 75.1509,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "southShore",
+        "end": "spawn",
+        "meters": 74.8938,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "southShore",
+        "meters": 170.7212,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "southShore",
+        "end": "1056",
+        "meters": 170.7212,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "hut",
+        "meters": 100.0318,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "hut",
+        "end": "spawn",
+        "meters": 100.0743,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "hut",
+        "meters": 86.4775,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "hut",
+        "end": "1056",
+        "meters": 83.0699,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge1_0",
+        "meters": 13.5239,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge1_0",
+        "end": "spawn",
+        "meters": 13.5239,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge1_0",
+        "meters": 96.3554,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_0",
+        "end": "1056",
+        "meters": 97.4991,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge1_1",
+        "meters": 21.9433,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_1",
+        "end": "spawn",
+        "meters": 21.9433,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge1_1",
+        "meters": 105.5737,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_1",
+        "end": "1056",
+        "meters": 106.7649,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge1_2",
+        "meters": 25.4655,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_2",
+        "end": "spawn",
+        "meters": 25.4655,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge1_2",
+        "meters": 109.8451,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_2",
+        "end": "1056",
+        "meters": 111.0363,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge1_3",
+        "meters": 30.8841,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_3",
+        "end": "spawn",
+        "meters": 30.8841,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge1_3",
+        "meters": 115.4037,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_3",
+        "end": "1056",
+        "meters": 116.5949,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge2_0",
+        "meters": 88.3726,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_0",
+        "end": "spawn",
+        "meters": 88.5079,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge2_0",
+        "meters": 172.8929,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_0",
+        "end": "1056",
+        "meters": 174.2187,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge2_1",
+        "meters": 94.0857,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_1",
+        "end": "spawn",
+        "meters": 94.221,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge2_1",
+        "meters": 178.606,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_1",
+        "end": "1056",
+        "meters": 179.9318,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge2_2",
+        "meters": 98.4618,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_2",
+        "end": "spawn",
+        "meters": 98.5971,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge2_2",
+        "meters": 182.9821,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_2",
+        "end": "1056",
+        "meters": 184.3079,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge2_3",
+        "meters": 107.5989,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_3",
+        "end": "spawn",
+        "meters": 107.7342,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge2_3",
+        "meters": 193.3104,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_3",
+        "end": "1056",
+        "meters": 193.445,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge2_4",
+        "meters": 111.5458,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_4",
+        "end": "spawn",
+        "meters": 111.681,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge2_4",
+        "meters": 197.2572,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge2_4",
+        "end": "1056",
+        "meters": 197.3919,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge3_0",
+        "meters": 46.8221,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_0",
+        "end": "spawn",
+        "meters": 46.8221,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge3_0",
+        "meters": 139.7491,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_0",
+        "end": "1056",
+        "meters": 139.7491,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge3_1",
+        "meters": 52.4856,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_1",
+        "end": "spawn",
+        "meters": 52.4856,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge3_1",
+        "meters": 148.6888,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_1",
+        "end": "1056",
+        "meters": 148.6888,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge3_2",
+        "meters": 58.9188,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_2",
+        "end": "spawn",
+        "meters": 58.6617,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge3_2",
+        "meters": 155.1843,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_2",
+        "end": "1056",
+        "meters": 155.1843,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge3_3",
+        "meters": 68.6645,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_3",
+        "end": "spawn",
+        "meters": 68.4074,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge3_3",
+        "meters": 164.2897,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_3",
+        "end": "1056",
+        "meters": 164.2897,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge3_4",
+        "meters": 73.0811,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_4",
+        "end": "spawn",
+        "meters": 72.824,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge3_4",
+        "meters": 168.6643,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge3_4",
+        "end": "1056",
+        "meters": 168.6643,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge4_0",
+        "meters": 98.4482,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_0",
+        "end": "spawn",
+        "meters": 98.4907,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge4_0",
+        "meters": 84.894,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge4_0",
+        "end": "1056",
+        "meters": 81.4864,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge4_1",
+        "meters": 89.0544,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge4_1",
+        "end": "spawn",
+        "meters": 89.0776,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge4_1",
+        "meters": 75.665,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge4_1",
+        "end": "1056",
+        "meters": 72.2574,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge4_2",
+        "meters": 84.2823,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_2",
+        "end": "spawn",
+        "meters": 84.3014,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge4_2",
+        "meters": 70.3977,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge4_2",
+        "end": "1056",
+        "meters": 67.7776,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "spawn",
+        "end": "bridge4_3",
+        "meters": 76.2886,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_3",
+        "end": "spawn",
+        "meters": 76.2899,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "1056",
+        "end": "bridge4_3",
+        "meters": 64.0514,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge4_3",
+        "end": "1056",
+        "meters": 64.0514,
+        "lineOfSight": false,
+        "complete": true
+      },
+      {
+        "start": "bridge1_0",
+        "end": "bridge1_1",
+        "meters": 10.2015,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge1_1",
+        "end": "bridge1_0",
+        "meters": 10.2015,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge1_1",
+        "end": "bridge1_2",
+        "meters": 4.4675,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge1_2",
+        "end": "bridge1_1",
+        "meters": 4.4675,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge1_2",
+        "end": "bridge1_3",
+        "meters": 5.7728,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge1_3",
+        "end": "bridge1_2",
+        "meters": 5.7728,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_0",
+        "end": "bridge2_1",
+        "meters": 6.242,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_1",
+        "end": "bridge2_0",
+        "meters": 6.242,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_1",
+        "end": "bridge2_2",
+        "meters": 4.3764,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_2",
+        "end": "bridge2_1",
+        "meters": 4.3764,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_2",
+        "end": "bridge2_3",
+        "meters": 9.5776,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_3",
+        "end": "bridge2_2",
+        "meters": 9.5776,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_3",
+        "end": "bridge2_4",
+        "meters": 4.1366,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge2_4",
+        "end": "bridge2_3",
+        "meters": 4.1366,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_0",
+        "end": "bridge3_1",
+        "meters": 8.9678,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_1",
+        "end": "bridge3_0",
+        "meters": 8.9678,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_1",
+        "end": "bridge3_2",
+        "meters": 6.549,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_2",
+        "end": "bridge3_1",
+        "meters": 6.549,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_2",
+        "end": "bridge3_3",
+        "meters": 9.7632,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_3",
+        "end": "bridge3_2",
+        "meters": 9.7632,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_3",
+        "end": "bridge3_4",
+        "meters": 4.4172,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge3_4",
+        "end": "bridge3_3",
+        "meters": 4.4172,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_0",
+        "end": "bridge4_1",
+        "meters": 8.4715,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_1",
+        "end": "bridge4_0",
+        "meters": 8.4715,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_1",
+        "end": "bridge4_2",
+        "meters": 4.7878,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_2",
+        "end": "bridge4_1",
+        "meters": 4.7878,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_2",
+        "end": "bridge4_3",
+        "meters": 8.3296,
+        "lineOfSight": true,
+        "complete": true
+      },
+      {
+        "start": "bridge4_3",
+        "end": "bridge4_2",
+        "meters": 8.3296,
+        "lineOfSight": true,
+        "complete": true
+      }
+    ],
+    "separatedRoutes": [],
+    "maskSha256": "c1bc054003bd85f14c644301a84eab56f798978aa889002d86a36ddf9c4f650f",
+    "maskBytes": 16608,
+    "engineAccepted": false,
+    "serverNavigationPublished": false
+  },
+  "navigationPlanPath": "Docs/VerificationEvidence/hd50-02-1007-old-detail-20261229/navigation-plan.json"
+}

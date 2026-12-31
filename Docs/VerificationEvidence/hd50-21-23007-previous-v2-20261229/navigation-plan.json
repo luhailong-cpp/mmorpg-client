@@ -1,0 +1,1255 @@
+{
+  "key": "map23007",
+  "sceneId": 23007,
+  "revision": "hd50-21-23007-previous-v2-20261229",
+  "world": {
+    "clientCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "source": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/map23007/pc23007-hd4x-v003-495-492/spring/454668a506250b74a0f40d84a286f1c920ffbcfacf5f028fabcb72609f2c032d/source.json",
+      "sha256": "e341effeab59361ebb63c3daadebc98d661e202af3710b2857f6f7c995e64763"
+    },
+    "portalSource": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    },
+    "coordinates": {
+      "referenceWidth": 8000,
+      "referenceHeight": 10000,
+      "imageRect": {
+        "x": 0,
+        "y": 0,
+        "width": 16000,
+        "height": 20000
+      },
+      "worldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 320.0
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 7.5,
+        "width": 250.0,
+        "height": 312.5
+      },
+      "cellSize": 0.5,
+      "walkmaskColumns": 512,
+      "walkmaskRows": 640,
+      "spawnWorld": {
+        "x": 108.75,
+        "y": 0.0,
+        "z": 75.625
+      }
+    },
+    "portals": [
+      {
+        "portalId": 1027,
+        "pairPortalId": 1028,
+        "fromSceneId": 6,
+        "toSceneId": 23007,
+        "fromUnityX": 294.75,
+        "fromUnityZ": 246.72,
+        "toLandingUnityX": 54.75,
+        "toLandingUnityZ": 88.75,
+        "fromServerX": 246.72,
+        "fromServerY": 294.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 88.75,
+        "toLandingServerY": 54.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "East",
+        "entryDirection": "West",
+        "portalKind": 2,
+        "displayName": "通往听涛渔寨",
+        "enabled": true
+      },
+      {
+        "portalId": 1028,
+        "pairPortalId": 1027,
+        "fromSceneId": 23007,
+        "toSceneId": 6,
+        "fromUnityX": 47.75,
+        "fromUnityZ": 88.75,
+        "toLandingUnityX": 287.25,
+        "toLandingUnityZ": 248.22,
+        "fromServerX": 88.75,
+        "fromServerY": 47.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 248.22,
+        "toLandingServerY": 287.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "West",
+        "entryDirection": "East",
+        "portalKind": 2,
+        "displayName": "通往沧澜港",
+        "enabled": true
+      },
+      {
+        "portalId": 1029,
+        "pairPortalId": 1030,
+        "fromSceneId": 23007,
+        "toSceneId": 23,
+        "fromUnityX": 30.25,
+        "fromUnityZ": 315.75,
+        "toLandingUnityX": 55.25,
+        "toLandingUnityZ": 35.25,
+        "fromServerX": 315.75,
+        "fromServerY": 30.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 35.25,
+        "toLandingServerY": 55.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 2,
+        "displayName": "通往北海沙滩",
+        "enabled": true
+      },
+      {
+        "portalId": 1030,
+        "pairPortalId": 1029,
+        "fromSceneId": 23,
+        "toSceneId": 23007,
+        "fromUnityX": 55.25,
+        "fromUnityZ": 28.25,
+        "toLandingUnityX": 30.25,
+        "toLandingUnityZ": 308.75,
+        "fromServerX": 28.25,
+        "fromServerY": 55.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 308.75,
+        "toLandingServerY": 30.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 2,
+        "displayName": "通往听涛渔寨",
+        "enabled": true
+      },
+      {
+        "portalId": 1039,
+        "pairPortalId": 1040,
+        "fromSceneId": 11000,
+        "toSceneId": 23007,
+        "fromUnityX": 77.75,
+        "fromUnityZ": 141.75,
+        "toLandingUnityX": 139.25,
+        "toLandingUnityZ": 28.25,
+        "fromServerX": 141.75,
+        "fromServerY": 77.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 28.25,
+        "toLandingServerY": 139.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 1,
+        "displayName": "通往听涛渔寨",
+        "enabled": true
+      },
+      {
+        "portalId": 1040,
+        "pairPortalId": 1039,
+        "fromSceneId": 23007,
+        "toSceneId": 11000,
+        "fromUnityX": 132.25,
+        "fromUnityZ": 28.25,
+        "toLandingUnityX": 84.75,
+        "toLandingUnityZ": 141.75,
+        "fromServerX": 28.25,
+        "fromServerY": 132.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 141.75,
+        "toLandingServerY": 84.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 1,
+        "displayName": "通往翠林渔村",
+        "enabled": true
+      }
+    ]
+  },
+  "sourcePlan": {
+    "file": "designs/hd50-21-23007-previous-v2-20261229/tile_plan.json",
+    "sha256": "47d186d479180d0c1f9f49d6452191afe9c10e396c29daa5868af9e5be46df1f",
+    "bytes": 51234
+  },
+  "drawingSize": [
+    768,
+    964
+  ],
+  "footprintRule": "NW image coordinates. Rasterize contact polygons at grid centers using OpenCV fillPoly shift=8, open docks, retain cargo, remove rock ellipses and disconnected areas. Trees and roofs use ground contact. Keep E12 and S15 padding blocked.",
+  "blocked": {
+    "bay": [
+      [
+        0,
+        424
+      ],
+      [
+        57,
+        448
+      ],
+      [
+        110,
+        478
+      ],
+      [
+        199,
+        511
+      ],
+      [
+        260,
+        546
+      ],
+      [
+        294,
+        571
+      ],
+      [
+        314,
+        600
+      ],
+      [
+        306,
+        616
+      ],
+      [
+        267,
+        631
+      ],
+      [
+        145,
+        649
+      ],
+      [
+        56,
+        664
+      ],
+      [
+        0,
+        691
+      ]
+    ],
+    "northwest": [
+      [
+        0,
+        0
+      ],
+      [
+        41,
+        0
+      ],
+      [
+        26,
+        22
+      ],
+      [
+        0,
+        26
+      ]
+    ],
+    "west bluff": [
+      [
+        0,
+        128
+      ],
+      [
+        73,
+        122
+      ],
+      [
+        94,
+        141
+      ],
+      [
+        67,
+        145
+      ],
+      [
+        41,
+        140
+      ],
+      [
+        0,
+        153
+      ]
+    ],
+    "bamboo": [
+      [
+        129,
+        157
+      ],
+      [
+        195,
+        142
+      ],
+      [
+        280,
+        139
+      ],
+      [
+        263,
+        172
+      ],
+      [
+        237,
+        185
+      ],
+      [
+        172,
+        192
+      ],
+      [
+        135,
+        179
+      ]
+    ],
+    "north headland": [
+      [
+        768,
+        8
+      ],
+      [
+        680,
+        15
+      ],
+      [
+        641,
+        37
+      ],
+      [
+        713,
+        52
+      ],
+      [
+        768,
+        52
+      ]
+    ],
+    "net terrace": [
+      [
+        768,
+        152
+      ],
+      [
+        706,
+        162
+      ],
+      [
+        629,
+        180
+      ],
+      [
+        691,
+        214
+      ],
+      [
+        713,
+        221
+      ],
+      [
+        768,
+        220
+      ]
+    ],
+    "gold house": [
+      [
+        501,
+        206
+      ],
+      [
+        605,
+        193
+      ],
+      [
+        682,
+        214
+      ],
+      [
+        691,
+        232
+      ],
+      [
+        660,
+        255
+      ],
+      [
+        643,
+        276
+      ],
+      [
+        503,
+        234
+      ]
+    ],
+    "pine": [
+      [
+        436,
+        205
+      ],
+      [
+        456,
+        192
+      ],
+      [
+        492,
+        181
+      ],
+      [
+        503,
+        193
+      ],
+      [
+        492,
+        216
+      ],
+      [
+        451,
+        220
+      ]
+    ],
+    "nets": [
+      [
+        663,
+        281
+      ],
+      [
+        739,
+        241
+      ],
+      [
+        748,
+        254
+      ],
+      [
+        675,
+        290
+      ]
+    ],
+    "jars": [
+      [
+        468,
+        226
+      ],
+      [
+        536,
+        241
+      ],
+      [
+        533,
+        253
+      ],
+      [
+        474,
+        242
+      ]
+    ],
+    "barrels": [
+      [
+        588,
+        255
+      ],
+      [
+        642,
+        271
+      ],
+      [
+        634,
+        289
+      ],
+      [
+        588,
+        274
+      ]
+    ],
+    "lookout": [
+      [
+        0,
+        353
+      ],
+      [
+        46,
+        346
+      ],
+      [
+        47,
+        330
+      ],
+      [
+        94,
+        335
+      ],
+      [
+        101,
+        354
+      ],
+      [
+        143,
+        370
+      ],
+      [
+        185,
+        377
+      ],
+      [
+        189,
+        385
+      ],
+      [
+        134,
+        384
+      ],
+      [
+        113,
+        396
+      ],
+      [
+        57,
+        410
+      ],
+      [
+        0,
+        380
+      ]
+    ],
+    "west palms": [
+      [
+        0,
+        254
+      ],
+      [
+        43,
+        242
+      ],
+      [
+        78,
+        256
+      ],
+      [
+        107,
+        252
+      ],
+      [
+        121,
+        276
+      ],
+      [
+        93,
+        282
+      ],
+      [
+        61,
+        283
+      ],
+      [
+        0,
+        299
+      ]
+    ],
+    "well": [
+      [
+        147,
+        307
+      ],
+      [
+        186,
+        296
+      ],
+      [
+        206,
+        304
+      ],
+      [
+        225,
+        320
+      ],
+      [
+        247,
+        307
+      ],
+      [
+        284,
+        315
+      ],
+      [
+        298,
+        321
+      ],
+      [
+        291,
+        334
+      ],
+      [
+        274,
+        341
+      ],
+      [
+        226,
+        339
+      ],
+      [
+        213,
+        321
+      ],
+      [
+        182,
+        330
+      ],
+      [
+        174,
+        318
+      ]
+    ],
+    "east palms": [
+      [
+        713,
+        416
+      ],
+      [
+        700,
+        391
+      ],
+      [
+        735,
+        394
+      ],
+      [
+        768,
+        376
+      ],
+      [
+        768,
+        429
+      ]
+    ],
+    "workshop": [
+      [
+        418,
+        467
+      ],
+      [
+        482,
+        438
+      ],
+      [
+        566,
+        429
+      ],
+      [
+        619,
+        424
+      ],
+      [
+        697,
+        442
+      ],
+      [
+        707,
+        481
+      ],
+      [
+        662,
+        506
+      ],
+      [
+        624,
+        491
+      ],
+      [
+        588,
+        508
+      ],
+      [
+        501,
+        489
+      ],
+      [
+        496,
+        455
+      ],
+      [
+        486,
+        449
+      ],
+      [
+        473,
+        464
+      ]
+    ],
+    "poles": [
+      [
+        662,
+        513
+      ],
+      [
+        715,
+        490
+      ],
+      [
+        731,
+        502
+      ],
+      [
+        675,
+        524
+      ]
+    ],
+    "south bluff": [
+      [
+        768,
+        548
+      ],
+      [
+        708,
+        558
+      ],
+      [
+        672,
+        572
+      ],
+      [
+        672,
+        601
+      ],
+      [
+        618,
+        611
+      ],
+      [
+        577,
+        589
+      ],
+      [
+        562,
+        600
+      ],
+      [
+        602,
+        631
+      ],
+      [
+        641,
+        638
+      ],
+      [
+        717,
+        627
+      ],
+      [
+        768,
+        650
+      ]
+    ],
+    "south tip": [
+      [
+        768,
+        849
+      ],
+      [
+        713,
+        861
+      ],
+      [
+        662,
+        887
+      ],
+      [
+        696,
+        898
+      ],
+      [
+        735,
+        883
+      ],
+      [
+        768,
+        878
+      ]
+    ],
+    "dock cargo": [
+      [
+        151,
+        478
+      ],
+      [
+        176,
+        465
+      ],
+      [
+        191,
+        470
+      ],
+      [
+        191,
+        486
+      ],
+      [
+        163,
+        496
+      ],
+      [
+        149,
+        488
+      ]
+    ],
+    "terrace edge": [
+      [
+        372,
+        261
+      ],
+      [
+        431,
+        209
+      ],
+      [
+        454,
+        200
+      ],
+      [
+        419,
+        243
+      ],
+      [
+        501,
+        268
+      ],
+      [
+        481,
+        293
+      ]
+    ],
+    "east edge": [
+      [
+        562,
+        284
+      ],
+      [
+        640,
+        306
+      ],
+      [
+        743,
+        285
+      ],
+      [
+        752,
+        299
+      ],
+      [
+        640,
+        326
+      ],
+      [
+        540,
+        308
+      ]
+    ],
+    "bamboo behind store": [
+      [
+        756,
+        438
+      ],
+      [
+        736,
+        448
+      ],
+      [
+        716,
+        462
+      ],
+      [
+        721,
+        483
+      ],
+      [
+        768,
+        483
+      ],
+      [
+        768,
+        433
+      ]
+    ]
+  },
+  "rocksXYRXRY": [
+    [
+      76,
+      33,
+      12,
+      6
+    ],
+    [
+      205,
+      43,
+      18,
+      7
+    ],
+    [
+      578,
+      11,
+      20,
+      9
+    ],
+    [
+      532,
+      55,
+      19,
+      7
+    ],
+    [
+      312,
+      74,
+      14,
+      6
+    ],
+    [
+      300,
+      201,
+      13,
+      7
+    ],
+    [
+      316,
+      394,
+      8,
+      4
+    ],
+    [
+      158,
+      437,
+      7,
+      4
+    ],
+    [
+      233,
+      446,
+      8,
+      4
+    ],
+    [
+      301,
+      526,
+      13,
+      6
+    ],
+    [
+      528,
+      352,
+      15,
+      6
+    ],
+    [
+      451,
+      309,
+      7,
+      4
+    ],
+    [
+      623,
+      517,
+      21,
+      10
+    ],
+    [
+      591,
+      529,
+      14,
+      7
+    ],
+    [
+      471,
+      606,
+      18,
+      8
+    ],
+    [
+      522,
+      578,
+      13,
+      6
+    ],
+    [
+      288,
+      656,
+      10,
+      5
+    ],
+    [
+      564,
+      677,
+      22,
+      10
+    ],
+    [
+      440,
+      699,
+      14,
+      7
+    ],
+    [
+      255,
+      706,
+      16,
+      8
+    ],
+    [
+      82,
+      720,
+      12,
+      6
+    ],
+    [
+      566,
+      853,
+      20,
+      7
+    ],
+    [
+      132,
+      895,
+      23,
+      10
+    ],
+    [
+      45,
+      873,
+      14,
+      7
+    ],
+    [
+      263,
+      822,
+      21,
+      7
+    ]
+  ],
+  "deck": {
+    "pier": [
+      [
+        130,
+        494
+      ],
+      [
+        201,
+        468
+      ],
+      [
+        259,
+        496
+      ],
+      [
+        256,
+        505
+      ],
+      [
+        189,
+        527
+      ],
+      [
+        168,
+        515
+      ],
+      [
+        134,
+        506
+      ]
+    ]
+  },
+  "gridRule": "column=floor(2X), row=639-floor(2Z). Image x=13056*X/250, y=16384*(320-Z)/312.5.",
+  "reachableWorldXZ": {
+    "spawn": [
+      108.75,
+      75.625
+    ],
+    "1027": [
+      54.75,
+      88.75
+    ],
+    "1028": [
+      47.75,
+      88.75
+    ],
+    "1029": [
+      30.25,
+      315.75
+    ],
+    "1030": [
+      30.25,
+      308.75
+    ],
+    "1039": [
+      139.25,
+      28.25
+    ],
+    "1040": [
+      132.25,
+      28.25
+    ],
+    "lookout approach": [
+      43.6198,
+      212.0513
+    ],
+    "well apron": [
+      82.0312,
+      206.5405
+    ],
+    "shore approach": [
+      85.612,
+      164.0742
+    ],
+    "pier": [
+      59.5703,
+      157.2666
+    ],
+    "pierhead": [
+      49.1536,
+      157.9149
+    ],
+    "north trail": [
+      120.1172,
+      311.5716
+    ],
+    "central fork": [
+      121.7448,
+      196.8154
+    ],
+    "pine bend": [
+      114.9089,
+      248.6826
+    ],
+    "south bend": [
+      111.0026,
+      98.5918
+    ],
+    "workshop": [
+      181.3151,
+      152.0799
+    ],
+    "net yard": [
+      210.612,
+      226.3148
+    ],
+    "terrace steps": [
+      169.2708,
+      224.0456
+    ],
+    "terrace foot": [
+      160.4818,
+      216.9139
+    ],
+    "terrace top": [
+      174.8047,
+      232.7982
+    ],
+    "terrace door": [
+      182.9427,
+      235.7158
+    ],
+    "palm path": [
+      198.2422,
+      202.0021
+    ],
+    "west crossing": [
+      48.8281,
+      72.6582
+    ],
+    "east crossing": [
+      233.3984,
+      77.8449
+    ],
+    "south track": [
+      149.7396,
+      18.1976
+    ],
+    "southwest": [
+      17.2526,
+      20.1426
+    ],
+    "northeast": [
+      191.7318,
+      294.0664
+    ],
+    "west pass": [
+      5.8594,
+      82.7075
+    ],
+    "path by workshop": [
+      148.4375,
+      150.459
+    ]
+  },
+  "blockedWorldXZ": {
+    "sea": [
+      20.1823,
+      135.223
+    ],
+    "sailboat": [
+      32.2266,
+      145.9206
+    ],
+    "tower": [
+      23.112,
+      204.9196
+    ],
+    "well": [
+      80.4036,
+      215.293
+    ],
+    "bamboo": [
+      60.2214,
+      265.8636
+    ],
+    "net rack": [
+      229.4922,
+      235.0674
+    ],
+    "house": [
+      188.151,
+      244.4684
+    ],
+    "creel shop": [
+      200.1953,
+      165.0467
+    ],
+    "palm rocks": [
+      229.4922,
+      122.9046
+    ],
+    "cargo": [
+      53.7109,
+      163.1017
+    ],
+    "baskets": [
+      202.7995,
+      152.0799
+    ]
+  },
+  "straightRoutes": [
+    [
+      "terrace steps",
+      "terrace foot"
+    ],
+    [
+      "terrace steps",
+      "terrace top"
+    ],
+    [
+      "pier",
+      "pierhead"
+    ]
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "planSha256": "fa003bc3efdaebec53e6bcabce3cfd6efb9dcf34ad900ca0e3a6c84ceee8e424",
+  "navigationPlanSha256": "fa003bc3efdaebec53e6bcabce3cfd6efb9dcf34ad900ca0e3a6c84ceee8e424",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 400.0,
+      "height": 360.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 400.0,
+      "height": 360.0
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 14720
+    },
+    "cellSize": 2,
+    "referenceWidth": 4000,
+    "referenceHeight": 3600,
+    "walkmaskColumns": 200,
+    "walkmaskRows": 180,
+    "spawnWorld": {
+      "x": 172,
+      "y": 0,
+      "z": 85
+    }
+  },
+  "walkableCellCount": 28877,
+  "blockedCellCount": 7123,
+  "cellCount": 36000,
+  "walkablePercent": 80.213889,
+  "blockedPercent": 19.786111,
+  "fourConnected": true,
+  "portals": {
+    "1033": {
+      "role": "toLanding",
+      "world": [
+        11.0,
+        85.0
+      ],
+      "xy": [
+        450.56,
+        11244.44
+      ],
+      "onMesh": true,
+      "radius": 0,
+      "centers": 1,
+      "westOverflow": 0
+    },
+    "1034": {
+      "role": "from",
+      "world": [
+        3.0,
+        85.0
+      ],
+      "xy": [
+        122.88,
+        11244.44
+      ],
+      "onMesh": true,
+      "radius": 3.2,
+      "centers": 9,
+      "westOverflow": 0.2
+    },
+    "1035": {
+      "role": "from",
+      "world": [
+        173.0,
+        13.0
+      ],
+      "xy": [
+        7086.08,
+        14188.44
+      ],
+      "onMesh": true,
+      "radius": 3.2,
+      "centers": 9,
+      "westOverflow": 0
+    },
+    "1036": {
+      "role": "toLanding",
+      "world": [
+        181.0,
+        13.0
+      ],
+      "xy": [
+        7413.76,
+        14188.44
+      ],
+      "onMesh": true,
+      "radius": 0,
+      "centers": 1,
+      "westOverflow": 0
+    }
+  },
+  "walkmaskSha256": "ce72fac6523aefbf0b08c72203c4dab8c60dd24a2ff45255012be23f6b17b73a",
+  "walkmaskPackedSha256": "80a7f3067914315d44bfd93e1f1a4f304fa64f4dfbf2a6c993de993d17cd5b40"
+}

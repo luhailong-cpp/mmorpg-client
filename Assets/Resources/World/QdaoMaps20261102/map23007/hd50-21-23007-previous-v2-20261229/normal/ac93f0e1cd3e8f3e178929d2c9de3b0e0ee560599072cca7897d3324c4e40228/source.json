@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "key": "map23007",
+  "sceneId": 23007,
+  "revision": "hd50-21-23007-previous-v2-20261229",
+  "name": "听涛渔寨",
+  "appearance": "normal",
+  "resourceRoot": "World/QdaoMaps20261102/map23007/hd50-21-23007-previous-v2-20261229/normal/ac93f0e1cd3e8f3e178929d2c9de3b0e0ee560599072cca7897d3324c4e40228/",
+  "hasAlpha": true,
+  "clientOnly": true,
+  "authoritativeServerRegistered": false,
+  "artStatus": "formal_tiles_overview",
+  "layoutPixels": {
+    "width": 2048,
+    "height": 2560
+  },
+  "layoutSha256": "ac93f0e1cd3e8f3e178929d2c9de3b0e0ee560599072cca7897d3324c4e40228",
+  "layoutDerivation": "NW 2000x2500 at 8 px/m. Transparent east and south padding for 256x320 m full world. RGB terrain contains no padding.",
+  "referenceWidth": 13056,
+  "referenceHeight": 16384,
+  "imageRect": {
+    "x": 0,
+    "y": 0,
+    "width": 13056,
+    "height": 16384
+  },
+  "worldRect": {
+    "x": 0.0,
+    "y": 0.0,
+    "width": 256.0,
+    "height": 320.0
+  },
+  "effectiveWorldRect": {
+    "x": 0.0,
+    "y": 7.5,
+    "width": 250.0,
+    "height": 312.5
+  },
+  "cellSize": 0.5,
+  "walkmaskColumns": 512,
+  "walkmaskRows": 640,
+  "spawnWorld": {
+    "x": 108.75,
+    "y": 0.0,
+    "z": 75.625
+  },
+  "sourceMasterPath": "designs/hd50-21-23007-previous-v2-20261229/plates/terrain_plate_16k.png",
+  "sourceMasterSha256": "dbc52198ec6561e25587ce428e6c9ae61a9c62df5cd4e117c01eb4b2749d058d",
+  "navigationPlanPath": "Docs/VerificationEvidence/hd50-21-23007-previous-v2-20261229/navigation-plan.json",
+  "navigationPlanSha256": "28de223397be5b7873daa9fc524c920e2727ced37203bf51c24687c4779c5be7",
+  "navigationSha256": "fe3f5bcc3da0090d36b29308536b8cf6a5fa321da317f601b3551dcffff250d2",
+  "walkmaskSha256": "1a4c93295b6f425a01ee2f042c8519818407aff0c2d88e1a1f8db97d7576c987",
+  "walkmaskPackedSha256": "9ad1245f659c127d3e6fb9fe751c7ecacc9bfde2f94e9a7691e1551f5b30c347",
+  "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+  "walkableCellCount": 250132,
+  "navigationStatus": "offline_bake_verified",
+  "runtimeEngineAcceptance": false,
+  "sceneBinSha256": "2c79aeb306c2e208d7daf375ed05fd873a473203d99ccaab7eac646405558213"
+}

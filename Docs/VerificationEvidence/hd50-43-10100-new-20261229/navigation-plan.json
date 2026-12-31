@@ -1,0 +1,1854 @@
+{
+  "mapKey": "map10100",
+  "sceneId": 10100,
+  "source": {
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "reference": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/map10100/pc10100-hd8-20261128/spring/348a93ee5ee906473534670ce918ba278e728c61d861795a9ef32393f26db272/source.json",
+      "sha256": "d3564700022d1b7e802614a939e160a6f39d4b629d75e9d692070f46315d282f",
+      "worldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 200.0,
+        "height": 120.0
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 15.234375,
+        "width": 183.3203125,
+        "height": 104.765625
+      },
+      "cellSize": 0.5,
+      "referenceWidth": 1659,
+      "referenceHeight": 948,
+      "imageRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 4693.0,
+        "height": 2682.0
+      },
+      "walkmaskColumns": 400,
+      "walkmaskRows": 240,
+      "spawnWorld": {
+        "x": 113.75,
+        "y": 0.0,
+        "z": 83.75
+      }
+    },
+    "portalSource": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    },
+    "portals": [
+      {
+        "portalId": 1113,
+        "pairPortalId": 1114,
+        "fromSceneId": 4,
+        "toSceneId": 10100,
+        "fromUnityX": -116.5,
+        "fromUnityZ": 91.5,
+        "toLandingUnityX": 93.75,
+        "toLandingUnityZ": 28.25,
+        "fromServerX": 91.5,
+        "fromServerY": -116.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 28.25,
+        "toLandingServerY": 93.75,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 1,
+        "displayName": "通往翠崖深谷",
+        "enabled": true
+      },
+      {
+        "portalId": 1114,
+        "pairPortalId": 1113,
+        "fromSceneId": 10100,
+        "toSceneId": 4,
+        "fromUnityX": 86.75,
+        "fromUnityZ": 26.25,
+        "toLandingUnityX": -109.5,
+        "toLandingUnityZ": 88.5,
+        "fromServerX": 26.25,
+        "fromServerY": 86.75,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 88.5,
+        "toLandingServerY": -109.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 1,
+        "displayName": "通往青岚镇",
+        "enabled": true
+      },
+      {
+        "portalId": 1115,
+        "pairPortalId": 1116,
+        "fromSceneId": 10100,
+        "toSceneId": 3,
+        "fromUnityX": 176.25,
+        "fromUnityZ": 77.25,
+        "toLandingUnityX": 10.25,
+        "toLandingUnityZ": 142.25,
+        "fromServerX": 77.25,
+        "fromServerY": 176.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 142.25,
+        "toLandingServerY": 10.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "East",
+        "entryDirection": "West",
+        "portalKind": 1,
+        "displayName": "通往月汐湾",
+        "enabled": true
+      },
+      {
+        "portalId": 1116,
+        "pairPortalId": 1115,
+        "fromSceneId": 3,
+        "toSceneId": 10100,
+        "fromUnityX": 3.25,
+        "fromUnityZ": 142.25,
+        "toLandingUnityX": 169.25,
+        "toLandingUnityZ": 76.75,
+        "fromServerX": 142.25,
+        "fromServerY": 3.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 76.75,
+        "toLandingServerY": 169.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "West",
+        "entryDirection": "East",
+        "portalKind": 1,
+        "displayName": "通往翠崖深谷",
+        "enabled": true
+      },
+      {
+        "portalId": 1117,
+        "pairPortalId": 1118,
+        "fromSceneId": 10100,
+        "toSceneId": 18000,
+        "fromUnityX": 97.25,
+        "fromUnityZ": 107.25,
+        "toLandingUnityX": 188.5,
+        "toLandingUnityZ": 32.5,
+        "fromServerX": 107.25,
+        "fromServerY": 97.25,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 32.5,
+        "toLandingServerY": 188.5,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "North",
+        "entryDirection": "South",
+        "portalKind": 4,
+        "displayName": "通往山顶雪区",
+        "enabled": true
+      },
+      {
+        "portalId": 1118,
+        "pairPortalId": 1117,
+        "fromSceneId": 18000,
+        "toSceneId": 10100,
+        "fromUnityX": 181.5,
+        "fromUnityZ": 32.5,
+        "toLandingUnityX": 90.25,
+        "toLandingUnityZ": 104.75,
+        "fromServerX": 32.5,
+        "fromServerY": 181.5,
+        "fromServerZ": 0.0,
+        "toLandingServerX": 104.75,
+        "toLandingServerY": 90.25,
+        "toLandingServerZ": 0.0,
+        "triggerRadiusMeters": 3.2,
+        "approachPrefetchRadiusMeters": 20.0,
+        "exitDirection": "South",
+        "entryDirection": "North",
+        "portalKind": 4,
+        "displayName": "通往翠崖深谷",
+        "enabled": true
+      }
+    ]
+  },
+  "guidePixels": [
+    2048,
+    1168
+  ],
+  "guideOrigin": "NW, +u east +v south",
+  "sample": "grid centers. floor(2048*X/183.3203125), floor(1168*(120-Z)/104.765625). Require entire cell inside effective rectangle. Draw blocked polygons, ellipses then open polylines using LINE_8 round caps. Retain spawn component.",
+  "solidPolygons": {
+    "west_ledge": [
+      [
+        0,
+        325
+      ],
+      [
+        99,
+        325
+      ],
+      [
+        228,
+        324
+      ],
+      [
+        300,
+        358
+      ],
+      [
+        429,
+        389
+      ],
+      [
+        545,
+        423
+      ],
+      [
+        684,
+        377
+      ],
+      [
+        853,
+        353
+      ],
+      [
+        1002,
+        295
+      ],
+      [
+        1149,
+        212
+      ],
+      [
+        1189,
+        201
+      ],
+      [
+        1225,
+        227
+      ],
+      [
+        1252,
+        305
+      ],
+      [
+        1290,
+        358
+      ],
+      [
+        1252,
+        393
+      ],
+      [
+        1191,
+        439
+      ],
+      [
+        1020,
+        489
+      ],
+      [
+        870,
+        586
+      ],
+      [
+        785,
+        605
+      ],
+      [
+        715,
+        599
+      ],
+      [
+        656,
+        639
+      ],
+      [
+        606,
+        660
+      ],
+      [
+        451,
+        712
+      ],
+      [
+        329,
+        730
+      ],
+      [
+        230,
+        684
+      ],
+      [
+        126,
+        629
+      ],
+      [
+        0,
+        610
+      ]
+    ],
+    "east_ledge": [
+      [
+        1200,
+        192
+      ],
+      [
+        1310,
+        157
+      ],
+      [
+        1364,
+        126
+      ],
+      [
+        1433,
+        141
+      ],
+      [
+        1504,
+        113
+      ],
+      [
+        1588,
+        74
+      ],
+      [
+        1642,
+        68
+      ],
+      [
+        1652,
+        209
+      ],
+      [
+        1627,
+        314
+      ],
+      [
+        1507,
+        365
+      ],
+      [
+        1438,
+        324
+      ],
+      [
+        1362,
+        305
+      ],
+      [
+        1287,
+        297
+      ],
+      [
+        1240,
+        320
+      ]
+    ],
+    "under_bridge": [
+      [
+        1180,
+        214
+      ],
+      [
+        1238,
+        174
+      ],
+      [
+        1320,
+        143
+      ],
+      [
+        1337,
+        224
+      ],
+      [
+        1264,
+        302
+      ],
+      [
+        1238,
+        346
+      ]
+    ],
+    "stream": [
+      [
+        375,
+        758
+      ],
+      [
+        367,
+        788
+      ],
+      [
+        244,
+        834
+      ],
+      [
+        183,
+        866
+      ],
+      [
+        209,
+        895
+      ],
+      [
+        298,
+        928
+      ],
+      [
+        411,
+        977
+      ],
+      [
+        460,
+        1026
+      ],
+      [
+        468,
+        1088
+      ],
+      [
+        437,
+        1132
+      ],
+      [
+        375,
+        1168
+      ],
+      [
+        237,
+        1168
+      ],
+      [
+        332,
+        1120
+      ],
+      [
+        353,
+        1088
+      ],
+      [
+        311,
+        1043
+      ],
+      [
+        241,
+        994
+      ],
+      [
+        166,
+        953
+      ],
+      [
+        95,
+        938
+      ],
+      [
+        60,
+        893
+      ],
+      [
+        66,
+        865
+      ],
+      [
+        126,
+        820
+      ],
+      [
+        249,
+        778
+      ]
+    ],
+    "northwest": [
+      [
+        95,
+        58
+      ],
+      [
+        181,
+        32
+      ],
+      [
+        372,
+        90
+      ],
+      [
+        448,
+        79
+      ],
+      [
+        507,
+        98
+      ],
+      [
+        380,
+        127
+      ],
+      [
+        265,
+        82
+      ],
+      [
+        152,
+        82
+      ]
+    ],
+    "west_grove": [
+      [
+        12,
+        215
+      ],
+      [
+        118,
+        191
+      ],
+      [
+        199,
+        212
+      ],
+      [
+        149,
+        241
+      ],
+      [
+        208,
+        288
+      ],
+      [
+        253,
+        308
+      ],
+      [
+        157,
+        331
+      ],
+      [
+        16,
+        279
+      ]
+    ],
+    "north_bamboo": [
+      [
+        679,
+        36
+      ],
+      [
+        809,
+        59
+      ],
+      [
+        783,
+        103
+      ],
+      [
+        715,
+        95
+      ]
+    ],
+    "north_rocks": [
+      [
+        961,
+        26
+      ],
+      [
+        1073,
+        38
+      ],
+      [
+        1130,
+        36
+      ],
+      [
+        1113,
+        78
+      ],
+      [
+        1010,
+        72
+      ],
+      [
+        932,
+        56
+      ]
+    ],
+    "bamboo_east": [
+      [
+        1571,
+        373
+      ],
+      [
+        1600,
+        327
+      ],
+      [
+        1650,
+        357
+      ],
+      [
+        1674,
+        413
+      ],
+      [
+        1641,
+        432
+      ],
+      [
+        1540,
+        434
+      ]
+    ],
+    "east_grove": [
+      [
+        1615,
+        461
+      ],
+      [
+        1654,
+        445
+      ],
+      [
+        1666,
+        474
+      ],
+      [
+        1630,
+        569
+      ],
+      [
+        1672,
+        650
+      ],
+      [
+        1656,
+        724
+      ],
+      [
+        1615,
+        726
+      ],
+      [
+        1560,
+        677
+      ],
+      [
+        1610,
+        651
+      ],
+      [
+        1627,
+        519
+      ]
+    ],
+    "southwest": [
+      [
+        62,
+        713
+      ],
+      [
+        153,
+        732
+      ],
+      [
+        201,
+        756
+      ],
+      [
+        142,
+        767
+      ],
+      [
+        75,
+        747
+      ]
+    ],
+    "southwest_bank": [
+      [
+        72,
+        960
+      ],
+      [
+        207,
+        1044
+      ],
+      [
+        267,
+        1125
+      ],
+      [
+        205,
+        1151
+      ],
+      [
+        72,
+        1107
+      ]
+    ],
+    "south_rock": [
+      [
+        1070,
+        991
+      ],
+      [
+        1110,
+        979
+      ],
+      [
+        1221,
+        968
+      ],
+      [
+        1289,
+        949
+      ],
+      [
+        1403,
+        986
+      ],
+      [
+        1459,
+        963
+      ],
+      [
+        1603,
+        992
+      ],
+      [
+        1649,
+        1034
+      ],
+      [
+        1531,
+        1051
+      ],
+      [
+        1294,
+        1048
+      ],
+      [
+        1154,
+        1038
+      ],
+      [
+        1068,
+        1027
+      ]
+    ]
+  },
+  "obstacleEllipsesCxCyRxRy": [
+    [
+      378,
+      199,
+      32,
+      14
+    ],
+    [
+      640,
+      158,
+      35,
+      17
+    ],
+    [
+      732,
+      170,
+      99,
+      26
+    ],
+    [
+      803,
+      108,
+      37,
+      14
+    ],
+    [
+      1324,
+      73,
+      24,
+      10
+    ],
+    [
+      1510,
+      46,
+      24,
+      10
+    ],
+    [
+      1999,
+      64,
+      49,
+      16
+    ],
+    [
+      131,
+      719,
+      38,
+      16
+    ],
+    [
+      124,
+      1140,
+      59,
+      23
+    ],
+    [
+      213,
+      1039,
+      38,
+      17
+    ],
+    [
+      53,
+      939,
+      24,
+      19
+    ],
+    [
+      373,
+      113,
+      39,
+      18
+    ],
+    [
+      191,
+      65,
+      41,
+      15
+    ],
+    [
+      80,
+      258,
+      29,
+      13
+    ],
+    [
+      143,
+      310,
+      46,
+      15
+    ],
+    [
+      24,
+      684,
+      37,
+      16
+    ],
+    [
+      1537,
+      431,
+      80,
+      23
+    ],
+    [
+      1336,
+      560,
+      29,
+      20
+    ],
+    [
+      1377,
+      547,
+      39,
+      27
+    ],
+    [
+      1387,
+      584,
+      73,
+      23
+    ],
+    [
+      1516,
+      695,
+      60,
+      24
+    ],
+    [
+      1369,
+      795,
+      39,
+      16
+    ],
+    [
+      1004,
+      704,
+      79,
+      31
+    ],
+    [
+      724,
+      910,
+      121,
+      45
+    ],
+    [
+      710,
+      883,
+      74,
+      39
+    ],
+    [
+      498,
+      984,
+      34,
+      14
+    ],
+    [
+      381,
+      970,
+      36,
+      17
+    ],
+    [
+      2035,
+      1131,
+      61,
+      28
+    ],
+    [
+      1102,
+      1150,
+      52,
+      20
+    ]
+  ],
+  "openPolylines": [
+    {
+      "name": "stairs",
+      "points": [
+        [
+          339,
+          341
+        ],
+        [
+          259,
+          385
+        ],
+        [
+          411,
+          496
+        ],
+        [
+          244,
+          587
+        ],
+        [
+          404,
+          697
+        ],
+        [
+          426,
+          722
+        ]
+      ],
+      "width": 43
+    },
+    {
+      "name": "bridge",
+      "points": [
+        [
+          1143,
+          170
+        ],
+        [
+          1191,
+          191
+        ],
+        [
+          1241,
+          205
+        ],
+        [
+          1289,
+          201
+        ],
+        [
+          1340,
+          177
+        ],
+        [
+          1380,
+          136
+        ],
+        [
+          1409,
+          106
+        ]
+      ],
+      "width": 29
+    }
+  ],
+  "pointsXZ": {
+    "spawn": [
+      113.75,
+      83.75
+    ],
+    "toLanding1113": [
+      93.75,
+      28.25
+    ],
+    "from1114": [
+      86.75,
+      26.25
+    ],
+    "from1115": [
+      176.25,
+      77.25
+    ],
+    "toLanding1116": [
+      169.25,
+      76.75
+    ],
+    "from1117": [
+      97.25,
+      107.25
+    ],
+    "toLanding1118": [
+      90.25,
+      104.75
+    ],
+    "stairs0": [
+      30.34452,
+      89.41346
+    ],
+    "stairs1": [
+      23.18357,
+      85.46681
+    ],
+    "stairs2": [
+      36.78938,
+      75.51049
+    ],
+    "stairs3": [
+      21.8409,
+      67.3481
+    ],
+    "stairs4": [
+      36.1628,
+      57.48147
+    ],
+    "stairs5": [
+      38.13206,
+      55.23906
+    ],
+    "bridge0": [
+      102.31207,
+      104.75158
+    ],
+    "bridge1": [
+      106.60864,
+      102.86795
+    ],
+    "bridge2": [
+      111.08423,
+      101.6122
+    ],
+    "bridge3": [
+      115.3808,
+      101.97098
+    ],
+    "bridge4": [
+      119.94591,
+      104.1237
+    ],
+    "bridge5": [
+      123.52638,
+      107.80126
+    ],
+    "bridge6": [
+      126.12223,
+      110.49216
+    ],
+    "ground0": [
+      2.14828,
+      111.20973
+    ],
+    "ground1": [
+      22.73602,
+      103.31643
+    ],
+    "ground2": [
+      37.59499,
+      93.00132
+    ],
+    "ground3": [
+      53.97566,
+      93.89829
+    ],
+    "ground4": [
+      68.20805,
+      98.9213
+    ],
+    "ground5": [
+      86.82652,
+      99.28009
+    ],
+    "ground6": [
+      100.16378,
+      108.33944
+    ],
+    "ground7": [
+      125.67467,
+      118.74425
+    ],
+    "ground8": [
+      120.30396,
+      85.28742
+    ],
+    "ground9": [
+      105.80303,
+      71.65353
+    ],
+    "ground10": [
+      36.9684,
+      48.42212
+    ],
+    "ground11": [
+      49.85811,
+      46.62818
+    ],
+    "ground12": [
+      73.48925,
+      53.26573
+    ],
+    "ground13": [
+      93.53991,
+      49.94696
+    ],
+    "ground14": [
+      112.60593,
+      57.21238
+    ],
+    "ground15": [
+      136.5056,
+      51.83059
+    ],
+    "ground16": [
+      152.34921,
+      37.03065
+    ],
+    "ground17": [
+      168.99841,
+      49.49847
+    ],
+    "ground18": [
+      173.47401,
+      73.98565
+    ],
+    "ground19": [
+      180.81398,
+      80.3541
+    ],
+    "ground20": [
+      85.39433,
+      17.38709
+    ],
+    "ground21": [
+      51.37981,
+      29.85492
+    ],
+    "ground22": [
+      80.02361,
+      41.42578
+    ]
+  },
+  "blockedXZ": [
+    [
+      1.61121,
+      72.4608
+    ],
+    [
+      14.50092,
+      74.88261
+    ],
+    [
+      32.22427,
+      69.23173
+    ],
+    [
+      48.69446,
+      75.1517
+    ],
+    [
+      54.24419,
+      65.19538
+    ],
+    [
+      59.07784,
+      78.73957
+    ],
+    [
+      69.81926,
+      76.13836
+    ],
+    [
+      74.74241,
+      78.20139
+    ],
+    [
+      89.42236,
+      84.21106
+    ],
+    [
+      100.43232,
+      86.99165
+    ],
+    [
+      115.64934,
+      96.94797
+    ],
+    [
+      133.10415,
+      99.90796
+    ],
+    [
+      146.79947,
+      85.91529
+    ],
+    [
+      144.91972,
+      58.73722
+    ],
+    [
+      122.63126,
+      67.07901
+    ],
+    [
+      88.9748,
+      57.75056
+    ],
+    [
+      64.0905,
+      38.91428
+    ],
+    [
+      108.39888,
+      30.3931
+    ],
+    [
+      11.36801,
+      41.87426
+    ],
+    [
+      28.55429,
+      31.46946
+    ],
+    [
+      36.61036,
+      22.23071
+    ],
+    [
+      65.16464,
+      104.2134
+    ],
+    [
+      12.35264,
+      92.28375
+    ],
+    [
+      87.72163,
+      115.06669
+    ]
+  ],
+  "routesXZ": [
+    [
+      "spawn",
+      "toLanding1113"
+    ],
+    [
+      "spawn",
+      "from1114"
+    ],
+    [
+      "spawn",
+      "from1115"
+    ],
+    [
+      "spawn",
+      "toLanding1116"
+    ],
+    [
+      "spawn",
+      "from1117"
+    ],
+    [
+      "spawn",
+      "toLanding1118"
+    ],
+    [
+      "toLanding1113",
+      "spawn"
+    ],
+    [
+      "toLanding1113",
+      "from1114"
+    ],
+    [
+      "toLanding1113",
+      "from1115"
+    ],
+    [
+      "toLanding1113",
+      "toLanding1116"
+    ],
+    [
+      "toLanding1113",
+      "from1117"
+    ],
+    [
+      "toLanding1113",
+      "toLanding1118"
+    ],
+    [
+      "from1114",
+      "spawn"
+    ],
+    [
+      "from1114",
+      "toLanding1113"
+    ],
+    [
+      "from1114",
+      "from1115"
+    ],
+    [
+      "from1114",
+      "toLanding1116"
+    ],
+    [
+      "from1114",
+      "from1117"
+    ],
+    [
+      "from1114",
+      "toLanding1118"
+    ],
+    [
+      "from1115",
+      "spawn"
+    ],
+    [
+      "from1115",
+      "toLanding1113"
+    ],
+    [
+      "from1115",
+      "from1114"
+    ],
+    [
+      "from1115",
+      "toLanding1116"
+    ],
+    [
+      "from1115",
+      "from1117"
+    ],
+    [
+      "from1115",
+      "toLanding1118"
+    ],
+    [
+      "toLanding1116",
+      "spawn"
+    ],
+    [
+      "toLanding1116",
+      "toLanding1113"
+    ],
+    [
+      "toLanding1116",
+      "from1114"
+    ],
+    [
+      "toLanding1116",
+      "from1115"
+    ],
+    [
+      "toLanding1116",
+      "from1117"
+    ],
+    [
+      "toLanding1116",
+      "toLanding1118"
+    ],
+    [
+      "from1117",
+      "spawn"
+    ],
+    [
+      "from1117",
+      "toLanding1113"
+    ],
+    [
+      "from1117",
+      "from1114"
+    ],
+    [
+      "from1117",
+      "from1115"
+    ],
+    [
+      "from1117",
+      "toLanding1116"
+    ],
+    [
+      "from1117",
+      "toLanding1118"
+    ],
+    [
+      "toLanding1118",
+      "spawn"
+    ],
+    [
+      "toLanding1118",
+      "toLanding1113"
+    ],
+    [
+      "toLanding1118",
+      "from1114"
+    ],
+    [
+      "toLanding1118",
+      "from1115"
+    ],
+    [
+      "toLanding1118",
+      "toLanding1116"
+    ],
+    [
+      "toLanding1118",
+      "from1117"
+    ],
+    [
+      "spawn",
+      "stairs0"
+    ],
+    [
+      "stairs0",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "stairs1"
+    ],
+    [
+      "stairs1",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "stairs2"
+    ],
+    [
+      "stairs2",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "stairs3"
+    ],
+    [
+      "stairs3",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "stairs4"
+    ],
+    [
+      "stairs4",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "stairs5"
+    ],
+    [
+      "stairs5",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge0"
+    ],
+    [
+      "bridge0",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge1"
+    ],
+    [
+      "bridge1",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge2"
+    ],
+    [
+      "bridge2",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge3"
+    ],
+    [
+      "bridge3",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge4"
+    ],
+    [
+      "bridge4",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge5"
+    ],
+    [
+      "bridge5",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "bridge6"
+    ],
+    [
+      "bridge6",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground0"
+    ],
+    [
+      "ground0",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground1"
+    ],
+    [
+      "ground1",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground2"
+    ],
+    [
+      "ground2",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground3"
+    ],
+    [
+      "ground3",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground4"
+    ],
+    [
+      "ground4",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground5"
+    ],
+    [
+      "ground5",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground6"
+    ],
+    [
+      "ground6",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground7"
+    ],
+    [
+      "ground7",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground8"
+    ],
+    [
+      "ground8",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground9"
+    ],
+    [
+      "ground9",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground10"
+    ],
+    [
+      "ground10",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground11"
+    ],
+    [
+      "ground11",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground12"
+    ],
+    [
+      "ground12",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground13"
+    ],
+    [
+      "ground13",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground14"
+    ],
+    [
+      "ground14",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground15"
+    ],
+    [
+      "ground15",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground16"
+    ],
+    [
+      "ground16",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground17"
+    ],
+    [
+      "ground17",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground18"
+    ],
+    [
+      "ground18",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground19"
+    ],
+    [
+      "ground19",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground20"
+    ],
+    [
+      "ground20",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground21"
+    ],
+    [
+      "ground21",
+      "spawn"
+    ],
+    [
+      "spawn",
+      "ground22"
+    ],
+    [
+      "ground22",
+      "spawn"
+    ],
+    [
+      "stairs0",
+      "stairs1"
+    ],
+    [
+      "stairs1",
+      "stairs0"
+    ],
+    [
+      "stairs1",
+      "stairs2"
+    ],
+    [
+      "stairs2",
+      "stairs1"
+    ],
+    [
+      "stairs2",
+      "stairs3"
+    ],
+    [
+      "stairs3",
+      "stairs2"
+    ],
+    [
+      "stairs3",
+      "stairs4"
+    ],
+    [
+      "stairs4",
+      "stairs3"
+    ],
+    [
+      "stairs4",
+      "stairs5"
+    ],
+    [
+      "stairs5",
+      "stairs4"
+    ],
+    [
+      "bridge0",
+      "bridge1"
+    ],
+    [
+      "bridge1",
+      "bridge0"
+    ],
+    [
+      "bridge1",
+      "bridge2"
+    ],
+    [
+      "bridge2",
+      "bridge1"
+    ],
+    [
+      "bridge2",
+      "bridge3"
+    ],
+    [
+      "bridge3",
+      "bridge2"
+    ],
+    [
+      "bridge3",
+      "bridge4"
+    ],
+    [
+      "bridge4",
+      "bridge3"
+    ],
+    [
+      "bridge4",
+      "bridge5"
+    ],
+    [
+      "bridge5",
+      "bridge4"
+    ],
+    [
+      "bridge5",
+      "bridge6"
+    ],
+    [
+      "bridge6",
+      "bridge5"
+    ]
+  ],
+  "portalPositionsUV": {
+    "spawn": [
+      1270.78,
+      404.14
+    ],
+    "toLanding1113": [
+      1047.35,
+      1022.89
+    ],
+    "from1114": [
+      969.15,
+      1045.19
+    ],
+    "from1115": [
+      1969.01,
+      476.61
+    ],
+    "toLanding1116": [
+      1890.81,
+      482.18
+    ],
+    "from1117": [
+      1086.45,
+      142.15
+    ],
+    "toLanding1118": [
+      1008.25,
+      170.02
+    ]
+  },
+  "triggerCellCountsTotalOpen": {
+    "1114": [
+      129,
+      129
+    ],
+    "1115": [
+      129,
+      129
+    ],
+    "1117": [
+      129,
+      129
+    ]
+  },
+  "registrationChanged": false
+}
