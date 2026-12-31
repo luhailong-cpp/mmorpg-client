@@ -1,0 +1,1330 @@
+{
+  "key": "map03000",
+  "sceneId": 3000,
+  "revision": "hd50-03-3000-new-detail-20261229",
+  "source": {
+    "worldRect": {
+      "x": 0,
+      "y": 22.5,
+      "width": 137.5,
+      "height": 137.5
+    },
+    "effectiveWorldRect": {
+      "x": 0,
+      "y": 22.5,
+      "width": 137.5,
+      "height": 137.5
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 16384
+    },
+    "referenceWidth": 16384,
+    "referenceHeight": 16384,
+    "walkmaskColumns": 275,
+    "walkmaskRows": 275,
+    "spawnWorld": {
+      "x": 74.0,
+      "y": 0.0,
+      "z": 134.0
+    }
+  },
+  "oldSource": {
+    "file": "Assets/Resources/World/QdaoMaps20261102/map03000/pc03000-festivals-hd8-20261205-v001/spring/2bfd2cbee6ca3807031cc0c36541ac42d5c69d402395270494af502b44af39a2/source.json",
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "sha256": "ae212001ad947ab898395f0f6da0c63273aeb2c8932ec8e69ced814b8deb41c6"
+  },
+  "worldPortals": {
+    "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+  },
+  "portals": [
+    {
+      "portalId": 1075,
+      "pairPortalId": 1076,
+      "fromSceneId": 2000,
+      "toSceneId": 3000,
+      "fromUnityX": 246.75,
+      "fromUnityZ": 49.82,
+      "toLandingUnityX": 81.75,
+      "toLandingUnityZ": 148.86,
+      "fromServerX": 49.82,
+      "fromServerY": 246.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 148.86,
+      "toLandingServerY": 81.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往碧溪石渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1076,
+      "pairPortalId": 1075,
+      "fromSceneId": 3000,
+      "toSceneId": 2000,
+      "fromUnityX": 74.75,
+      "fromUnityZ": 148.86,
+      "toLandingUnityX": 246.75,
+      "toLandingUnityZ": 56.82,
+      "fromServerX": 148.86,
+      "fromServerY": 74.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 56.82,
+      "toLandingServerY": 246.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往清溪古林",
+      "enabled": true
+    },
+    {
+      "portalId": 1077,
+      "pairPortalId": 1078,
+      "fromSceneId": 3000,
+      "toSceneId": 6000,
+      "fromUnityX": 133.25,
+      "fromUnityZ": 118.36,
+      "toLandingUnityX": 19.25,
+      "toLandingUnityZ": 11.75,
+      "fromServerX": 118.36,
+      "fromServerY": 133.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 11.75,
+      "toLandingServerY": 19.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往林地双坛",
+      "enabled": true
+    },
+    {
+      "portalId": 1078,
+      "pairPortalId": 1077,
+      "fromSceneId": 6000,
+      "toSceneId": 3000,
+      "fromUnityX": 12.25,
+      "fromUnityZ": 11.75,
+      "toLandingUnityX": 133.25,
+      "toLandingUnityZ": 111.36,
+      "fromServerX": 11.75,
+      "fromServerY": 12.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 111.36,
+      "toLandingServerY": 133.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往碧溪石渡",
+      "enabled": true
+    },
+    {
+      "portalId": 1081,
+      "pairPortalId": 1082,
+      "fromSceneId": 3000,
+      "toSceneId": 7000,
+      "fromUnityX": 73.25,
+      "fromUnityZ": 26.86,
+      "toLandingUnityX": 106.25,
+      "toLandingUnityZ": 205.75,
+      "fromServerX": 26.86,
+      "fromServerY": 73.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 205.75,
+      "toLandingServerY": 106.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往幽谷溪桥",
+      "enabled": true
+    },
+    {
+      "portalId": 1082,
+      "pairPortalId": 1081,
+      "fromSceneId": 7000,
+      "toSceneId": 3000,
+      "fromUnityX": 106.25,
+      "fromUnityZ": 212.75,
+      "toLandingUnityX": 66.25,
+      "toLandingUnityZ": 26.86,
+      "fromServerX": 212.75,
+      "fromServerY": 106.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 26.86,
+      "toLandingServerY": 66.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往碧溪石渡",
+      "enabled": true
+    }
+  ],
+  "context": "../hd50-03-3000-new-20261229/plates/context.png",
+  "contextSize": [
+    1536,
+    1536
+  ],
+  "contextSha256": "40a50e32b4e5406914371293620668a20c5aefbf44fdb893c1c70ae0a1c29dcf",
+  "mapping": "Image from top left (x,y) = (X,160-Z) * imageWidth/137.5. Server = (Z,X,0).",
+  "rule": "Draw blocked polygons then walkable decks with OpenCV fillPoly at 3072 square. Sample grid cell centers by floor. Keep 4-connected spawn component. Polygon coordinates in 1536 context.",
+  "blockedXY": {
+    "NW ledge": [
+      [
+        0,
+        55
+      ],
+      [
+        54,
+        39
+      ],
+      [
+        122,
+        66
+      ],
+      [
+        182,
+        99
+      ],
+      [
+        159,
+        128
+      ],
+      [
+        102,
+        151
+      ],
+      [
+        49,
+        122
+      ],
+      [
+        0,
+        110
+      ]
+    ],
+    "NE crags": [
+      [
+        1350,
+        85
+      ],
+      [
+        1400,
+        49
+      ],
+      [
+        1487,
+        26
+      ],
+      [
+        1536,
+        63
+      ],
+      [
+        1536,
+        130
+      ],
+      [
+        1450,
+        143
+      ],
+      [
+        1400,
+        120
+      ],
+      [
+        1350,
+        127
+      ]
+    ],
+    "cascade": [
+      [
+        0,
+        345
+      ],
+      [
+        75,
+        331
+      ],
+      [
+        156,
+        352
+      ],
+      [
+        206,
+        332
+      ],
+      [
+        284,
+        350
+      ],
+      [
+        299,
+        393
+      ],
+      [
+        253,
+        407
+      ],
+      [
+        296,
+        471
+      ],
+      [
+        250,
+        492
+      ],
+      [
+        210,
+        495
+      ],
+      [
+        262,
+        542
+      ],
+      [
+        223,
+        563
+      ],
+      [
+        144,
+        602
+      ],
+      [
+        90,
+        626
+      ],
+      [
+        0,
+        622
+      ]
+    ],
+    "stream": [
+      [
+        90,
+        527
+      ],
+      [
+        178,
+        559
+      ],
+      [
+        264,
+        574
+      ],
+      [
+        425,
+        594
+      ],
+      [
+        471,
+        608
+      ],
+      [
+        508,
+        653
+      ],
+      [
+        565,
+        670
+      ],
+      [
+        638,
+        671
+      ],
+      [
+        720,
+        655
+      ],
+      [
+        815,
+        625
+      ],
+      [
+        885,
+        615
+      ],
+      [
+        956,
+        616
+      ],
+      [
+        1014,
+        633
+      ],
+      [
+        1085,
+        663
+      ],
+      [
+        1145,
+        679
+      ],
+      [
+        1237,
+        676
+      ],
+      [
+        1334,
+        674
+      ],
+      [
+        1395,
+        645
+      ],
+      [
+        1415,
+        605
+      ],
+      [
+        1464,
+        578
+      ],
+      [
+        1536,
+        557
+      ],
+      [
+        1536,
+        607
+      ],
+      [
+        1479,
+        622
+      ],
+      [
+        1459,
+        661
+      ],
+      [
+        1436,
+        689
+      ],
+      [
+        1392,
+        706
+      ],
+      [
+        1312,
+        726
+      ],
+      [
+        1207,
+        721
+      ],
+      [
+        1115,
+        719
+      ],
+      [
+        1044,
+        707
+      ],
+      [
+        971,
+        674
+      ],
+      [
+        937,
+        662
+      ],
+      [
+        883,
+        663
+      ],
+      [
+        817,
+        697
+      ],
+      [
+        685,
+        719
+      ],
+      [
+        601,
+        733
+      ],
+      [
+        532,
+        727
+      ],
+      [
+        468,
+        707
+      ],
+      [
+        417,
+        655
+      ],
+      [
+        376,
+        646
+      ],
+      [
+        268,
+        636
+      ],
+      [
+        193,
+        620
+      ],
+      [
+        133,
+        605
+      ]
+    ],
+    "NW stones": [
+      [
+        457,
+        359
+      ],
+      [
+        505,
+        336
+      ],
+      [
+        580,
+        333
+      ],
+      [
+        630,
+        386
+      ],
+      [
+        572,
+        415
+      ],
+      [
+        487,
+        422
+      ],
+      [
+        455,
+        396
+      ]
+    ],
+    "N rocks": [
+      [
+        604,
+        520
+      ],
+      [
+        661,
+        474
+      ],
+      [
+        721,
+        469
+      ],
+      [
+        790,
+        506
+      ],
+      [
+        782,
+        539
+      ],
+      [
+        717,
+        552
+      ],
+      [
+        634,
+        541
+      ]
+    ],
+    "pine crag face": [
+      [
+        936,
+        496
+      ],
+      [
+        1005,
+        468
+      ],
+      [
+        1097,
+        425
+      ],
+      [
+        1152,
+        451
+      ],
+      [
+        1072,
+        501
+      ],
+      [
+        1125,
+        518
+      ],
+      [
+        1210,
+        530
+      ],
+      [
+        1287,
+        522
+      ],
+      [
+        1374,
+        457
+      ],
+      [
+        1436,
+        399
+      ],
+      [
+        1448,
+        463
+      ],
+      [
+        1450,
+        487
+      ],
+      [
+        1465,
+        495
+      ],
+      [
+        1482,
+        505
+      ],
+      [
+        1485,
+        514
+      ],
+      [
+        1464,
+        518
+      ],
+      [
+        1429,
+        514
+      ],
+      [
+        1341,
+        555
+      ],
+      [
+        1286,
+        598
+      ],
+      [
+        1181,
+        615
+      ],
+      [
+        1102,
+        594
+      ],
+      [
+        1052,
+        550
+      ],
+      [
+        988,
+        542
+      ]
+    ],
+    "pine trunk": [
+      [
+        1169,
+        473
+      ],
+      [
+        1204,
+        449
+      ],
+      [
+        1249,
+        466
+      ],
+      [
+        1233,
+        496
+      ],
+      [
+        1184,
+        497
+      ]
+    ],
+    "west field": [
+      [
+        127,
+        797
+      ],
+      [
+        177,
+        762
+      ],
+      [
+        244,
+        749
+      ],
+      [
+        302,
+        779
+      ],
+      [
+        373,
+        812
+      ],
+      [
+        400,
+        849
+      ],
+      [
+        355,
+        865
+      ],
+      [
+        286,
+        844
+      ],
+      [
+        249,
+        826
+      ],
+      [
+        191,
+        828
+      ]
+    ],
+    "middle stones": [
+      [
+        876,
+        795
+      ],
+      [
+        905,
+        761
+      ],
+      [
+        959,
+        723
+      ],
+      [
+        999,
+        766
+      ],
+      [
+        1040,
+        747
+      ],
+      [
+        1075,
+        803
+      ],
+      [
+        977,
+        815
+      ],
+      [
+        912,
+        813
+      ]
+    ],
+    "east field": [
+      [
+        1189,
+        890
+      ],
+      [
+        1240,
+        875
+      ],
+      [
+        1290,
+        872
+      ],
+      [
+        1402,
+        837
+      ],
+      [
+        1455,
+        842
+      ],
+      [
+        1511,
+        878
+      ],
+      [
+        1536,
+        936
+      ],
+      [
+        1462,
+        958
+      ],
+      [
+        1395,
+        946
+      ],
+      [
+        1329,
+        969
+      ],
+      [
+        1268,
+        952
+      ],
+      [
+        1202,
+        924
+      ]
+    ],
+    "meadow rocks": [
+      [
+        496,
+        968
+      ],
+      [
+        556,
+        956
+      ],
+      [
+        584,
+        954
+      ],
+      [
+        652,
+        979
+      ],
+      [
+        683,
+        1003
+      ],
+      [
+        753,
+        1010
+      ],
+      [
+        697,
+        1032
+      ],
+      [
+        621,
+        1046
+      ],
+      [
+        562,
+        1027
+      ],
+      [
+        511,
+        1001
+      ]
+    ],
+    "stump and exposed roots": [
+      [
+        0,
+        1076
+      ],
+      [
+        72,
+        1043
+      ],
+      [
+        137,
+        1009
+      ],
+      [
+        165,
+        1040
+      ],
+      [
+        241,
+        1052
+      ],
+      [
+        327,
+        1063
+      ],
+      [
+        414,
+        1095
+      ],
+      [
+        438,
+        1153
+      ],
+      [
+        500,
+        1179
+      ],
+      [
+        478,
+        1205
+      ],
+      [
+        375,
+        1195
+      ],
+      [
+        434,
+        1239
+      ],
+      [
+        384,
+        1260
+      ],
+      [
+        247,
+        1235
+      ],
+      [
+        210,
+        1293
+      ],
+      [
+        163,
+        1275
+      ],
+      [
+        154,
+        1245
+      ],
+      [
+        73,
+        1268
+      ],
+      [
+        41,
+        1245
+      ],
+      [
+        0,
+        1247
+      ],
+      [
+        0,
+        1202
+      ],
+      [
+        96,
+        1170
+      ],
+      [
+        137,
+        1125
+      ],
+      [
+        0,
+        1176
+      ]
+    ],
+    "SE spears": [
+      [
+        1059,
+        1252
+      ],
+      [
+        1119,
+        1194
+      ],
+      [
+        1175,
+        1157
+      ],
+      [
+        1222,
+        1152
+      ],
+      [
+        1284,
+        1096
+      ],
+      [
+        1323,
+        1067
+      ],
+      [
+        1346,
+        1076
+      ],
+      [
+        1384,
+        1143
+      ],
+      [
+        1424,
+        1170
+      ],
+      [
+        1465,
+        1185
+      ],
+      [
+        1529,
+        1174
+      ],
+      [
+        1536,
+        1212
+      ],
+      [
+        1446,
+        1232
+      ],
+      [
+        1340,
+        1233
+      ],
+      [
+        1252,
+        1264
+      ],
+      [
+        1170,
+        1290
+      ],
+      [
+        1083,
+        1277
+      ]
+    ],
+    "S rocks": [
+      [
+        484,
+        1345
+      ],
+      [
+        549,
+        1309
+      ],
+      [
+        594,
+        1288
+      ],
+      [
+        650,
+        1278
+      ],
+      [
+        712,
+        1250
+      ],
+      [
+        774,
+        1279
+      ],
+      [
+        804,
+        1312
+      ],
+      [
+        878,
+        1339
+      ],
+      [
+        860,
+        1381
+      ],
+      [
+        767,
+        1371
+      ],
+      [
+        647,
+        1387
+      ],
+      [
+        581,
+        1363
+      ],
+      [
+        516,
+        1380
+      ]
+    ],
+    "SW rocks": [
+      [
+        0,
+        1327
+      ],
+      [
+        70,
+        1301
+      ],
+      [
+        112,
+        1335
+      ],
+      [
+        77,
+        1357
+      ],
+      [
+        0,
+        1360
+      ]
+    ],
+    "SE rocks": [
+      [
+        1431,
+        1361
+      ],
+      [
+        1490,
+        1312
+      ],
+      [
+        1536,
+        1303
+      ],
+      [
+        1536,
+        1380
+      ],
+      [
+        1456,
+        1389
+      ]
+    ]
+  },
+  "stoneDecksXY": {
+    "west": [
+      [
+        269,
+        552
+      ],
+      [
+        323,
+        560
+      ],
+      [
+        271,
+        655
+      ],
+      [
+        218,
+        650
+      ]
+    ],
+    "center": [
+      [
+        658,
+        637
+      ],
+      [
+        758,
+        641
+      ],
+      [
+        841,
+        725
+      ],
+      [
+        757,
+        733
+      ]
+    ],
+    "east": [
+      [
+        1179,
+        658
+      ],
+      [
+        1253,
+        649
+      ],
+      [
+        1322,
+        741
+      ],
+      [
+        1243,
+        749
+      ]
+    ]
+  },
+  "removedUnreachableCells": 103,
+  "landmarksXZ": {
+    "spawn": [
+      74.0,
+      134.0
+    ],
+    "toLanding1075": [
+      81.75,
+      148.86
+    ],
+    "from1076": [
+      74.75,
+      148.86
+    ],
+    "from1077": [
+      133.25,
+      118.36
+    ],
+    "toLanding1078": [
+      133.25,
+      111.36
+    ],
+    "from1081": [
+      73.25,
+      26.86
+    ],
+    "toLanding1082": [
+      66.25,
+      26.86
+    ],
+    "westN": [
+      25.87077,
+      110.31738
+    ],
+    "westS": [
+      20.85775,
+      101.45508
+    ],
+    "centerN": [
+      63.8265,
+      103.24544
+    ],
+    "centerS": [
+      71.07747,
+      93.66699
+    ],
+    "eastN": [
+      108.85417,
+      102.88737
+    ],
+    "eastS": [
+      115.47852,
+      93.04036
+    ],
+    "pineRise": [
+      114.4043,
+      117.83691
+    ],
+    "waterfallBank": [
+      13.69629,
+      101.72363
+    ],
+    "westTrail": [
+      3.40169,
+      90.44434
+    ],
+    "meadow": [
+      70.80892,
+      73.79395
+    ],
+    "stumpTrail": [
+      25.33366,
+      69.49707
+    ],
+    "rootBend": [
+      47.71322,
+      51.59342
+    ],
+    "southPath": [
+      20.49967,
+      33.7793
+    ],
+    "easternRocks": [
+      126.31022,
+      46.75944
+    ],
+    "eastTrail": [
+      129.6224,
+      88.83301
+    ],
+    "northTrail": [
+      28.19824,
+      128.75814
+    ],
+    "southGlade": [
+      70.54036,
+      31.54134
+    ]
+  },
+  "blockedProbesXZ": {
+    "cascade": [
+      10.2946,
+      114.3457
+    ],
+    "streamW": [
+      16.65039,
+      107.72135
+    ],
+    "streamCW": [
+      48.87695,
+      97.60579
+    ],
+    "streamCE": [
+      83.43099,
+      102.97689
+    ],
+    "streamE": [
+      127.02637,
+      99.84375
+    ],
+    "pineBase": [
+      107.95898,
+      117.21029
+    ],
+    "crag": [
+      110.37598,
+      108.4375
+    ],
+    "stump": [
+      19.78353,
+      60.18717
+    ],
+    "root": [
+      26.58691,
+      52.75716
+    ],
+    "rockW": [
+      21.39486,
+      89.01204
+    ],
+    "rockNE": [
+      129.80143,
+      151.94336
+    ],
+    "rockNW": [
+      9.84701,
+      151.85384
+    ],
+    "rockS": [
+      65.97493,
+      40.04557
+    ],
+    "rockSE": [
+      119.50684,
+      55.08464
+    ],
+    "rockE": [
+      128.01107,
+      80.50781
+    ],
+    "rockC": [
+      56.39648,
+      71.1084
+    ]
+  }
+}

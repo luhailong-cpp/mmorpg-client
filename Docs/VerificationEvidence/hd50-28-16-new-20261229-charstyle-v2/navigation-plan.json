@@ -1,0 +1,1115 @@
+{
+  "key": "palace-gallery",
+  "sceneId": 16,
+  "revision": "hd50-28-16-new-20261229-charstyle-v2",
+  "source": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 200.0,
+      "height": 120.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 8.28125,
+      "width": 171.875,
+      "height": 111.71875
+    },
+    "cellSize": 0.5,
+    "walkmaskColumns": 400,
+    "walkmaskRows": 240,
+    "spawnWorld": {
+      "x": 100.25,
+      "y": 0.0,
+      "z": 58.25
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 10624
+    },
+    "referenceWidth": 4400,
+    "referenceHeight": 2860
+  },
+  "context": "../plates/context.png",
+  "contextSha256": "4553f37412153841bc30248ebe3f2809e47b612e9a48d1312ef12de538dfaa94",
+  "contextSize": [
+    1792,
+    1162
+  ],
+  "reference": {
+    "repo": "mmorpg-client",
+    "commit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+    "readOnly": [
+      {
+        "path": "Assets/Resources/World/QdaoMaps20261102/palace-gallery/palace-gallery-hd4-20261202-v001/spring/0e0141dfe307b1626d5b2e373d768c05e1169a56f585d2687452d6c3b99f634b/source.json",
+        "sha256": "e103958918e78d1b0e45262c6b898db21b4cf2b270ccf553b010873dff94f861",
+        "bytes": 2070
+      },
+      {
+        "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+        "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241",
+        "bytes": 205639
+      }
+    ],
+    "original": {
+      "key": "palace-gallery",
+      "sceneId": 16,
+      "revision": "palace-gallery-hd4-20261202-v001",
+      "appearance": "spring",
+      "layoutPixels": {
+        "width": 2560,
+        "height": 1536
+      },
+      "imageRect": {
+        "x": 0,
+        "y": 0,
+        "width": 8800,
+        "height": 5720
+      },
+      "referenceWidth": 4400,
+      "referenceHeight": 2860,
+      "cellSize": 0.5,
+      "worldRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 200.0,
+        "height": 120.0
+      },
+      "effectiveWorldRect": {
+        "x": 0.0,
+        "y": 8.28125,
+        "width": 171.875,
+        "height": 111.71875
+      },
+      "walkmaskColumns": 400,
+      "walkmaskRows": 240,
+      "spawnWorld": {
+        "x": 100.25,
+        "y": 0.0,
+        "z": 58.25
+      }
+    }
+  },
+  "portals": [
+    {
+      "portalId": 1097,
+      "pairPortalId": 1098,
+      "fromSceneId": 19002,
+      "toSceneId": 16,
+      "fromUnityX": 38.5,
+      "fromUnityZ": 117.5,
+      "toLandingUnityX": 162.75,
+      "toLandingUnityZ": 58.25,
+      "fromServerX": 117.5,
+      "fromServerY": 38.5,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 58.25,
+      "toLandingServerY": 162.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往宫观阶台",
+      "enabled": true
+    },
+    {
+      "portalId": 1098,
+      "pairPortalId": 1097,
+      "fromSceneId": 16,
+      "toSceneId": 19002,
+      "fromUnityX": 169.75,
+      "fromUnityZ": 58.25,
+      "toLandingUnityX": 39.5,
+      "toLandingUnityZ": 110.5,
+      "fromServerX": 58.25,
+      "fromServerY": 169.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 110.5,
+      "toLandingServerY": 39.5,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往望星古镇",
+      "enabled": true
+    },
+    {
+      "portalId": 1099,
+      "pairPortalId": 1100,
+      "fromSceneId": 27,
+      "toSceneId": 16,
+      "fromUnityX": 27.75,
+      "fromUnityZ": 10.75,
+      "toLandingUnityX": 109.75,
+      "toLandingUnityZ": 116.75,
+      "fromServerX": 10.75,
+      "fromServerY": 27.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 116.75,
+      "toLandingServerY": 109.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往宫观阶台",
+      "enabled": true
+    },
+    {
+      "portalId": 1100,
+      "pairPortalId": 1099,
+      "fromSceneId": 16,
+      "toSceneId": 27,
+      "fromUnityX": 102.75,
+      "fromUnityZ": 117.75,
+      "toLandingUnityX": 20.75,
+      "toLandingUnityZ": 10.75,
+      "fromServerX": 117.75,
+      "fromServerY": 102.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 10.75,
+      "toLandingServerY": 20.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往太玄道观",
+      "enabled": true
+    },
+    {
+      "portalId": 1101,
+      "pairPortalId": 1102,
+      "fromSceneId": 16,
+      "toSceneId": 31,
+      "fromUnityX": 2.25,
+      "fromUnityZ": 58.25,
+      "toLandingUnityX": 124.75,
+      "toLandingUnityZ": 18.38,
+      "fromServerX": 58.25,
+      "fromServerY": 2.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 18.38,
+      "toLandingServerY": 124.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往叠云关",
+      "enabled": true
+    },
+    {
+      "portalId": 1102,
+      "pairPortalId": 1101,
+      "fromSceneId": 31,
+      "toSceneId": 16,
+      "fromUnityX": 131.75,
+      "fromUnityZ": 18.88,
+      "toLandingUnityX": 9.25,
+      "toLandingUnityZ": 58.25,
+      "fromServerX": 18.88,
+      "fromServerY": 131.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 58.25,
+      "toLandingServerY": 9.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往宫观阶台",
+      "enabled": true
+    }
+  ],
+  "triggerCheck": {
+    "1098": {
+      "center": [
+        169.75,
+        58.25
+      ],
+      "radius": 3.2,
+      "insideEffectiveCenters": 117,
+      "blockedInside": 0,
+      "overshootMeters": 1.075
+    },
+    "1100": {
+      "center": [
+        102.75,
+        117.75
+      ],
+      "radius": 3.2,
+      "insideEffectiveCenters": 117,
+      "blockedInside": 0,
+      "overshootMeters": 0.95
+    },
+    "1101": {
+      "center": [
+        2.25,
+        58.25
+      ],
+      "radius": 3.2,
+      "insideEffectiveCenters": 117,
+      "blockedInside": 0,
+      "overshootMeters": 0.95
+    }
+  },
+  "grid": "Keep original 400x240, X east Z north, SW origin. Centers (col*.5+.25,119.75-row*.5). Only centers within effective rectangle. Context pixel floor(1792*X/171.875,1162*(120-Z)/111.71875), 3x3 opening on grid then keep 4-connected spawn component. Base64 MSB first, scan N to S, W to E.",
+  "geometry": "Context pixel XY. OpenCV 4.13.0 start open. Block solid ground contacts, not roof or canopy silhouettes. polygon = fillPoly; wall = polylines(open, thickness); ellipses = filled (cx,cy,rx,ry).",
+  "layers": [
+    [
+      "山门西墙",
+      "polygon",
+      [
+        182,
+        278,
+        367,
+        256,
+        381,
+        269,
+        382,
+        300,
+        217,
+        320,
+        180,
+        305
+      ]
+    ],
+    [
+      "山门东墙",
+      "polygon",
+      [
+        446,
+        245,
+        590,
+        228,
+        612,
+        239,
+        613,
+        268,
+        461,
+        289,
+        446,
+        280
+      ]
+    ],
+    [
+      "山门西栏",
+      "wall",
+      15,
+      [
+        191,
+        282,
+        134,
+        301,
+        270,
+        352,
+        359,
+        338,
+        422,
+        411
+      ]
+    ],
+    [
+      "山门东栏",
+      "wall",
+      18,
+      [
+        605,
+        248,
+        730,
+        278,
+        644,
+        298,
+        724,
+        359
+      ]
+    ],
+    [
+      "石灯",
+      "ellipses",
+      [
+        [
+          190,
+          298,
+          21,
+          13
+        ],
+        [
+          647,
+          263,
+          19,
+          12
+        ]
+      ]
+    ],
+    [
+      "上层栏杆",
+      "wall",
+      14,
+      [
+        410,
+        410,
+        323,
+        420,
+        258,
+        456,
+        319,
+        488,
+        426,
+        517,
+        535,
+        505,
+        615,
+        600
+      ]
+    ],
+    [
+      "上层北东栏",
+      "wall",
+      15,
+      [
+        719,
+        359,
+        790,
+        346,
+        894,
+        354,
+        990,
+        386,
+        1012,
+        439,
+        914,
+        456,
+        1002,
+        539
+      ]
+    ],
+    [
+      "下层西南栏",
+      "wall",
+      15,
+      [
+        614,
+        602,
+        544,
+        615,
+        466,
+        622,
+        538,
+        664,
+        653,
+        717,
+        754,
+        754,
+        882,
+        742,
+        1022,
+        911
+      ]
+    ],
+    [
+      "下层东北栏",
+      "wall",
+      16,
+      [
+        1001,
+        540,
+        1093,
+        533
+      ]
+    ],
+    [
+      "下层东栏",
+      "wall",
+      16,
+      [
+        1187,
+        554,
+        1285,
+        604,
+        1374,
+        652,
+        1272,
+        674,
+        1410,
+        836
+      ]
+    ],
+    [
+      "钟亭环栏",
+      "wall",
+      13,
+      [
+        1101,
+        531,
+        1165,
+        462,
+        1152,
+        418,
+        1191,
+        398,
+        1294,
+        378,
+        1519,
+        364,
+        1605,
+        406,
+        1608,
+        450,
+        1562,
+        490,
+        1477,
+        508,
+        1338,
+        518,
+        1258,
+        487,
+        1179,
+        557
+      ]
+    ],
+    [
+      "钟座",
+      "polygon",
+      [
+        1305,
+        419,
+        1343,
+        402,
+        1452,
+        389,
+        1504,
+        423,
+        1482,
+        451,
+        1433,
+        460,
+        1350,
+        458,
+        1300,
+        440
+      ]
+    ],
+    [
+      "西坡松石",
+      "ellipses",
+      [
+        [
+          215,
+          463,
+          40,
+          37
+        ],
+        [
+          35,
+          65,
+          48,
+          16
+        ],
+        [
+          172,
+          246,
+          55,
+          21
+        ],
+        [
+          127,
+          292,
+          61,
+          28
+        ],
+        [
+          109,
+          397,
+          87,
+          29
+        ],
+        [
+          188,
+          350,
+          62,
+          32
+        ],
+        [
+          236,
+          394,
+          70,
+          20
+        ],
+        [
+          203,
+          498,
+          92,
+          56
+        ],
+        [
+          293,
+          569,
+          82,
+          49
+        ],
+        [
+          392,
+          603,
+          58,
+          27
+        ]
+      ]
+    ],
+    [
+      "北坡松石",
+      "ellipses",
+      [
+        [
+          438,
+          107,
+          54,
+          19
+        ],
+        [
+          516,
+          92,
+          55,
+          19
+        ],
+        [
+          637,
+          192,
+          70,
+          27
+        ],
+        [
+          727,
+          197,
+          69,
+          29
+        ],
+        [
+          837,
+          126,
+          63,
+          33
+        ],
+        [
+          925,
+          46,
+          50,
+          14
+        ],
+        [
+          820,
+          316,
+          67,
+          24
+        ],
+        [
+          954,
+          280,
+          70,
+          27
+        ],
+        [
+          1037,
+          298,
+          69,
+          33
+        ],
+        [
+          1122,
+          357,
+          67,
+          34
+        ],
+        [
+          1224,
+          337,
+          71,
+          27
+        ],
+        [
+          1073,
+          503,
+          48,
+          24
+        ]
+      ]
+    ],
+    [
+      "东坡松石",
+      "ellipses",
+      [
+        [
+          1567,
+          541,
+          54,
+          29
+        ],
+        [
+          1573,
+          305,
+          30,
+          16
+        ],
+        [
+          1445,
+          739,
+          32,
+          18
+        ],
+        [
+          1254,
+          116,
+          90,
+          23
+        ],
+        [
+          1396,
+          116,
+          84,
+          23
+        ],
+        [
+          1516,
+          81,
+          76,
+          26
+        ],
+        [
+          1689,
+          271,
+          32,
+          16
+        ],
+        [
+          1574,
+          336,
+          74,
+          32
+        ],
+        [
+          1654,
+          384,
+          55,
+          23
+        ],
+        [
+          1300,
+          567,
+          75,
+          30
+        ],
+        [
+          1394,
+          608,
+          55,
+          48
+        ],
+        [
+          1455,
+          651,
+          59,
+          35
+        ],
+        [
+          1539,
+          611,
+          68,
+          30
+        ],
+        [
+          1551,
+          763,
+          47,
+          26
+        ],
+        [
+          1406,
+          775,
+          61,
+          29
+        ],
+        [
+          1602,
+          947,
+          55,
+          24
+        ],
+        [
+          1689,
+          984,
+          68,
+          29
+        ],
+        [
+          1786,
+          884,
+          36,
+          22
+        ]
+      ]
+    ],
+    [
+      "西南花木山石",
+      "ellipses",
+      [
+        [
+          453,
+          931,
+          42,
+          18
+        ],
+        [
+          388,
+          669,
+          51,
+          26
+        ],
+        [
+          842,
+          881,
+          32,
+          18
+        ],
+        [
+          347,
+          883,
+          79,
+          28
+        ],
+        [
+          274,
+          925,
+          70,
+          36
+        ],
+        [
+          400,
+          978,
+          102,
+          40
+        ],
+        [
+          538,
+          1018,
+          68,
+          29
+        ],
+        [
+          93,
+          775,
+          64,
+          28
+        ],
+        [
+          91,
+          1062,
+          96,
+          32
+        ],
+        [
+          525,
+          740,
+          56,
+          29
+        ],
+        [
+          597,
+          846,
+          57,
+          38
+        ],
+        [
+          681,
+          878,
+          64,
+          33
+        ],
+        [
+          777,
+          882,
+          68,
+          31
+        ],
+        [
+          859,
+          915,
+          49,
+          20
+        ],
+        [
+          953,
+          895,
+          41,
+          24
+        ]
+      ]
+    ],
+    [
+      "南麓石丛",
+      "ellipses",
+      [
+        [
+          864,
+          1097,
+          75,
+          23
+        ],
+        [
+          991,
+          1089,
+          75,
+          32
+        ],
+        [
+          1105,
+          1103,
+          99,
+          30
+        ]
+      ]
+    ]
+  ],
+  "pointProbesXZ": {
+    "spawn": [
+      100.25,
+      58.25
+    ],
+    "toLanding1097": [
+      162.75,
+      58.25
+    ],
+    "from1098": [
+      169.75,
+      58.25
+    ],
+    "toLanding1099": [
+      109.75,
+      116.75
+    ],
+    "from1100": [
+      102.75,
+      117.75
+    ],
+    "from1101": [
+      2.25,
+      58.25
+    ],
+    "toLanding1102": [
+      9.25,
+      58.25
+    ],
+    "gateRear": [
+      38.173131,
+      100.386725
+    ],
+    "gate": [
+      39.515904,
+      93.560537
+    ],
+    "gateFront": [
+      41.242327,
+      90.195514
+    ],
+    "highStairTop": [
+      49.01123,
+      90.772375
+    ],
+    "highStairFoot": [
+      57.355608,
+      79.715872
+    ],
+    "middleStairTop": [
+      69.152832,
+      75.773989
+    ],
+    "middleStairFoot": [
+      77.689035,
+      62.602329
+    ],
+    "cloud": [
+      92.555455,
+      59.237306
+    ],
+    "lowerStairTop": [
+      102.81808,
+      54.526275
+    ],
+    "lowerStairFoot": [
+      119.123186,
+      33.663135
+    ],
+    "forecourt": [
+      126.604353,
+      21.164479
+    ],
+    "bellFoot": [
+      108.189174,
+      65.582778
+    ],
+    "bellTop": [
+      116.917201,
+      75.966276
+    ],
+    "bellSouth": [
+      133.414132,
+      73.562688
+    ],
+    "bellEast": [
+      147.705078,
+      78.754437
+    ],
+    "westPath": [
+      24.361747,
+      52.122687
+    ],
+    "peach": [
+      14.099121,
+      30.394256
+    ],
+    "southPath": [
+      69.824219,
+      24.625645
+    ],
+    "northPath": [
+      89.773996,
+      102.021165
+    ],
+    "eastPath": [
+      150.774275,
+      38.75874
+    ],
+    "frontExit": [
+      139.552525,
+      10.396407
+    ],
+    "backExit": [
+      22.731236,
+      113.942959
+    ],
+    "block0": [
+      150.294713,
+      68.467083
+    ],
+    "block1": [
+      150.870187,
+      90.964662
+    ],
+    "block2": [
+      80.758231,
+      35.586005
+    ],
+    "block3": [
+      37.214007,
+      56.064571
+    ],
+    "block4": [
+      27.622768,
+      92.310671
+    ],
+    "block5": [
+      55.149623,
+      95.483407
+    ],
+    "block6": [
+      18.415179,
+      91.637667
+    ],
+    "block7": [
+      62.24714,
+      95.098833
+    ],
+    "block8": [
+      37.022182,
+      84.426904
+    ],
+    "block9": [
+      65.316336,
+      88.464931
+    ],
+    "block10": [
+      55.245536,
+      66.544213
+    ],
+    "block11": [
+      92.555455,
+      71.735962
+    ],
+    "block12": [
+      89.96582,
+      42.219906
+    ],
+    "block13": [
+      128.714425,
+      47.219369
+    ],
+    "block14": [
+      134.660993,
+      78.658294
+    ],
+    "block15": [
+      136.387416,
+      58.948876
+    ],
+    "block16": [
+      100.995745,
+      91.829954
+    ],
+    "block17": [
+      16.592843,
+      74.42798
+    ],
+    "block18": [
+      11.317662,
+      46.16179
+    ],
+    "block19": [
+      25.70452,
+      31.547978
+    ],
+    "block20": [
+      39.419992,
+      26.644659
+    ],
+    "block21": [
+      97.063337,
+      15.203582
+    ],
+    "block22": [
+      161.996024,
+      25.779367
+    ]
+  },
+  "straightProbes": [
+    [
+      "highStairTop",
+      "highStairFoot"
+    ],
+    [
+      "middleStairTop",
+      "middleStairFoot"
+    ],
+    [
+      "lowerStairTop",
+      "lowerStairFoot"
+    ],
+    [
+      "bellFoot",
+      "bellTop"
+    ],
+    [
+      "gateRear",
+      "gateFront"
+    ]
+  ]
+}
