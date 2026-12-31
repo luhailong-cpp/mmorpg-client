@@ -1,0 +1,2373 @@
+{
+  "schemaVersion": 1,
+  "sceneId": 31,
+  "key": "dieyun-pass",
+  "clientCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "metadata": {
+    "source": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/dieyun-pass/dieyun-pass-hd4x-20261203/spring/d0b10d55662a097b008824fc2218ef6bb36672ca6a90e198a55ca99c2baaf373/source.json",
+      "sha256": "e78e6692734911459c602a64008191f062ec03dab37cf5a8f86188bfc772247c"
+    },
+    "portals": {
+      "file": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    }
+  },
+  "legacy": {
+    "revision": "dieyun-pass-hd4x-20261203",
+    "referenceWidth": 2298,
+    "referenceHeight": 1850,
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 9192,
+      "height": 7400
+    },
+    "worldRect": {
+      "x": 0.0,
+      "y": -12.375,
+      "width": 144.0,
+      "height": 128.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 143.625,
+      "height": 115.625
+    },
+    "cellSize": 0.5,
+    "spawnWorld": {
+      "x": 65.489711,
+      "y": 0.0,
+      "z": 13.578734
+    }
+  },
+  "source": {
+    "schemaVersion": 2,
+    "key": "dieyun-pass",
+    "sceneId": 31,
+    "name": "叠云关",
+    "worldRect": {
+      "x": 0.0,
+      "y": -12.375,
+      "width": 144.0,
+      "height": 128.0
+    },
+    "effectiveWorldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 143.625,
+      "height": 115.625
+    },
+    "walkmaskColumns": 288,
+    "walkmaskRows": 256,
+    "cellSize": 0.5,
+    "spawnWorld": {
+      "x": 65.489711,
+      "y": 0.0,
+      "z": 13.578734
+    },
+    "maskEncoding": "base64-msb-first-row-major-top-to-bottom",
+    "layoutPixels": {
+      "width": 2304,
+      "height": 2048
+    },
+    "imageRect": {
+      "x": 0,
+      "y": 0,
+      "width": 16384,
+      "height": 13184
+    },
+    "referenceWidth": 16384,
+    "referenceHeight": 13184
+  },
+  "portals": [
+    {
+      "portalId": 1101,
+      "pairPortalId": 1102,
+      "fromSceneId": 16,
+      "toSceneId": 31,
+      "fromUnityX": 2.25,
+      "fromUnityZ": 58.25,
+      "toLandingUnityX": 124.75,
+      "toLandingUnityZ": 18.38,
+      "fromServerX": 58.25,
+      "fromServerY": 2.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 18.38,
+      "toLandingServerY": 124.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往叠云关",
+      "enabled": true
+    },
+    {
+      "portalId": 1102,
+      "pairPortalId": 1101,
+      "fromSceneId": 31,
+      "toSceneId": 16,
+      "fromUnityX": 131.75,
+      "fromUnityZ": 18.88,
+      "toLandingUnityX": 9.25,
+      "toLandingUnityZ": 58.25,
+      "fromServerX": 18.88,
+      "fromServerY": 131.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 58.25,
+      "toLandingServerY": 9.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往宫观阶台",
+      "enabled": true
+    },
+    {
+      "portalId": 1105,
+      "pairPortalId": 1106,
+      "fromSceneId": 29,
+      "toSceneId": 31,
+      "fromUnityX": 100.75,
+      "fromUnityZ": 16.25,
+      "toLandingUnityX": 53.25,
+      "toLandingUnityZ": 96.38,
+      "fromServerX": 16.25,
+      "fromServerY": 100.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 96.38,
+      "toLandingServerY": 53.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往叠云关",
+      "enabled": true
+    },
+    {
+      "portalId": 1106,
+      "pairPortalId": 1105,
+      "fromSceneId": 31,
+      "toSceneId": 29,
+      "fromUnityX": 53.75,
+      "fromUnityZ": 103.38,
+      "toLandingUnityX": 107.25,
+      "toLandingUnityZ": 19.75,
+      "fromServerX": 103.38,
+      "fromServerY": 53.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 19.75,
+      "toLandingServerY": 107.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往凤凰山",
+      "enabled": true
+    },
+    {
+      "portalId": 1109,
+      "pairPortalId": 1110,
+      "fromSceneId": 31,
+      "toSceneId": 30,
+      "fromUnityX": 65.25,
+      "fromUnityZ": 5.38,
+      "toLandingUnityX": 123.25,
+      "toLandingUnityZ": 135.75,
+      "fromServerX": 5.38,
+      "fromServerY": 65.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 135.75,
+      "toLandingServerY": 123.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往古庙庭院",
+      "enabled": true
+    },
+    {
+      "portalId": 1110,
+      "pairPortalId": 1109,
+      "fromSceneId": 30,
+      "toSceneId": 31,
+      "fromUnityX": 116.25,
+      "fromUnityZ": 135.75,
+      "toLandingUnityX": 72.25,
+      "toLandingUnityZ": 5.38,
+      "fromServerX": 135.75,
+      "fromServerY": 116.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 5.38,
+      "toLandingServerY": 72.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往叠云关",
+      "enabled": true
+    }
+  ],
+  "landmarks": {
+    "spawn": {
+      "worldXZ": [
+        65.489711,
+        13.578734
+      ],
+      "plateXY": [
+        7470.729,
+        11635.701
+      ],
+      "rowCol": [
+        204,
+        130
+      ],
+      "walkable": true
+    },
+    "1101": {
+      "worldXZ": [
+        124.75,
+        18.38
+      ],
+      "plateXY": [
+        14230.837,
+        11088.243
+      ],
+      "rowCol": [
+        194,
+        249
+      ],
+      "walkable": true
+    },
+    "1102": {
+      "worldXZ": [
+        131.75,
+        18.88
+      ],
+      "plateXY": [
+        15029.361,
+        11031.231
+      ],
+      "rowCol": [
+        193,
+        263
+      ],
+      "walkable": true
+    },
+    "1105": {
+      "worldXZ": [
+        53.25,
+        96.38
+      ],
+      "plateXY": [
+        6074.486,
+        2194.388
+      ],
+      "rowCol": [
+        38,
+        106
+      ],
+      "walkable": true
+    },
+    "1106": {
+      "worldXZ": [
+        53.75,
+        103.38
+      ],
+      "plateXY": [
+        6131.523,
+        1396.221
+      ],
+      "rowCol": [
+        24,
+        107
+      ],
+      "walkable": true
+    },
+    "1109": {
+      "worldXZ": [
+        65.25,
+        5.38
+      ],
+      "plateXY": [
+        7443.384,
+        12570.552
+      ],
+      "rowCol": [
+        220,
+        130
+      ],
+      "walkable": true
+    },
+    "1110": {
+      "worldXZ": [
+        72.25,
+        5.38
+      ],
+      "plateXY": [
+        8241.908,
+        12570.552
+      ],
+      "rowCol": [
+        220,
+        144
+      ],
+      "walkable": true
+    },
+    "arch": {
+      "worldXZ": [
+        88.306934,
+        69.599515
+      ],
+      "plateXY": [
+        10073.6,
+        5248.0
+      ],
+      "rowCol": [
+        92,
+        176
+      ],
+      "walkable": true
+    },
+    "under gate": {
+      "worldXZ": [
+        89.429004,
+        74.76335
+      ],
+      "plateXY": [
+        10201.6,
+        4659.2
+      ],
+      "rowCol": [
+        81,
+        178
+      ],
+      "walkable": true
+    },
+    "north approach": {
+      "worldXZ": [
+        78.769336,
+        86.887136
+      ],
+      "plateXY": [
+        8985.6,
+        3276.8
+      ],
+      "rowCol": [
+        57,
+        157
+      ],
+      "walkable": true
+    },
+    "outside gate": {
+      "worldXZ": [
+        87.184863,
+        65.333738
+      ],
+      "plateXY": [
+        9945.6,
+        5734.4
+      ],
+      "rowCol": [
+        100,
+        174
+      ],
+      "walkable": true
+    },
+    "court": {
+      "worldXZ": [
+        82.472168,
+        60.618932
+      ],
+      "plateXY": [
+        9408.0,
+        6272.0
+      ],
+      "rowCol": [
+        110,
+        164
+      ],
+      "walkable": true
+    },
+    "parade": {
+      "worldXZ": [
+        76.188574,
+        54.669296
+      ],
+      "plateXY": [
+        8691.2,
+        6950.4
+      ],
+      "rowCol": [
+        121,
+        152
+      ],
+      "walkable": true
+    },
+    "ramp foot": {
+      "worldXZ": [
+        52.288477,
+        61.067961
+      ],
+      "plateXY": [
+        5964.8,
+        6220.8
+      ],
+      "rowCol": [
+        109,
+        104
+      ],
+      "walkable": true
+    },
+    "ramp turn": {
+      "worldXZ": [
+        56.552344,
+        68.925971
+      ],
+      "plateXY": [
+        6451.2,
+        5324.8
+      ],
+      "rowCol": [
+        93,
+        113
+      ],
+      "walkable": true
+    },
+    "ramp end": {
+      "worldXZ": [
+        69.680566,
+        73.753034
+      ],
+      "plateXY": [
+        7948.8,
+        4774.4
+      ],
+      "rowCol": [
+        83,
+        139
+      ],
+      "walkable": true
+    },
+    "stair foot": {
+      "worldXZ": [
+        57.001172,
+        61.629248
+      ],
+      "plateXY": [
+        6502.4,
+        6156.8
+      ],
+      "rowCol": [
+        107,
+        114
+      ],
+      "walkable": true
+    },
+    "stair top": {
+      "worldXZ": [
+        63.396973,
+        69.038228
+      ],
+      "plateXY": [
+        7232.0,
+        5312.0
+      ],
+      "rowCol": [
+        93,
+        126
+      ],
+      "walkable": true
+    },
+    "milestone": {
+      "worldXZ": [
+        12.45498,
+        75.436893
+      ],
+      "plateXY": [
+        1420.8,
+        4582.4
+      ],
+      "rowCol": [
+        80,
+        24
+      ],
+      "walkable": true
+    },
+    "west road": {
+      "worldXZ": [
+        32.87666,
+        74.538835
+      ],
+      "plateXY": [
+        3750.4,
+        4684.8
+      ],
+      "rowCol": [
+        82,
+        65
+      ],
+      "walkable": true
+    },
+    "beacon path": {
+      "worldXZ": [
+        17.279883,
+        50.066748
+      ],
+      "plateXY": [
+        1971.2,
+        7475.2
+      ],
+      "rowCol": [
+        131,
+        34
+      ],
+      "walkable": true
+    },
+    "beacon stair": {
+      "worldXZ": [
+        26.705273,
+        57.924757
+      ],
+      "plateXY": [
+        3046.4,
+        6579.2
+      ],
+      "rowCol": [
+        115,
+        53
+      ],
+      "walkable": true
+    },
+    "main ruts": {
+      "worldXZ": [
+        49.371094,
+        41.871966
+      ],
+      "plateXY": [
+        5632.0,
+        8409.6
+      ],
+      "rowCol": [
+        147,
+        98
+      ],
+      "walkable": true
+    },
+    "crossroads": {
+      "worldXZ": [
+        61.265039,
+        46.137743
+      ],
+      "plateXY": [
+        6988.8,
+        7923.2
+      ],
+      "rowCol": [
+        138,
+        122
+      ],
+      "walkable": true
+    },
+    "east road": {
+      "worldXZ": [
+        123.764355,
+        51.63835
+      ],
+      "plateXY": [
+        14118.4,
+        7296.0
+      ],
+      "rowCol": [
+        127,
+        247
+      ],
+      "walkable": true
+    },
+    "east turn": {
+      "worldXZ": [
+        129.374707,
+        59.159587
+      ],
+      "plateXY": [
+        14758.4,
+        6438.4
+      ],
+      "rowCol": [
+        112,
+        258
+      ],
+      "walkable": true
+    },
+    "east pass": {
+      "worldXZ": [
+        122.866699,
+        30.084951
+      ],
+      "plateXY": [
+        14016.0,
+        9753.6
+      ],
+      "rowCol": [
+        171,
+        245
+      ],
+      "walkable": true
+    },
+    "south road": {
+      "worldXZ": [
+        55.318066,
+        16.614078
+      ],
+      "plateXY": [
+        6310.4,
+        11289.6
+      ],
+      "rowCol": [
+        198,
+        110
+      ],
+      "walkable": true
+    },
+    "south bend": {
+      "worldXZ": [
+        76.076367,
+        3.367718
+      ],
+      "plateXY": [
+        8678.4,
+        12800.0
+      ],
+      "rowCol": [
+        224,
+        152
+      ],
+      "walkable": true
+    },
+    "northwest pass": {
+      "worldXZ": [
+        25.022168,
+        101.256068
+      ],
+      "plateXY": [
+        2854.4,
+        1638.4
+      ],
+      "rowCol": [
+        28,
+        50
+      ],
+      "walkable": true
+    },
+    "west exit": {
+      "worldXZ": [
+        3.702832,
+        62.976335
+      ],
+      "plateXY": [
+        422.4,
+        6003.2
+      ],
+      "rowCol": [
+        105,
+        7
+      ],
+      "walkable": true
+    },
+    "southwest exit": {
+      "worldXZ": [
+        5.27373,
+        18.634709
+      ],
+      "plateXY": [
+        601.6,
+        11059.2
+      ],
+      "rowCol": [
+        193,
+        10
+      ],
+      "walkable": true
+    },
+    "beacon": {
+      "worldXZ": [
+        28.500586,
+        61.966019
+      ],
+      "plateXY": [
+        3251.2,
+        6118.4
+      ],
+      "rowCol": [
+        107,
+        57
+      ],
+      "walkable": false
+    },
+    "bench": {
+      "worldXZ": [
+        13.016016,
+        78.916869
+      ],
+      "plateXY": [
+        1484.8,
+        4185.6
+      ],
+      "rowCol": [
+        73,
+        26
+      ],
+      "walkable": false
+    },
+    "pillar": {
+      "worldXZ": [
+        8.527734,
+        80.376214
+      ],
+      "plateXY": [
+        972.8,
+        4019.2
+      ],
+      "rowCol": [
+        70,
+        17
+      ],
+      "walkable": false
+    },
+    "barren tree": {
+      "worldXZ": [
+        29.734863,
+        83.743932
+      ],
+      "plateXY": [
+        3392.0,
+        3635.2
+      ],
+      "rowCol": [
+        63,
+        59
+      ],
+      "walkable": false
+    },
+    "cliff": {
+      "worldXZ": [
+        56.440137,
+        82.17233
+      ],
+      "plateXY": [
+        6438.4,
+        3814.4
+      ],
+      "rowCol": [
+        66,
+        112
+      ],
+      "walkable": false
+    },
+    "west banner": {
+      "worldXZ": [
+        77.87168,
+        68.14017
+      ],
+      "plateXY": [
+        8883.2,
+        5414.4
+      ],
+      "rowCol": [
+        94,
+        155
+      ],
+      "walkable": false
+    },
+    "east banner": {
+      "worldXZ": [
+        96.161426,
+        63.874393
+      ],
+      "plateXY": [
+        10969.6,
+        5900.8
+      ],
+      "rowCol": [
+        103,
+        192
+      ],
+      "walkable": false
+    },
+    "east crates": {
+      "worldXZ": [
+        99.191016,
+        61.853762
+      ],
+      "plateXY": [
+        11315.2,
+        6131.2
+      ],
+      "rowCol": [
+        107,
+        198
+      ],
+      "walkable": false
+    },
+    "rock pillar": {
+      "worldXZ": [
+        117.144141,
+        61.966019
+      ],
+      "plateXY": [
+        13363.2,
+        6118.4
+      ],
+      "rowCol": [
+        107,
+        234
+      ],
+      "walkable": false
+    },
+    "west wall": {
+      "worldXZ": [
+        47.126953,
+        60.731189
+      ],
+      "plateXY": [
+        5376.0,
+        6259.2
+      ],
+      "rowCol": [
+        109,
+        94
+      ],
+      "walkable": false
+    },
+    "gate wall": {
+      "worldXZ": [
+        80.676855,
+        71.171117
+      ],
+      "plateXY": [
+        9203.2,
+        5068.8
+      ],
+      "rowCol": [
+        88,
+        161
+      ],
+      "walkable": false
+    },
+    "east wall": {
+      "worldXZ": [
+        99.191016,
+        67.915655
+      ],
+      "plateXY": [
+        11315.2,
+        5440.0
+      ],
+      "rowCol": [
+        95,
+        198
+      ],
+      "walkable": false
+    },
+    "eastern rock": {
+      "worldXZ": [
+        108.504199,
+        22.339199
+      ],
+      "plateXY": [
+        12377.6,
+        10636.8
+      ],
+      "rowCol": [
+        186,
+        217
+      ],
+      "walkable": false
+    },
+    "southwest rock": {
+      "worldXZ": [
+        20.085059,
+        12.123786
+      ],
+      "plateXY": [
+        2291.2,
+        11801.6
+      ],
+      "rowCol": [
+        207,
+        40
+      ],
+      "walkable": false
+    },
+    "west cliff": {
+      "worldXZ": [
+        8.527734,
+        41.759709
+      ],
+      "plateXY": [
+        972.8,
+        8422.4
+      ],
+      "rowCol": [
+        147,
+        17
+      ],
+      "walkable": false
+    },
+    "north pine": {
+      "worldXZ": [
+        132.404297,
+        102.603155
+      ],
+      "plateXY": [
+        15104.0,
+        1484.8
+      ],
+      "rowCol": [
+        26,
+        264
+      ],
+      "walkable": false
+    },
+    "south ledge": {
+      "worldXZ": [
+        134.648438,
+        3.816748
+      ],
+      "plateXY": [
+        15360.0,
+        12748.8
+      ],
+      "rowCol": [
+        223,
+        269
+      ],
+      "walkable": false
+    }
+  },
+  "pixelDomain": [
+    1280,
+    1030
+  ],
+  "obstacles": {
+    "NW rocks": [
+      [
+        0,
+        0
+      ],
+      [
+        51,
+        0
+      ],
+      [
+        80,
+        24
+      ],
+      [
+        45,
+        35
+      ],
+      [
+        0,
+        30
+      ]
+    ],
+    "NW plum": [
+      [
+        100,
+        75
+      ],
+      [
+        118,
+        54
+      ],
+      [
+        150,
+        49
+      ],
+      [
+        202,
+        49
+      ],
+      [
+        246,
+        69
+      ],
+      [
+        189,
+        82
+      ],
+      [
+        117,
+        87
+      ]
+    ],
+    "NW crest": [
+      [
+        0,
+        189
+      ],
+      [
+        51,
+        179
+      ],
+      [
+        91,
+        182
+      ],
+      [
+        133,
+        204
+      ],
+      [
+        171,
+        208
+      ],
+      [
+        205,
+        230
+      ],
+      [
+        205,
+        244
+      ],
+      [
+        183,
+        258
+      ],
+      [
+        143,
+        258
+      ],
+      [
+        110,
+        248
+      ],
+      [
+        95,
+        231
+      ],
+      [
+        117,
+        215
+      ],
+      [
+        37,
+        204
+      ],
+      [
+        0,
+        203
+      ]
+    ],
+    "NW pillar": [
+      [
+        63,
+        306
+      ],
+      [
+        85,
+        303
+      ],
+      [
+        89,
+        320
+      ],
+      [
+        67,
+        324
+      ]
+    ],
+    "NW bench": [
+      [
+        96,
+        317
+      ],
+      [
+        139,
+        324
+      ],
+      [
+        134,
+        337
+      ],
+      [
+        93,
+        330
+      ]
+    ],
+    "NW ledge": [
+      [
+        0,
+        284
+      ],
+      [
+        30,
+        282
+      ],
+      [
+        51,
+        331
+      ],
+      [
+        67,
+        344
+      ],
+      [
+        0,
+        345
+      ]
+    ],
+    "W outcrop": [
+      [
+        0,
+        378
+      ],
+      [
+        45,
+        373
+      ],
+      [
+        72,
+        383
+      ],
+      [
+        118,
+        388
+      ],
+      [
+        114,
+        402
+      ],
+      [
+        8,
+        409
+      ],
+      [
+        0,
+        406
+      ]
+    ],
+    "W cliffs": [
+      [
+        0,
+        618
+      ],
+      [
+        78,
+        607
+      ],
+      [
+        87,
+        583
+      ],
+      [
+        117,
+        559
+      ],
+      [
+        143,
+        530
+      ],
+      [
+        170,
+        516
+      ],
+      [
+        210,
+        496
+      ],
+      [
+        229,
+        493
+      ],
+      [
+        210,
+        533
+      ],
+      [
+        144,
+        556
+      ],
+      [
+        112,
+        586
+      ],
+      [
+        91,
+        609
+      ],
+      [
+        131,
+        637
+      ],
+      [
+        204,
+        654
+      ],
+      [
+        210,
+        669
+      ],
+      [
+        6,
+        691
+      ],
+      [
+        0,
+        688
+      ]
+    ],
+    "beacon": [
+      [
+        224,
+        472
+      ],
+      [
+        277,
+        468
+      ],
+      [
+        292,
+        485
+      ],
+      [
+        263,
+        499
+      ],
+      [
+        212,
+        490
+      ]
+    ],
+    "beacon east": [
+      [
+        181,
+        593
+      ],
+      [
+        224,
+        578
+      ],
+      [
+        264,
+        567
+      ],
+      [
+        300,
+        567
+      ],
+      [
+        306,
+        538
+      ],
+      [
+        287,
+        501
+      ],
+      [
+        305,
+        485
+      ],
+      [
+        345,
+        505
+      ],
+      [
+        371,
+        529
+      ],
+      [
+        446,
+        521
+      ],
+      [
+        461,
+        533
+      ],
+      [
+        392,
+        561
+      ],
+      [
+        354,
+        578
+      ],
+      [
+        322,
+        613
+      ],
+      [
+        258,
+        613
+      ],
+      [
+        217,
+        605
+      ]
+    ],
+    "west ramp parapet": [
+      [
+        382,
+        489
+      ],
+      [
+        431,
+        456
+      ],
+      [
+        448,
+        420
+      ],
+      [
+        482,
+        393
+      ],
+      [
+        524,
+        376
+      ],
+      [
+        605,
+        355
+      ],
+      [
+        642,
+        346
+      ],
+      [
+        644,
+        357
+      ],
+      [
+        572,
+        370
+      ],
+      [
+        505,
+        389
+      ],
+      [
+        461,
+        425
+      ],
+      [
+        435,
+        471
+      ],
+      [
+        435,
+        501
+      ],
+      [
+        405,
+        504
+      ]
+    ],
+    "north pass": [
+      [
+        232,
+        289
+      ],
+      [
+        263,
+        280
+      ],
+      [
+        297,
+        287
+      ],
+      [
+        355,
+        279
+      ],
+      [
+        389,
+        276
+      ],
+      [
+        450,
+        281
+      ],
+      [
+        483,
+        269
+      ],
+      [
+        518,
+        271
+      ],
+      [
+        546,
+        293
+      ],
+      [
+        597,
+        287
+      ],
+      [
+        636,
+        284
+      ],
+      [
+        652,
+        306
+      ],
+      [
+        627,
+        347
+      ],
+      [
+        553,
+        361
+      ],
+      [
+        512,
+        367
+      ],
+      [
+        438,
+        342
+      ],
+      [
+        386,
+        326
+      ],
+      [
+        342,
+        313
+      ],
+      [
+        294,
+        298
+      ],
+      [
+        246,
+        299
+      ]
+    ],
+    "inner embankment": [
+      [
+        538,
+        477
+      ],
+      [
+        563,
+        454
+      ],
+      [
+        581,
+        427
+      ],
+      [
+        646,
+        397
+      ],
+      [
+        658,
+        397
+      ],
+      [
+        675,
+        413
+      ],
+      [
+        666,
+        436
+      ],
+      [
+        640,
+        448
+      ],
+      [
+        597,
+        466
+      ],
+      [
+        549,
+        483
+      ],
+      [
+        531,
+        492
+      ]
+    ],
+    "west gate pier": [
+      [
+        646,
+        354
+      ],
+      [
+        723,
+        320
+      ],
+      [
+        778,
+        335
+      ],
+      [
+        776,
+        377
+      ],
+      [
+        766,
+        422
+      ],
+      [
+        735,
+        429
+      ],
+      [
+        689,
+        432
+      ],
+      [
+        674,
+        410
+      ],
+      [
+        649,
+        399
+      ]
+    ],
+    "east gate pier": [
+      [
+        818,
+        407
+      ],
+      [
+        932,
+        416
+      ],
+      [
+        928,
+        469
+      ],
+      [
+        912,
+        493
+      ],
+      [
+        860,
+        482
+      ],
+      [
+        830,
+        447
+      ],
+      [
+        817,
+        446
+      ]
+    ],
+    "northeast massif": [
+      [
+        858,
+        315
+      ],
+      [
+        948,
+        293
+      ],
+      [
+        998,
+        284
+      ],
+      [
+        1078,
+        330
+      ],
+      [
+        1119,
+        316
+      ],
+      [
+        1170,
+        287
+      ],
+      [
+        1232,
+        288
+      ],
+      [
+        1280,
+        264
+      ],
+      [
+        1280,
+        403
+      ],
+      [
+        1229,
+        389
+      ],
+      [
+        1170,
+        376
+      ],
+      [
+        1111,
+        356
+      ],
+      [
+        1053,
+        346
+      ],
+      [
+        1025,
+        386
+      ],
+      [
+        956,
+        419
+      ],
+      [
+        890,
+        414
+      ],
+      [
+        881,
+        371
+      ],
+      [
+        862,
+        343
+      ]
+    ],
+    "eastern crags": [
+      [
+        927,
+        500
+      ],
+      [
+        984,
+        450
+      ],
+      [
+        1013,
+        424
+      ],
+      [
+        1041,
+        421
+      ],
+      [
+        1074,
+        456
+      ],
+      [
+        1098,
+        488
+      ],
+      [
+        1091,
+        511
+      ],
+      [
+        1021,
+        553
+      ],
+      [
+        915,
+        569
+      ],
+      [
+        956,
+        519
+      ],
+      [
+        881,
+        545
+      ],
+      [
+        790,
+        571
+      ],
+      [
+        778,
+        559
+      ],
+      [
+        847,
+        545
+      ],
+      [
+        917,
+        502
+      ]
+    ],
+    "NE pine": [
+      [
+        1150,
+        116
+      ],
+      [
+        1190,
+        109
+      ],
+      [
+        1252,
+        92
+      ],
+      [
+        1280,
+        94
+      ],
+      [
+        1280,
+        120
+      ],
+      [
+        1196,
+        144
+      ],
+      [
+        1157,
+        135
+      ]
+    ],
+    "NE sky ridge": [
+      [
+        1209,
+        18
+      ],
+      [
+        1280,
+        0
+      ],
+      [
+        1280,
+        65
+      ],
+      [
+        1250,
+        69
+      ]
+    ],
+    "east shoulder": [
+      [
+        1198,
+        671
+      ],
+      [
+        1244,
+        667
+      ],
+      [
+        1280,
+        629
+      ],
+      [
+        1280,
+        728
+      ],
+      [
+        1228,
+        715
+      ],
+      [
+        1140,
+        688
+      ],
+      [
+        1159,
+        672
+      ]
+    ],
+    "central knoll": [
+      [
+        589,
+        688
+      ],
+      [
+        629,
+        664
+      ],
+      [
+        680,
+        661
+      ],
+      [
+        708,
+        673
+      ],
+      [
+        670,
+        688
+      ],
+      [
+        622,
+        694
+      ]
+    ],
+    "SE spur": [
+      [
+        921,
+        663
+      ],
+      [
+        988,
+        632
+      ],
+      [
+        1018,
+        632
+      ],
+      [
+        1003,
+        649
+      ],
+      [
+        963,
+        662
+      ]
+    ],
+    "SE ridge": [
+      [
+        550,
+        881
+      ],
+      [
+        590,
+        874
+      ],
+      [
+        646,
+        858
+      ],
+      [
+        720,
+        862
+      ],
+      [
+        757,
+        847
+      ],
+      [
+        785,
+        854
+      ],
+      [
+        839,
+        849
+      ],
+      [
+        883,
+        811
+      ],
+      [
+        957,
+        802
+      ],
+      [
+        989,
+        775
+      ],
+      [
+        1053,
+        766
+      ],
+      [
+        1042,
+        820
+      ],
+      [
+        1019,
+        862
+      ],
+      [
+        960,
+        883
+      ],
+      [
+        878,
+        902
+      ],
+      [
+        752,
+        924
+      ],
+      [
+        665,
+        905
+      ],
+      [
+        608,
+        890
+      ]
+    ],
+    "SE corner": [
+      [
+        1024,
+        1030
+      ],
+      [
+        1038,
+        1011
+      ],
+      [
+        1111,
+        997
+      ],
+      [
+        1180,
+        987
+      ],
+      [
+        1213,
+        956
+      ],
+      [
+        1280,
+        934
+      ],
+      [
+        1280,
+        1030
+      ]
+    ],
+    "SW ridge": [
+      [
+        0,
+        1029
+      ],
+      [
+        63,
+        991
+      ],
+      [
+        114,
+        985
+      ],
+      [
+        147,
+        943
+      ],
+      [
+        169,
+        911
+      ],
+      [
+        174,
+        893
+      ],
+      [
+        233,
+        905
+      ],
+      [
+        265,
+        893
+      ],
+      [
+        301,
+        898
+      ],
+      [
+        325,
+        914
+      ],
+      [
+        380,
+        921
+      ],
+      [
+        408,
+        938
+      ],
+      [
+        368,
+        946
+      ],
+      [
+        305,
+        940
+      ],
+      [
+        236,
+        975
+      ],
+      [
+        216,
+        1030
+      ]
+    ],
+    "SW boulder": [
+      [
+        212,
+        789
+      ],
+      [
+        301,
+        777
+      ],
+      [
+        343,
+        770
+      ],
+      [
+        385,
+        789
+      ],
+      [
+        310,
+        803
+      ]
+    ],
+    "SE pine": [
+      [
+        868,
+        754
+      ],
+      [
+        890,
+        741
+      ],
+      [
+        903,
+        757
+      ],
+      [
+        898,
+        772
+      ],
+      [
+        867,
+        769
+      ]
+    ],
+    "SE spur 2": [
+      [
+        952,
+        730
+      ],
+      [
+        979,
+        703
+      ],
+      [
+        1011,
+        679
+      ],
+      [
+        1041,
+        667
+      ],
+      [
+        1016,
+        720
+      ],
+      [
+        1043,
+        743
+      ],
+      [
+        1053,
+        769
+      ],
+      [
+        992,
+        795
+      ],
+      [
+        965,
+        816
+      ],
+      [
+        938,
+        791
+      ]
+    ],
+    "SW ledge": [
+      [
+        87,
+        875
+      ],
+      [
+        142,
+        850
+      ],
+      [
+        157,
+        856
+      ],
+      [
+        152,
+        871
+      ],
+      [
+        118,
+        880
+      ]
+    ],
+    "north escarpment": [
+      [
+        495,
+        280
+      ],
+      [
+        533,
+        247
+      ],
+      [
+        591,
+        222
+      ],
+      [
+        630,
+        244
+      ],
+      [
+        663,
+        278
+      ],
+      [
+        678,
+        309
+      ],
+      [
+        693,
+        352
+      ],
+      [
+        701,
+        379
+      ],
+      [
+        646,
+        384
+      ],
+      [
+        643,
+        335
+      ],
+      [
+        620,
+        296
+      ],
+      [
+        558,
+        303
+      ]
+    ],
+    "inner parapet": [
+      [
+        526,
+        492
+      ],
+      [
+        538,
+        452
+      ],
+      [
+        579,
+        418
+      ],
+      [
+        639,
+        396
+      ],
+      [
+        665,
+        382
+      ],
+      [
+        670,
+        405
+      ],
+      [
+        608,
+        435
+      ],
+      [
+        542,
+        484
+      ],
+      [
+        536,
+        497
+      ]
+    ],
+    "SE ridge toe": [
+      [
+        589,
+        884
+      ],
+      [
+        669,
+        892
+      ],
+      [
+        750,
+        902
+      ],
+      [
+        855,
+        890
+      ],
+      [
+        982,
+        860
+      ],
+      [
+        967,
+        890
+      ],
+      [
+        874,
+        916
+      ],
+      [
+        746,
+        937
+      ],
+      [
+        653,
+        914
+      ],
+      [
+        606,
+        897
+      ]
+    ]
+  },
+  "ellipsesXYRxRy": [
+    [
+      351,
+      18,
+      28,
+      8
+    ],
+    [
+      872,
+      21,
+      32,
+      10
+    ],
+    [
+      1105,
+      23,
+      30,
+      9
+    ],
+    [
+      1040,
+      60,
+      26,
+      8
+    ],
+    [
+      360,
+      180,
+      18,
+      7
+    ],
+    [
+      814,
+      155,
+      23,
+      8
+    ],
+    [
+      1038,
+      149,
+      24,
+      7
+    ],
+    [
+      1263,
+      464,
+      14,
+      9
+    ],
+    [
+      13,
+      743,
+      18,
+      7
+    ],
+    [
+      496,
+      798,
+      19,
+      8
+    ],
+    [
+      433,
+      1008,
+      31,
+      8
+    ],
+    [
+      869,
+      958,
+      19,
+      6
+    ],
+    [
+      963,
+      998,
+      22,
+      7
+    ],
+    [
+      271,
+      1010,
+      42,
+      20
+    ],
+    [
+      523,
+      797,
+      6,
+      2
+    ]
+  ],
+  "method": "以地面接触范围手绘阻挡，保留门洞、并行坡阶和烽台小路。后侧地面可被高处遮挡。按 1280×1030 等比标记坐标，2 倍整数栅格 cv2.fillPoly 和 cv2.ellipse，格心映射向下取整。有效区以外阻挡，去掉与出生点四邻域不通的碎格。",
+  "worldTransform": "x = u × 143.625 / 1280, z = (1030 − v) × 115.625 / 1030; col=floor(2x), row=255-floor(2(z+12.375))",
+  "triggerCircles": {
+    "1102": {
+      "centerXZ": [
+        131.75,
+        18.88
+      ],
+      "radius": 3.2,
+      "triggerCells": 133,
+      "walkableCells": 133,
+      "overflow": false
+    },
+    "1106": {
+      "centerXZ": [
+        53.75,
+        103.38
+      ],
+      "radius": 3.2,
+      "triggerCells": 133,
+      "walkableCells": 133,
+      "overflow": false
+    },
+    "1109": {
+      "centerXZ": [
+        65.25,
+        5.38
+      ],
+      "radius": 3.2,
+      "triggerCells": 133,
+      "walkableCells": 133,
+      "overflow": false
+    }
+  }
+}

@@ -1,0 +1,1397 @@
+{
+  "sceneId": 27,
+  "mapKey": "taixuan-temple",
+  "revision": "hd50-31-27-new-20261229",
+  "clientCommit": "939c83eb86f2d792f8ca9bfad448d0873a17629f",
+  "metadataSources": [
+    {
+      "path": "Assets/Resources/World/QdaoMaps20261102/taixuan-temple/taixuan-temple-dual-20261127-v001/spring/d54b6eda57bd76d8a9b979bdc2e854e2649a593fb0346d697284f1582a3cb85d/source.json",
+      "sha256": "e4ad7b689ffab978c1d236395726df39aa16ac05795769bf90c6487e6dd66d5c"
+    },
+    {
+      "path": "Assets/Resources/World/QdaoMaps20261102/world_portals.json",
+      "sha256": "cb96a889bd47821e8b663637d6ba4ec4743bbab7d68b96ed5e310a8266bde241"
+    }
+  ],
+  "oldReference": {
+    "worldRect": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 160.0,
+      "height": 160.0
+    },
+    "effectiveWorldRect": {
+      "x": 8.75,
+      "y": 8.75,
+      "width": 142.5,
+      "height": 142.5
+    },
+    "cellSize": 0.5,
+    "imageRect": {
+      "x": 224,
+      "y": 224,
+      "width": 3648,
+      "height": 3648
+    },
+    "layoutPixels": {
+      "width": 4096,
+      "height": 4096
+    },
+    "referenceWidth": 3648,
+    "referenceHeight": 3648,
+    "walkmaskColumns": 320,
+    "walkmaskRows": 320,
+    "spawnWorld": {
+      "x": 82.5,
+      "y": 0.0,
+      "z": 76.25
+    }
+  },
+  "effectiveWorldRect": {
+    "x": 8.75,
+    "y": 8.75,
+    "width": 142.5,
+    "height": 142.5
+  },
+  "originXZ": [
+    8.75,
+    8.75
+  ],
+  "cellSize": 0.5,
+  "columns": 285,
+  "rows": 285,
+  "shapeCanvas": [
+    1152,
+    1152
+  ],
+  "shapeBasis": "Upper-left origin on 1/2 of locked context or 1152 square downsample of final master. Floor to cells by multiplying with 285/1152, OpenCV filled closed polygons and ellipses (cx,cy,rx,ry). Ground footprint, not canopy. Keep only four-way connected component of spawn. Grass is traversable. Small tufts and pebbles are decoration.",
+  "blockedPolygons": {
+    "NW bamboo and stone": [
+      [
+        0,
+        106
+      ],
+      [
+        49,
+        99
+      ],
+      [
+        96,
+        121
+      ],
+      [
+        146,
+        120
+      ],
+      [
+        211,
+        148
+      ],
+      [
+        235,
+        171
+      ],
+      [
+        194,
+        180
+      ],
+      [
+        161,
+        193
+      ],
+      [
+        137,
+        195
+      ],
+      [
+        82,
+        188
+      ],
+      [
+        52,
+        154
+      ],
+      [
+        0,
+        148
+      ]
+    ],
+    "NE pine and granite": [
+      [
+        981,
+        106
+      ],
+      [
+        1008,
+        100
+      ],
+      [
+        1072,
+        93
+      ],
+      [
+        1118,
+        138
+      ],
+      [
+        1097,
+        153
+      ],
+      [
+        1044,
+        167
+      ],
+      [
+        929,
+        145
+      ],
+      [
+        939,
+        132
+      ]
+    ],
+    "west rock garden": [
+      [
+        100,
+        452
+      ],
+      [
+        93,
+        423
+      ],
+      [
+        68,
+        422
+      ],
+      [
+        70,
+        412
+      ],
+      [
+        101,
+        392
+      ],
+      [
+        119,
+        358
+      ],
+      [
+        183,
+        367
+      ],
+      [
+        240,
+        385
+      ],
+      [
+        264,
+        395
+      ],
+      [
+        278,
+        368
+      ],
+      [
+        346,
+        369
+      ],
+      [
+        398,
+        377
+      ],
+      [
+        392,
+        405
+      ],
+      [
+        399,
+        454
+      ],
+      [
+        405,
+        479
+      ],
+      [
+        382,
+        496
+      ],
+      [
+        373,
+        505
+      ],
+      [
+        353,
+        503
+      ],
+      [
+        253,
+        548
+      ],
+      [
+        209,
+        551
+      ],
+      [
+        116,
+        512
+      ]
+    ],
+    "medicine stall": [
+      [
+        194,
+        451
+      ],
+      [
+        255,
+        421
+      ],
+      [
+        338,
+        421
+      ],
+      [
+        386,
+        500
+      ],
+      [
+        344,
+        520
+      ],
+      [
+        319,
+        527
+      ],
+      [
+        310,
+        533
+      ],
+      [
+        277,
+        555
+      ],
+      [
+        192,
+        530
+      ]
+    ],
+    "north screen pine and cliff": [
+      [
+        471,
+        392
+      ],
+      [
+        510,
+        367
+      ],
+      [
+        548,
+        365
+      ],
+      [
+        622,
+        380
+      ],
+      [
+        692,
+        391
+      ],
+      [
+        793,
+        376
+      ],
+      [
+        850,
+        382
+      ],
+      [
+        869,
+        425
+      ],
+      [
+        890,
+        461
+      ],
+      [
+        875,
+        496
+      ],
+      [
+        855,
+        522
+      ],
+      [
+        768,
+        563
+      ],
+      [
+        741,
+        554
+      ],
+      [
+        768,
+        531
+      ],
+      [
+        584,
+        475
+      ],
+      [
+        523,
+        459
+      ],
+      [
+        488,
+        476
+      ],
+      [
+        462,
+        464
+      ],
+      [
+        454,
+        426
+      ],
+      [
+        473,
+        407
+      ]
+    ],
+    "main hall foundation": [
+      [
+        581,
+        468
+      ],
+      [
+        632,
+        440
+      ],
+      [
+        778,
+        455
+      ],
+      [
+        808,
+        487
+      ],
+      [
+        753,
+        533
+      ],
+      [
+        693,
+        528
+      ],
+      [
+        693,
+        518
+      ],
+      [
+        612,
+        505
+      ],
+      [
+        606,
+        510
+      ],
+      [
+        581,
+        507
+      ]
+    ],
+    "west ridge and gate margin": [
+      [
+        87,
+        666
+      ],
+      [
+        115,
+        641
+      ],
+      [
+        129,
+        621
+      ],
+      [
+        169,
+        637
+      ],
+      [
+        182,
+        656
+      ],
+      [
+        189,
+        690
+      ],
+      [
+        160,
+        715
+      ],
+      [
+        150,
+        741
+      ],
+      [
+        159,
+        750
+      ],
+      [
+        148,
+        776
+      ],
+      [
+        104,
+        808
+      ],
+      [
+        51,
+        803
+      ],
+      [
+        63,
+        782
+      ],
+      [
+        76,
+        773
+      ],
+      [
+        48,
+        761
+      ],
+      [
+        55,
+        744
+      ],
+      [
+        70,
+        732
+      ],
+      [
+        80,
+        699
+      ]
+    ],
+    "gate west pier": [
+      [
+        157,
+        725
+      ],
+      [
+        184,
+        721
+      ],
+      [
+        187,
+        739
+      ],
+      [
+        165,
+        741
+      ],
+      [
+        156,
+        737
+      ]
+    ],
+    "gate center left": [
+      [
+        211,
+        729
+      ],
+      [
+        242,
+        728
+      ],
+      [
+        245,
+        738
+      ],
+      [
+        225,
+        746
+      ],
+      [
+        211,
+        740
+      ]
+    ],
+    "gate center right": [
+      [
+        283,
+        741
+      ],
+      [
+        305,
+        738
+      ],
+      [
+        316,
+        747
+      ],
+      [
+        312,
+        755
+      ],
+      [
+        292,
+        756
+      ],
+      [
+        281,
+        751
+      ]
+    ],
+    "gate east pier": [
+      [
+        339,
+        750
+      ],
+      [
+        365,
+        751
+      ],
+      [
+        371,
+        760
+      ],
+      [
+        355,
+        763
+      ],
+      [
+        339,
+        758
+      ]
+    ],
+    "west rail": [
+      [
+        145,
+        766
+      ],
+      [
+        189,
+        734
+      ],
+      [
+        200,
+        738
+      ],
+      [
+        154,
+        784
+      ],
+      [
+        143,
+        783
+      ]
+    ],
+    "east rail and garden": [
+      [
+        238,
+        877
+      ],
+      [
+        249,
+        865
+      ],
+      [
+        280,
+        826
+      ],
+      [
+        279,
+        797
+      ],
+      [
+        313,
+        764
+      ],
+      [
+        368,
+        744
+      ],
+      [
+        379,
+        726
+      ],
+      [
+        400,
+        712
+      ],
+      [
+        405,
+        727
+      ],
+      [
+        396,
+        734
+      ],
+      [
+        441,
+        744
+      ],
+      [
+        434,
+        757
+      ],
+      [
+        385,
+        795
+      ],
+      [
+        347,
+        837
+      ],
+      [
+        334,
+        853
+      ],
+      [
+        304,
+        863
+      ]
+    ],
+    "SE blossom ridge": [
+      [
+        449,
+        853
+      ],
+      [
+        501,
+        827
+      ],
+      [
+        527,
+        787
+      ],
+      [
+        563,
+        784
+      ],
+      [
+        592,
+        765
+      ],
+      [
+        652,
+        741
+      ],
+      [
+        672,
+        690
+      ],
+      [
+        723,
+        680
+      ],
+      [
+        765,
+        654
+      ],
+      [
+        815,
+        659
+      ],
+      [
+        847,
+        627
+      ],
+      [
+        877,
+        618
+      ],
+      [
+        893,
+        641
+      ],
+      [
+        881,
+        693
+      ],
+      [
+        898,
+        722
+      ],
+      [
+        922,
+        750
+      ],
+      [
+        916,
+        768
+      ],
+      [
+        915,
+        796
+      ],
+      [
+        902,
+        830
+      ],
+      [
+        860,
+        852
+      ],
+      [
+        775,
+        874
+      ],
+      [
+        728,
+        865
+      ],
+      [
+        711,
+        853
+      ],
+      [
+        644,
+        852
+      ],
+      [
+        587,
+        859
+      ],
+      [
+        558,
+        850
+      ],
+      [
+        509,
+        865
+      ]
+    ],
+    "SW rock": [
+      [
+        0,
+        1033
+      ],
+      [
+        44,
+        1054
+      ],
+      [
+        49,
+        1084
+      ],
+      [
+        0,
+        1097
+      ]
+    ],
+    "SE pine": [
+      [
+        884,
+        1080
+      ],
+      [
+        936,
+        1056
+      ],
+      [
+        970,
+        1047
+      ],
+      [
+        1056,
+        1005
+      ],
+      [
+        1105,
+        1024
+      ],
+      [
+        1152,
+        1058
+      ],
+      [
+        1152,
+        1139
+      ],
+      [
+        1018,
+        1137
+      ],
+      [
+        973,
+        1112
+      ],
+      [
+        870,
+        1109
+      ]
+    ]
+  },
+  "blockedEllipses": {
+    "incense west": [
+      558,
+      514,
+      18,
+      11
+    ],
+    "incense east": [
+      710,
+      544,
+      19,
+      12
+    ],
+    "west pine": [
+      118,
+      619,
+      12,
+      7
+    ],
+    "east pine": [
+      699,
+      709,
+      28,
+      13
+    ],
+    "SE plum": [
+      643,
+      731,
+      12,
+      10
+    ],
+    "outer rock E": [
+      1037,
+      727,
+      15,
+      7
+    ],
+    "outer rock S": [
+      292,
+      1119,
+      21,
+      8
+    ],
+    "outer rock N": [
+      390,
+      116,
+      10,
+      6
+    ]
+  },
+  "worldToGrid": "col=floor((X-8.75)/0.5), row=284-floor((Z-8.75)/0.5)",
+  "worldToImage": "x=(X-8.75)*16384/142.5, y=(151.25-Z)*16384/142.5",
+  "portalRecords": [
+    {
+      "portalId": 1095,
+      "pairPortalId": 1096,
+      "fromSceneId": 15,
+      "toSceneId": 27,
+      "fromUnityX": 26.75,
+      "fromUnityZ": 65.25,
+      "toLandingUnityX": 123.25,
+      "toLandingUnityZ": 114.75,
+      "fromServerX": 65.25,
+      "fromServerY": 26.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 114.75,
+      "toLandingServerY": 123.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往太玄道观",
+      "enabled": true
+    },
+    {
+      "portalId": 1096,
+      "pairPortalId": 1095,
+      "fromSceneId": 27,
+      "toSceneId": 15,
+      "fromUnityX": 130.25,
+      "fromUnityZ": 114.75,
+      "toLandingUnityX": 27.75,
+      "toLandingUnityZ": 58.25,
+      "fromServerX": 114.75,
+      "fromServerY": 130.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 58.25,
+      "toLandingServerY": 27.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往云隐仙府",
+      "enabled": true
+    },
+    {
+      "portalId": 1099,
+      "pairPortalId": 1100,
+      "fromSceneId": 27,
+      "toSceneId": 16,
+      "fromUnityX": 27.75,
+      "fromUnityZ": 10.75,
+      "toLandingUnityX": 109.75,
+      "toLandingUnityZ": 116.75,
+      "fromServerX": 10.75,
+      "fromServerY": 27.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 116.75,
+      "toLandingServerY": 109.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 1,
+      "displayName": "通往宫观阶台",
+      "enabled": true
+    },
+    {
+      "portalId": 1100,
+      "pairPortalId": 1099,
+      "fromSceneId": 16,
+      "toSceneId": 27,
+      "fromUnityX": 102.75,
+      "fromUnityZ": 117.75,
+      "toLandingUnityX": 20.75,
+      "toLandingUnityZ": 10.75,
+      "fromServerX": 117.75,
+      "fromServerY": 102.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 10.75,
+      "toLandingServerY": 20.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 1,
+      "displayName": "通往太玄道观",
+      "enabled": true
+    },
+    {
+      "portalId": 1103,
+      "pairPortalId": 1104,
+      "fromSceneId": 27,
+      "toSceneId": 29,
+      "fromUnityX": 39.25,
+      "fromUnityZ": 78.75,
+      "toLandingUnityX": 238.75,
+      "toLandingUnityZ": 229.25,
+      "fromServerX": 78.75,
+      "fromServerY": 39.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 229.25,
+      "toLandingServerY": 238.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "West",
+      "entryDirection": "East",
+      "portalKind": 1,
+      "displayName": "通往凤凰山",
+      "enabled": true
+    },
+    {
+      "portalId": 1104,
+      "pairPortalId": 1103,
+      "fromSceneId": 29,
+      "toSceneId": 27,
+      "fromUnityX": 243.75,
+      "fromUnityZ": 224.25,
+      "toLandingUnityX": 46.25,
+      "toLandingUnityZ": 78.75,
+      "fromServerX": 224.25,
+      "fromServerY": 243.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 78.75,
+      "toLandingServerY": 46.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "East",
+      "entryDirection": "West",
+      "portalKind": 1,
+      "displayName": "通往太玄道观",
+      "enabled": true
+    },
+    {
+      "portalId": 1125,
+      "pairPortalId": 1126,
+      "fromSceneId": 27,
+      "toSceneId": 8000,
+      "fromUnityX": 64.75,
+      "fromUnityZ": 123.25,
+      "toLandingUnityX": 127.25,
+      "toLandingUnityZ": 12.75,
+      "fromServerX": 123.25,
+      "fromServerY": 64.75,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 12.75,
+      "toLandingServerY": 127.25,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "North",
+      "entryDirection": "South",
+      "portalKind": 4,
+      "displayName": "通往云纹太极崖",
+      "enabled": true
+    },
+    {
+      "portalId": 1126,
+      "pairPortalId": 1125,
+      "fromSceneId": 8000,
+      "toSceneId": 27,
+      "fromUnityX": 134.25,
+      "fromUnityZ": 12.75,
+      "toLandingUnityX": 57.75,
+      "toLandingUnityZ": 123.25,
+      "fromServerX": 12.75,
+      "fromServerY": 134.25,
+      "fromServerZ": 0.0,
+      "toLandingServerX": 123.25,
+      "toLandingServerY": 57.75,
+      "toLandingServerZ": 0.0,
+      "triggerRadiusMeters": 3.2,
+      "approachPrefetchRadiusMeters": 20.0,
+      "exitDirection": "South",
+      "entryDirection": "North",
+      "portalKind": 4,
+      "displayName": "通往太玄道观",
+      "enabled": true
+    }
+  ],
+  "positiveProbesXZ": {
+    "spawn": [
+      82.5,
+      76.25
+    ],
+    "1095": [
+      123.25,
+      114.75
+    ],
+    "1096": [
+      130.25,
+      114.75
+    ],
+    "1099": [
+      27.75,
+      10.75
+    ],
+    "1100": [
+      20.75,
+      10.75
+    ],
+    "1103": [
+      39.25,
+      78.75
+    ],
+    "1104": [
+      46.25,
+      78.75
+    ],
+    "1125": [
+      64.75,
+      123.25
+    ],
+    "1126": [
+      57.75,
+      123.25
+    ],
+    "north": [
+      68.5,
+      150.5
+    ],
+    "west": [
+      10.0,
+      118.5
+    ],
+    "east": [
+      150.0,
+      82.5
+    ],
+    "south": [
+      24.0,
+      9.5
+    ],
+    "plaza": [
+      71.5,
+      79.5
+    ],
+    "hall steps": [
+      89.0,
+      87.0
+    ],
+    "pharmacy steps": [
+      51.0,
+      85.5
+    ],
+    "arch": [
+      40.5,
+      60.0
+    ],
+    "gate south": [
+      36.5,
+      52.5
+    ],
+    "cedar trail": [
+      61.5,
+      46.0
+    ],
+    "north pass": [
+      61.0,
+      107.0
+    ],
+    "outer west": [
+      14.5,
+      92.0
+    ],
+    "east meadow": [
+      133.0,
+      55.5
+    ],
+    "upper left": [
+      12.0,
+      123.0
+    ],
+    "upper right": [
+      148.0,
+      125.5
+    ],
+    "south meadow": [
+      92.0,
+      25.0
+    ],
+    "east arch": [
+      49.0,
+      59.0
+    ],
+    "west arch": [
+      33.5,
+      62.5
+    ],
+    "return to fork": [
+      45.5,
+      41.0
+    ]
+  },
+  "negativeProbesXZ": {
+    "west rock": [
+      27.0,
+      96.0
+    ],
+    "main hall": [
+      95.5,
+      90.5
+    ],
+    "pharmacy": [
+      44.0,
+      89.0
+    ],
+    "screen": [
+      75.0,
+      95.5
+    ],
+    "east censer": [
+      96.5,
+      84.0
+    ],
+    "west censer": [
+      77.5,
+      87.5
+    ],
+    "NW rock": [
+      22.5,
+      132.0
+    ],
+    "NW pine": [
+      31.0,
+      133.5
+    ],
+    "NE rock": [
+      137.0,
+      134.5
+    ],
+    "SE rock": [
+      107.5,
+      60.0
+    ],
+    "white plum": [
+      90.5,
+      60.0
+    ],
+    "east rail": [
+      47.0,
+      54.0
+    ],
+    "west rail": [
+      29.0,
+      57.0
+    ],
+    "left pier": [
+      36.5,
+      60.0
+    ],
+    "right pier": [
+      46.0,
+      58.5
+    ],
+    "gate margin": [
+      25.5,
+      66.0
+    ],
+    "southern bamboo": [
+      142.0,
+      15.0
+    ]
+  },
+  "localCollisionPatch": {
+    "label": "太玄道观·松冠、梅枝及树干",
+    "blockPolygonsUnityXZ": [
+      [
+        [
+          68.1,
+          54.6
+        ],
+        [
+          68.5,
+          56
+        ],
+        [
+          71,
+          57.4
+        ],
+        [
+          68,
+          57.3
+        ],
+        [
+          68.1,
+          58.4
+        ],
+        [
+          70.5,
+          60.3
+        ],
+        [
+          72.4,
+          60.6
+        ],
+        [
+          74,
+          62.4
+        ],
+        [
+          75.6,
+          62.6
+        ],
+        [
+          78.7,
+          62.1
+        ],
+        [
+          79.7,
+          60.1
+        ],
+        [
+          78.4,
+          59.5
+        ],
+        [
+          79,
+          58.3
+        ],
+        [
+          81.6,
+          60
+        ],
+        [
+          85,
+          60
+        ],
+        [
+          86,
+          56
+        ],
+        [
+          83,
+          54.3
+        ],
+        [
+          78,
+          53.3
+        ],
+        [
+          74,
+          55.5
+        ]
+      ],
+      [
+        [
+          70.1,
+          65
+        ],
+        [
+          73.8,
+          67.1
+        ],
+        [
+          73.8,
+          69.8
+        ],
+        [
+          76.8,
+          68.6
+        ],
+        [
+          78.2,
+          69.5
+        ],
+        [
+          80.3,
+          67
+        ],
+        [
+          83,
+          65.4
+        ],
+        [
+          84.9,
+          64.3
+        ],
+        [
+          87,
+          61.3
+        ],
+        [
+          86,
+          59.6
+        ],
+        [
+          83.4,
+          59.6
+        ],
+        [
+          79.2,
+          62.5
+        ],
+        [
+          76.3,
+          63.2
+        ],
+        [
+          71.4,
+          62.6
+        ]
+      ]
+    ],
+    "operation": "After original mask, remove cell centers in or on these polygons, then retain the 4-connected component containing spawn.",
+    "previousPlanSha256": "aa0ac90bf3278a1395b90afea5258a4db1dd132fc3d18121cb46b28b71054341",
+    "previousMaskPackedSha256": "50127530377af4adbded74502343fad2e7641685078ab4eec5b787080a28e939",
+    "previousWalkable": 65645,
+    "walkableCells": 64943,
+    "changedCells": 702,
+    "disconnectedCells": 41,
+    "triggerChanges": {}
+  }
+}
